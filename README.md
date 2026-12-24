@@ -286,8 +286,6 @@ web/                           Next.js 15 application
 
 ---
 
-## Credits & License
-
-Originated from [`hiteshchoudhary/leetcode-livekit-voice-agent`](https://github.com/hiteshchoudhary/leetcode-livekit-voice-agent) (MIT starter templates from LiveKit), substantially extended into the full multi-sheet PairVoice studio.
+## License
 
 Released under the **MIT License** — see [`LICENSE`](LICENSE), [`agent/LICENSE`](agent/LICENSE), and [`web/LICENSE`](web/LICENSE).
