@@ -1,0 +1,900 @@
+[
+  {
+    "id": "left-view-of-binary-tree",
+    "title": "Left View of Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 30,
+    "difficulty": "Easy",
+    "topic": "Tree BFS",
+    "subtopic": "LB 450",
+    "functionName": "leftView",
+    "signature": "function leftView(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Return the values of the first node visible at each level when looking at a binary tree from the left side.",
+    "description": "Given the `root` of a binary tree, return an array of its node values as seen from the left side, ordered from top level to bottom level.\n\nIn other words, collect the **first (leftmost)** node present at every depth of the tree. Return an empty array if the tree is empty.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5,null,6]",
+        "output": "[1,2,4]",
+        "explanation": "Level 0 starts at 1, level 1 starts at 2, and level 2 starts at 4."
+      },
+      {
+        "input": "root = [1,null,3,2]",
+        "output": "[1,3,2]",
+        "explanation": "Node 3 is the only node on level 1, and node 2 is the only node on level 2."
+      },
+      {
+        "input": "root = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, null, 6]], "expected": [1, 2, 4] },
+      { "args": [[1, null, 3, 2]], "expected": [1, 3, 2] },
+      { "args": [[]], "expected": [] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[1, 2, 3, null, null, null, 4, 5]], "expected": [1, 2, 4, 5] },
+      { "args": [[1, 2, null, 3, null, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[1, 2, 3, null, 5, null, 6, 7]], "expected": [1, 2, 5, 7] }
+    ],
+    "mentor": {
+      "insight": "A level-order traversal (BFS) naturally exposes the first node of each level at index 0 of the level loop. Equivalently, a preorder DFS visiting left before right can record node.val the first time depth === result.length.",
+      "pitfalls": [
+        "Walking only down root.left misses deeper nodes that live inside right subtrees when the left branch ends early",
+        "Forgetting to snapshot the queue size before iterating through a level mixes nodes from adjacent depths",
+        "Forgetting to handle an empty root and returning [null] or crashing"
+      ],
+      "hint_ladder": [
+        "Why does simply following node.left pointers fail on [1, 2, 3, null, null, null, 4]?",
+        "How can you guarantee you record exactly one node—the leftmost one—for every depth?",
+        "Run BFS level by level (pushing left child before right) and record only the first node dequeued at each level, or run preorder DFS left-first recording when depth === result.length."
+      ],
+      "optimal": "O(n) time, O(w) space with BFS (O(h) stack space with left-first preorder DFS).",
+      "keyterms": ["left view", "level-order BFS", "preorder DFS", "depth tracking"]
+    }
+  },
+  {
+    "id": "diagonal-traversal-of-binary-tree",
+    "title": "Diagonal Traversal of Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 31,
+    "difficulty": "Medium",
+    "topic": "Tree BFS",
+    "subtopic": "LB 450",
+    "functionName": "diagonalTraversal",
+    "signature": "function diagonalTraversal(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Traverse a binary tree diagonal by diagonal (slope -1) in classic queue order: follow each right spine and enqueue left children.",
+    "description": "Given the `root` of a binary tree, return its **diagonal traversal** from top-right diagonals toward bottom-left diagonals.\n\nMoving to a `right` child stays on the same diagonal; moving to a `left` child advances to the next diagonal down. Use the classic **queue order**: enqueue `root`, then repeatedly dequeue a node and walk down its `right` spine, appending each visited value and enqueueing its non-null `left` child along the way.",
+    "examples": [
+      {
+        "input": "root = [8,3,10,1,6,null,14,null,null,4,7,13]",
+        "output": "[8,10,14,3,6,7,13,1,4]",
+        "explanation": "Diagonal 0 visits 8, 10, 14 (enqueueing 3, 13). Diagonal 1 walks 3, 6, 7 (enqueueing 1, 4) then 13. Diagonal 2 visits 1 then 4."
+      },
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "[1,3,7,2,5,6,4]"
+      },
+      {
+        "input": "root = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13]], "expected": [8, 10, 14, 3, 6, 7, 13, 1, 4] },
+      { "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": [1, 3, 7, 2, 5, 6, 4] },
+      { "args": [[]], "expected": [] },
+      { "args": [[9]], "expected": [9] },
+      { "args": [[1, 2, null, 3, null, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[1, null, 2, null, 3, null, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[1, 2, 3, null, 4, 5, null, 6, 7]], "expected": [1, 3, 2, 4, 7, 5, 6] }
+    ],
+    "mentor": {
+      "insight": "A node's right chain shares its exact diagonal, while every left child starts a segment on the next diagonal down. Walking the right chain of each dequeued node while enqueueing its left children visits diagonals in order in a single O(n) pass.",
+      "pitfalls": [
+        "Using DFS grouped by diagonal index can order nodes within the same diagonal differently from the queue order (for example, placing 13 before 7 or 4 before 1)",
+        "Forgetting to check cur.left inside the inner right-spine loop, or only enqueueing the left child of the dequeued head",
+        "Calling Array.shift() repeatedly degrades runtime from O(n) to O(n²); advance a head index instead"
+      ],
+      "hint_ladder": [
+        "When you step from a node to its right child versus its left child, how does the diagonal number change?",
+        "If every node currently in the queue starts a right-leaning segment of the next diagonal, what should you do while walking right?",
+        "Push root into a queue. While head < queue.length, set cur = queue[head++], then while cur exists append cur.val, push cur.left if non-null, and advance cur = cur.right."
+      ],
+      "optimal": "O(n) time, O(n) space using a head-indexed queue.",
+      "keyterms": ["diagonal traversal", "right spine", "queue", "O(n)"]
+    }
+  },
+  {
+    "id": "check-if-binary-trees-are-mirror",
+    "title": "Check if Two Binary Trees Are Mirrors",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 32,
+    "difficulty": "Easy",
+    "topic": "Tree DFS",
+    "subtopic": "LB 450",
+    "functionName": "areMirrorTrees",
+    "signature": "function areMirrorTrees(a, b)",
+    "params": [
+      { "name": "a", "type": "TreeNode" },
+      { "name": "b", "type": "TreeNode" }
+    ],
+    "returnType": "bool",
+    "harness": "subtree",
+    "statement": "Return true if two binary trees are exact left-to-right mirror images of each other in both structure and node values.",
+    "description": "Given the roots `a` and `b` of two binary trees, return `true` if `b` is the exact mirror image of `a`—meaning both roots hold the same value, `a`'s left subtree mirrors `b`'s right subtree, and `a`'s right subtree mirrors `b`'s left subtree.\n\nTwo empty trees are considered mirrors of each other.",
+    "examples": [
+      {
+        "input": "a = [1,3,2,null,null,5,4], b = [1,2,3,4,5]",
+        "output": "true"
+      },
+      {
+        "input": "a = [1,2,3], b = [1,2,3]",
+        "output": "false"
+      },
+      {
+        "input": "a = [], b = []",
+        "output": "true"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes in each tree ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 3, 2, null, null, 5, 4], [1, 2, 3, 4, 5]], "expected": true },
+      { "args": [[1, 2, 3], [1, 3, 2]], "expected": true },
+      { "args": [[1, 2, 3], [1, 2, 3]], "expected": false },
+      { "args": [[], []], "expected": true },
+      { "args": [[1], []], "expected": false },
+      { "args": [[1], [1]], "expected": true },
+      { "args": [[1, 2, null, 3], [1, null, 2, null, 3]], "expected": true },
+      { "args": [[1, 2, 2, 3, null, null, 3], [1, 2, 2, 3, null, null, 3]], "expected": true },
+      { "args": [[1, 2, 2, 3, null, 3], [1, 2, 2, 3, null, 3]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Two trees mirror each other iff their roots agree and their opposite child pairs mirror recursively: (a.left, b.right) and (a.right, b.left). You can verify both trees in lockstep without mutating either one.",
+      "pitfalls": [
+        "Comparing (a.left, b.left) checks tree equality instead of mirroring",
+        "Checking values before null-guarding a and b causes a crash on asymmetric shapes",
+        "Comparing flat inorder traversals without null markers misses distinct shapes with matching values"
+      ],
+      "hint_ladder": [
+        "What are the base cases when both nodes are null, or when only one of them is null?",
+        "Once both nodes are non-null and hold equal values, which child of a must match which child of b?",
+        "Return true if !a && !b; false if !a || !b || a.val !== b.val; otherwise return areMirrorTrees(a.left, b.right) && areMirrorTrees(a.right, b.left)."
+      ],
+      "optimal": "O(min(m, n)) time, O(min(h1, h2)) recursion stack space.",
+      "keyterms": ["mirror tree", "cross-recursion", "structural equality", "DFS"]
+    }
+  },
+  {
+    "id": "min-distance-between-two-nodes",
+    "title": "Minimum Distance Between Two Nodes",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 33,
+    "difficulty": "Medium",
+    "topic": "Lowest Common Ancestor",
+    "subtopic": "LB 450",
+    "functionName": "minDistBetweenNodes",
+    "signature": "function minDistBetweenNodes(root, a, b)",
+    "params": [
+      { "name": "root", "type": "TreeNode" },
+      { "name": "a", "type": "int" },
+      { "name": "b", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Return the minimum number of edges between the nodes holding unique values a and b in a binary tree, or -1 if either is missing.",
+    "description": "Given the `root` of a binary tree with **unique** node values and two target integers `a` and `b`, return the minimum number of **edges** along the path connecting the node with value `a` to the node with value `b`.\n\nIf either `a` or `b` does not exist in the tree, return `-1`. If `a === b` and that value exists in the tree, return `0`.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5,6,7], a = 4, b = 7",
+        "output": "4",
+        "explanation": "The unique simple path is 4 → 2 → 1 → 3 → 7, which has 4 edges."
+      },
+      {
+        "input": "root = [1,2,3,4,5,6,7], a = 2, b = 5",
+        "output": "1",
+        "explanation": "Node 2 is the direct parent of node 5."
+      },
+      {
+        "input": "root = [1,2,3], a = 2, b = 9",
+        "output": "-1",
+        "explanation": "Value 9 is absent from the tree."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "All Node.val are unique",
+      "-10⁵ ≤ Node.val, a, b ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, 6, 7], 4, 7], "expected": 4 },
+      { "args": [[1, 2, 3, 4, 5, 6, 7], 2, 5], "expected": 1 },
+      { "args": [[1, 2, 3, 4, 5, 6, 7], 4, 4], "expected": 0 },
+      { "args": [[1, 2, 3, 4, 5, 6, 7], 4, 99], "expected": -1 },
+      { "args": [[], 1, 2], "expected": -1 },
+      { "args": [[10, 20, 30, 40, 60], 40, 60], "expected": 2 },
+      { "args": [[5, 2, 8, 1, null, null, 9, 0], 0, 9], "expected": 5 },
+      { "args": [[1, 2, 3], 9, 9], "expected": -1 }
+    ],
+    "mentor": {
+      "insight": "The unique simple path between two nodes in a tree passes through their lowest common ancestor (LCA), so distance(a, b) = depth(a) + depth(b) - 2 * depth(LCA). Confirm both targets actually exist before returning the distance.",
+      "pitfalls": [
+        "Standard LCA recursion returns a node even when only one of a or b is present in the tree—without existence checks you miss the -1 case",
+        "Returning node count instead of edge count (off by 1)",
+        "Assuming a === b always returns 0 without verifying the value exists in the tree"
+      ],
+      "hint_ladder": [
+        "Every path between two nodes in a tree goes up to one special shared node and back down. Which node is that?",
+        "How can you compute the edge distance from the LCA to each target, while also confirming both targets exist?",
+        "Find depth(root, a) and depth(root, b); if either is -1 return -1. Find lca(root, a, b), then return distFrom(lca, a) + distFrom(lca, b) (or depthA + depthB - 2 * depthLca)."
+      ],
+      "optimal": "O(n) time, O(h) stack space.",
+      "keyterms": ["LCA", "edge distance", "depth", "DFS", "missing node guard"]
+    }
+  },
+  {
+    "id": "first-negative-in-every-window-k",
+    "title": "First Negative Integer in Every Window of Size K",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 25,
+    "difficulty": "Easy",
+    "topic": "Sliding Window Queue",
+    "subtopic": "LB 450",
+    "functionName": "firstNegativeInWindow",
+    "signature": "function firstNegativeInWindow(arr, k)",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "For each contiguous subarray of length k, return its first negative integer, or 0 if the window contains no negative numbers.",
+    "description": "Given an integer array `arr` and a window size `k`, return an array of length `arr.length - k + 1` where the `i`-th entry is the **first negative integer** inside the window `arr[i .. i + k - 1]`.\n\nIf a window has no negative integers, output `0` for that window.",
+    "examples": [
+      {
+        "input": "arr = [-8,2,3,-6,10], k = 2",
+        "output": "[-8,0,-6,-6]",
+        "explanation": "Windows: [-8,2] → -8, [2,3] → 0, [3,-6] → -6, [-6,10] → -6."
+      },
+      {
+        "input": "arr = [12,-1,-7,8,-15,30,16,28], k = 3",
+        "output": "[-1,-1,-7,-15,-15,0]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ arr.length ≤ 10⁵",
+      "-10⁵ ≤ arr[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[-8, 2, 3, -6, 10], 2], "expected": [-8, 0, -6, -6] },
+      { "args": [[12, -1, -7, 8, -15, 30, 16, 28], 3], "expected": [-1, -1, -7, -15, -15, 0] },
+      { "args": [[1, 2, 3, 4], 2], "expected": [0, 0, 0] },
+      { "args": [[-5, -2, -9], 1], "expected": [-5, -2, -9] },
+      { "args": [[4, 0, -3, 2], 4], "expected": [-3] },
+      { "args": [[0, 0, 0], 2], "expected": [0, 0] },
+      { "args": [[-1, 5, 6, 7, -2, 8], 3], "expected": [-1, 0, -2, -2] }
+    ],
+    "mentor": {
+      "insight": "Maintain a FIFO queue of indices whose values are negative. As the window slides forward, evict the front index once it falls behind i - k + 1; the queue's front always gives the earliest negative value in the current window.",
+      "pitfalls": [
+        "Scanning each window from scratch takes O(n × k), which times out for large inputs",
+        "Storing values instead of indices makes it impossible to tell when the front negative element has slid out of the window",
+        "Treating 0 as negative—only strictly negative values (< 0) enter the queue"
+      ],
+      "hint_ladder": [
+        "As the window shifts one step right, which negative elements can ever become the answer for future windows?",
+        "Why is storing the index of each negative number better than storing its value alone?",
+        "Use a head-indexed queue of negative indices. For each i from 0 to n - 1, push i if arr[i] < 0; once i >= k - 1, advance head while q[head] < i - k + 1, then output head < q.length ? arr[q[head]] : 0."
+      ],
+      "optimal": "O(n) time, O(k) space (each index is enqueued and evicted at most once).",
+      "keyterms": ["sliding window", "FIFO queue", "index eviction", "O(n)"]
+    }
+  },
+  {
+    "id": "reverse-first-k-elements-of-queue",
+    "title": "Reverse First K Elements of a Queue",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 26,
+    "difficulty": "Easy",
+    "topic": "Queue & Stack",
+    "subtopic": "LB 450",
+    "functionName": "reverseFirstK",
+    "signature": "function reverseFirstK(queue, k)",
+    "params": [
+      { "name": "queue", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Reverse the first k elements of a queue (represented from front to back) while leaving the remaining elements in their original relative order.",
+    "description": "Given an integer array `queue` representing a FIFO queue (with index `0` as the front) and an integer `k`, return a new queue where the **first `k` elements** are reversed and the remaining `queue.length - k` elements stay in their original relative order.\n\nIf `k ≤ 1` or `k > queue.length`, return the queue unchanged.",
+    "examples": [
+      {
+        "input": "queue = [1,2,3,4,5], k = 3",
+        "output": "[3,2,1,4,5]",
+        "explanation": "The first 3 elements [1,2,3] become [3,2,1], followed by [4,5]."
+      },
+      {
+        "input": "queue = [10,20,30,40], k = 4",
+        "output": "[40,30,20,10]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ queue.length ≤ 10⁵",
+      "0 ≤ k ≤ 10⁵",
+      "-10⁵ ≤ queue[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5], 3], "expected": [3, 2, 1, 4, 5] },
+      { "args": [[10, 20, 30, 40], 4], "expected": [40, 30, 20, 10] },
+      { "args": [[1, 2, 3, 4], 1], "expected": [1, 2, 3, 4] },
+      { "args": [[1, 2, 3, 4], 0], "expected": [1, 2, 3, 4] },
+      { "args": [[5, 6, 7], 5], "expected": [5, 6, 7] },
+      { "args": [[], 2], "expected": [] },
+      { "args": [[-1, 0, 2, -3, 4, 5], 2], "expected": [0, -1, 2, -3, 4, 5] }
+    ],
+    "mentor": {
+      "insight": "In classic queue-and-stack terms: dequeue the first k items onto a stack, pop them back to the rear (reversing them), then rotate the remaining n - k untouched front items to the rear. On an array-backed queue you can simply reverse the prefix [0, k - 1] in place on a copy.",
+      "pitfalls": [
+        "Forgetting to rotate the remaining n - k elements back behind the reversed k items when using strict FIFO queue operations",
+        "Not guarding k <= 1 or k > queue.length, which leads to out-of-bounds reads",
+        "Mutating the caller's input array unexpectedly"
+      ],
+      "hint_ladder": [
+        "If you only have a FIFO queue and one auxiliary stack, how can you invert the order of the first k elements?",
+        "After pushing the first k items into a stack and enqueueing them back, where do the untouched n - k items sit?",
+        "Rotate those n - k untouched items from the front to the back so the reversed prefix returns to the front (or copy the array and reverse indices 0..k-1 with two pointers)."
+      ],
+      "optimal": "O(n) time, O(k) extra space using a stack (or O(1) auxiliary space with two-pointer reversal on the copy).",
+      "keyterms": ["queue", "stack", "rotation", "prefix reversal"]
+    }
+  },
+  {
+    "id": "longest-valid-parentheses-substring",
+    "title": "Longest Valid Parentheses",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 27,
+    "difficulty": "Hard",
+    "topic": "Stack",
+    "subtopic": "LB 450",
+    "functionName": "longestValidParentheses",
+    "signature": "function longestValidParentheses(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest contiguous substring of '(' and ')' that forms balanced parentheses.",
+    "description": "Given a string `s` consisting only of `'('` and `')'`, return the length of the longest **contiguous** substring that is a valid (well-formed) parentheses string.\n\nIf no valid non-empty substring exists, return `0`.",
+    "examples": [
+      {
+        "input": "s = \"(()\"",
+        "output": "2",
+        "explanation": "The longest valid substring is \"()\"."
+      },
+      {
+        "input": "s = \")()())\"",
+        "output": "4",
+        "explanation": "The longest valid substring is \"()()\"."
+      },
+      {
+        "input": "s = \"\"",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 10⁵",
+      "s[i] is '(' or ')'"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["(()"], "expected": 2 },
+      { "args": [")()())"], "expected": 4 },
+      { "args": [""], "expected": 0 },
+      { "args": ["()(()"], "expected": 2 },
+      { "args": ["(()(((()"], "expected": 2 },
+      { "args": [")(()))(()()"], "expected": 4 },
+      { "args": ["((()))"], "expected": 6 },
+      { "args": ["))(("], "expected": 0 },
+      { "args": ["()()(()())"], "expected": 10 }
+    ],
+    "mentor": {
+      "insight": "Keep a stack of indices seeded with sentinel -1 marking the boundary right before the current valid run. Push '(' indices; on ')', pop—if the stack becomes empty, push the current index as the new boundary, otherwise the valid run ending here has length i - stack[top].",
+      "pitfalls": [
+        "Counting total matched pairs ignores contiguity and fails on inputs like '()(()' (returns 4 instead of 2)",
+        "Forgetting the -1 sentinel index causes off-by-one errors when a valid substring starts at index 0",
+        "Running a single left-to-right open/close counter misses '(()'—if using O(1) space you must scan both left-to-right and right-to-left"
+      ],
+      "hint_ladder": [
+        "Why doesn't simply counting matched pairs solve '()(()'?",
+        "If the stack stores indices instead of characters, what does the index left on top after popping a matching '(' represent?",
+        "Initialize stack = [-1]. For each index i: push i for '('; for ')', pop, and if stack is empty push i as the new unmatched boundary, else update best = max(best, i - stack[stack.length - 1])."
+      ],
+      "optimal": "O(n) time, O(n) space with index stack (or O(1) space using two-pass open/close counters).",
+      "keyterms": ["valid parentheses", "index stack", "sentinel", "contiguous substring", "DP"]
+    }
+  },
+  {
+    "id": "egg-dropping-puzzle",
+    "title": "Egg Dropping Puzzle",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 37,
+    "difficulty": "Hard",
+    "topic": "DP Optimization",
+    "subtopic": "LB 450",
+    "functionName": "superEggDrop",
+    "signature": "function superEggDrop(eggs, floors)",
+    "params": [
+      { "name": "eggs", "type": "int" },
+      { "name": "floors", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum number of drops needed in the worst case to determine the highest safe floor using a given number of eggs.",
+    "description": "You have `eggs` identical eggs and a building with `floors` floors numbered `1` through `floors`. There is an unknown critical floor `f` (`0 ≤ f ≤ floors`) such that dropping an egg from any floor `≤ f` leaves it unbroken (reusable), while dropping from any floor `> f` breaks it permanently.\n\nReturn the **minimum number of moves** required to determine `f` with certainty in the worst case.",
+    "examples": [
+      {
+        "input": "eggs = 1, floors = 5",
+        "output": "5",
+        "explanation": "With a single egg you must test floors sequentially from 1 up to 5."
+      },
+      {
+        "input": "eggs = 2, floors = 6",
+        "output": "3",
+        "explanation": "Drop at floor 3 first; if it breaks check 1 then 2 (3 moves), otherwise check 5 then 4 or 6 (at most 3 moves)."
+      },
+      {
+        "input": "eggs = 3, floors = 14",
+        "output": "4"
+      }
+    ],
+    "constraints": [
+      "1 ≤ eggs ≤ 100",
+      "0 ≤ floors ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [1, 1], "expected": 1 },
+      { "args": [1, 5], "expected": 5 },
+      { "args": [2, 0], "expected": 0 },
+      { "args": [2, 6], "expected": 3 },
+      { "args": [3, 14], "expected": 4 },
+      { "args": [2, 100], "expected": 14 },
+      { "args": [3, 100], "expected": 9 },
+      { "args": [4, 1000], "expected": 13 },
+      { "args": [5, 10000], "expected": 18 }
+    ],
+    "mentor": {
+      "insight": "Flip the DP state: instead of asking for minimum moves given (eggs, floors), ask for the maximum floors distinguishable in m moves with e eggs. One drop at the right height splits outcomes into break (e-1 eggs, m-1 moves) and survive (e eggs, m-1 moves), so dp[m][e] = dp[m-1][e-1] + dp[m-1][e] + 1.",
+      "pitfalls": [
+        "Binary search fails when eggs are limited—with 1 egg you must drop linearly, and with 2 eggs on 100 floors the optimum is 14, not 7",
+        "The naive minimax table dp[e][f] = 1 + min_x max(dp[e-1][x-1], dp[e][f-x]) takes O(eggs × floors²), which is slow for large inputs",
+        "When compressing dp[e] to 1-D, iterating e upward instead of downward overwrites dp[e-1] with the current move's value"
+      ],
+      "hint_ladder": [
+        "Why doesn't always dropping from the middle floor minimize worst-case moves when you only have 2 eggs?",
+        "Instead of minimizing moves for a fixed floor count, how many total floors can you cover with e eggs and m moves?",
+        "Maintain dp[0..eggs] initialized to 0. Repeatedly increment moves, update dp[e] = dp[e] + dp[e - 1] + 1 iterating e from eggs down to 1, and stop as soon as dp[eggs] >= floors."
+      ],
+      "optimal": "O(eggs × moves) time (at most O(eggs × log floors) when eggs are plentiful, sublinear in floors otherwise), O(eggs) space.",
+      "keyterms": ["egg drop", "state inversion", "minimax", "1D DP"]
+    }
+  },
+  {
+    "id": "maximize-the-cut-segments",
+    "title": "Maximize the Cut Segments",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 38,
+    "difficulty": "Medium",
+    "topic": "Unbounded Knapsack DP",
+    "subtopic": "LB 450",
+    "functionName": "maximizeCuts",
+    "signature": "function maximizeCuts(n, x, y, z)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "x", "type": "int" },
+      { "name": "y", "type": "int" },
+      { "name": "z", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Cut a rod of length n completely into segments of lengths x, y, or z to maximize the number of segments; return 0 if impossible.",
+    "description": "Given a rod of length `n` and three allowed segment lengths `x`, `y`, and `z`, cut the rod into the **maximum possible number of segments** such that every segment has length `x`, `y`, or `z` and nothing is left over.\n\nIf the rod cannot be partitioned exactly using those lengths, return `0`.",
+    "examples": [
+      {
+        "input": "n = 4, x = 2, y = 1, z = 1",
+        "output": "4",
+        "explanation": "Cut into four segments of length 1."
+      },
+      {
+        "input": "n = 5, x = 5, y = 3, z = 2",
+        "output": "2",
+        "explanation": "Cut into lengths 3 and 2 for 2 segments (better than a single segment of length 5)."
+      },
+      {
+        "input": "n = 7, x = 5, y = 5, z = 2",
+        "output": "2"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n, x, y, z ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [4, 2, 1, 1], "expected": 4 },
+      { "args": [5, 5, 3, 2], "expected": 2 },
+      { "args": [7, 5, 5, 2], "expected": 2 },
+      { "args": [100, 3, 5, 7], "expected": 32 },
+      { "args": [17, 5, 5, 5], "expected": 0 },
+      { "args": [10, 2, 2, 2], "expected": 5 },
+      { "args": [11, 4, 5, 6], "expected": 2 },
+      { "args": [3, 4, 5, 6], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "This is an exact-sum unbounded knapsack maximization problem: dp[i] holds the maximum segments summing to exactly i, or -1 when i is unreachable. Seed dp[0] = 0 and transition from reachable i - x, i - y, and i - z.",
+      "pitfalls": [
+        "Initializing unreachable states to 0 instead of -1 lets invalid remainders extend into fake valid cuts",
+        "Greedily picking the smallest cut length fails when the remainder is not divisible (e.g., n = 100, x = 3, y = 5, z = 7 requires skipping one 3 to fit 7)",
+        "Forgetting to convert dp[n] === -1 back to 0 when no exact partition exists"
+      ],
+      "hint_ladder": [
+        "Why does always picking the smallest available length fail to guarantee an exact partition?",
+        "How do you distinguish a rod length that requires 0 cuts (length 0) from a positive length that cannot be formed at all?",
+        "Initialize dp[0..n] to -1 with dp[0] = 0. For i from 1 to n, take the max of dp[i - len] + 1 over len in [x, y, z] where i >= len and dp[i - len] !== -1. Return max(0, dp[n])."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["unbounded knapsack", "1D DP", "unreachable sentinel", "exact sum"]
+    }
+  },
+  {
+    "id": "longest-alternating-subsequence",
+    "title": "Longest Alternating Subsequence",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 39,
+    "difficulty": "Medium",
+    "topic": "Greedy / DP",
+    "subtopic": "LB 450",
+    "functionName": "wiggleMaxLength",
+    "signature": "function wiggleMaxLength(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest subsequence whose consecutive differences strictly alternate between positive and negative.",
+    "description": "An integer sequence is **alternating** (a wiggle sequence) if the differences between successive elements strictly alternate between positive and negative (a sequence of length `1`, or length `2` with unequal elements, counts as alternating).\n\nGiven an integer array `nums`, return the length of the longest alternating **subsequence** of `nums`.",
+    "examples": [
+      {
+        "input": "nums = [1,7,4,9,2,5]",
+        "output": "6",
+        "explanation": "Differences [+6, -3, +5, -7, +3] strictly alternate across all 6 elements."
+      },
+      {
+        "input": "nums = [1,17,5,10,13,15,10,5,16,8]",
+        "output": "7",
+        "explanation": "One valid subsequence is [1, 17, 5, 15, 5, 16, 8]."
+      },
+      {
+        "input": "nums = [1,2,3,4,5,6,7,8,9]",
+        "output": "2"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 1000",
+      "0 ≤ nums[i] ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 7, 4, 9, 2, 5]], "expected": 6 },
+      { "args": [[1, 17, 5, 10, 13, 15, 10, 5, 16, 8]], "expected": 7 },
+      { "args": [[1, 2, 3, 4, 5, 6, 7, 8, 9]], "expected": 2 },
+      { "args": [[5]], "expected": 1 },
+      { "args": [[3, 3, 3, 3]], "expected": 1 },
+      { "args": [[0, 0, 1]], "expected": 2 },
+      { "args": [[10, 5, 5, 10, 5]], "expected": 4 },
+      { "args": [[2, 1, 2, 1, 2, 1]], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "Only two states matter as you scan left to right: the longest alternating subsequence ending with an upward step (up) and with a downward step (down). When nums[i] > nums[i - 1], set up = down + 1; when nums[i] < nums[i - 1], set down = up + 1; equal elements leave both unchanged.",
+      "pitfalls": [
+        "Using O(n²) LIS-style DP works but is unnecessary—every monotonic run only contributes its extreme peak or valley",
+        "Treating zero differences (equal adjacent elements) as either up or down breaks strict alternation",
+        "Assuming every wiggle starts upward misses sequences beginning with a drop like [10, 5, 10]"
+      ],
+      "hint_ladder": [
+        "Inside a strictly rising run like 5 → 10 → 13 → 15, which single value is best to keep as the peak?",
+        "How do the best lengths ending on an upward move vs a downward move update when you compare nums[i] with nums[i - 1]?",
+        "Start with up = 1 and down = 1. For each i from 1 to n - 1: if nums[i] > nums[i - 1] set up = down + 1; else if nums[i] < nums[i - 1] set down = up + 1. Return max(up, down)."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["wiggle subsequence", "peaks and valleys", "rolling DP", "greedy"]
+    }
+  },
+  {
+    "id": "painting-the-fence",
+    "title": "Painting the Fence",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 40,
+    "difficulty": "Medium",
+    "topic": "Linear DP",
+    "subtopic": "LB 450",
+    "functionName": "paintFenceWays",
+    "signature": "function paintFenceWays(n, k)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count the number of ways to paint n fence posts with k colors so no more than two adjacent posts share the same color, modulo 10^9 + 7.",
+    "description": "You have a fence with `n` posts lined up in a row and `k` paint colors. Return the number of distinct ways to paint every post such that **at most two consecutive posts** have the same color.\n\nSince the answer can be very large, return it modulo `10⁹ + 7` (`1000000007`).",
+    "examples": [
+      {
+        "input": "n = 3, k = 2",
+        "output": "6",
+        "explanation": "Out of 2³ = 8 total colorings, only (0,0,0) and (1,1,1) violate the rule."
+      },
+      {
+        "input": "n = 2, k = 4",
+        "output": "16"
+      },
+      {
+        "input": "n = 3, k = 1",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "1 ≤ k ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [1, 5], "expected": 5 },
+      { "args": [2, 4], "expected": 16 },
+      { "args": [3, 2], "expected": 6 },
+      { "args": [3, 1], "expected": 0 },
+      { "args": [4, 2], "expected": 10 },
+      { "args": [5, 3], "expected": 180 },
+      { "args": [10, 5], "expected": 7348480 },
+      { "args": [1000, 100000], "expected": 454217701 },
+      { "args": [10000, 1000000000], "expected": 321448778 }
+    ],
+    "mentor": {
+      "insight": "Track two counts at post i: same (last two posts share a color) and diff (last two posts differ). Extending to post i sets newSame = diff (matching post i-1 only works if i-1 differed from i-2) and newDiff = (same + diff) × (k - 1). Apply modulo 10⁹ + 7 using BigInt so large k never loses precision.",
+      "pitfalls": [
+        "In JavaScript, multiplying numbers up to 10⁹ by values modulo 10⁹ + 7 exceeds Number.MAX_SAFE_INTEGER (2⁵³ - 1) and silently corrupts digits—use BigInt",
+        "Forgetting the n = 1 base case returns k² instead of k",
+        "Updating same before saving the previous diff value breaks the transition"
+      ],
+      "hint_ladder": [
+        "When painting post i, what single fact about posts i - 2 and i - 1 determines whether you are allowed to reuse post i - 1's color?",
+        "Express same[i] and diff[i] strictly in terms of same[i - 1] and diff[i - 1].",
+        "Handle n = 1 (return k % MOD). Start at n = 2 with same = k % MOD and diff = k * (k - 1) % MOD. For each i from 3 to n, let total = (same + diff) % MOD, same = diff, diff = total * (k - 1) % MOD (with BigInt), and return (same + diff) % MOD."
+      ],
+      "optimal": "O(n) time, O(1) space (O(log n) achievable with 2×2 matrix exponentiation).",
+      "keyterms": ["painting fence", "same/diff states", "modular arithmetic", "BigInt"]
+    }
+  },
+  {
+    "id": "count-total-set-bits",
+    "title": "Count Total Set Bits from 1 to N",
+    "section": "Bit Manipulation",
+    "sectionOrder": 15,
+    "order": 20,
+    "difficulty": "Medium",
+    "topic": "Bit Counting",
+    "subtopic": "LB 450",
+    "functionName": "countTotalSetBits",
+    "signature": "function countTotalSetBits(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the total number of 1-bits across the binary representations of all integers from 1 to n in O(log n) time.",
+    "description": "Given a non-negative integer `n`, return the total count of set bits (`1`s) across the binary representations of every integer from `1` through `n` inclusive.\n\nAim for `O(log n)` time and `O(1)` extra space rather than looping from `1` to `n`.",
+    "examples": [
+      {
+        "input": "n = 4",
+        "output": "5",
+        "explanation": "1 (1), 2 (10), 3 (11), 4 (100) have 1 + 1 + 2 + 1 = 5 set bits."
+      },
+      {
+        "input": "n = 17",
+        "output": "35"
+      },
+      {
+        "input": "n = 0",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁸"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 0 },
+      { "args": [1], "expected": 1 },
+      { "args": [3], "expected": 4 },
+      { "args": [4], "expected": 5 },
+      { "args": [7], "expected": 12 },
+      { "args": [17], "expected": 35 },
+      { "args": [100], "expected": 319 },
+      { "args": [100000000], "expected": 1314447116 }
+    ],
+    "mentor": {
+      "insight": "Count column by column instead of row by row. Including 0 gives n + 1 numbers where bit position i (weight p = 2^i) repeats in cycles of length 2p: p zeros followed by p ones. That yields floor((n + 1) / (2p)) * p + max(0, (n + 1) % (2p) - p) ones at bit i.",
+      "pitfalls": [
+        "Summing popcount(x) for every x from 1 to n takes O(n log n) and times out when n = 10⁸",
+        "Forgetting to include 0 (using n instead of n + 1) shifts every bit cycle off by one",
+        "Computing cycle lengths with signed 32-bit shifts like 1 << 31 overflows negative—multiply p by 2 instead"
+      ],
+      "hint_ladder": [
+        "Write 0 through 7 in binary and look down each bit column individually—what repeating pattern appears?",
+        "In a block of 2^(i+1) consecutive integers starting at 0, how many integers have bit i equal to 1?",
+        "Let total = n + 1. Loop p = 1, 2, 4, ... while p <= n, adding Math.floor(total / (2 * p)) * p + Math.max(0, (total % (2 * p)) - p) each step."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["bit column counting", "periodicity", "power of two", "O(log n)"]
+    }
+  },
+  {
+    "id": "copy-set-bits-in-range",
+    "title": "Copy Set Bits in a Range",
+    "section": "Bit Manipulation",
+    "sectionOrder": 15,
+    "order": 21,
+    "difficulty": "Easy",
+    "topic": "Bitmasking",
+    "subtopic": "LB 450",
+    "functionName": "copySetBits",
+    "signature": "function copySetBits(x, y, l, r)",
+    "params": [
+      { "name": "x", "type": "int" },
+      { "name": "y", "type": "int" },
+      { "name": "l", "type": "int" },
+      { "name": "r", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Copy every set bit of y located at 1-indexed bit positions l through r (from the LSB) into x and return the updated value.",
+    "description": "Given two non-negative integers `x` and `y` and a range of **1-indexed** bit positions `[l, r]` counted from the least significant bit (position `1` corresponds to value `2⁰`), set every bit of `x` within positions `l` through `r` inclusive wherever the corresponding bit of `y` is `1`.\n\nAlready-set bits of `x` remain `1`, and bits outside `[l, r]` are left unchanged.",
+    "examples": [
+      {
+        "input": "x = 10, y = 13, l = 2, r = 3",
+        "output": "14",
+        "explanation": "10 is 1010 and 13 is 1101. In 1-indexed positions 2..3, 13 has bit 3 set (value 4), so 10 | 4 = 14 (1110)."
+      },
+      {
+        "input": "x = 8, y = 7, l = 1, r = 2",
+        "output": "11",
+        "explanation": "8 is 1000 and bits 1..2 of 7 (0111) are both 1, producing 1011 = 11."
+      }
+    ],
+    "constraints": [
+      "0 ≤ x, y ≤ 2³¹ - 1",
+      "1 ≤ l ≤ r ≤ 31"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [10, 13, 2, 3], "expected": 14 },
+      { "args": [8, 7, 1, 2], "expected": 11 },
+      { "args": [44, 3, 1, 5], "expected": 47 },
+      { "args": [0, 0, 1, 31], "expected": 0 },
+      { "args": [5, 0, 1, 4], "expected": 5 },
+      { "args": [10, 1, 1, 1], "expected": 11 },
+      { "args": [1, 1073741824, 1, 31], "expected": 1073741825 },
+      { "args": [16, 15, 2, 4], "expected": 30 }
+    ],
+    "mentor": {
+      "insight": "Build a contiguous mask of (r - l + 1) ones, shift it left by (l - 1) to align with 1-indexed positions [l, r], AND it with y to keep only y's set bits in that window, and OR the result into x.",
+      "pitfalls": [
+        "Treating l and r as 0-indexed shifts the mask left by one extra bit",
+        "In JavaScript, 1 << (r - l + 1) overflows to negative when the width is 31—use BigInt for the mask shift so widths up to 31 stay exact",
+        "Clearing bits of x where y has 0 instead of only copying y's 1-bits (using | preserves existing 1-bits in x)"
+      ],
+      "hint_ladder": [
+        "If bit position 1 is the least significant bit (value 2⁰), how many places left must a block of (r - l + 1) ones shift to cover [l, r]?",
+        "How do you create a number whose lowest w bits are all 1?",
+        "Compute mask = ((1n << BigInt(r - l + 1)) - 1n) << BigInt(l - 1), then return Number(BigInt(x) | (BigInt(y) & mask))."
+      ],
+      "optimal": "O(1) time, O(1) space using a range bitmask.",
+      "keyterms": ["bitmask", "1-indexed bits", "bitwise OR", "range shift"]
+    }
+  },
+  {
+    "id": "sort-by-number-of-1-bits",
+    "title": "Sort Integers by The Number of 1 Bits",
+    "section": "Bit Manipulation",
+    "sectionOrder": 15,
+    "order": 22,
+    "difficulty": "Easy",
+    "topic": "Sorting & Popcount",
+    "subtopic": "LB 450",
+    "functionName": "sortByBits",
+    "signature": "function sortByBits(arr)",
+    "params": [
+      { "name": "arr", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Sort an array of non-negative integers in ascending order by the number of 1-bits in binary, breaking ties by numeric value.",
+    "description": "Given an integer array `arr` of non-negative integers, return a new array sorted in ascending order by the count of `1`-bits (popcount) in each element's binary representation.\n\nIf two integers have the same number of `1`-bits, sort them in ascending numeric order.",
+    "examples": [
+      {
+        "input": "arr = [0,1,2,3,4,5,6,7,8]",
+        "output": "[0,1,2,4,8,3,5,6,7]",
+        "explanation": "0 has zero 1-bits; 1, 2, 4, 8 have one; 3, 5, 6 have two; 7 has three."
+      },
+      {
+        "input": "arr = [1024,512,256,128,64,32,16,8,4,2,1]",
+        "output": "[1,2,4,8,16,32,64,128,256,512,1024]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ arr.length ≤ 10⁴",
+      "0 ≤ arr[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[0, 1, 2, 3, 4, 5, 6, 7, 8]], "expected": [0, 1, 2, 4, 8, 3, 5, 6, 7] },
+      { "args": [[1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1]], "expected": [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024] },
+      { "args": [[10, 100, 1000, 10000]], "expected": [10, 100, 10000, 1000] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[7, 7, 3, 3, 1, 0]], "expected": [0, 1, 3, 3, 7, 7] },
+      { "args": [[15, 14, 13, 12, 11, 10, 9, 8]], "expected": [8, 9, 10, 12, 11, 13, 14, 15] }
+    ],
+    "mentor": {
+      "insight": "Count each number's 1-bits with Brian Kernighan's trick (while n > 0: n &= n - 1; count++) and sort a copy using the comparator (popcount(a) - popcount(b)) || (a - b). Precomputing counts avoids repeated bit counting inside the sort comparator.",
+      "pitfalls": [
+        "Calling Array.prototype.sort() without a numeric comparator sorts numbers lexicographically ('10' before '2')",
+        "Forgetting the numeric tie-breaker when two numbers share the same popcount",
+        "Mutating the original input array directly instead of sorting a copy"
+      ],
+      "hint_ladder": [
+        "How can you count the 1-bits of a non-negative integer faster than inspecting all 32 bit positions?",
+        "What does the expression n & (n - 1) remove from the binary representation of n?",
+        "Write a popcount helper using n &= n - 1, pair each element with its bit count (or sort a copy), and compare by count difference first, falling back to a - b."
+      ],
+      "optimal": "O(n log n) time, O(n) space.",
+      "keyterms": ["popcount", "Brian Kernighan", "custom comparator", "tie-breaker"]
+    }
+  }
+]

@@ -1,0 +1,1407 @@
+[
+  {
+    "id": "largest-element-in-array",
+    "title": "Largest Element in an Array",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 1,
+    "difficulty": "Easy",
+    "subtopic": "Easy",
+    "topic": "Array scan",
+    "functionName": "largestElement",
+    "signature": "function largestElement(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the maximum integer present in the non-empty array nums.",
+    "description": "Given a non-empty integer array `nums`, return the largest value in the array.",
+    "examples": [
+      { "input": "nums = [2,5,1,3,0]", "output": "5" },
+      { "input": "nums = [-10,-3,-20]", "output": "-3" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 5, 1, 3, 0]], "expected": 5 },
+      { "args": [[-10, -3, -20]], "expected": -3 },
+      { "args": [[42]], "expected": 42 },
+      { "args": [[7, 7, 7, 7]], "expected": 7 },
+      { "args": [[1, 2, 3, 4, 9]], "expected": 9 }
+    ],
+    "mentor": {
+      "insight": "Seed your running maximum with nums[0] and scan from index 1 onward, updating the maximum whenever you encounter a larger value.",
+      "pitfalls": [
+        "Initializing max to 0 fails when all elements in the array are negative",
+        "Sorting takes O(n log n) when a single linear pass finds the answer in O(n)",
+        "Using Math.max(...nums) can overflow the call stack on very large arrays"
+      ],
+      "hint_ladder": [
+        "If you only looked at the first element, what would your best guess for the maximum be?",
+        "What value is unsafe to initialize max to when the array can contain negative numbers?",
+        "Set max = nums[0], iterate i from 1 to nums.length - 1, update if nums[i] > max, and return max."
+      ],
+      "optimal": "O(n) time, O(1) space with a single linear pass.",
+      "keyterms": ["linear scan", "running maximum", "sentinel", "negative values"]
+    }
+  },
+  {
+    "id": "second-largest-element",
+    "title": "Second Largest Element",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 2,
+    "difficulty": "Easy",
+    "subtopic": "Easy",
+    "topic": "Array scan",
+    "functionName": "secondLargest",
+    "signature": "function secondLargest(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the second largest distinct integer in nums without sorting, or -1 if no distinct second largest element exists.",
+    "description": "Given an integer array `nums`, return the second largest **distinct** value in the array without sorting it.\n\nIf all elements are equal or there is only one element, return `-1`.",
+    "examples": [
+      { "input": "nums = [12,35,1,10,34,1]", "output": "34" },
+      { "input": "nums = [10,10,10]", "output": "-1", "explanation": "No distinct second largest value exists" },
+      { "input": "nums = [-10,-3,-20,-3]", "output": "-10" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[12, 35, 1, 10, 34, 1]], "expected": 34 },
+      { "args": [[10, 10, 10]], "expected": -1 },
+      { "args": [[7]], "expected": -1 },
+      { "args": [[-10, -3, -20, -3]], "expected": -10 },
+      { "args": [[5, 10, 10, 8]], "expected": 8 },
+      { "args": [[-1, -2]], "expected": -2 }
+    ],
+    "mentor": {
+      "insight": "Maintain two trackers, first and second, both initialized to -Infinity. When a value beats first, demote first to second and update first; otherwise if it sits strictly between second and first, update second. Return -1 only if second never moved from -Infinity.",
+      "pitfalls": [
+        "Initializing second to -1 breaks when the real second largest value is -1 or any negative integer",
+        "Allowing x === first to overwrite second treats duplicates of the maximum as the second largest",
+        "Forgetting to demote the old first into second before replacing first"
+      ],
+      "hint_ladder": [
+        "Can you find both the largest and second largest values in a single pass instead of two?",
+        "When you see a new element equal to the current largest, should it become the second largest?",
+        "Track first = -Infinity and second = -Infinity; if x > first set second = first, first = x; else if x > second && x < first set second = x; return second === -Infinity ? -1 : second."
+      ],
+      "optimal": "O(n) time, O(1) space in a single pass.",
+      "keyterms": ["single pass", "two trackers", "distinct", "sentinel"]
+    }
+  },
+  {
+    "id": "check-if-array-is-sorted-and-rotated",
+    "title": "Check if Array Is Sorted and Rotated",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 3,
+    "difficulty": "Easy",
+    "subtopic": "Easy",
+    "topic": "Array scan",
+    "functionName": "check",
+    "signature": "function check(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if nums could be obtained by rotating a non-decreasing array any number of positions (including zero), otherwise false.",
+    "description": "Given an integer array `nums`, return `true` if the array started sorted in non-decreasing order and was then rotated some number of positions (possibly `0`). Duplicates are allowed.\n\nReturn `false` otherwise.",
+    "examples": [
+      { "input": "nums = [3,4,5,1,2]", "output": "true", "explanation": "[1,2,3,4,5] rotated right by 3 positions" },
+      { "input": "nums = [2,1,3,4]", "output": "false" },
+      { "input": "nums = [1,2,3]", "output": "true" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 100",
+      "1 ≤ nums[i] ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 4, 5, 1, 2]], "expected": true },
+      { "args": [[2, 1, 3, 4]], "expected": false },
+      { "args": [[1, 2, 3]], "expected": true },
+      { "args": [[2, 2, 3, 1, 2]], "expected": true },
+      { "args": [[1, 1, 1]], "expected": true },
+      { "args": [[5]], "expected": true },
+      { "args": [[6, 10, 6]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "View the array as a circle where index n - 1 wraps to index 0. A rotated non-decreasing array has at most one descent where nums[i] > nums[(i + 1) % n].",
+      "pitfalls": [
+        "Forgetting to check the wrap-around pair nums[n - 1] > nums[0], which misses inputs like [2, 1, 3, 4]",
+        "Using >= instead of > fails when adjacent duplicate values exist",
+        "Trying to simulate all n rotations wastes O(n squared) time"
+      ],
+      "hint_ladder": [
+        "If you draw the array in a circle, how many times can a number be strictly larger than the next one?",
+        "What happens to an already sorted array [1, 2, 3] when you include the wrap-around comparison from 3 to 1?",
+        "Count indices i from 0 to n - 1 where nums[i] > nums[(i + 1) % n]; return true iff the count is at most 1."
+      ],
+      "optimal": "O(n) time, O(1) space by counting cyclic descents.",
+      "keyterms": ["circular array", "wrap-around", "modulo", "inversions"]
+    }
+  },
+  {
+    "id": "remove-duplicates-from-sorted-array",
+    "title": "Remove Duplicates from Sorted Array",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 4,
+    "difficulty": "Easy",
+    "subtopic": "Easy",
+    "topic": "Two pointers",
+    "functionName": "removeDuplicates",
+    "signature": "function removeDuplicates(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Given a non-decreasing array nums, return an array containing each distinct element once in its original sorted order.",
+    "description": "Given an integer array `nums` sorted in non-decreasing order, remove duplicate values so that each unique element appears exactly once while keeping their relative order.\n\nReturn the resulting deduplicated sorted array. In an interview, aim to compact the unique elements into the front of `nums` **in place** using two pointers and return `nums.slice(0, write)`.",
+    "examples": [
+      { "input": "nums = [1,1,2]", "output": "[1,2]" },
+      { "input": "nums = [0,0,1,1,1,2,2,3,3,4]", "output": "[0,1,2,3,4]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 3 × 10⁴",
+      "-100 ≤ nums[i] ≤ 100",
+      "nums is sorted in non-decreasing order"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 1, 2]], "expected": [1, 2] },
+      { "args": [[0, 0, 1, 1, 1, 2, 2, 3, 3, 4]], "expected": [0, 1, 2, 3, 4] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[5, 5, 5, 5]], "expected": [5] },
+      { "args": [[-3, -3, -1, 0, 0, 2]], "expected": [-3, -1, 0, 2] }
+    ],
+    "mentor": {
+      "insight": "Because the array is sorted, equal values are adjacent. Use a slow write pointer and a fast read pointer to overwrite duplicates in place in O(1) extra space, then return the prefix nums.slice(0, write).",
+      "pitfalls": [
+        "Using Array.from(new Set(nums)) works functionally but spends O(n) extra memory instead of exploiting sorted order",
+        "Returning the length k instead of the deduplicated prefix array",
+        "Calling splice inside a loop turns an O(n) pass into O(n squared)"
+      ],
+      "hint_ladder": [
+        "Since nums is already sorted, where will every duplicate of a given number sit?",
+        "How can a slow pointer mark where the next unique element belongs while a fast pointer scans ahead?",
+        "Start write = 1; for read from 1 to nums.length - 1, if nums[read] !== nums[write - 1], copy nums[write++] = nums[read]; return nums.slice(0, write)."
+      ],
+      "optimal": "O(n) time, O(1) auxiliary space with slow/fast two pointers in place (slice returned for verification).",
+      "keyterms": ["two pointers", "in-place", "sorted array", "deduplication"]
+    }
+  },
+  {
+    "id": "left-rotate-array-by-one",
+    "title": "Left Rotate Array by One",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 5,
+    "difficulty": "Easy",
+    "subtopic": "Easy",
+    "topic": "Array rotation",
+    "functionName": "leftRotateByOne",
+    "signature": "function leftRotateByOne(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Modify nums in place by shifting every element one position to the left and moving the original first element to the end.",
+    "description": "Given an integer array `nums`, rotate it **left by one position in place** so that `nums[1]` moves to `nums[0]`, `nums[2]` moves to `nums[1]`, and the original `nums[0]` wraps around to the last index.\n\nDo not return anything; mutate `nums` directly.",
+    "examples": [
+      { "input": "nums = [1,2,3,4,5]", "output": "[2,3,4,5,1]" },
+      { "input": "nums = [9]", "output": "[9]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5]], "expected": [2, 3, 4, 5, 1] },
+      { "args": [[9]], "expected": [9] },
+      { "args": [[1, 2]], "expected": [2, 1] },
+      { "args": [[-3, 0, 4, -1]], "expected": [0, 4, -1, -3] },
+      { "args": [[5, 5, 5]], "expected": [5, 5, 5] }
+    ],
+    "mentor": {
+      "insight": "Save nums[0] in a temporary variable, shift elements at indices 1..n-1 one slot left, and place the saved value at index n - 1.",
+      "pitfalls": [
+        "Forgetting to save nums[0] before overwriting it on the first shift",
+        "Returning a new array instead of mutating nums in place",
+        "Calling nums.push(nums.shift()) works in JS but hides the shifting logic that interviewers expect you to write explicitly"
+      ],
+      "hint_ladder": [
+        "Which single element gets overwritten first when you shift everything left?",
+        "After storing that element aside, in which direction should your loop run so you never clobber unread values?",
+        "Save first = nums[0]; loop i from 0 to n - 2 setting nums[i] = nums[i + 1]; then set nums[n - 1] = first."
+      ],
+      "optimal": "O(n) time, O(1) extra space in place.",
+      "keyterms": ["in-place", "left rotation", "shifting", "temporary variable"]
+    }
+  },
+  {
+    "id": "rotate-array-by-k",
+    "title": "Rotate Array Right by K Steps",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 6,
+    "difficulty": "Medium",
+    "subtopic": "Easy",
+    "topic": "Array reversal",
+    "functionName": "rotate",
+    "signature": "function rotate(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Rotate the array nums to the right by k positions in place, using O(1) extra space.",
+    "description": "Given an integer array `nums` and a non-negative integer `k`, rotate the array **to the right by `k` steps in place**.\n\nElements that fall off the right end wrap around to the front. Do not return anything; modify `nums` directly.",
+    "examples": [
+      { "input": "nums = [1,2,3,4,5,6,7], k = 3", "output": "[5,6,7,1,2,3,4]" },
+      { "input": "nums = [-1,-100,3,99], k = 2", "output": "[3,99,-1,-100]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-2³¹ ≤ nums[i] ≤ 2³¹ - 1",
+      "0 ≤ k ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, 6, 7], 3], "expected": [5, 6, 7, 1, 2, 3, 4] },
+      { "args": [[-1, -100, 3, 99], 2], "expected": [3, 99, -1, -100] },
+      { "args": [[1, 2, 3], 0], "expected": [1, 2, 3] },
+      { "args": [[1, 2], 5], "expected": [2, 1] },
+      { "args": [[42], 10], "expected": [42] },
+      { "args": [[1, 2, 3, 4], 4], "expected": [1, 2, 3, 4] }
+    ],
+    "mentor": {
+      "insight": "First reduce k modulo n. Then reverse the entire array, reverse the first k elements, and reverse the remaining n - k elements — three reversals rotate right by k in O(1) space.",
+      "pitfalls": [
+        "Forgetting k = k % nums.length causes out-of-bounds indices when k >= n",
+        "Rotating left instead of right by reversing the wrong segment sizes",
+        "Using a temporary copy array costs O(n) extra memory instead of O(1)"
+      ],
+      "hint_ladder": [
+        "What happens when k is equal to or larger than the length of the array?",
+        "After reversing the whole array [1,2,3,4,5,6,7] -> [7,6,5,4,3,2,1], notice where the last 3 elements end up.",
+        "Set k %= n; if k === 0 return; reverse(0, n - 1), reverse(0, k - 1), then reverse(k, n - 1)."
+      ],
+      "optimal": "O(n) time, O(1) extra space with the three-reversal trick.",
+      "keyterms": ["reversal algorithm", "modulo", "in-place rotation", "constant space"]
+    }
+  },
+  {
+    "id": "move-zeroes",
+    "title": "Move Zeroes",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 7,
+    "difficulty": "Easy",
+    "subtopic": "Easy",
+    "topic": "Two pointers",
+    "functionName": "moveZeroes",
+    "signature": "function moveZeroes(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Move all zeros in nums to the end in place while keeping the relative order of all non-zero elements unchanged.",
+    "description": "Given an integer array `nums`, move every `0` to the end of the array **in place** while preserving the original relative order of the non-zero elements.\n\nDo not return anything; modify `nums` directly.",
+    "examples": [
+      { "input": "nums = [0,1,0,3,12]", "output": "[1,3,12,0,0]" },
+      { "input": "nums = [0]", "output": "[0]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁴",
+      "-2³¹ ≤ nums[i] ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[0, 1, 0, 3, 12]], "expected": [1, 3, 12, 0, 0] },
+      { "args": [[0]], "expected": [0] },
+      { "args": [[0, 0, 0]], "expected": [0, 0, 0] },
+      { "args": [[1, 2, 3]], "expected": [1, 2, 3] },
+      { "args": [[0, 0, -5, 4, 0, 2]], "expected": [-5, 4, 2, 0, 0, 0] }
+    ],
+    "mentor": {
+      "insight": "Maintain a write pointer for the next non-zero slot. Whenever the read pointer sees a non-zero value, swap nums[write] and nums[read] and increment write; zeros naturally bubble to the tail while non-zeros keep their order.",
+      "pitfalls": [
+        "Sorting changes the relative order of non-zero elements",
+        "Deleting zeros with splice during iteration skips adjacent elements and runs in O(n squared)",
+        "Creating a new array instead of mutating nums in place"
+      ],
+      "hint_ladder": [
+        "Think of partitioning the array into two regions: confirmed non-zeros on the left, and zeros/unseen values after them.",
+        "If write marks the index where the next non-zero belongs, what happens when read encounters a non-zero value?",
+        "Loop read from 0 to n - 1; whenever nums[read] !== 0, swap nums[write] with nums[read] (if write !== read) and increment write."
+      ],
+      "optimal": "O(n) time, O(1) space with a single-pass swap partition.",
+      "keyterms": ["two pointers", "in-place", "partition", "stable order"]
+    }
+  },
+  {
+    "id": "linear-search",
+    "title": "Linear Search",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 8,
+    "difficulty": "Easy",
+    "subtopic": "Easy",
+    "topic": "Array scan",
+    "functionName": "linearSearch",
+    "signature": "function linearSearch(nums, target)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the index of the first occurrence of target in nums, or -1 if target is not present.",
+    "description": "Given an integer array `nums` and an integer `target`, return the **0-based index of the first occurrence** of `target` in `nums`. If `target` does not appear, return `-1`.",
+    "examples": [
+      { "input": "nums = [1,2,3,4,5], target = 3", "output": "2" },
+      { "input": "nums = [5,4,3,4,2], target = 4", "output": "1", "explanation": "First occurrence is at index 1" },
+      { "input": "nums = [1,2,3], target = 9", "output": "-1" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i], target ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5], 3], "expected": 2 },
+      { "args": [[5, 4, 3, 4, 2], 4], "expected": 1 },
+      { "args": [[1, 2, 3], 9], "expected": -1 },
+      { "args": [[-5], -5], "expected": 0 },
+      { "args": [[0, -2, 7, 0], 0], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Scan left to right and return the index immediately upon finding nums[i] === target; if the loop finishes without a match, return -1.",
+      "pitfalls": [
+        "Continuing the loop after a match returns the last occurrence instead of the first",
+        "Using binary search on an unsorted array gives wrong results",
+        "Confusing 0-based index with 1-based position"
+      ],
+      "hint_ladder": [
+        "Since the array is not guaranteed to be sorted, can you skip any element safely?",
+        "When you encounter target, why should you stop right away?",
+        "Iterate i from 0 to nums.length - 1; if nums[i] === target return i; return -1 after the loop."
+      ],
+      "optimal": "O(n) time, O(1) space with a single scan.",
+      "keyterms": ["linear search", "first occurrence", "early return", "unsorted array"]
+    }
+  },
+  {
+    "id": "union-of-two-sorted-arrays",
+    "title": "Union of Two Sorted Arrays",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 9,
+    "difficulty": "Easy",
+    "subtopic": "Easy",
+    "topic": "Two pointers",
+    "functionName": "unionOfSortedArrays",
+    "signature": "function unionOfSortedArrays(a, b)",
+    "params": [
+      { "name": "a", "type": "int[]" },
+      { "name": "b", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return a sorted array containing all distinct integers that appear in either sorted array a or sorted array b.",
+    "description": "Given two integer arrays `a` and `b`, each sorted in non-decreasing order (and possibly containing duplicates), return a new sorted array holding every **distinct** element present in `a`, `b`, or both.",
+    "examples": [
+      { "input": "a = [1,2,3,4,5], b = [2,3,4,4,5,6]", "output": "[1,2,3,4,5,6]" },
+      { "input": "a = [1,1,2], b = [2,3,3]", "output": "[1,2,3]" }
+    ],
+    "constraints": [
+      "0 ≤ a.length, b.length ≤ 10⁵",
+      "-10⁹ ≤ a[i], b[i] ≤ 10⁹",
+      "Both a and b are sorted in non-decreasing order"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5], [2, 3, 4, 4, 5, 6]], "expected": [1, 2, 3, 4, 5, 6] },
+      { "args": [[1, 1, 2], [2, 3, 3]], "expected": [1, 2, 3] },
+      { "args": [[], [-2, -2, 0]], "expected": [-2, 0] },
+      { "args": [[-5, -1, 3], [-3, -1, 2, 3]], "expected": [-5, -3, -1, 2, 3] },
+      { "args": [[4, 4], [4, 4, 4]], "expected": [4] }
+    ],
+    "mentor": {
+      "insight": "Merge the two arrays like the merge step of merge sort using two pointers i and j. Before appending the smaller value to the result, check that the result is empty or its last element differs from the candidate.",
+      "pitfalls": [
+        "Throwing everything into a Set and sorting wastes O((n+m) log(n+m)) time instead of exploiting sorted order",
+        "Checking for duplicates only when a[i] === b[j] misses duplicates inside a single array",
+        "Using a falsy check on out[out.length - 1] breaks when the element is 0"
+      ],
+      "hint_ladder": [
+        "Because both inputs are already sorted, how does this resemble merging two sorted lists?",
+        "Given the result is built in ascending order, where is the only element a candidate value could duplicate?",
+        "Advance i and j picking the smaller of a[i] and b[j] (or advancing either on ties), appending only if out.length === 0 || out[out.length - 1] !== val; then drain remaining elements of a and b with the same check."
+      ],
+      "optimal": "O(n + m) time, O(1) extra space beyond the output array.",
+      "keyterms": ["two pointers", "merge step", "sorted arrays", "deduplication"]
+    }
+  },
+  {
+    "id": "max-consecutive-ones",
+    "title": "Max Consecutive Ones",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 11,
+    "difficulty": "Easy",
+    "subtopic": "Easy",
+    "topic": "Array scan",
+    "functionName": "findMaxConsecutiveOnes",
+    "signature": "function findMaxConsecutiveOnes(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest contiguous run of 1s in the binary array nums.",
+    "description": "Given a binary array `nums` containing only `0` and `1`, return the maximum number of consecutive `1`s in the array.",
+    "examples": [
+      { "input": "nums = [1,1,0,1,1,1]", "output": "3" },
+      { "input": "nums = [1,0,1,1,0,1]", "output": "2" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "nums[i] is either 0 or 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 1, 0, 1, 1, 1]], "expected": 3 },
+      { "args": [[1, 0, 1, 1, 0, 1]], "expected": 2 },
+      { "args": [[0, 0, 0]], "expected": 0 },
+      { "args": [[1, 1, 1, 1]], "expected": 4 },
+      { "args": [[1]], "expected": 1 },
+      { "args": [[0]], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Keep a running streak counter and a best counter. Increment streak on 1 and update best; reset streak to 0 on 0.",
+      "pitfalls": [
+        "Updating best only inside the zero branch misses a longest streak that ends at the last index",
+        "Resetting best instead of streak when hitting a 0"
+      ],
+      "hint_ladder": [
+        "What two numbers do you need to remember as you read the array left to right?",
+        "What should happen to your current streak when you see a 1 versus a 0?",
+        "Track cur = 0 and best = 0; for each n, if n === 1 increment cur and set best = Math.max(best, cur), else set cur = 0; return best."
+      ],
+      "optimal": "O(n) time, O(1) space in a single pass.",
+      "keyterms": ["streak counter", "running max", "linear scan", "binary array"]
+    }
+  },
+  {
+    "id": "longest-subarray-with-sum-k-positives",
+    "title": "Longest Subarray with Sum K (Positives)",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 13,
+    "difficulty": "Medium",
+    "subtopic": "Easy",
+    "topic": "Sliding window",
+    "functionName": "longestSubarrayPositives",
+    "signature": "function longestSubarrayPositives(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest contiguous subarray of non-negative integers in nums whose sum equals k, or 0 if none exists.",
+    "description": "Given an array of **non-negative** integers `nums` and a non-negative integer `k`, return the length of the longest contiguous subarray whose elements add up to `k`.\n\nIf no such subarray exists, return `0`.",
+    "examples": [
+      { "input": "nums = [2,3,5,1,9], k = 10", "output": "3", "explanation": "[2,3,5] has sum 10 and length 3" },
+      { "input": "nums = [2,0,0,3], k = 3", "output": "3", "explanation": "[0,0,3] has sum 3 and length 3" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "0 ≤ nums[i] ≤ 10⁴",
+      "0 ≤ k ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 3, 5, 1, 9], 10], "expected": 3 },
+      { "args": [[2, 0, 0, 3], 3], "expected": 3 },
+      { "args": [[1, 2, 3], 7], "expected": 0 },
+      { "args": [[1, 1, 1, 1], 4], "expected": 4 },
+      { "args": [[0, 0, 0], 0], "expected": 3 },
+      { "args": [[5, 1, 1, 1, 2, 1, 1, 1, 1], 4], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Because all elements are non-negative, expanding the right end never decreases the window sum and shrinking the left end never increases it. That monotonicity enables an O(1)-space sliding window.",
+      "pitfalls": [
+        "Using `if` instead of `while` when shrinking fails when removing one element is not enough to drop sum back to <= k",
+        "Forgetting that sliding window breaks if negative numbers are introduced",
+        "Dropping the `left <= right` guard can cause left to pass right when k = 0 or a single element exceeds k"
+      ],
+      "hint_ladder": [
+        "Because every element is >= 0, what happens to a subarray's sum when you grow it right or shrink it from the left?",
+        "When the current window sum grows strictly larger than k, what must you do before checking for equality with k?",
+        "Expand right adding nums[right] to sum; while left <= right && sum > k, subtract nums[left++]; if sum === k update best = Math.max(best, right - left + 1)."
+      ],
+      "optimal": "O(n) time, O(1) space with a two-pointer sliding window.",
+      "keyterms": ["sliding window", "two pointers", "monotonic sum", "non-negative array"]
+    }
+  },
+  {
+    "id": "longest-subarray-with-sum-k",
+    "title": "Longest Subarray with Sum K",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 14,
+    "difficulty": "Medium",
+    "subtopic": "Easy",
+    "topic": "Prefix sum",
+    "functionName": "longestSubarrayWithSumK",
+    "signature": "function longestSubarrayWithSumK(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest contiguous subarray summing to k when nums may contain positive, negative, and zero values, or 0 if none exists.",
+    "description": "Given an integer array `nums` (which may include **positive, zero, and negative** integers) and a target integer `k`, return the length of the longest contiguous subarray whose elements sum to `k`.\n\nIf no subarray has sum `k`, return `0`.",
+    "examples": [
+      { "input": "nums = [1,-1,5,-2,3], k = 3", "output": "4", "explanation": "[1,-1,5,-2] sums to 3" },
+      { "input": "nums = [-2,-1,2,1], k = 1", "output": "2", "explanation": "[-1,2] sums to 1" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁴ ≤ nums[i] ≤ 10⁴",
+      "-10⁹ ≤ k ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, -1, 5, -2, 3], 3], "expected": 4 },
+      { "args": [[-2, -1, 2, 1], 1], "expected": 2 },
+      { "args": [[2, 0, 0, 3], 3], "expected": 3 },
+      { "args": [[1, 2, 3], 7], "expected": 0 },
+      { "args": [[3, -3, 2, -2], 0], "expected": 4 },
+      { "args": [[5], 5], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Sliding window fails with negative numbers because sums are no longer monotonic. Track running prefix sums in a hash map storing only the FIRST index where each prefix sum occurs; if prefixSum - k appeared at index j, subarray (j+1..i) sums to k and is maximized when j is earliest.",
+      "pitfalls": [
+        "Overwriting an existing prefix sum index in the map shortens future candidate subarrays (breaks on zeros and negatives)",
+        "Forgetting to seed the map with (0 -> -1) misses valid subarrays starting at index 0",
+        "Trying to reuse sliding window on inputs that contain negative numbers"
+      ],
+      "hint_ladder": [
+        "If the running sum at index i is S and at an earlier index j it was S - k, what is the sum of the subarray from j + 1 to i?",
+        "If the same prefix sum appears twice because of zeros or negatives, which index should you keep to maximize subarray length?",
+        "Initialize map = new Map([[0, -1]]); update sum += nums[i]; if map.has(sum - k) update best = Math.max(best, i - map.get(sum - k)); if !map.has(sum) set map.set(sum, i)."
+      ],
+      "optimal": "O(n) time, O(n) space with prefix sum + hash map of earliest indices.",
+      "keyterms": ["prefix sum", "hash map", "earliest index", "negative numbers"]
+    }
+  },
+  {
+    "id": "sort-colors",
+    "title": "Sort Colors",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 16,
+    "difficulty": "Medium",
+    "subtopic": "Medium",
+    "topic": "Dutch National Flag",
+    "functionName": "sortColors",
+    "signature": "function sortColors(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Sort an array containing only 0, 1, and 2 in place in a single pass using O(1) extra space.",
+    "description": "Given an integer array `nums` containing only the values `0`, `1`, and `2`, sort the array **in place** so all `0`s come first, followed by all `1`s, then all `2`s.\n\nSolve it in a single pass with constant extra space without calling a built-in sort function.",
+    "examples": [
+      { "input": "nums = [2,0,2,1,1,0]", "output": "[0,0,1,1,2,2]" },
+      { "input": "nums = [2,0,1]", "output": "[0,1,2]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 300",
+      "nums[i] is 0, 1, or 2"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 0, 2, 1, 1, 0]], "expected": [0, 0, 1, 1, 2, 2] },
+      { "args": [[2, 0, 1]], "expected": [0, 1, 2] },
+      { "args": [[0]], "expected": [0] },
+      { "args": [[2, 2, 1, 1, 0, 0]], "expected": [0, 0, 1, 1, 2, 2] },
+      { "args": [[1, 1, 1]], "expected": [1, 1, 1] },
+      { "args": [[0, 1, 2]], "expected": [0, 1, 2] }
+    ],
+    "mentor": {
+      "insight": "Use the Dutch National Flag three-pointer partition: [0..low-1] are 0s, [low..mid-1] are 1s, [mid..high] are unknown, and [high+1..n-1] are 2s. Shrink the unknown region until mid passes high.",
+      "pitfalls": [
+        "Incrementing mid after swapping nums[mid] with nums[high] skips inspecting the newly swapped element from the unknown tail",
+        "Using `mid < high` instead of `mid <= high` can leave the final element unpartitioned",
+        "Two-pass counting sort works in O(n) but violates the single-pass follow-up"
+      ],
+      "hint_ladder": [
+        "Can you divide the array into four zones using three pointers: low, mid, and high?",
+        "When you swap a 2 from mid to high, do you already know what value just landed at mid?",
+        "While mid <= high: if nums[mid] === 0 swap(low++, mid++); else if nums[mid] === 1 mid++; else swap(mid, high--)."
+      ],
+      "optimal": "O(n) single-pass time, O(1) space with Dutch National Flag.",
+      "keyterms": ["Dutch National Flag", "three pointers", "in-place partition", "single pass"]
+    }
+  },
+  {
+    "id": "majority-element",
+    "title": "Majority Element",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 17,
+    "difficulty": "Easy",
+    "subtopic": "Medium",
+    "topic": "Boyer-Moore voting",
+    "functionName": "majorityElement",
+    "signature": "function majorityElement(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the element that appears strictly more than floor(n / 2) times in nums. Such an element always exists.",
+    "description": "Given an integer array `nums` of length `n`, return the majority element — the value that appears **more than `⌊n / 2⌋` times**.\n\nYou may assume a majority element always exists in the input.",
+    "examples": [
+      { "input": "nums = [3,2,3]", "output": "3" },
+      { "input": "nums = [2,2,1,1,1,2,2]", "output": "2" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 5 × 10⁴",
+      "-10⁹ ≤ nums[i] ≤ 10⁹",
+      "A majority element is guaranteed to exist"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 2, 3]], "expected": 3 },
+      { "args": [[2, 2, 1, 1, 1, 2, 2]], "expected": 2 },
+      { "args": [[1]], "expected": 1 },
+      { "args": [[-1, -1, 2, -1, 3]], "expected": -1 },
+      { "args": [[6, 5, 5]], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "Boyer-Moore voting cancels out pairs of distinct elements. Because the majority element occurs more than half the time, it always survives as the final candidate in O(1) space.",
+      "pitfalls": [
+        "Using a hash map spends O(n) extra space when O(1) is possible",
+        "Checking candidate === null instead of count === 0 fails to reset the candidate cleanly",
+        "Forgetting that if a majority is NOT guaranteed, a second verification pass is required"
+      ],
+      "hint_ladder": [
+        "If you repeatedly pair up and cross out two different elements, which element must remain at the end?",
+        "How can you simulate canceling out opposing votes using just a candidate variable and a count?",
+        "Track count = 0 and candidate = 0; for each n, if count === 0 set candidate = n; count += (n === candidate ? 1 : -1); return candidate."
+      ],
+      "optimal": "O(n) time, O(1) space with Boyer-Moore voting.",
+      "keyterms": ["Boyer-Moore voting", "majority element", "cancellation", "constant space"]
+    }
+  },
+  {
+    "id": "print-subarray-with-max-sum",
+    "title": "Subarray with Maximum Sum",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 19,
+    "difficulty": "Medium",
+    "subtopic": "Medium",
+    "topic": "Kadane's algorithm",
+    "functionName": "maxSubArraySlice",
+    "signature": "function maxSubArraySlice(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return the contiguous non-empty subarray of nums that has the largest sum. Break ties by choosing the earliest-ending subarray, and among those, the shortest.",
+    "description": "Given a non-empty integer array `nums`, find and return the contiguous non-empty subarray with the largest possible sum.\n\nIf multiple subarrays tie for the maximum sum, return the one that **ends earliest**; if two tied subarrays end at the same index, return the **shortest** one.",
+    "examples": [
+      { "input": "nums = [-2,1,-3,4,-1,2,1,-5,4]", "output": "[4,-1,2,1]", "explanation": "Sum is 6, which is the maximum" },
+      { "input": "nums = [-5,-2,-8]", "output": "[-2]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁴ ≤ nums[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[-2, 1, -3, 4, -1, 2, 1, -5, 4]], "expected": [4, -1, 2, 1] },
+      { "args": [[-5, -2, -8]], "expected": [-2] },
+      { "args": [[-3]], "expected": [-3] },
+      { "args": [[1, 2, 3, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[2, -2, 2]], "expected": [2] },
+      { "args": [[0, -1, 5, -2, 4]], "expected": [5, -2, 4] }
+    ],
+    "mentor": {
+      "insight": "Extend Kadane's algorithm by recording the start index whenever you begin a fresh subarray at i, and capturing [bestStart, bestEnd] whenever curSum strictly beats bestSum.",
+      "pitfalls": [
+        "Updating bestStart directly when resetting curStart corrupts the previously saved winning slice if the new subarray never beats bestSum",
+        "Using curSum + nums[i] < nums[i] instead of <= fails the shortest-slice tie-breaker when curSum is 0",
+        "Initializing bestSum to 0 breaks on arrays of all negative numbers"
+      ],
+      "hint_ladder": [
+        "How do you know when the current running sum should be abandoned in favor of starting a new subarray at index i?",
+        "Why must you keep separate curStart and (bestStart, bestEnd) variables instead of one start index?",
+        "Seed curSum = bestSum = nums[0], curStart = bestStart = bestEnd = 0; at each i >= 1, if nums[i] >= curSum + nums[i] restart at i, else extend; if curSum > bestSum save bestStart = curStart and bestEnd = i; return nums.slice(bestStart, bestEnd + 1)."
+      ],
+      "optimal": "O(n) time, O(1) extra space (excluding returned slice) with Kadane's algorithm.",
+      "keyterms": ["Kadane's algorithm", "subarray reconstruction", "index tracking", "tie-breaking"]
+    }
+  },
+  {
+    "id": "rearrange-array-elements-by-sign",
+    "title": "Rearrange Array Elements by Sign",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 21,
+    "difficulty": "Medium",
+    "subtopic": "Medium",
+    "topic": "Two pointers",
+    "functionName": "rearrangeArray",
+    "signature": "function rearrangeArray(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Rearrange nums so positive and negative integers alternate starting with a positive integer, while preserving each group's relative order.",
+    "description": "Given an even-length integer array `nums` containing an equal number of positive and negative non-zero integers, return a rearranged array such that:\n\n- Every adjacent pair of elements has opposite signs.\n- The array begins with a positive integer.\n- The relative order of all positive integers is preserved, and the relative order of all negative integers is preserved.",
+    "examples": [
+      { "input": "nums = [3,1,-2,-5,2,-4]", "output": "[3,-2,1,-5,2,-4]" },
+      { "input": "nums = [-1,1]", "output": "[1,-1]" }
+    ],
+    "constraints": [
+      "2 ≤ nums.length ≤ 2 × 10⁵",
+      "nums.length is even",
+      "nums contains equal counts of positive and negative integers (no zeros)"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 1, -2, -5, 2, -4]], "expected": [3, -2, 1, -5, 2, -4] },
+      { "args": [[-1, 1]], "expected": [1, -1] },
+      { "args": [[-5, -4, 1, 2]], "expected": [1, -5, 2, -4] },
+      { "args": [[4, -1, 5, -2, 6, -3]], "expected": [4, -1, 5, -2, 6, -3] },
+      { "args": [[-9, 3, -8, 7, 1, -2]], "expected": [3, -9, 7, -8, 1, -2] }
+    ],
+    "mentor": {
+      "insight": "Because positives and negatives appear in equal numbers, positives belong strictly at even indices (0, 2, 4, ...) and negatives strictly at odd indices (1, 3, 5, ...). Fill the output array in a single pass with posIdx and negIdx stepping by 2.",
+      "pitfalls": [
+        "Attempting naive in-place swaps breaks relative order unless you shift whole blocks (O(n squared))",
+        "Splitting into two separate arrays works in O(n) but takes two passes instead of one",
+        "Stepping posIdx or negIdx by 1 instead of 2 overwrites elements"
+      ],
+      "hint_ladder": [
+        "Since signs must alternate starting with positive, which exact indices hold positives and which hold negatives?",
+        "Can you write directly to those target indices during a single left-to-right scan?",
+        "Create out = new Array(n), pos = 0, neg = 1; for each x in nums, place positive x at out[pos] (pos += 2) and negative x at out[neg] (neg += 2)."
+      ],
+      "optimal": "O(n) single-pass time, O(n) space.",
+      "keyterms": ["parity indexing", "single pass", "stable partition", "alternating signs"]
+    }
+  },
+  {
+    "id": "next-permutation",
+    "title": "Next Permutation",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 22,
+    "difficulty": "Medium",
+    "subtopic": "Medium",
+    "topic": "Lexicographical order",
+    "functionName": "nextPermutation",
+    "signature": "function nextPermutation(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Rearrange nums in place into the next lexicographically greater permutation, or the lowest sorted order if already at the largest permutation.",
+    "description": "Given an integer array `nums`, modify it **in place** to produce the next lexicographically greater permutation of its elements.\n\nIf `nums` is already sorted in descending order (the largest permutation), rearrange it into ascending order (the smallest permutation). Use only `O(1)` extra memory.",
+    "examples": [
+      { "input": "nums = [1,2,3]", "output": "[1,3,2]" },
+      { "input": "nums = [3,2,1]", "output": "[1,2,3]" },
+      { "input": "nums = [1,1,5]", "output": "[1,5,1]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 100",
+      "0 ≤ nums[i] ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3]], "expected": [1, 3, 2] },
+      { "args": [[3, 2, 1]], "expected": [1, 2, 3] },
+      { "args": [[1, 1, 5]], "expected": [1, 5, 1] },
+      { "args": [[1, 3, 2]], "expected": [2, 1, 3] },
+      { "args": [[1, 5, 1]], "expected": [5, 1, 1] },
+      { "args": [[1]], "expected": [1] },
+      { "args": [[2, 1, 5, 4, 3, 0, 0]], "expected": [2, 3, 0, 0, 1, 4, 5] }
+    ],
+    "mentor": {
+      "insight": "Find the rightmost pivot i where nums[i] < nums[i + 1]. If none exists, reverse the entire array. Otherwise swap nums[i] with the rightmost element j > i strictly greater than nums[i], then reverse the suffix starting at i + 1 (which is still descending, so reversing sorts it ascending).",
+      "pitfalls": [
+        "Using <= when finding the pivot or >= when finding the swap partner mishandles duplicate elements like [1, 5, 1]",
+        "Forgetting to reverse the suffix after swapping produces a valid larger permutation but not the NEXT smallest one",
+        "Sorting the suffix takes O(n log n) instead of O(n) reverse"
+      ],
+      "hint_ladder": [
+        "If a suffix of the array is sorted descending, can rearranging only that suffix make the permutation larger?",
+        "Once you find the rightmost dip nums[i] < nums[i + 1], which element in the suffix should replace nums[i] so the increase is as small as possible?",
+        "Scan backward for pivot i with nums[i] < nums[i + 1]; if i >= 0, scan backward for j with nums[j] > nums[i] and swap(i, j); finally reverse(i + 1, n - 1)."
+      ],
+      "optimal": "O(n) time, O(1) extra space in place.",
+      "keyterms": ["pivot", "next permutation", "suffix reversal", "lexicographical order"]
+    }
+  },
+  {
+    "id": "leaders-in-an-array",
+    "title": "Leaders in an Array",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 23,
+    "difficulty": "Easy",
+    "subtopic": "Medium",
+    "topic": "Right-to-left scan",
+    "functionName": "leaders",
+    "signature": "function leaders(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return all leader elements in nums — values greater than or equal to every element to their right — in their original left-to-right order.",
+    "description": "Given an integer array `nums`, an element `nums[i]` is called a **leader** if it is greater than or equal to every element strictly to its right. The rightmost element is always a leader.\n\nReturn an array containing all leaders in their original left-to-right order.",
+    "examples": [
+      { "input": "nums = [16,17,4,3,5,2]", "output": "[17,5,2]" },
+      { "input": "nums = [10,4,4,2]", "output": "[10,4,4,2]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[16, 17, 4, 3, 5, 2]], "expected": [17, 5, 2] },
+      { "args": [[10, 4, 4, 2]], "expected": [10, 4, 4, 2] },
+      { "args": [[1, 2, 3, 4]], "expected": [4] },
+      { "args": [[5]], "expected": [5] },
+      { "args": [[-1, -5, -2, -3]], "expected": [-1, -2, -3] }
+    ],
+    "mentor": {
+      "insight": "Scan from right to left while tracking the maximum value seen so far (initialized to -Infinity). Every element >= maxSoFar is a leader; collect them and reverse once at the end to restore left-to-right order.",
+      "pitfalls": [
+        "Using strict > instead of >= drops duplicate leaders when equal elements appear to the right",
+        "Forgetting to reverse the collected list returns leaders right-to-left",
+        "Initializing maxSoFar to 0 breaks on arrays of negative numbers"
+      ],
+      "hint_ladder": [
+        "Checking every element against all elements to its right takes O(n squared). Which direction makes knowing the max to your right trivial?",
+        "As you walk backward, what single condition tells you whether nums[i] is a leader?",
+        "Track maxRight = -Infinity; loop i from n - 1 down to 0, if nums[i] >= maxRight push nums[i] and update maxRight = nums[i]; return result.reverse()."
+      ],
+      "optimal": "O(n) time, O(1) auxiliary space beyond the output list.",
+      "keyterms": ["suffix maximum", "reverse scan", "leaders", "array reversal"]
+    }
+  },
+  {
+    "id": "subarray-sum-equals-k",
+    "title": "Subarray Sum Equals K",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 28,
+    "difficulty": "Medium",
+    "subtopic": "Medium",
+    "topic": "Prefix sum",
+    "functionName": "subarraySum",
+    "signature": "function subarraySum(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the total number of contiguous subarrays in nums whose elements add up to k.",
+    "description": "Given an integer array `nums` (which may contain negative numbers and zeros) and an integer `k`, return the total number of non-empty contiguous subarrays whose sum equals `k`.",
+    "examples": [
+      { "input": "nums = [1,1,1], k = 2", "output": "2" },
+      { "input": "nums = [1,2,3], k = 3", "output": "2" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 2 × 10⁴",
+      "-1000 ≤ nums[i] ≤ 1000",
+      "-10⁷ ≤ k ≤ 10⁷"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 1, 1], 2], "expected": 2 },
+      { "args": [[1, 2, 3], 3], "expected": 2 },
+      { "args": [[0, 0, 0], 0], "expected": 6 },
+      { "args": [[3, 4, 7, 2, -3, 1, 4, 2], 7], "expected": 4 },
+      { "args": [[1], 0], "expected": 0 },
+      { "args": [[-1, -1, 1], 0], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Store the frequency of every prefix sum seen so far in a hash map seeded with {0: 1}. At each element, add count.get(prefix - k) to the answer before incrementing count for prefix.",
+      "pitfalls": [
+        "Inserting the current prefix sum before checking prefix - k falsely counts empty subarrays when k = 0",
+        "Omitting the initial entry 0 -> 1 misses subarrays that start at index 0",
+        "Trying to use a sliding window fails because negative numbers break monotonicity"
+      ],
+      "hint_ladder": [
+        "If your running sum at index i is S, what earlier prefix sum would create a subarray ending at i with sum k?",
+        "Why do you need a frequency map rather than a Set when counting all valid subarrays?",
+        "Start freq = new Map([[0, 1]]), sum = 0, ans = 0; for each n: sum += n, ans += freq.get(sum - k) ?? 0, then increment freq[sum]."
+      ],
+      "optimal": "O(n) time, O(n) space with prefix sum frequency map.",
+      "keyterms": ["prefix sum", "frequency map", "subarray count", "hash map"]
+    }
+  },
+  {
+    "id": "pascals-triangle",
+    "title": "Pascal's Triangle",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 29,
+    "difficulty": "Easy",
+    "subtopic": "Hard",
+    "topic": "Combinatorics",
+    "functionName": "generate",
+    "signature": "function generate(numRows)",
+    "params": [{ "name": "numRows", "type": "int" }],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return the first numRows rows of Pascal's triangle.",
+    "description": "Given a positive integer `numRows`, generate and return the first `numRows` rows of Pascal's triangle.\n\nEach row starts and ends with `1`, and every interior element is the sum of the two elements directly above it in the previous row.",
+    "examples": [
+      { "input": "numRows = 5", "output": "[[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]" },
+      { "input": "numRows = 1", "output": "[[1]]" }
+    ],
+    "constraints": [
+      "1 ≤ numRows ≤ 30"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [5], "expected": [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]] },
+      { "args": [1], "expected": [[1]] },
+      { "args": [2], "expected": [[1], [1, 1]] },
+      { "args": [3], "expected": [[1], [1, 1], [1, 2, 1]] },
+      { "args": [6], "expected": [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1], [1, 5, 10, 10, 5, 1]] }
+    ],
+    "mentor": {
+      "insight": "Build row by row: initialize row r with length r + 1 filled with 1s, then fill each interior index j from 1 to r - 1 with triangle[r - 1][j - 1] + triangle[r - 1][j].",
+      "pitfalls": [
+        "Off-by-one loop bounds overwrite the boundary 1s or read out of bounds on the previous row",
+        "Computing factorials directly overflows integers quickly as numRows grows"
+      ],
+      "hint_ladder": [
+        "What are the first and last entries of every row, regardless of row number?",
+        "For an interior cell (r, j), which two cells in row r - 1 add up to it?",
+        "Create row = new Array(r + 1).fill(1); for j from 1 to r - 1 set row[j] = out[r - 1][j - 1] + out[r - 1][j]; push row."
+      ],
+      "optimal": "O(numRows²) time and space (matching the output size).",
+      "keyterms": ["Pascal's triangle", "binomial coefficients", "row recurrence", "2D array"]
+    }
+  },
+  {
+    "id": "majority-element-ii",
+    "title": "Majority Element II",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 30,
+    "difficulty": "Medium",
+    "subtopic": "Hard",
+    "topic": "Boyer-Moore voting",
+    "functionName": "majorityElementII",
+    "signature": "function majorityElementII(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return all distinct elements that appear strictly more than floor(n / 3) times in nums, in any order.",
+    "description": "Given an integer array `nums` of length `n`, return all distinct values that occur **strictly more than `⌊n / 3⌋` times**. The result may be returned in any order.",
+    "examples": [
+      { "input": "nums = [3,2,3]", "output": "[3]" },
+      { "input": "nums = [1]", "output": "[1]" },
+      { "input": "nums = [1,2]", "output": "[1,2]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 5 × 10⁴",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": [[3, 2, 3]], "expected": [3] },
+      { "args": [[1]], "expected": [1] },
+      { "args": [[1, 2]], "expected": [1, 2] },
+      { "args": [[1, 2, 3]], "expected": [] },
+      { "args": [[2, 2, 1, 3, 1, 1, 2, 2, 1]], "expected": [1, 2] },
+      { "args": [[0, 0, 0]], "expected": [0] },
+      { "args": [[-1, -1, 2, 3, -1, 2, 2]], "expected": [-1, 2] }
+    ],
+    "mentor": {
+      "insight": "At most two values can exceed floor(n / 3) occurrences. Extend Boyer-Moore voting to track two candidates and two counts, then run a second pass to verify each candidate actually exceeds floor(n / 3).",
+      "pitfalls": [
+        "Skipping the second verification pass returns false candidates when fewer than two elements cross n / 3",
+        "Checking count1 === 0 before checking x === cand2 can let both candidate slots hold the same value",
+        "Using >= instead of > for the floor(n / 3) threshold"
+      ],
+      "hint_ladder": [
+        "How many distinct elements can possibly appear strictly more than n / 3 times in an array of length n?",
+        "In the voting pass, why must you guard `count1 === 0` with `x !== cand2`?",
+        "Track (cand1, c1) and (cand2, c2): match existing candidates first, then assign an empty slot (guarding against duplicating the other candidate), else decrement both counts; finally verify actual frequencies > Math.floor(n / 3)."
+      ],
+      "optimal": "O(n) time (two passes), O(1) extra space with extended Boyer-Moore voting.",
+      "keyterms": ["Boyer-Moore voting", "two candidates", "verification pass", "constant space"]
+    }
+  },
+  {
+    "id": "4sum",
+    "title": "4Sum",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 32,
+    "difficulty": "Medium",
+    "subtopic": "Hard",
+    "topic": "Two pointers",
+    "functionName": "fourSum",
+    "signature": "function fourSum(nums, target)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return all unique quadruplets [a, b, c, d] from four distinct indices of nums whose sum equals target.",
+    "description": "Given an integer array `nums` and an integer `target`, return all distinct quadruplets `[nums[a], nums[b], nums[c], nums[d]]` using four different indices such that their sum equals `target`.\n\nNo duplicate quadruplets are allowed. Both the quadruplets and their internal order may be returned in any order.",
+    "examples": [
+      { "input": "nums = [1,0,-1,0,-2,2], target = 0", "output": "[[-2,-1,1,2],[-2,0,0,2],[-1,0,0,1]]" },
+      { "input": "nums = [2,2,2,2,2], target = 8", "output": "[[2,2,2,2]]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 200",
+      "-10⁹ ≤ nums[i] ≤ 10⁹",
+      "-10⁹ ≤ target ≤ 10⁹"
+    ],
+    "compare": "sortedGroups",
+    "tests": [
+      { "args": [[1, 0, -1, 0, -2, 2], 0], "expected": [[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]] },
+      { "args": [[2, 2, 2, 2, 2], 8], "expected": [[2, 2, 2, 2]] },
+      { "args": [[1, 2, 3], 6], "expected": [] },
+      { "args": [[-3, -2, -1, 0, 0, 1, 2, 3], 0], "expected": [[-3, -2, 2, 3], [-3, -1, 1, 3], [-3, 0, 0, 3], [-3, 0, 1, 2], [-2, -1, 0, 3], [-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]] },
+      { "args": [[1000000000, 1000000000, 1000000000, 1000000000], 0], "expected": [] }
+    ],
+    "mentor": {
+      "insight": "Sort nums, fix two indices i and j in nested loops, and reduce the remaining pair search to a sorted two-pointer scan. Skip duplicate values at i, j, left, and right to prevent duplicate quadruplets.",
+      "pitfalls": [
+        "In statically typed languages, adding four 32-bit ints near 10⁹ overflows; use 64-bit integers (JS Number handles up to 2^53 - 1 safely)",
+        "Forgetting to deduplicate at j > i + 1 (not j > 0) mistakenly skips valid pairs like [2, 2, ...]",
+        "Using a hash set of serialized quadruplets works but is slower and uses extra memory"
+      ],
+      "hint_ladder": [
+        "How does fixing two elements turn 4Sum into a familiar sorted problem?",
+        "After sorting, at which points in your loops can duplicate numbers generate the exact same quadruplet again?",
+        "Sort ascending; for i (skipping dupes) and j = i + 1 (skipping dupes where j > i + 1), run left = j + 1 and right = n - 1; record matches and advance both past duplicates."
+      ],
+      "optimal": "O(n³) time, O(1) extra space beyond sorting and output.",
+      "keyterms": ["two pointers", "sorting", "deduplication", "k-sum"]
+    }
+  },
+  {
+    "id": "largest-subarray-with-zero-sum",
+    "title": "Largest Subarray with Zero Sum",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 33,
+    "difficulty": "Medium",
+    "subtopic": "Hard",
+    "topic": "Prefix sum",
+    "functionName": "maxLenZeroSum",
+    "signature": "function maxLenZeroSum(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest contiguous subarray in nums whose elements sum to 0, or 0 if none exists.",
+    "description": "Given an integer array `nums` (which may include positive, negative, and zero elements), return the length of the longest contiguous subarray whose sum is `0`.\n\nIf no such subarray exists, return `0`.",
+    "examples": [
+      { "input": "nums = [15,-2,2,-8,1,7,10,23]", "output": "5", "explanation": "[-2,2,-8,1,7] sums to 0" },
+      { "input": "nums = [1,2,3]", "output": "0" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁵ ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[15, -2, 2, -8, 1, 7, 10, 23]], "expected": 5 },
+      { "args": [[1, 2, 3]], "expected": 0 },
+      { "args": [[0]], "expected": 1 },
+      { "args": [[1, -1, 3, -3]], "expected": 4 },
+      { "args": [[1, 0, -4, 3, 1, 0]], "expected": 5 },
+      { "args": [[4, -2, -2, 5, -5]], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "A subarray (j+1..i) sums to 0 if and only if the prefix sum at i equals the prefix sum at j. Record the FIRST index where each prefix sum occurs (seeding 0 -> -1) and track the maximum i - firstIndex.",
+      "pitfalls": [
+        "Updating the stored index on repeat prefix sums shortens the answer",
+        "Forgetting to seed 0 -> -1 misses zero-sum subarrays that begin at index 0",
+        "Treating a single 0 as length 0 instead of length 1"
+      ],
+      "hint_ladder": [
+        "If the cumulative sum reaches 15 at index 0 and returns to 15 at index 5, what must the elements between them add up to?",
+        "When you see a prefix sum a third time, should you replace its stored index?",
+        "Initialize map = new Map([[0, -1]]), sum = 0, best = 0; for each i, sum += nums[i]; if map.has(sum) update best = Math.max(best, i - map.get(sum)), else map.set(sum, i)."
+      ],
+      "optimal": "O(n) time, O(n) space with prefix sum + hash map.",
+      "keyterms": ["prefix sum", "hash map", "zero sum", "earliest occurrence"]
+    }
+  },
+  {
+    "id": "count-subarrays-with-xor-k",
+    "title": "Count Subarrays with Given XOR K",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 34,
+    "difficulty": "Medium",
+    "subtopic": "Hard",
+    "topic": "Prefix XOR",
+    "functionName": "subarraysWithXorK",
+    "signature": "function subarraysWithXorK(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the total number of contiguous subarrays in nums whose bitwise XOR equals k.",
+    "description": "Given an integer array `nums` and an integer `k`, return the count of non-empty contiguous subarrays whose bitwise XOR (`^`) equals `k`.",
+    "examples": [
+      { "input": "nums = [4,2,2,6,4], k = 6", "output": "4", "explanation": "[4,2], [4,2,2,6,4], [2,2,6], and [6]" },
+      { "input": "nums = [5,6,7,8,9], k = 5", "output": "2" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "0 ≤ nums[i], k ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 2, 2, 6, 4], 6], "expected": 4 },
+      { "args": [[5, 6, 7, 8, 9], 5], "expected": 2 },
+      { "args": [[0, 0, 0], 0], "expected": 6 },
+      { "args": [[7], 7], "expected": 1 },
+      { "args": [[1, 2, 3], 10], "expected": 0 },
+      { "args": [[4, 4, 4, 4], 4], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "XOR is its own inverse: if prefix[i] ^ prefix[j] = k, then prefix[j] = prefix[i] ^ k. Track prefix XOR frequencies in a hash map seeded with {0: 1} and add freq.get(xr ^ k) at every step.",
+      "pitfalls": [
+        "Inserting the current prefix XOR into the map before counting xr ^ k breaks when k === 0",
+        "Omitting the initial {0: 1} entry misses subarrays starting at index 0",
+        "Mixing up operator precedence between ^ and === (always parenthesize `xr ^ k`)"
+      ],
+      "hint_ladder": [
+        "How is prefix XOR similar to prefix sum when you want to cancel out a prefix?",
+        "If the running XOR at index i is xr, what earlier prefix XOR value produces a subarray XOR of k?",
+        "Start freq = new Map([[0, 1]]), xr = 0, ans = 0; for each n: xr ^= n, ans += freq.get(xr ^ k) ?? 0, increment freq[xr]."
+      ],
+      "optimal": "O(n) time, O(n) space with prefix XOR frequency map.",
+      "keyterms": ["prefix XOR", "self-inverse", "frequency map", "bitwise XOR"]
+    }
+  },
+  {
+    "id": "merge-sorted-array",
+    "title": "Merge Sorted Array",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 36,
+    "difficulty": "Easy",
+    "subtopic": "Hard",
+    "topic": "Two pointers",
+    "functionName": "merge",
+    "signature": "function merge(nums1, m, nums2, n)",
+    "params": [
+      { "name": "nums1", "type": "int[]" },
+      { "name": "m", "type": "int" },
+      { "name": "nums2", "type": "int[]" },
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Merge the first m sorted elements of nums1 with all n sorted elements of nums2 into nums1 in place in non-decreasing order.",
+    "description": "You are given two non-decreasing integer arrays `nums1` and `nums2`, plus integers `m` and `n` indicating the number of valid elements in each.\n\n`nums1` has total length `m + n`, where the last `n` entries are trailing placeholder zeros. Merge `nums2` into `nums1` **in place** so `nums1` contains all `m + n` elements sorted in non-decreasing order. Do not return anything.",
+    "examples": [
+      { "input": "nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6], n = 3", "output": "[1,2,2,3,5,6]" },
+      { "input": "nums1 = [0], m = 0, nums2 = [1], n = 1", "output": "[1]" }
+    ],
+    "constraints": [
+      "nums1.length == m + n",
+      "nums2.length == n",
+      "0 ≤ m, n ≤ 200",
+      "-10⁹ ≤ nums1[i], nums2[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 0, 0, 0], 3, [2, 5, 6], 3], "expected": [1, 2, 2, 3, 5, 6] },
+      { "args": [[1], 1, [], 0], "expected": [1] },
+      { "args": [[0], 0, [1], 1], "expected": [1] },
+      { "args": [[4, 5, 6, 0, 0, 0], 3, [1, 2, 3], 3], "expected": [1, 2, 3, 4, 5, 6] },
+      { "args": [[-5, -1, 2, 0, 0], 3, [-3, 2], 2], "expected": [-5, -3, -1, 2, 2] }
+    ],
+    "mentor": {
+      "insight": "Merge backward from the end of nums1 using three pointers: i = m - 1, j = n - 1, and write = m + n - 1. Because the empty buffer sits at the back, placing the larger value first never overwrites unread elements.",
+      "pitfalls": [
+        "Merging forward from index 0 overwrites valid elements of nums1 unless you allocate an O(m) copy",
+        "Stopping when i < 0 before draining remaining elements of nums2 leaves nums2 items missing when m = 0 or nums2 has smaller values",
+        "Sorting nums1 after copying costs O((m+n) log(m+n)) instead of O(m+n)"
+      ],
+      "hint_ladder": [
+        "Where is the unused space in nums1 located?",
+        "If you fill nums1 from right to left, which element should you compare and place first?",
+        "Set i = m - 1, j = n - 1, write = m + n - 1; while j >= 0, place nums1[i] if i >= 0 && nums1[i] > nums2[j], else nums2[j], decrementing the chosen pointer and write."
+      ],
+      "optimal": "O(m + n) time, O(1) extra space merging from the back.",
+      "keyterms": ["backward merge", "two pointers", "in-place", "sorted arrays"]
+    }
+  },
+  {
+    "id": "count-inversions",
+    "title": "Count Inversions in an Array",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 38,
+    "difficulty": "Hard",
+    "subtopic": "Hard",
+    "topic": "Merge sort",
+    "functionName": "countInversions",
+    "signature": "function countInversions(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the number of inversion pairs (i, j) in nums where i < j and nums[i] > nums[j].",
+    "description": "Given an integer array `nums`, count how many **inversion pairs** `(i, j)` exist such that `i < j` and `nums[i] > nums[j]`.\n\nEqual elements do not form an inversion.",
+    "examples": [
+      { "input": "nums = [2,4,1,3,5]", "output": "3", "explanation": "Pairs: (2,1), (4,1), (4,3)" },
+      { "input": "nums = [5,4,3,2,1]", "output": "10" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 4, 1, 3, 5]], "expected": 3 },
+      { "args": [[5, 4, 3, 2, 1]], "expected": 10 },
+      { "args": [[1, 2, 3, 4]], "expected": 0 },
+      { "args": [[3, 3, 3]], "expected": 0 },
+      { "args": [[42]], "expected": 0 },
+      { "args": [[1, -2, 0, -5, 3]], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "Piggyback on merge sort: when merging two sorted halves [lo..mid] and [mid+1..hi], whenever left[i] > right[j], every remaining element left[i..mid] is also strictly greater than right[j], adding mid - i + 1 inversions at once.",
+      "pitfalls": [
+        "Nested loops take O(n squared) and time out on large inputs",
+        "Using >= instead of > counts equal elements as inversions",
+        "Adding 1 instead of mid - i + 1 undercounts cross-half inversions"
+      ],
+      "hint_ladder": [
+        "If the left and right halves of an array are already sorted, can you count all inversions that cross between them in linear time?",
+        "Suppose left[i] > right[j]. What does sortedness tell you about left[i + 1], left[i + 2], ... up to mid?",
+        "Run merge sort summing leftCount + rightCount + mergeCount; during merge, when nums[i] <= nums[j] take left, else take right and add (mid - i + 1)."
+      ],
+      "optimal": "O(n log n) time, O(n) space via divide-and-conquer merge sort.",
+      "keyterms": ["merge sort", "divide and conquer", "inversions", "cross pairs"]
+    }
+  },
+  {
+    "id": "reverse-pairs",
+    "title": "Reverse Pairs",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 39,
+    "difficulty": "Hard",
+    "subtopic": "Hard",
+    "topic": "Merge sort",
+    "functionName": "reversePairs",
+    "signature": "function reversePairs(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the number of reverse pairs (i, j) in nums where i < j and nums[i] > 2 * nums[j].",
+    "description": "Given an integer array `nums`, return the count of **reverse pairs** `(i, j)` such that `0 ≤ i < j < nums.length` and `nums[i] > 2 * nums[j]`.",
+    "examples": [
+      { "input": "nums = [1,3,2,3,1]", "output": "2", "explanation": "Indices (1,4) -> (3,1) and (3,4) -> (3,1)" },
+      { "input": "nums = [2,4,3,5,1]", "output": "3" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 5 × 10⁴",
+      "-2³¹ ≤ nums[i] ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 3, 2, 3, 1]], "expected": 2 },
+      { "args": [[2, 4, 3, 5, 1]], "expected": 3 },
+      { "args": [[-5, -5]], "expected": 1 },
+      { "args": [[1, 2, 3, 4]], "expected": 0 },
+      { "args": [[2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647]], "expected": 0 },
+      { "args": [[5]], "expected": 0 },
+      { "args": [[5, 2, 1, 0, -1]], "expected": 9 }
+    ],
+    "mentor": {
+      "insight": "Unlike standard inversions, the condition nums[i] > 2 * nums[j] differs from the merge order condition nums[i] > nums[j]. Use merge sort, but count cross-half pairs in a separate monotonic two-pointer pass right before merging the two sorted halves.",
+      "pitfalls": [
+        "Trying to count reverse pairs inside the merge comparison fails because nums[i] <= 2 * nums[j] does not tell you whether nums[i] <= nums[j]",
+        "Resetting the right pointer j back to mid + 1 for every i turns the count step into O(n squared)",
+        "In Java/C++/C#, multiplying 2 * nums[j] overflows 32-bit int; cast to 64-bit long (JS Number is safe up to 2^53 - 1)"
+      ],
+      "hint_ladder": [
+        "Why can't you count nums[i] > 2 * nums[j] inside the exact same if-else that merges nums[i] <= nums[j]?",
+        "Given both [lo..mid] and [mid+1..hi] are sorted, as i advances left to right, can the rightmost valid j ever move backward?",
+        "Before merging, initialize j = mid + 1; for i from lo to mid, while j <= hi && nums[i] > 2 * nums[j] increment j, then add j - (mid + 1) to count; then perform normal merge."
+      ],
+      "optimal": "O(n log n) time, O(n) space via merge sort with separate two-pointer count pass.",
+      "keyterms": ["merge sort", "two pointers", "reverse pairs", "integer overflow"]
+    }
+  },
+  {
+    "id": "find-missing-and-repeating-number",
+    "title": "Find the Repeating and Missing Number",
+    "section": "Arrays",
+    "sectionOrder": 3,
+    "order": 41,
+    "difficulty": "Medium",
+    "subtopic": "Hard",
+    "topic": "Math & XOR",
+    "functionName": "findMissingRepeating",
+    "signature": "function findMissingRepeating(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Given nums of length n holding values from 1 to n with one repeating value R and one missing value M, return [R, M].",
+    "description": "Given an integer array `nums` of length `n` containing integers from `1` to `n`, exactly one value `R` appears twice and exactly one value `M` is missing.\n\nReturn `[R, M]` — the repeating number first, then the missing number.",
+    "examples": [
+      { "input": "nums = [3,1,2,5,3]", "output": "[3,4]" },
+      { "input": "nums = [2,2]", "output": "[2,1]" }
+    ],
+    "constraints": [
+      "2 ≤ nums.length ≤ 10⁵",
+      "1 ≤ nums[i] ≤ n"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 1, 2, 5, 3]], "expected": [3, 4] },
+      { "args": [[2, 2]], "expected": [2, 1] },
+      { "args": [[1, 1]], "expected": [1, 2] },
+      { "args": [[4, 3, 6, 2, 1, 1]], "expected": [1, 5] },
+      { "args": [[1, 2, 3, 4, 5, 5]], "expected": [5, 6] }
+    ],
+    "mentor": {
+      "insight": "Compute the difference in sum (S - Sn = R - M) and sum of squares (S2 - S2n = R² - M²). Dividing gives R + M = (S2 - S2n) / (S - Sn), solving R and M directly in O(1) space. (Alternatively, XOR all array elements and 1..n, split by the lowest set bit, and check which appears twice.)",
+      "pitfalls": [
+        "Returning [missing, repeating] instead of [repeating, missing]",
+        "In 32-bit integer languages, sum of squares overflows quickly unless using 64-bit integers or the XOR bit-split method",
+        "Using a frequency array spends O(n) extra space when O(1) is achievable"
+      ],
+      "hint_ladder": [
+        "If you subtract the expected sum 1 + 2 + ... + n from the actual sum, what expression in R and M do you get?",
+        "What second equation gives you R + M from the difference of sums of squares?",
+        "Let diff = S - Sn (= R - M) and sqDiff = S2 - S2n (= R² - M²); sumRM = sqDiff / diff; then R = (diff + sumRM) / 2 and M = sumRM - R."
+      ],
+      "optimal": "O(n) time, O(1) extra space with sum/sum-of-squares math (or XOR partitioning).",
+      "keyterms": ["sum of squares", "XOR partition", "constant space", "algebraic identity"]
+    }
+  }
+]

@@ -1,0 +1,805 @@
+[
+  {
+    "id": "remove-outermost-parentheses",
+    "title": "Remove Outermost Parentheses",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Depth tracking",
+    "subtopic": "Basic",
+    "functionName": "removeOuterParentheses",
+    "signature": "function removeOuterParentheses(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Split a valid parentheses string into its minimal balanced chunks, drop the first and last parenthesis of each chunk, and return the joined result.",
+    "description": "A valid parentheses string can be broken down into a concatenation of **primitive** valid strings—non-empty balanced pieces that cannot be split further into two smaller non-empty balanced strings.\n\nGiven a valid parentheses string `s`, remove the outermost `(` and `)` from every primitive component and return the resulting string.",
+    "examples": [
+      {
+        "input": "s = \"(()())(())\"",
+        "output": "\"()()()\"",
+        "explanation": "Primitives are \"(()())\" and \"(())\"; stripping each outer pair leaves \"()()\" + \"()\"."
+      },
+      {
+        "input": "s = \"(()())(())(()(()))\"",
+        "output": "\"()()()()(())\""
+      },
+      {
+        "input": "s = \"()()\"",
+        "output": "\"\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 10⁵",
+      "s consists only of '(' and ')'",
+      "s is a valid parentheses string"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["(()())(())"], "expected": "()()()" },
+      { "args": ["(()())(())(()(()))"], "expected": "()()()()(())" },
+      { "args": ["()()"], "expected": "" },
+      { "args": ["((()))"], "expected": "(())" },
+      { "args": ["(()(()))"], "expected": "()(())" },
+      { "args": ["(())()((()))"], "expected": "()(())" }
+    ],
+    "mentor": {
+      "insight": "Maintain a running nesting depth counter. An opening parenthesis is outermost when depth is 0 before incrementing, and a closing parenthesis is outermost when depth drops back to 0 after decrementing. Append every other character to the output.",
+      "pitfalls": [
+        "Checking depth at the same time (both before or both after updating) skips the wrong half of the outer pair",
+        "Allocating an explicit stack works but wastes O(n) extra space when only the count matters",
+        "Repeatedly calling string concatenation with slice operations instead of collecting into an array or buffer"
+      ],
+      "hint_ladder": [
+        "What property distinguishes the opening bracket of a primitive chunk from all inner opening brackets?",
+        "If you track how many '(' are currently unmatched using a single integer depth, what value does depth hold right before an outer '(' and right after an outer ')'?",
+        "For '(' append it only if depth > 0 then increment depth; for ')' decrement depth first and append it only if depth > 0."
+      ],
+      "optimal": "O(n) time, O(n) space for the output string (O(1) auxiliary space).",
+      "keyterms": ["parentheses", "depth counter", "primitive decomposition", "balance"]
+    }
+  },
+  {
+    "id": "reverse-words-in-a-string",
+    "title": "Reverse Words in a String",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Two pointers",
+    "subtopic": "Basic",
+    "functionName": "reverseWords",
+    "signature": "function reverseWords(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Reverse the order of space-separated words in s, stripping leading and trailing spaces and collapsing multiple spaces between words to a single space.",
+    "description": "Given a string `s` made of letters, digits, and spaces, return a string with the **words** arranged in reverse order. A word is a maximal contiguous sequence of non-space characters.\n\nTrim any leading or trailing spaces and separate words in the result by exactly one space.",
+    "examples": [
+      {
+        "input": "s = \"the sky is blue\"",
+        "output": "\"blue is sky the\""
+      },
+      {
+        "input": "s = \"  hello world  \"",
+        "output": "\"world hello\""
+      },
+      {
+        "input": "s = \"a good   example\"",
+        "output": "\"example good a\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 10⁴",
+      "s contains English letters (upper and lower case), digits, and spaces",
+      "s contains at least one word"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["the sky is blue"], "expected": "blue is sky the" },
+      { "args": ["  hello world  "], "expected": "world hello" },
+      { "args": ["a good   example"], "expected": "example good a" },
+      { "args": ["single"], "expected": "single" },
+      { "args": ["   42   abc  XYZ  "], "expected": "XYZ abc 42" },
+      { "args": ["  a  b  "], "expected": "b a" }
+    ],
+    "mentor": {
+      "insight": "Scan the string to extract non-empty words (or split while skipping empty segments), reverse their order, and join with a single space. Scanning backward with two pointers finds each word end-to-start and builds the output directly without creating an intermediate word array.",
+      "pitfalls": [
+        "Calling s.split(' ') without filtering empty tokens leaves extra spaces when multiple or leading/trailing spaces appear",
+        "Reversing characters inside each word instead of reversing word order",
+        "Forgetting to check loop bounds when skipping consecutive spaces"
+      ],
+      "hint_ladder": [
+        "Why does splitting on a single space character fail on inputs like '  hello   world  '?",
+        "How can you locate the start and end indices of each word by walking from the right end of the string?",
+        "Skip spaces backward to find word end j, scan backward until a space or -1 to find word start i, push s.slice(i + 1, j + 1), and join with ' '."
+      ],
+      "optimal": "O(n) time, O(n) space to build the reversed string (in-place O(1) auxiliary space is possible with mutable char arrays by reversing the whole string and then each word).",
+      "keyterms": ["reverse words", "trim", "whitespace", "two pointers"]
+    }
+  },
+  {
+    "id": "largest-odd-number-in-string",
+    "title": "Largest Odd Number in String",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 3,
+    "difficulty": "Easy",
+    "topic": "Greedy",
+    "subtopic": "Basic",
+    "functionName": "largestOddNumber",
+    "signature": "function largestOddNumber(num)",
+    "params": [{ "name": "num", "type": "string" }],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Return the largest odd integer that appears as a non-empty substring of digit string num, or an empty string if none exists.",
+    "description": "Given a numeric string `num` representing a large integer, return the **largest-valued odd integer** (as a string) that is a non-empty contiguous substring of `num`. If no odd substring exists, return `\"\"`.",
+    "examples": [
+      {
+        "input": "num = \"52\"",
+        "output": "\"5\"",
+        "explanation": "Odd substrings are only \"5\"."
+      },
+      {
+        "input": "num = \"4206\"",
+        "output": "\"\""
+      },
+      {
+        "input": "num = \"35427\"",
+        "output": "\"35427\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ num.length ≤ 10⁵",
+      "num consists only of digits and has no leading zeros"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["52"], "expected": "5" },
+      { "args": ["4206"], "expected": "" },
+      { "args": ["35427"], "expected": "35427" },
+      { "args": ["7"], "expected": "7" },
+      { "args": ["8"], "expected": "" },
+      { "args": ["1000000000000000000000002"], "expected": "1" },
+      { "args": ["246809864"], "expected": "246809" }
+    ],
+    "mentor": {
+      "insight": "A number is odd if and only if its last digit is odd. Because there are no leading zeros, a longer prefix always beats any shorter substring ending at the same digit, so find the rightmost odd digit and return the prefix ending there.",
+      "pitfalls": [
+        "Parsing num into a numeric type overflows for strings up to 10⁵ digits",
+        "Checking all O(n²) substrings instead of noticing only the rightmost odd digit matters",
+        "Returning num.slice(0, i) instead of num.slice(0, i + 1) drops the odd digit itself"
+      ],
+      "hint_ladder": [
+        "What single digit decides whether a positive integer is odd or even?",
+        "If index i holds the rightmost odd digit in num, could any substring ending before i or starting after 0 ever be larger?",
+        "Loop i from num.length - 1 down to 0; the first time the digit at i is odd, return num.slice(0, i + 1). If the loop finishes, return ''."
+      ],
+      "optimal": "O(n) time, O(1) auxiliary space (excluding the returned prefix slice).",
+      "keyterms": ["greedy", "parity", "prefix", "digit string"]
+    }
+  },
+  {
+    "id": "longest-common-prefix",
+    "title": "Longest Common Prefix",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 4,
+    "difficulty": "Easy",
+    "topic": "String scanning",
+    "subtopic": "Basic",
+    "functionName": "longestCommonPrefix",
+    "signature": "function longestCommonPrefix(strs)",
+    "params": [{ "name": "strs", "type": "string[]" }],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Return the longest prefix shared by every string in the array strs, or an empty string if none exists.",
+    "description": "Given an array of lowercase strings `strs`, find and return the longest starting substring common to all strings in the array.\n\nIf the strings share no common prefix, return `\"\"`.",
+    "examples": [
+      {
+        "input": "strs = [\"flower\",\"flow\",\"flight\"]",
+        "output": "\"fl\""
+      },
+      {
+        "input": "strs = [\"dog\",\"racecar\",\"car\"]",
+        "output": "\"\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ strs.length ≤ 200",
+      "0 ≤ strs[i].length ≤ 200",
+      "strs[i] consists of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [["flower", "flow", "flight"]], "expected": "fl" },
+      { "args": [["dog", "racecar", "car"]], "expected": "" },
+      { "args": [["alone"]], "expected": "alone" },
+      { "args": [["", "abc"]], "expected": "" },
+      { "args": [["inter", "inters", "interstate"]], "expected": "inter" },
+      { "args": [["same", "same", "same"]], "expected": "same" }
+    ],
+    "mentor": {
+      "insight": "Use vertical scanning: iterate column index i over the first string, and verify that every other string has length greater than i and the same character at index i. Stop and return strs[0].slice(0, i) on the first mismatch or end of string.",
+      "pitfalls": [
+        "Forgetting to stop when a string is shorter than the current prefix index i",
+        "Not handling an empty string inside strs or a single-element array",
+        "Checking common substrings anywhere rather than strictly prefixes starting at index 0"
+      ],
+      "hint_ladder": [
+        "Could the longest common prefix ever be longer than the first string in the array?",
+        "At character position i, what condition guarantees all strings agree up to position i?",
+        "For i from 0 to strs[0].length - 1, check each j from 1 to strs.length - 1; if i === strs[j].length or strs[j][i] !== strs[0][i], return strs[0].slice(0, i). Otherwise return strs[0]."
+      ],
+      "optimal": "O(S) time where S is the sum of all string lengths, O(1) auxiliary space.",
+      "keyterms": ["prefix", "vertical scanning", "early exit", "string comparison"]
+    }
+  },
+  {
+    "id": "isomorphic-strings",
+    "title": "Isomorphic Strings",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 6,
+    "difficulty": "Easy",
+    "topic": "Hash map",
+    "subtopic": "Basic",
+    "functionName": "isIsomorphic",
+    "signature": "function isIsomorphic(s, t)",
+    "params": [
+      { "name": "s", "type": "string" },
+      { "name": "t", "type": "string" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if characters in s can be consistently replaced one-to-one to produce t while preserving character order.",
+    "description": "Two equal-length strings `s` and `t` are **isomorphic** if there is a one-to-one mapping between characters of `s` and characters of `t` such that replacing every character in `s` yields `t`.\n\nNo two distinct characters from `s` may map to the same character in `t`, though a character may map to itself. Return `true` if `s` and `t` are isomorphic, and `false` otherwise.",
+    "examples": [
+      {
+        "input": "s = \"egg\", t = \"add\"",
+        "output": "true"
+      },
+      {
+        "input": "s = \"foo\", t = \"bar\"",
+        "output": "false"
+      },
+      {
+        "input": "s = \"paper\", t = \"title\"",
+        "output": "true"
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 5 × 10⁴",
+      "t.length == s.length",
+      "s and t consist of any valid ASCII characters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["egg", "add"], "expected": true },
+      { "args": ["foo", "bar"], "expected": false },
+      { "args": ["paper", "title"], "expected": true },
+      { "args": ["badc", "baba"], "expected": false },
+      { "args": ["ab", "aa"], "expected": false },
+      { "args": ["a", "a"], "expected": true },
+      { "args": ["13", "42"], "expected": true },
+      { "args": ["aabb", "abab"], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Isomorphism requires a bijection, so maintain two maps (s to t and t to s) and reject any conflict in either direction. Equivalently, track the last-seen index of each character in both strings and verify they match at every step.",
+      "pitfalls": [
+        "Checking only s -> t allows two different characters in s to collapse onto the same character in t (fails on 'ab' and 'aa')",
+        "Assuming inputs are only lowercase English letters when any ASCII character can appear",
+        "Using plain objects where special keys like '__proto__' or 'toString' collide with prototypes instead of Map"
+      ],
+      "hint_ladder": [
+        "Why does 'ab' versus 'aa' fail even though every character in s maps to only one character in t?",
+        "What extra check enforces that each character in t is claimed by at most one character in s?",
+        "Keep maps sToT and tToS (or arrays of size 256 storing last-seen positions). At each index i, verify existing entries agree in both directions; otherwise store the pair."
+      ],
+      "optimal": "O(n) time, O(1) space for fixed ASCII alphabet (or O(k) for k distinct characters).",
+      "keyterms": ["bijection", "isomorphic", "hash map", "one-to-one mapping"]
+    }
+  },
+  {
+    "id": "rotate-string",
+    "title": "Rotate String",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 7,
+    "difficulty": "Easy",
+    "topic": "String matching",
+    "subtopic": "Basic",
+    "functionName": "rotateString",
+    "signature": "function rotateString(s, goal)",
+    "params": [
+      { "name": "s", "type": "string" },
+      { "name": "goal", "type": "string" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if goal can be obtained from s by repeatedly moving the leftmost character of s to the right end.",
+    "description": "Given two strings `s` and `goal`, return `true` if `s` can become `goal` after some number of **shifts** (possibly zero).\n\nA single shift removes the first character of `s` and appends it to the end of `s`.",
+    "examples": [
+      {
+        "input": "s = \"abcde\", goal = \"cdeab\"",
+        "output": "true"
+      },
+      {
+        "input": "s = \"abcde\", goal = \"abced\"",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length, goal.length ≤ 100",
+      "s and goal consist of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["abcde", "cdeab"], "expected": true },
+      { "args": ["abcde", "abced"], "expected": false },
+      { "args": ["a", "a"], "expected": true },
+      { "args": ["aa", "a"], "expected": false },
+      { "args": ["abcde", "abcde"], "expected": true },
+      { "args": ["bbbacddceeb", "ceebbbbacdd"], "expected": true },
+      { "args": ["abc", "def"], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Every cyclic rotation of s appears as a contiguous substring inside s + s. After checking that s and goal have equal lengths, simply test whether s + s contains goal.",
+      "pitfalls": [
+        "Skipping the s.length === goal.length guard gives a false positive when goal is a shorter substring of s + s (like 'aa' and 'a')",
+        "Manually simulating every shift works in O(n²) but misses the doubling observation",
+        "Assuming character frequency equality is sufficient (fails on 'abcde' vs 'abced')"
+      ],
+      "hint_ladder": [
+        "If s and goal have different lengths, can any number of rotations make them match?",
+        "Write out s twice back-to-back (s + s). Where do all possible rotations of s live inside that doubled string?",
+        "Return s.length === goal.length && (s + s).includes(goal). For strict worst-case O(n) substring search, use KMP."
+      ],
+      "optimal": "O(n) time with linear substring search (e.g., KMP) and O(n) space.",
+      "keyterms": ["rotation", "concatenation", "substring search", "KMP"]
+    }
+  },
+  {
+    "id": "sort-characters-by-frequency",
+    "title": "Sort Characters By Frequency",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 8,
+    "difficulty": "Medium",
+    "topic": "Bucket sort",
+    "subtopic": "Medium",
+    "functionName": "frequencySort",
+    "signature": "function frequencySort(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Reorder the characters of s in descending order of frequency, grouping identical characters together; any valid tie order is accepted.",
+    "description": "Given a string `s`, rearrange its characters in **non-increasing order of frequency** so that characters appearing more often come earlier and all copies of the same character remain adjacent.\n\nIf multiple characters share the same frequency, any ordering among those tied characters is accepted.",
+    "examples": [
+      {
+        "input": "s = \"tree\"",
+        "output": "\"eert\"",
+        "explanation": "'e' appears twice while 't' and 'r' appear once; \"eetr\" is also valid."
+      },
+      {
+        "input": "s = \"cccaaa\"",
+        "output": "\"cccaaa\"",
+        "explanation": "\"aaaccc\" is also valid, while \"cacaca\" is invalid because identical characters must stay grouped."
+      },
+      {
+        "input": "s = \"Aabb\"",
+        "output": "\"bbAa\"",
+        "explanation": "'A' and 'a' are distinct characters; \"bbaA\" is also valid."
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 5 × 10⁵",
+      "s consists of uppercase and lowercase English letters and digits"
+    ],
+    "compare": "anyOf",
+    "tests": [
+      { "args": ["tree"], "expected": ["eert", "eetr"] },
+      { "args": ["cccaaa"], "expected": ["cccaaa", "aaaccc"] },
+      { "args": ["Aabb"], "expected": ["bbAa", "bbaA"] },
+      { "args": ["z"], "expected": ["z"] },
+      { "args": ["abbccc"], "expected": ["cccbba"] },
+      { "args": ["11223"], "expected": ["11223", "22113"] },
+      { "args": ["aaaa"], "expected": ["aaaa"] }
+    ],
+    "mentor": {
+      "insight": "Count each character's frequency in a map. Since frequencies lie between 1 and n, place each character into buckets indexed by its count, then walk the buckets from n down to 1 repeating each character count times to reach O(n) time.",
+      "pitfalls": [
+        "Interleaving tied characters instead of keeping every character's occurrences grouped together",
+        "Lowercasing input characters and merging 'A' with 'a'",
+        "Sorting the whole string character-by-character without grouping gives O(n log n) instead of O(n)"
+      ],
+      "hint_ladder": [
+        "What is the maximum frequency any single character can have in a string of length n?",
+        "After counting frequencies in a Map, can you avoid sorting by indexing an array directly by frequency?",
+        "Create buckets[0..n], push each [char, count] into buckets[count], then iterate count from n down to 1 appending ch.repeat(count)."
+      ],
+      "optimal": "O(n) time, O(n) space using bucket sort (or O(n + k log k) sorting the k unique characters).",
+      "keyterms": ["frequency map", "bucket sort", "character grouping", "hash map"]
+    }
+  },
+  {
+    "id": "maximum-nesting-depth-of-parentheses",
+    "title": "Maximum Nesting Depth of the Parentheses",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 9,
+    "difficulty": "Easy",
+    "topic": "Depth tracking",
+    "subtopic": "Medium",
+    "functionName": "maxDepth",
+    "signature": "function maxDepth(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the maximum number of nested parentheses at any point inside a valid parentheses expression s.",
+    "description": "Given a valid mathematical expression string `s` containing digits, operators, and balanced parentheses, return its **maximum nesting depth**—the highest count of open parentheses enclosing any position in `s`.\n\nIf `s` contains no parentheses, its nesting depth is `0`.",
+    "examples": [
+      {
+        "input": "s = \"(1+(2*3)+((8)/4))+1\"",
+        "output": "3",
+        "explanation": "The digit 8 sits inside three pairs of parentheses."
+      },
+      {
+        "input": "s = \"(1)+((2))+(((3)))\"",
+        "output": "3"
+      },
+      {
+        "input": "s = \"()(())((()()))\"",
+        "output": "3"
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 100",
+      "s consists of digits 0–9 and characters '+', '-', '*', '/', '(', ')'",
+      "s is guaranteed to be a valid parentheses expression"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["(1+(2*3)+((8)/4))+1"], "expected": 3 },
+      { "args": ["(1)+((2))+(((3)))"], "expected": 3 },
+      { "args": ["()(())((()()))"], "expected": 3 },
+      { "args": ["1+2*3"], "expected": 0 },
+      { "args": ["()"], "expected": 1 },
+      { "args": ["((1)+((2+(3))))"], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Because s is guaranteed to be valid, only '(' and ')' affect nesting depth. Track the current open count, increment on '(', update the maximum, and decrement on ')', ignoring all digits and operators.",
+      "pitfalls": [
+        "Allocating an unnecessary stack when only the current depth integer is needed",
+        "Forgetting to handle expressions with zero parentheses (answer must be 0)",
+        "Counting total '(' characters instead of the peak simultaneous open count"
+      ],
+      "hint_ladder": [
+        "Do digits or arithmetic operators ever change the parentheses nesting depth?",
+        "How does the count of currently open parentheses relate to the depth at each character?",
+        "Initialize depth = 0 and best = 0; on '(' increment depth and set best = Math.max(best, depth); on ')' decrement depth; return best."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["nesting depth", "parentheses", "running maximum", "constant space"]
+    }
+  },
+  {
+    "id": "roman-to-integer",
+    "title": "Roman to Integer",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 10,
+    "difficulty": "Easy",
+    "topic": "Hash map",
+    "subtopic": "Medium",
+    "functionName": "romanToInt",
+    "signature": "function romanToInt(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Convert a valid Roman numeral string s (ranging from 1 to 3999) into its integer value.",
+    "description": "Roman numerals combine seven symbols: `I` (1), `V` (5), `X` (10), `L` (50), `C` (100), `D` (500), and `M` (1000). Normally symbols are ordered from largest to smallest and summed.\n\nWhen a smaller symbol appears immediately before a larger one (such as `IV` = 4, `IX` = 9, `XL` = 40, `XC` = 90, `CD` = 400, or `CM` = 900), its value is subtracted instead of added. Convert the valid Roman numeral string `s` to an integer.",
+    "examples": [
+      {
+        "input": "s = \"III\"",
+        "output": "3"
+      },
+      {
+        "input": "s = \"LVIII\"",
+        "output": "58",
+        "explanation": "L (50) + V (5) + III (3) = 58."
+      },
+      {
+        "input": "s = \"MCMXCIV\"",
+        "output": "1994",
+        "explanation": "M (1000) + CM (900) + XC (90) + IV (4) = 1994."
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 15",
+      "s contains only the characters I, V, X, L, C, D, M",
+      "s is a valid Roman numeral representing a value in [1, 3999]"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["III"], "expected": 3 },
+      { "args": ["LVIII"], "expected": 58 },
+      { "args": ["MCMXCIV"], "expected": 1994 },
+      { "args": ["IV"], "expected": 4 },
+      { "args": ["IX"], "expected": 9 },
+      { "args": ["CDXLIV"], "expected": 444 },
+      { "args": ["MMMCMXCIX"], "expected": 3999 }
+    ],
+    "mentor": {
+      "insight": "Map each symbol to its value and scan left to right. Whenever the current symbol's value is strictly less than the next symbol's value, subtract it from the total; otherwise add it. That single rule handles every subtractive pair automatically.",
+      "pitfalls": [
+        "Hardcoding all six subtractive pairs works but is more error-prone than comparing cur < next",
+        "Letting the lookahead s[i + 1] cause NaN or an out-of-bounds read at the last character",
+        "Double-counting the second character of a subtractive pair when skipping indices manually"
+      ],
+      "hint_ladder": [
+        "When you read 'IV' from left to right, how do the values of 'I' and 'V' compare?",
+        "Does every subtractive pair follow that same relationship between adjacent symbols?",
+        "Loop i from 0 to s.length - 1; let cur = VAL[s[i]] and next = i + 1 < s.length ? VAL[s[i + 1]] : 0; total += cur < next ? -cur : cur."
+      ],
+      "optimal": "O(n) time (bounded by 15 characters), O(1) space.",
+      "keyterms": ["Roman numerals", "subtractive notation", "lookup table", "lookahead"]
+    }
+  },
+  {
+    "id": "string-to-integer-atoi",
+    "title": "String to Integer (atoi)",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 11,
+    "difficulty": "Medium",
+    "topic": "Parsing",
+    "subtopic": "Medium",
+    "functionName": "myAtoi",
+    "signature": "function myAtoi(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Parse a string into a signed 32-bit integer by skipping leading spaces, reading an optional sign, consuming digits, and clamping overflow to [-2³¹, 2³¹ - 1].",
+    "description": "Implement `myAtoi(s)` to convert a string into a signed 32-bit integer using these four steps in order:\n\n1. Skip any leading space (`' '`) characters.\n2. Read an optional `'+'` or `'-'` sign to determine polarity (default positive).\n3. Read consecutive digit characters `'0'`–`'9'`, ignoring leading zeros, and stop at the first non-digit (or end of string). If no digits are read, return `0`.\n4. Clamp the value to the signed 32-bit range `[-2147483648, 2147483647]`.",
+    "examples": [
+      {
+        "input": "s = \"42\"",
+        "output": "42"
+      },
+      {
+        "input": "s = \"   -042\"",
+        "output": "-42"
+      },
+      {
+        "input": "s = \"1337c0d3\"",
+        "output": "1337"
+      },
+      {
+        "input": "s = \"0-1\"",
+        "output": "0"
+      },
+      {
+        "input": "s = \"words and 987\"",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 200",
+      "s consists of English letters, digits, ' ', '+', '-', and '.'"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["42"], "expected": 42 },
+      { "args": ["   -042"], "expected": -42 },
+      { "args": ["1337c0d3"], "expected": 1337 },
+      { "args": ["0-1"], "expected": 0 },
+      { "args": ["words and 987"], "expected": 0 },
+      { "args": ["-91283472332"], "expected": -2147483648 },
+      { "args": ["2147483648"], "expected": 2147483647 },
+      { "args": ["+-12"], "expected": 0 },
+      { "args": ["   "], "expected": 0 },
+      { "args": ["+7"], "expected": 7 }
+    ],
+    "mentor": {
+      "insight": "Advance a single index cursor through strict phases: leading spaces, optional single sign, then digit accumulation. Check for 32-bit overflow before multiplying and adding each digit (or right inside the loop) so even huge digit strings clamp accurately to [-2³¹, 2³¹ - 1].",
+      "pitfalls": [
+        "Using parseInt skips the explicit state machine and mishandles overflow clamping",
+        "Accepting multiple signs like '+-12' instead of treating the second sign as a non-digit stop",
+        "Checking overflow only after accumulating in a fixed 32-bit integer (in languages like C++/Java) instead of before res * 10 + digit",
+        "Returning -0 when input is '-0' or '-abc'"
+      ],
+      "hint_ladder": [
+        "What are the exact phases as your index moves from left to right, and once you enter the digit phase what stops it?",
+        "How do you handle '+-12' or '   ' cleanly without extra special cases?",
+        "Skip spaces, read at most one '+' or '-', then while s[i] is '0'..'9', update res = res * 10 + digit and immediately return sign === 1 ? INT_MAX : INT_MIN if res exceeds the bound (or pre-check res > Math.floor(INT_MAX / 10))."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["parsing", "state machine", "overflow clamping", "32-bit integer"]
+    }
+  },
+  {
+    "id": "count-substrings-with-k-distinct",
+    "title": "Substrings with K Distinct Characters",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 13,
+    "difficulty": "Medium",
+    "topic": "Sliding window",
+    "subtopic": "Medium",
+    "functionName": "countSubstringsWithKDistinct",
+    "signature": "function countSubstringsWithKDistinct(s, k)",
+    "params": [
+      { "name": "s", "type": "string" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count the total number of contiguous substrings of s that contain exactly k distinct characters, counting duplicate substrings at different positions separately.",
+    "description": "Given a string `s` of lowercase English letters and an integer `k`, return the total number of contiguous substrings of `s` that contain **exactly** `k` distinct characters.\n\nSubstrings with identical text appearing at different start or end indices are counted separately.",
+    "examples": [
+      {
+        "input": "s = \"aba\", k = 2",
+        "output": "3",
+        "explanation": "The substrings with 2 distinct characters are \"ab\", \"aba\", and \"ba\"."
+      },
+      {
+        "input": "s = \"abaaca\", k = 1",
+        "output": "7",
+        "explanation": "The substrings are \"a\", \"b\", \"a\", \"a\", \"aa\", \"c\", and \"a\"."
+      },
+      {
+        "input": "s = \"pqpqs\", k = 2",
+        "output": "7"
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 10⁵",
+      "1 ≤ k ≤ 26",
+      "s consists of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["aba", 2], "expected": 3 },
+      { "args": ["abaaca", 1], "expected": 7 },
+      { "args": ["pqpqs", 2], "expected": 7 },
+      { "args": ["abc", 4], "expected": 0 },
+      { "args": ["aaaa", 1], "expected": 10 },
+      { "args": ["abc", 3], "expected": 1 },
+      { "args": ["aa", 2], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Directly counting exact k distinct characters in a sliding window is awkward because shrinking can skip valid subarrays. Instead compute atMost(k) minus atMost(k - 1), where atMost(m) expands right and shrinks left while distinct > m, adding right - left + 1 at every step.",
+      "pitfalls": [
+        "Trying to maintain a single window for exact k distinct characters loses valid substrings ending at the same right index",
+        "Forgetting to guard atMost(0) to return 0 immediately",
+        "Not decrementing the distinct counter only when a character's count hits 0 (and incrementing only when it transitions from 0 to 1)"
+      ],
+      "hint_ladder": [
+        "Why is counting substrings with AT MOST k distinct characters easier for a sliding window than EXACTLY k?",
+        "Once a window [left..right] has at most k distinct characters, how many valid substrings end at right?",
+        "Write helper atMost(m) returning 0 if m <= 0; expand right, shrink left while distinct > m, and add right - left + 1. Return atMost(k) - atMost(k - 1)."
+      ],
+      "optimal": "O(n) time, O(1) space using a 26-element frequency array.",
+      "keyterms": ["sliding window", "at most K trick", "distinct characters", "two pointers"]
+    }
+  },
+  {
+    "id": "sum-of-beauty-of-all-substrings",
+    "title": "Sum of Beauty of All Substrings",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 14,
+    "difficulty": "Medium",
+    "topic": "Frequency array",
+    "subtopic": "Medium",
+    "functionName": "beautySum",
+    "signature": "function beautySum(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Define a substring's beauty as the difference between its highest and lowest nonzero character frequencies, and return the sum of beauties over all substrings of s.",
+    "description": "The **beauty** of a string is the difference between the highest frequency and the lowest frequency among the characters that appear at least once in that string.\n\nFor example, `\"abaacc\"` has beauty `3 - 1 = 2` (`'a'` appears 3 times, `'c'` appears 2 times, and `'b'` appears 1 time). Given a lowercase string `s`, return the sum of beauty values across all contiguous substrings of `s`.",
+    "examples": [
+      {
+        "input": "s = \"aabcb\"",
+        "output": "5",
+        "explanation": "Substrings with positive beauty are \"aab\", \"aabc\", \"aabcb\", \"abcb\", and \"bcb\", each contributing 1."
+      },
+      {
+        "input": "s = \"aabcbaa\"",
+        "output": "17"
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 500",
+      "s consists of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["aabcb"], "expected": 5 },
+      { "args": ["aabcbaa"], "expected": 17 },
+      { "args": ["a"], "expected": 0 },
+      { "args": ["abc"], "expected": 0 },
+      { "args": ["zzzz"], "expected": 0 },
+      { "args": ["abaa"], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Fix each starting index i and extend the end index j to the right while updating a single 26-element frequency array incrementally. For each substring, scan the 26 counts to compute maxFreq minus minFreq over nonzero entries and add it to the total.",
+      "pitfalls": [
+        "Including zero-frequency letters when computing minFreq makes every beauty equal maxFreq",
+        "Rebuilding the frequency table from scratch for every (i, j) pair adds an extra O(n) factor",
+        "Thinking a single-character substring or all-equal substring has nonzero beauty (max equals min, so beauty is 0)"
+      ],
+      "hint_ladder": [
+        "With s.length at most 500, is enumerating every (i, j) substring fast enough if you avoid rescanning the substring?",
+        "How can you know the character counts of s[i..j] directly from s[i..j-1]?",
+        "For each start i, zero a 26-slot array; extend j from i to n - 1, increment freq[s[j]], scan the 26 slots for max and smallest nonzero min, and add max - min."
+      ],
+      "optimal": "O(n² · 26) time, O(1) space with a fixed 26-letter frequency array.",
+      "keyterms": ["frequency array", "substring enumeration", "min max frequency", "incremental count"]
+    }
+  },
+  {
+    "id": "integer-to-roman",
+    "title": "Integer to Roman",
+    "section": "Strings (Basic & Medium)",
+    "sectionOrder": 5,
+    "order": 15,
+    "difficulty": "Medium",
+    "topic": "Greedy",
+    "subtopic": "Medium",
+    "functionName": "intToRoman",
+    "signature": "function intToRoman(num)",
+    "params": [{ "name": "num", "type": "int" }],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Convert an integer num between 1 and 3999 into its standard Roman numeral string representation.",
+    "description": "Given an integer `num` in the range `1` to `3999`, convert it to its canonical Roman numeral string.\n\nUse the seven base symbols (`I`=1, `V`=5, `X`=10, `L`=50, `C`=100, `D`=500, `M`=1000) together with the six subtractive forms (`IV`=4, `IX`=9, `XL`=40, `XC`=90, `CD`=400, `CM`=900), emitting the largest values first without repeating a power of ten more than three times.",
+    "examples": [
+      {
+        "input": "num = 3749",
+        "output": "\"MMMDCCXLIX\""
+      },
+      {
+        "input": "num = 58",
+        "output": "\"LVIII\""
+      },
+      {
+        "input": "num = 1994",
+        "output": "\"MCMXCIV\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ num ≤ 3999"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [3749], "expected": "MMMDCCXLIX" },
+      { "args": [58], "expected": "LVIII" },
+      { "args": [1994], "expected": "MCMXCIV" },
+      { "args": [1], "expected": "I" },
+      { "args": [4], "expected": "IV" },
+      { "args": [9], "expected": "IX" },
+      { "args": [444], "expected": "CDXLIV" },
+      { "args": [3999], "expected": "MMMCMXCIX" }
+    ],
+    "mentor": {
+      "insight": "Treat the 13 standard tokens—seven base symbols plus six subtractive pairs—as a single descending table from 1000 down to 1. Greedily take each value while num is at least that value, appending its symbol and subtracting it from num.",
+      "pitfalls": [
+        "Omitting the six subtractive pairs (900, 400, 90, 40, 9, 4) produces invalid strings like 'IIII' or 'VIIII'",
+        "Using an if instead of a while loop emits only one copy of repeatable symbols like 'M', 'C', 'X', or 'I'",
+        "Placing the table in ascending order or forgetting one entry like 400 ('CD')"
+      ],
+      "hint_ladder": [
+        "If you include 'CM' (900), 'CD' (400), 'XC' (90), 'XL' (40), 'IX' (9), and 'IV' (4) directly alongside the seven base symbols, do you still need special rules?",
+        "In what order should you walk those 13 value-symbol pairs?",
+        "Store the 13 [value, symbol] pairs from [1000, 'M'] down to [1, 'I']; for each pair, while num >= value, append symbol and subtract value."
+      ],
+      "optimal": "O(1) time and O(1) space (since num ≤ 3999 limits the output to at most 15 characters).",
+      "keyterms": ["Roman numerals", "greedy", "subtractive pairs", "value table"]
+    }
+  }
+]

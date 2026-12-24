@@ -1,0 +1,522 @@
+[
+  {
+    "id": "minimum-add-to-make-parentheses-valid",
+    "title": "Minimum Add to Make Parentheses Valid",
+    "section": "Strings (Hard)",
+    "sectionOrder": 18,
+    "order": 1,
+    "difficulty": "Medium",
+    "topic": "Greedy",
+    "subtopic": "Hard Strings",
+    "functionName": "minAddToMakeValid",
+    "signature": "function minAddToMakeValid(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of '(' or ')' insertions needed anywhere in s to make the parentheses string balanced.",
+    "description": "A string of parentheses is **balanced** when it is empty, formed by placing two balanced strings side by side, or formed by wrapping a balanced string in `(` and `)`.\n\nGiven a string `s` containing only `'('` and `')'`, compute the **smallest number of single-parenthesis insertions** (at any positions) required to turn `s` into a balanced string.",
+    "examples": [
+      {
+        "input": "s = \"())\"",
+        "output": "1",
+        "explanation": "Insert one '(' at the front to get \"(())\"."
+      },
+      {
+        "input": "s = \"(((\"",
+        "output": "3"
+      },
+      {
+        "input": "s = \"()))((\"",
+        "output": "4",
+        "explanation": "Two '(' are needed to match the stray ')', and two ')' are needed to close the trailing '(('."
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 1000",
+      "s consists only of '(' and ')'"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["())"], "expected": 1 },
+      { "args": ["((("], "expected": 3 },
+      { "args": ["()"], "expected": 0 },
+      { "args": ["()))(("], "expected": 4 },
+      { "args": [")("], "expected": 2 },
+      { "args": [")))))"], "expected": 5 },
+      { "args": ["((())())"], "expected": 0 },
+      { "args": ["(()))("], "expected": 2 },
+      { "args": ["("], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Scan left to right tracking two counters: unmatched '(' currently open, and missing '(' needed for stray ')' encountered when open is zero. Every unmatched '(' at the end needs a ')', so the answer is open + needed.",
+      "pitfalls": [
+        "Returning Math.abs(totalOpen - totalClose) fails on ')(' where order prevents characters from canceling",
+        "Using an explicit stack works but allocates O(n) memory when two integers suffice",
+        "Allowing the open counter to go negative and taking its absolute value at the end hides earlier unmatched ')' characters"
+      ],
+      "hint_ladder": [
+        "Why doesn't comparing the total count of '(' and ')' solve ')('?",
+        "As you walk left to right, when does a ')' strictly require inserting a new '(' before it?",
+        "Track open = 0 and insertions = 0. On '(', increment open. On ')', decrement open if open > 0, else increment insertions. Return open + insertions."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["parentheses", "greedy", "balance counter", "constant space"]
+    }
+  },
+  {
+    "id": "count-and-say",
+    "title": "Count and Say",
+    "section": "Strings (Hard)",
+    "sectionOrder": 18,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Run-length encoding",
+    "subtopic": "Hard Strings",
+    "functionName": "countAndSay",
+    "signature": "function countAndSay(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Generate the nth term of the run-length-encoded look-and-say sequence starting with \"1\" for n = 1.",
+    "description": "The **count-and-say** sequence starts with term `1` equal to `\"1\"`. Every later term `k` is built by applying **run-length encoding** to term `k - 1`: group maximal runs of identical consecutive digits and replace each run with its length followed by that digit.\n\nFor instance, `\"21\"` has one `'2'` and one `'1'`, yielding `\"1211\"`. Given a positive integer `n`, return the `n`-th term as a string.",
+    "examples": [
+      {
+        "input": "n = 1",
+        "output": "\"1\""
+      },
+      {
+        "input": "n = 4",
+        "output": "\"1211\"",
+        "explanation": "\"1\" → \"11\" → \"21\" → \"1211\"."
+      },
+      {
+        "input": "n = 6",
+        "output": "\"312211\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 30"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [1], "expected": "1" },
+      { "args": [2], "expected": "11" },
+      { "args": [3], "expected": "21" },
+      { "args": [4], "expected": "1211" },
+      { "args": [5], "expected": "111221" },
+      { "args": [6], "expected": "312211" },
+      { "args": [7], "expected": "13112221" },
+      { "args": [8], "expected": "1113213211" }
+    ],
+    "mentor": {
+      "insight": "Start with cur = '1' and iterate n - 1 times. In each pass, walk through cur counting maximal contiguous runs of the same digit and append String(runLength) + digit to a buffer array, then join the buffer to form the next term.",
+      "pitfalls": [
+        "Forgetting to flush the final run of identical digits after the inner loop ends",
+        "Running n iterations instead of n - 1 iterations (off-by-one when n = 1)",
+        "Outputting digit followed by count instead of count followed by digit"
+      ],
+      "hint_ladder": [
+        "How do you convert one term like '111221' into the next term '312211' in a single linear scan?",
+        "Notice each run stops either at the end of the string or when the next digit differs—how can a single loop handle both cleanly?",
+        "Loop step from 1 to n - 1. Inside, set i = 0; while i < cur.length, advance j while cur[j] === cur[i], push String(j - i) and cur[i], then set i = j. Assign cur = out.join('')."
+      ],
+      "optimal": "O(L) total time where L is the sum of term lengths up to n (grows roughly as O(1.3036ⁿ)), O(term_n) space.",
+      "keyterms": ["run-length encoding", "simulation", "string builder", "consecutive runs"]
+    }
+  },
+  {
+    "id": "repeated-string-match",
+    "title": "Repeated String Match",
+    "section": "Strings (Hard)",
+    "sectionOrder": 18,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Rolling hash",
+    "subtopic": "Hard Strings",
+    "functionName": "repeatedStringMatch",
+    "signature": "function repeatedStringMatch(a, b)",
+    "params": [
+      { "name": "a", "type": "string" },
+      { "name": "b", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of times string a must be concatenated with itself so that b is a substring, or -1 if impossible.",
+    "description": "Given two strings `a` and `b`, return the **minimum number of repetitions** of `a` (concatenated end-to-end) such that `b` appears as a contiguous substring inside the repeated string.\n\nIf no number of repetitions can ever contain `b`, return `-1`.",
+    "examples": [
+      {
+        "input": "a = \"abcd\", b = \"cdabcdab\"",
+        "output": "3",
+        "explanation": "Repeating a three times gives \"abcdabcdabcd\", which contains \"cdabcdab\"."
+      },
+      {
+        "input": "a = \"a\", b = \"aa\"",
+        "output": "2"
+      },
+      {
+        "input": "a = \"abc\", b = \"wxyz\"",
+        "output": "-1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ a.length, b.length ≤ 10⁴",
+      "a and b consist of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["abcd", "cdabcdab"], "expected": 3 },
+      { "args": ["a", "aa"], "expected": 2 },
+      { "args": ["a", "a"], "expected": 1 },
+      { "args": ["abc", "wxyz"], "expected": -1 },
+      { "args": ["abc", "cab"], "expected": 2 },
+      { "args": ["abc", "cabcabca"], "expected": 4 },
+      { "args": ["abcd", "bc"], "expected": 1 },
+      { "args": ["abcd", "da"], "expected": 2 },
+      { "args": ["bb", "bbbbbbb"], "expected": 4 },
+      { "args": ["aaac", "aac"], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Let q = Math.ceil(b.length / a.length) be the fewest repetitions whose length is at least b.length. Any match starts at some offset inside the first copy of a, so b can span at most q + 1 copies. Test q copies and then q + 1 copies using a linear-time matcher such as Rabin-Karp rolling hash (with exact check on hash hit) or KMP.",
+      "pitfalls": [
+        "Testing only q copies misses matches that begin late in the first copy and spill into copy q + 1 (e.g., a = 'abc', b = 'cabcabca')",
+        "Using an unguarded single rolling hash without verifying character equality on a collision can yield false positives",
+        "Keeping a loop that repeats a until an arbitrary huge cap wastes time and memory instead of stopping after q + 1",
+        "Computing negative modulo values in JavaScript when subtracting the outgoing character in Rabin-Karp"
+      ],
+      "hint_ladder": [
+        "What is the smallest integer q such that repeating a exactly q times is at least as long as b?",
+        "If b truly matches somewhere inside an infinite repetition of a, why can you shift its start index into the very first copy [0, a.length - 1]—and how many total copies could it then touch?",
+        "Check q = Math.ceil(b.length / a.length) copies of a for substring b; if missing, check q + 1 copies; otherwise return -1. Use Rabin-Karp rolling hash (with exact comparison on hash match) or KMP for worst-case linear matching."
+      ],
+      "optimal": "O(n + m) time with Rabin-Karp (expected) or KMP (worst-case), where n = a.length and m = b.length; O(n + m) space for the repeated candidate (O(1) extra if indexed modulo n).",
+      "keyterms": ["Rabin-Karp", "rolling hash", "string repetition", "KMP", "ceiling division"]
+    }
+  },
+  {
+    "id": "find-index-of-first-occurrence",
+    "title": "Find the Index of the First Occurrence in a String",
+    "section": "Strings (Hard)",
+    "sectionOrder": 18,
+    "order": 4,
+    "difficulty": "Easy",
+    "topic": "KMP",
+    "subtopic": "Hard Strings",
+    "functionName": "strStr",
+    "signature": "function strStr(haystack, needle)",
+    "params": [
+      { "name": "haystack", "type": "string" },
+      { "name": "needle", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the starting index of the first occurrence of needle inside haystack, or -1 if needle does not appear.",
+    "description": "Given two strings `haystack` and `needle`, find the **lowest zero-based index** where `needle` appears as a contiguous substring of `haystack`.\n\nIf `needle` is not present anywhere in `haystack`, return `-1`. Aim for the linear-time **KMP (Knuth–Morris–Pratt)** algorithm rather than naive backtracking.",
+    "examples": [
+      {
+        "input": "haystack = \"sadbutsad\", needle = \"sad\"",
+        "output": "0",
+        "explanation": "\"sad\" matches at indices 0 and 6; return the first index 0."
+      },
+      {
+        "input": "haystack = \"leetcode\", needle = \"leeto\"",
+        "output": "-1"
+      },
+      {
+        "input": "haystack = \"aabaaabaaac\", needle = \"aabaaac\"",
+        "output": "4"
+      }
+    ],
+    "constraints": [
+      "1 ≤ haystack.length, needle.length ≤ 10⁴",
+      "haystack and needle consist of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["sadbutsad", "sad"], "expected": 0 },
+      { "args": ["leetcode", "leeto"], "expected": -1 },
+      { "args": ["aabaaabaaac", "aabaaac"], "expected": 4 },
+      { "args": ["hello", "ll"], "expected": 2 },
+      { "args": ["abc", "abcd"], "expected": -1 },
+      { "args": ["mississippi", "issip"], "expected": 4 },
+      { "args": ["aaaaa", "bba"], "expected": -1 },
+      { "args": ["a", "a"], "expected": 0 },
+      { "args": ["abababc", "ababc"], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Naive matching backtracks the haystack pointer on every mismatch, degrading to O(n·m) on repetitive strings. KMP precomputes the LPS (longest proper prefix that is also a suffix) array of needle so that on a mismatch at needle[j], j falls back to lps[j - 1] while haystack index i never moves backward.",
+      "pitfalls": [
+        "Resetting j = 0 instead of j = lps[j - 1] on a mismatch loses partial prefix progress and fails on inputs like 'mississippi' / 'issip'",
+        "Incrementing i when falling back j = lps[j - 1] skips re-comparing haystack[i] against the shifted prefix",
+        "Using `if` instead of `while` (or forgetting to keep i stationary) while building the LPS table breaks nested fallbacks like 'aabaaac'",
+        "Returning j instead of i - m when a full match completes"
+      ],
+      "hint_ladder": [
+        "When needle[j] mismatches haystack[i], what information do you already know about the characters haystack[i - j .. i - 1]?",
+        "Define lps[k] as the length of the longest proper prefix of needle[0..k] that equals its suffix. How does lps[j - 1] let you slide needle forward without moving i backward?",
+        "Build lps in O(m): maintain len = 0 and i = 1; on match store lps[i++] = ++len; on mismatch if len > 0 set len = lps[len - 1] else lps[i++] = 0. Then scan haystack with (i, j); match advances both and returns i - m when j === m; mismatch sets j = lps[j - 1] if j > 0 else i++."
+      ],
+      "optimal": "O(n + m) worst-case time, O(m) auxiliary space for the LPS array.",
+      "keyterms": ["KMP", "LPS array", "prefix function", "substring search", "border"]
+    }
+  },
+  {
+    "id": "z-function-pattern-search",
+    "title": "Z-Function Pattern Search",
+    "section": "Strings (Hard)",
+    "sectionOrder": 18,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Z-algorithm",
+    "subtopic": "Hard Strings",
+    "functionName": "searchPattern",
+    "signature": "function searchPattern(text, pattern)",
+    "params": [
+      { "name": "text", "type": "string" },
+      { "name": "pattern", "type": "string" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return all zero-based starting indices in sorted order where pattern occurs in text, including overlapping matches.",
+    "description": "Given a string `text` and a non-empty string `pattern`, return an array of **all zero-based starting indices** where `pattern` appears as a contiguous substring of `text`.\n\nMatches may **overlap**, and the returned indices must be in **strictly ascending order**. If `pattern` never occurs, return `[]`. Solve this in linear time using the **Z-function**.",
+    "examples": [
+      {
+        "input": "text = \"ababa\", pattern = \"aba\"",
+        "output": "[0, 2]",
+        "explanation": "The two occurrences overlap at index 2."
+      },
+      {
+        "input": "text = \"aaaaa\", pattern = \"aa\"",
+        "output": "[0, 1, 2, 3]"
+      },
+      {
+        "input": "text = \"abcdef\", pattern = \"gh\"",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ text.length ≤ 10⁵",
+      "1 ≤ pattern.length ≤ 10⁵",
+      "text and pattern consist of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["ababa", "aba"], "expected": [0, 2] },
+      { "args": ["aaaaa", "aa"], "expected": [0, 1, 2, 3] },
+      { "args": ["abcdef", "gh"], "expected": [] },
+      { "args": ["abc", "abcd"], "expected": [] },
+      { "args": ["a", "a"], "expected": [0] },
+      { "args": ["", "a"], "expected": [] },
+      { "args": ["aabaacaadaabaaba", "aaba"], "expected": [0, 9, 12] },
+      { "args": ["ababcabcabababd", "ababd"], "expected": [10] },
+      { "args": ["mississippi", "issi"], "expected": [1, 4] },
+      { "args": ["xyzxyzxyz", "xyz"], "expected": [0, 3, 6] }
+    ],
+    "mentor": {
+      "insight": "The Z-array stores at index i the length of the longest substring starting at i that matches a prefix of the string. Build the Z-array on pattern + sentinel + text using the [l, r] Z-box window; every index i past the sentinel where z[i] === pattern.length gives a match at text index i - pattern.length - 1, naturally capturing overlaps in sorted order.",
+      "pitfalls": [
+        "Omitting the sentinel separator allows a Z-value to span past pattern.length or accidentally match across the boundary",
+        "Choosing a sentinel that could appear in the input string corrupts matches (use a character outside the alphabet or an integer array sentinel like -1)",
+        "Forgetting to bound initialization by r - i + 1 via Math.min(r - i + 1, z[i - l]) breaks the O(n + m) invariant",
+        "Skipping overlapping indices by jumping past pattern.length after recording a hit"
+      ],
+      "hint_ladder": [
+        "Suppose you form combined = pattern + '#' + text. What does z[i] >= pattern.length mean for an index i inside the text half?",
+        "How does tracking the rightmost matching Z-box [l, r] let you reuse previously computed values z[i - l] when i ≤ r?",
+        "For i from 1 to combined.length - 1: if i <= r, set z[i] = Math.min(r - i + 1, z[i - l]); then expand while combined[z[i]] === combined[i + z[i]]; if i + z[i] - 1 > r update l = i, r = i + z[i] - 1. Collect i - m - 1 whenever i > m and z[i] === m."
+      ],
+      "optimal": "O(n + m) time and O(n + m) space, where n = text.length and m = pattern.length.",
+      "keyterms": ["Z-function", "Z-algorithm", "Z-box", "overlapping matches", "sentinel"]
+    }
+  },
+  {
+    "id": "longest-happy-prefix",
+    "title": "Longest Happy Prefix",
+    "section": "Strings (Hard)",
+    "sectionOrder": 18,
+    "order": 6,
+    "difficulty": "Hard",
+    "topic": "KMP",
+    "subtopic": "Hard Strings",
+    "functionName": "longestPrefix",
+    "signature": "function longestPrefix(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Return the longest non-empty proper prefix of s that is also a suffix of s, or an empty string if none exists.",
+    "description": "A **happy prefix** (also called a **border**) of a string `s` is a non-empty substring that is simultaneously a prefix and a suffix of `s`, excluding the entire string `s` itself.\n\nGiven a string `s`, return its **longest** happy prefix. If no happy prefix exists, return `\"\"`.",
+    "examples": [
+      {
+        "input": "s = \"level\"",
+        "output": "\"l\""
+      },
+      {
+        "input": "s = \"ababab\"",
+        "output": "\"abab\"",
+        "explanation": "Both \"ab\" and \"abab\" are happy prefixes; \"abab\" is longer."
+      },
+      {
+        "input": "s = \"leetcode\"",
+        "output": "\"\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 10⁵",
+      "s consists of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["level"], "expected": "l" },
+      { "args": ["ababab"], "expected": "abab" },
+      { "args": ["leetcode"], "expected": "" },
+      { "args": ["a"], "expected": "" },
+      { "args": ["aaaa"], "expected": "aaa" },
+      { "args": ["abacaba"], "expected": "aba" },
+      { "args": ["aabaaab"], "expected": "aab" },
+      { "args": ["abcab"], "expected": "ab" },
+      { "args": ["xyz"], "expected": "" }
+    ],
+    "mentor": {
+      "insight": "The last entry of the KMP LPS (prefix function) array directly gives the length of the longest proper prefix of s that is also a suffix. Return s.slice(0, lps[s.length - 1]).",
+      "pitfalls": [
+        "Allowing the full string length as a match (a happy prefix must be strictly shorter than s)",
+        "Using naive prefix/suffix slice comparisons for all lengths takes O(n²) time and fails on large inputs",
+        "Mishandling the LPS fallback loop when s[i] !== s[len] by resetting len = 0 instead of len = lps[len - 1]"
+      ],
+      "hint_ladder": [
+        "Compare every proper prefix with its matching suffix—which classic string preprocessing array computes this exact value for every prefix s[0..i]?",
+        "How do you compute lps[i] from lps[i - 1] when s[i] does not match s[len]?",
+        "Build lps of size n with len = 0, i = 1: if s[i] === s[len], set lps[i++] = ++len; else if len > 0, set len = lps[len - 1]; else set lps[i++] = 0. Return s.slice(0, lps[n - 1])."
+      ],
+      "optimal": "O(n) time, O(n) space using the KMP LPS array (rolling hash can achieve O(1) extra space with collision risk).",
+      "keyterms": ["KMP", "LPS array", "border", "proper prefix", "happy prefix"]
+    }
+  },
+  {
+    "id": "shortest-palindrome",
+    "title": "Shortest Palindrome",
+    "section": "Strings (Hard)",
+    "sectionOrder": 18,
+    "order": 7,
+    "difficulty": "Hard",
+    "topic": "KMP",
+    "subtopic": "Hard Strings",
+    "functionName": "shortestPalindrome",
+    "signature": "function shortestPalindrome(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Return the shortest palindrome obtainable by prepending characters to the front of s.",
+    "description": "Given a string `s`, you may add characters **only to the beginning** of `s`. Return the **shortest palindromic string** that can be formed in this way.",
+    "examples": [
+      {
+        "input": "s = \"aacecaaa\"",
+        "output": "\"aaacecaaa\"",
+        "explanation": "The longest palindromic prefix is \"aacecaa\"; prepend the reverse of the remaining \"a\"."
+      },
+      {
+        "input": "s = \"abcd\"",
+        "output": "\"dcbabcd\""
+      },
+      {
+        "input": "s = \"\"",
+        "output": "\"\""
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 5 × 10⁴",
+      "s consists of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["aacecaaa"], "expected": "aaacecaaa" },
+      { "args": ["abcd"], "expected": "dcbabcd" },
+      { "args": [""], "expected": "" },
+      { "args": ["a"], "expected": "a" },
+      { "args": ["racecar"], "expected": "racecar" },
+      { "args": ["abbacd"], "expected": "dcabbacd" },
+      { "args": ["aabba"], "expected": "abbaabba" },
+      { "args": ["babbbabbaba"], "expected": "ababbabbbabbaba" },
+      { "args": ["aaa"], "expected": "aaa" }
+    ],
+    "mentor": {
+      "insight": "Minimizing prepended characters is equivalent to finding the longest palindromic prefix of s, then prepending the reverse of the leftover suffix. Build the KMP LPS array on s + '#' + rev(s): its last entry equals the longest prefix of s that matches a suffix of rev(s), which is exactly the longest palindromic prefix of s.",
+      "pitfalls": [
+        "Omitting the '#' separator between s and rev(s) lets the LPS value exceed s.length (e.g., on 'aaa' or 'aba')",
+        "Prepending rev(s.slice(palLen)) incorrectly—remember to reverse the unpalindromed suffix, not append it forward",
+        "Checking every prefix for palindrome property in O(n²) times out on strings of length 5 × 10⁴",
+        "Forgetting to handle the empty string base case cleanly"
+      ],
+      "hint_ladder": [
+        "If a prefix s[0..k-1] is already a palindrome, which characters still need to be mirrored at the front of s?",
+        "How does a prefix of s being a palindrome relate to comparing prefixes of s with suffixes of rev(s)?",
+        "Form combined = s + '#' + rev(s) and compute its KMP LPS array. Let palLen = lps[combined.length - 1]; return rev.slice(0, s.length - palLen) + s."
+      ],
+      "optimal": "O(n) time, O(n) space via KMP on s + '#' + rev(s).",
+      "keyterms": ["KMP", "LPS array", "longest palindromic prefix", "sentinel separator", "reverse"]
+    }
+  },
+  {
+    "id": "minimum-chars-for-palindrome",
+    "title": "Minimum Characters to Make Palindrome",
+    "section": "Strings (Hard)",
+    "sectionOrder": 18,
+    "order": 8,
+    "difficulty": "Hard",
+    "topic": "KMP",
+    "subtopic": "Hard Strings",
+    "functionName": "minCharsToMakePalindrome",
+    "signature": "function minCharsToMakePalindrome(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of characters that must be prepended to the front of s to make it a palindrome.",
+    "description": "Given a string `s`, determine the **minimum number of characters** you must insert **at the beginning** of `s` so that the resulting string reads the same forward and backward.",
+    "examples": [
+      {
+        "input": "s = \"abc\"",
+        "output": "2",
+        "explanation": "Prepend \"cb\" to obtain \"cbabc\"."
+      },
+      {
+        "input": "s = \"aacecaaaa\"",
+        "output": "2",
+        "explanation": "The longest palindromic prefix is \"aacecaa\" (length 7), so 9 - 7 = 2 characters (\"aa\") are needed."
+      },
+      {
+        "input": "s = \"racecar\"",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 10⁵",
+      "s consists of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["abc"], "expected": 2 },
+      { "args": ["aacecaaaa"], "expected": 2 },
+      { "args": ["racecar"], "expected": 0 },
+      { "args": ["a"], "expected": 0 },
+      { "args": ["abcd"], "expected": 3 },
+      { "args": ["ababa"], "expected": 0 },
+      { "args": ["abab"], "expected": 1 },
+      { "args": ["abb"], "expected": 2 },
+      { "args": ["aabba"], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "Every character outside the longest palindromic prefix of s must be mirrored at the front, so the answer is s.length - longestPalPrefixLen. Compute the KMP LPS array of s + '#' + rev(s); the final entry lps[last] gives that exact prefix length in linear time.",
+      "pitfalls": [
+        "Confusing prepend-only minimum insertions with inserting anywhere in s (which is an LPS/DP problem)",
+        "Dropping the '#' sentinel separator lets matches wrap across the boundary and yield negative answers",
+        "Using two-pointer mismatch counting from both ends fails when resetting the right pointer isn't sufficient (or takes O(n²) worst case)"
+      ],
+      "hint_ladder": [
+        "Suppose you only prepend characters to the front. What part of s doesn't need any mirroring?",
+        "How can KMP's LPS array find the longest palindromic prefix of s in O(n) time?",
+        "Construct combined = s + '#' + rev(s), compute its LPS array, and return s.length - lps[combined.length - 1]."
+      ],
+      "optimal": "O(n) time, O(n) space via KMP LPS on s + '#' + rev(s).",
+      "keyterms": ["KMP", "LPS array", "longest palindromic prefix", "palindrome insertion", "sentinel"]
+    }
+  }
+]

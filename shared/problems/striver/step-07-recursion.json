@@ -1,0 +1,976 @@
+[
+  {
+    "id": "count-good-numbers",
+    "title": "Count Good Numbers",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 1,
+    "difficulty": "Medium",
+    "topic": "Binary exponentiation",
+    "subtopic": "Strong Hold",
+    "functionName": "countGoodNumbers",
+    "signature": "function countGoodNumbers(n)",
+    "params": [
+      { "name": "n", "type": "long" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count digit strings of length n where even indices hold even digits and odd indices hold prime digits, modulo 10^9 + 7.",
+    "description": "A digit string of length `n` (0-indexed, leading zeros allowed) is **good** if every even index holds an even digit (`0, 2, 4, 6, 8`) and every odd index holds a single-digit prime (`2, 3, 5, 7`).\n\nReturn the total number of good strings of length `n` modulo `10⁹ + 7`.",
+    "examples": [
+      { "input": "n = 1", "output": "5" },
+      { "input": "n = 4", "output": "400" },
+      { "input": "n = 50", "output": "564908303" }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10¹⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [1], "expected": 5 },
+      { "args": [2], "expected": 20 },
+      { "args": [3], "expected": 100 },
+      { "args": [4], "expected": 400 },
+      { "args": [50], "expected": 564908303 },
+      { "args": [1000000000], "expected": 142875001 },
+      { "args": [1000000000000000], "expected": 711414395 }
+    ],
+    "mentor": {
+      "insight": "Positions are completely independent: there are ceil(n / 2) even slots with 5 choices each and floor(n / 2) odd slots with 4 choices each. Compute 5^evenCount * 4^oddCount mod (10^9 + 7) using binary exponentiation (with BigInt in JavaScript).",
+      "pitfalls": [
+        "Using standard JS Number multiplication overflows 2^53 - 1 when squaring values near 10^9 + 7; use BigInt internally and convert back with Number()",
+        "Looping linearly up to n times out when n reaches 10^15",
+        "Swapping floor(n / 2) and ceil(n / 2) for odd n (index 0 is even, so even indices get the extra slot)"
+      ],
+      "hint_ladder": [
+        "How many valid digits can sit at an even index versus an odd index, and do neighboring positions constrain each other?",
+        "For length n, how many even indices and odd indices exist? What formula gives the total count?",
+        "Compute modPow(5n, (bigN + 1n) / 2n) * modPow(4n, bigN / 2n) % 1000000007n via repeated squaring (recursive or iterative) using BigInt."
+      ],
+      "optimal": "O(log n) time, O(1) iterative space (or O(log n) recursive stack).",
+      "keyterms": ["binary exponentiation", "modular arithmetic", "BigInt", "combinatorics"]
+    }
+  },
+  {
+    "id": "sort-a-stack-using-recursion",
+    "title": "Sort a Stack",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Recursion",
+    "subtopic": "Strong Hold",
+    "functionName": "sortStack",
+    "signature": "function sortStack(stack)",
+    "params": [
+      { "name": "stack", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Sort a stack (bottom at index 0, top at the end) in ascending order so the largest value sits on top, using recursive stack insertion.",
+    "description": "You are given an integer array `stack` representing a stack from bottom (index `0`) to top (last index).\n\nSort the stack in ascending order so the smallest element ends up at the bottom and the largest element ends up at the top (the last index), and return the sorted array. Practice solving it recursively using only stack operations (`push`, `pop`, peek) and a helper that inserts one value into an already-sorted stack—without calling a built-in sort.",
+    "examples": [
+      { "input": "stack = [3,1,4,1,5]", "output": "[1,1,3,4,5]" },
+      { "input": "stack = [5,4,3,2,1]", "output": "[1,2,3,4,5]" }
+    ],
+    "constraints": [
+      "0 ≤ stack.length ≤ 1000",
+      "-10⁴ ≤ stack[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[]], "expected": [] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[3, 1, 4, 1, 5, 9]], "expected": [1, 1, 3, 4, 5, 9] },
+      { "args": [[5, 4, 3, 2, 1]], "expected": [1, 2, 3, 4, 5] },
+      { "args": [[1, 2, 3, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[-3, 7, 0, -5, 2, 0]], "expected": [-5, -3, 0, 0, 2, 7] }
+    ],
+    "mentor": {
+      "insight": "Split the task into two recursive functions: pop the top and recursively sort the remaining stack, then recursively pop elements greater than the saved value until it fits on top of the smaller ones, and push the popped elements back on unwind.",
+      "pitfalls": [
+        "Reversing the comparison (>= vs <=) puts the smallest element on top instead of the largest",
+        "Forgetting to push the temporarily popped element back after the recursive insert call",
+        "Missing the empty-stack base case when inserting a new global minimum"
+      ],
+      "hint_ladder": [
+        "If the stack below the top element were already sorted ascending, how could you place the top element in its right spot using only push and pop?",
+        "Write insertSorted(st, val): keep popping into call-stack frames while the top exceeds val, push val, then restore popped values on return.",
+        "In sort(st): return if length <= 1; pop top, call sort(st), then call insertSorted(st, top)."
+      ],
+      "optimal": "O(n²) time, O(n) recursion stack space.",
+      "keyterms": ["recursion", "stack", "recursive insertion", "call stack", "base case"]
+    }
+  },
+  {
+    "id": "reverse-a-stack-using-recursion",
+    "title": "Reverse a Stack",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 4,
+    "difficulty": "Medium",
+    "topic": "Recursion",
+    "subtopic": "Strong Hold",
+    "functionName": "reverseStack",
+    "signature": "function reverseStack(stack)",
+    "params": [
+      { "name": "stack", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Reverse a stack (bottom at index 0, top at the end) using recursion and return the reversed array.",
+    "description": "You are given an integer array `stack` representing a stack from bottom (index `0`) to top (last index).\n\nReverse the stack so the original top moves to index `0` and the original bottom moves to the last index, then return it. Practice solving it recursively with only `push`, `pop`, and an `insertAtBottom` helper rather than using a built-in reverse or auxiliary array.",
+    "examples": [
+      { "input": "stack = [1,2,3,4,5]", "output": "[5,4,3,2,1]" },
+      { "input": "stack = [10,20]", "output": "[20,10]" }
+    ],
+    "constraints": [
+      "0 ≤ stack.length ≤ 1000",
+      "-10⁴ ≤ stack[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[]], "expected": [] },
+      { "args": [[7]], "expected": [7] },
+      { "args": [[1, 2, 3, 4, 5]], "expected": [5, 4, 3, 2, 1] },
+      { "args": [[10, 20]], "expected": [20, 10] },
+      { "args": [[3, -1, 3, 0, -4]], "expected": [-4, 0, 3, -1, 3] },
+      { "args": [[9, 9, 9]], "expected": [9, 9, 9] }
+    ],
+    "mentor": {
+      "insight": "Use the call stack as implicit temporary storage: pop the top, recursively reverse the rest of the stack, and insert the saved element at the very bottom with a second recursive helper.",
+      "pitfalls": [
+        "Calling st.push(top) directly after rev(st) puts the element back on top and leaves the stack unchanged",
+        "Using st.unshift() breaks the stack-only abstraction even though it works on arrays",
+        "Missing the base case for length 0 or 1 causes infinite recursion"
+      ],
+      "hint_ladder": [
+        "Suppose you already had a helper insertAtBottom(st, val). How would reversing the stack become three lines?",
+        "How can insertAtBottom(st, val) empty the stack without an extra array so it can place val underneath everything else?",
+        "insertAtBottom pops top, recurses until st is empty to push val, then pushes top back; rev pops top, calls rev(st), then insertAtBottom(st, top)."
+      ],
+      "optimal": "O(n²) time, O(n) recursion stack space.",
+      "keyterms": ["recursion", "stack", "insert at bottom", "call stack"]
+    }
+  },
+  {
+    "id": "generate-all-binary-strings",
+    "title": "Generate Binary Strings Without Consecutive 1s",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "subtopic": "Subsequences",
+    "functionName": "generateBinaryStrings",
+    "signature": "function generateBinaryStrings(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Return all binary strings of length n that contain no adjacent '1' characters.",
+    "description": "Given a positive integer `n`, return every binary string of length `n` that does **not** contain the substring `\"11\"`.\n\nThe output strings may be returned in any order.",
+    "examples": [
+      { "input": "n = 2", "output": "[\"00\",\"01\",\"10\"]" },
+      { "input": "n = 3", "output": "[\"000\",\"001\",\"010\",\"100\",\"101\"]" }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 15"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": [1], "expected": ["0", "1"] },
+      { "args": [2], "expected": ["00", "01", "10"] },
+      { "args": [3], "expected": ["000", "001", "010", "100", "101"] },
+      {
+        "args": [4],
+        "expected": ["0000", "0001", "0010", "0100", "0101", "1000", "1001", "1010"]
+      },
+      {
+        "args": [5],
+        "expected": [
+          "00000", "00001", "00010", "00100", "00101",
+          "01000", "01001", "01010", "10000", "10001",
+          "10010", "10100", "10101"
+        ]
+      }
+    ],
+    "mentor": {
+      "insight": "Build the string one character at a time while tracking whether the previous character was '1'. You can always append '0', and you can append '1' only when the previous character was not '1'.",
+      "pitfalls": [
+        "Generating all 2^n binary strings and filtering afterwards wastes work on invalid prefixes like '11...'",
+        "Checking the constraint on n = 1 incorrectly and dropping '1'",
+        "Forgetting that strings are immutable—or mutating a shared char array without popping"
+      ],
+      "hint_ladder": [
+        "When extending a valid prefix by one bit, which bit is always safe to append?",
+        "What single piece of state tells you whether appending '1' is allowed right now?",
+        "Run dfs(cur, prevOne): push cur when cur.length === n; recurse dfs(cur + '0', false), and if !prevOne recurse dfs(cur + '1', true)."
+      ],
+      "optimal": "O(n · F(n+2)) time where F is Fibonacci (bounded by O(n · 1.62^n)), O(n) recursion depth.",
+      "keyterms": ["recursion", "backtracking", "pruning", "fibonacci", "state flag"]
+    }
+  },
+  {
+    "id": "subsequences-with-sum-k",
+    "title": "Count Subsequences with Sum K",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "subtopic": "Subsequences",
+    "functionName": "countSubsequencesWithSumK",
+    "signature": "function countSubsequencesWithSumK(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count all subsequences of nums (including the empty subsequence when k is 0) whose elements sum to k.",
+    "description": "Given an integer array `nums` and an integer `k`, return the total number of subsequences whose elements sum to `k`.\n\nEach index is an independent include/exclude decision, so the **empty subsequence** (sum `0`) is counted when `k === 0`, and identical values at different indices produce separate subsequences.",
+    "examples": [
+      { "input": "nums = [1,2,1], k = 2", "output": "2" },
+      { "input": "nums = [0,0,1], k = 1", "output": "4" },
+      { "input": "nums = [1,2,3], k = 0", "output": "1" }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 20",
+      "-10 ≤ nums[i] ≤ 10",
+      "-100 ≤ k ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 1], 2], "expected": 2 },
+      { "args": [[1, 2, 3], 3], "expected": 2 },
+      { "args": [[0, 0, 1], 1], "expected": 4 },
+      { "args": [[1, 2, 3], 0], "expected": 1 },
+      { "args": [[0, 0], 0], "expected": 4 },
+      { "args": [[-1, 1, 2, -2], 0], "expected": 4 },
+      { "args": [[2, 4, 6], 5], "expected": 0 },
+      { "args": [[], 0], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Use the pick/not-pick counting template: return dfs(i + 1, sum + nums[i]) + dfs(i + 1, sum), and evaluate sum === k only at the leaf i === nums.length so trailing zeros and negative numbers are counted accurately.",
+      "pitfalls": [
+        "Returning 1 as soon as sum === k before reaching the end misses extra subsequences formed with remaining 0s or cancelling positive/negative pairs",
+        "Pruning when sum > k breaks whenever nums contains negative integers",
+        "Forgetting that the empty subsequence has sum 0 when k === 0"
+      ],
+      "hint_ladder": [
+        "At index i, how does the total count split between subsequences that include nums[i] and those that skip it?",
+        "Why must you keep recursing to i === nums.length even if the running sum already equals k?",
+        "Define dfs(i, sum): if i === nums.length return sum === k ? 1 : 0; return dfs(i + 1, sum + nums[i]) + dfs(i + 1, sum)."
+      ],
+      "optimal": "O(2^n) recursive time, O(n) stack space (can be memoized on (i, sum) to O(n · range) when values are bounded).",
+      "keyterms": ["pick not-pick", "recursion", "subsequence count", "base case", "zeros"]
+    }
+  },
+  {
+    "id": "check-subsequence-with-sum-k",
+    "title": "Check if Subsequence with Sum K Exists",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 9,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "subtopic": "Subsequences",
+    "functionName": "hasSubsequenceWithSumK",
+    "signature": "function hasSubsequenceWithSumK(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if there exists a non-empty subsequence of nums whose elements sum to k.",
+    "description": "Given an integer array `nums` and an integer `k`, return `true` if at least one **non-empty** subsequence of `nums` sums to `k`, and `false` otherwise.\n\nThe empty subsequence does not count even when `k === 0`.",
+    "examples": [
+      { "input": "nums = [1,2,3,4], k = 5", "output": "true" },
+      { "input": "nums = [1,2,3], k = 0", "output": "false" },
+      { "input": "nums = [0,5], k = 0", "output": "true" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 20",
+      "-100 ≤ nums[i] ≤ 100",
+      "-1000 ≤ k ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4], 5], "expected": true },
+      { "args": [[1, 2, 3], 7], "expected": false },
+      { "args": [[1, 2, 3], 0], "expected": false },
+      { "args": [[0, 5], 0], "expected": true },
+      { "args": [[2, -3, 4, 1], 0], "expected": true },
+      { "args": [[5], 5], "expected": true },
+      { "args": [[5], 3], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Unlike counting all matches, an existence query can short-circuit and return true on the very first valid branch. Pass a boolean `picked` flag so you never accept the empty subsequence when k is 0.",
+      "pitfalls": [
+        "Returning true for sum === 0 without checking that at least one element was picked fails on ([1, 2, 3], 0)",
+        "Continuing to explore both branches instead of short-circuiting with logical OR wastes work",
+        "Pruning when sum > k fails when nums contains negative numbers"
+      ],
+      "hint_ladder": [
+        "How does checking existence differ from counting in what you can do the moment one branch succeeds?",
+        "What extra boolean parameter guarantees you exclude the empty subsequence when k === 0?",
+        "Run dfs(i, sum, picked): return true if picked && sum === k; return false if i === n; return dfs(i + 1, sum + nums[i], true) || dfs(i + 1, sum, picked)."
+      ],
+      "optimal": "O(2^n) worst-case time with early exit, O(n) stack space.",
+      "keyterms": ["backtracking", "short-circuit", "existence check", "non-empty flag"]
+    }
+  },
+  {
+    "id": "subset-sums",
+    "title": "Subset Sums",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 10,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "subtopic": "Subsequences",
+    "functionName": "subsetSums",
+    "signature": "function subsetSums(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return an array containing the sum of every one of the 2^n subsets of nums, including 0 for the empty subset.",
+    "description": "Given an integer array `nums` of length `n`, return an array containing all `2ⁿ` subset sums (including `0` for the empty subset).\n\nKeep duplicate sums with their full multiplicity. Output order does not matter.",
+    "examples": [
+      { "input": "nums = [2,3]", "output": "[0,2,3,5]" },
+      { "input": "nums = [5,2,1]", "output": "[0,1,2,3,5,6,7,8]" }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 15",
+      "-100 ≤ nums[i] ≤ 100"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": [[2, 3]], "expected": [0, 2, 3, 5] },
+      { "args": [[5, 2, 1]], "expected": [0, 1, 2, 3, 5, 6, 7, 8] },
+      { "args": [[0]], "expected": [0, 0] },
+      { "args": [[1, 1]], "expected": [0, 1, 1, 2] },
+      { "args": [[]], "expected": [0] },
+      { "args": [[-1, 2, -3]], "expected": [-4, -3, -2, -1, -1, 0, 1, 2] }
+    ],
+    "mentor": {
+      "insight": "You do not need to materialize the subsets themselves—just carry a running integer sum down the pick/not-pick recursion tree and push it to the output when i reaches nums.length.",
+      "pitfalls": [
+        "Using a Set removes duplicate sums like [0, 1, 1, 2] from [1, 1], breaking the 2^n contract",
+        "Pushing sums at internal nodes instead of only at leaves duplicates values",
+        "Forgetting to handle an empty input array, which still has one subset (sum 0)"
+      ],
+      "hint_ladder": [
+        "If you only care about the sum of each subset, do you need to store a path array?",
+        "At index i with running sum `sum`, what are the two recursive calls?",
+        "Define dfs(i, sum): if i === nums.length push sum and return; else call dfs(i + 1, sum + nums[i]) and dfs(i + 1, sum)."
+      ],
+      "optimal": "O(2^n) time, O(n) recursion stack space (excluding output of size 2^n).",
+      "keyterms": ["recursion", "subset sum", "pick not-pick", "power set"]
+    }
+  },
+  {
+    "id": "combination-sum-iii",
+    "title": "Combination Sum III",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 11,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "subtopic": "Subsequences",
+    "functionName": "combinationSum3",
+    "signature": "function combinationSum3(k, n)",
+    "params": [
+      { "name": "k", "type": "int" },
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Find all unique combinations of k distinct digits from 1 to 9 that sum to n.",
+    "description": "Find all valid combinations of `k` distinct digits drawn from `1` through `9` whose sum equals `n`.\n\nEach digit may be used at most once in a combination, and no duplicate combinations are allowed. Output order does not matter.",
+    "examples": [
+      { "input": "k = 3, n = 7", "output": "[[1,2,4]]" },
+      { "input": "k = 3, n = 9", "output": "[[1,2,6],[1,3,5],[2,3,4]]" },
+      { "input": "k = 4, n = 1", "output": "[]" }
+    ],
+    "constraints": [
+      "2 ≤ k ≤ 9",
+      "1 ≤ n ≤ 60"
+    ],
+    "compare": "sortedGroups",
+    "tests": [
+      { "args": [3, 7], "expected": [[1, 2, 4]] },
+      { "args": [3, 9], "expected": [[1, 2, 6], [1, 3, 5], [2, 3, 4]] },
+      { "args": [4, 1], "expected": [] },
+      { "args": [2, 18], "expected": [] },
+      { "args": [9, 45], "expected": [[1, 2, 3, 4, 5, 6, 7, 8, 9]] },
+      {
+        "args": [4, 24],
+        "expected": [
+          [1, 6, 8, 9], [2, 5, 8, 9], [2, 6, 7, 9], [3, 4, 8, 9],
+          [3, 5, 7, 9], [3, 6, 7, 8], [4, 5, 6, 9], [4, 5, 7, 8]
+        ]
+      }
+    ],
+    "mentor": {
+      "insight": "Choose digits in strictly increasing order from `start` to `9` so every subset is visited once. Stop early whenever the next digit exceeds the remaining sum or fewer than `k - path.length` digits remain.",
+      "pitfalls": [
+        "Using digit 0 or allowing repeated digits violates the 1..9 distinct constraint",
+        "Pushing the mutable path array directly instead of copying it",
+        "Checking rem === 0 without verifying path.length === k returns combinations of the wrong length"
+      ],
+      "hint_ladder": [
+        "How do you guarantee digits stay distinct and combinations never repeat in a different order?",
+        "At a given step with `need = k - path.length` digits left to pick, what is the largest valid starting digit and when can you break early?",
+        "Loop d from start to 9 - need + 1; break if d > rem; push d, recurse with (d + 1, rem - d), pop; snapshot when path.length === k && rem === 0."
+      ],
+      "optimal": "O(C(9, k) · k) time, O(k) recursion depth.",
+      "keyterms": ["backtracking", "combinations", "pruning", "increasing index"]
+    }
+  },
+  {
+    "id": "all-subsequences-of-string",
+    "title": "All Subsequences of a String",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 12,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "subtopic": "Subsequences",
+    "functionName": "allSubsequences",
+    "signature": "function allSubsequences(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Return all 2^n subsequences of string s, including the empty string, preserving relative character order.",
+    "description": "Given a string `s` of length `n`, return all `2ⁿ` subsequences obtained by keeping or removing each character position while preserving order.\n\nInclude the empty string `\"\"`. If `s` has repeated characters, keep duplicate subsequences with their multiplicity (one result per index subset). Output order does not matter.",
+    "examples": [
+      { "input": "s = \"abc\"", "output": "[\"\",\"a\",\"ab\",\"abc\",\"ac\",\"b\",\"bc\",\"c\"]" },
+      { "input": "s = \"aa\"", "output": "[\"\",\"a\",\"a\",\"aa\"]" }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 12",
+      "s consists of lowercase English letters"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": ["abc"], "expected": ["", "a", "ab", "abc", "ac", "b", "bc", "c"] },
+      { "args": ["a"], "expected": ["", "a"] },
+      { "args": [""], "expected": [""] },
+      { "args": ["aa"], "expected": ["", "a", "a", "aa"] },
+      { "args": ["xy"], "expected": ["", "x", "xy", "y"] },
+      {
+        "args": ["abcd"],
+        "expected": [
+          "", "a", "ab", "abc", "abcd", "abd", "ac", "acd",
+          "ad", "b", "bc", "bcd", "bd", "c", "cd", "d"
+        ]
+      }
+    ],
+    "mentor": {
+      "insight": "Each character index presents a binary choice: skip it or append it to the current string. Record the accumulated string once the index reaches s.length.",
+      "pitfalls": [
+        "Confusing subsequences with contiguous substrings—characters do not need to be adjacent",
+        "Deduplicating with a Set drops multiplicity required for strings with repeated letters like 'aa'",
+        "Skipping the empty string '' when s is '' or omitting the exclude-all leaf"
+      ],
+      "hint_ladder": [
+        "For character s[i], what are the two ways it can participate in a subsequence?",
+        "When should you add the current string to the result list so every subsequence is recorded exactly once?",
+        "Call dfs(i, cur): if i === s.length push cur and return; else call dfs(i + 1, cur) and dfs(i + 1, cur + s[i])."
+      ],
+      "optimal": "O(n · 2^n) time, O(n) recursion stack space (excluding output).",
+      "keyterms": ["subsequence", "power set", "pick not-pick", "recursion"]
+    }
+  },
+  {
+    "id": "permutations-ii",
+    "title": "Permutations II",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 15,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "subtopic": "Subsequences",
+    "functionName": "permuteUnique",
+    "signature": "function permuteUnique(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return all unique permutations of an integer array nums that may contain duplicate values.",
+    "description": "Given an integer array `nums` that may contain duplicates, return all **distinct** permutations of its elements.\n\nThe order of permutations in the output does not matter, but element order inside each permutation does.",
+    "examples": [
+      { "input": "nums = [1,1,2]", "output": "[[1,1,2],[1,2,1],[2,1,1]]" },
+      { "input": "nums = [2,2,2]", "output": "[[2,2,2]]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 8",
+      "-10 ≤ nums[i] ≤ 10"
+    ],
+    "compare": "sortedRows",
+    "tests": [
+      { "args": [[1, 1, 2]], "expected": [[1, 1, 2], [1, 2, 1], [2, 1, 1]] },
+      {
+        "args": [[1, 2, 3]],
+        "expected": [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
+      },
+      { "args": [[2, 2, 2]], "expected": [[2, 2, 2]] },
+      { "args": [[1]], "expected": [[1]] },
+      {
+        "args": [[1, 1, 2, 2]],
+        "expected": [
+          [1, 1, 2, 2], [1, 2, 1, 2], [1, 2, 2, 1],
+          [2, 1, 1, 2], [2, 1, 2, 1], [2, 2, 1, 1]
+        ]
+      },
+      { "args": [[-1, 0, -1]], "expected": [[-1, -1, 0], [-1, 0, -1], [0, -1, -1]] }
+    ],
+    "mentor": {
+      "insight": "Sort nums so identical values are adjacent. When choosing the next element for the current slot, skip nums[i] if it matches nums[i - 1] and nums[i - 1] is currently unused—that forces equal values to be picked in left-to-right order at each tree level.",
+      "pitfalls": [
+        "Forgetting to pass (a, b) => a - b when sorting numbers in JavaScript breaks ordering for negatives and multi-digit values",
+        "Omitting the !used[i - 1] check skips valid deeper placements of duplicate values",
+        "Forgetting to copy path or reset used[i] = false on backtrack"
+      ],
+      "hint_ladder": [
+        "If nums is [1a, 1b, 2], why do placing 1a first then 1b and placing 1b first then 1a yield identical permutations?",
+        "After sorting nums, what condition lets you enforce that 1b can only be chosen after 1a is already in the current path?",
+        "Loop i from 0 to n - 1: skip if used[i] or (i > 0 && arr[i] === arr[i - 1] && !used[i - 1]); mark used, push, recurse, pop, and unmark."
+      ],
+      "optimal": "O(n · n!) worst-case time (tightly pruned to distinct permutations), O(n) auxiliary space.",
+      "keyterms": ["permutation", "deduplication", "sorting", "used array", "backtracking"]
+    }
+  },
+  {
+    "id": "kth-permutation-sequence",
+    "title": "Permutation Sequence",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 18,
+    "difficulty": "Hard",
+    "topic": "Math & recursion",
+    "subtopic": "Subsequences",
+    "functionName": "getPermutation",
+    "signature": "function getPermutation(n, k)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Return the k-th (1-indexed) lexicographical permutation of the digits 1 through n as a string.",
+    "description": "The numbers `1` through `n` form `n!` unique permutations when arranged in lexicographical order.\n\nGiven `n` and a 1-indexed integer `k`, return the `k`-th permutation directly as a string.",
+    "examples": [
+      { "input": "n = 3, k = 3", "output": "\"213\"" },
+      { "input": "n = 4, k = 9", "output": "\"2314\"" }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 9",
+      "1 ≤ k ≤ n!"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [3, 3], "expected": "213" },
+      { "args": [4, 9], "expected": "2314" },
+      { "args": [3, 1], "expected": "123" },
+      { "args": [3, 6], "expected": "321" },
+      { "args": [1, 1], "expected": "1" },
+      { "args": [5, 73], "expected": "41235" },
+      { "args": [9, 362880], "expected": "987654321" }
+    ],
+    "mentor": {
+      "insight": "There are (n - 1)! permutations sharing each first digit. Convert k to 0-indexed (`k - 1`), divide by `(remaining - 1)!` to pick the exact digit from the sorted remaining pool, remove it, and replace k with the remainder until the pool is empty.",
+      "pitfalls": [
+        "Forgetting to subtract 1 from k causes off-by-one jumps on exact factorial boundaries like k = 6 for n = 3",
+        "Generating all n! permutations via backtracking times out when n = 9 (362,880 permutations)",
+        "Dividing by 0 when updating fact at the final iteration (i === 0)"
+      ],
+      "hint_ladder": [
+        "How many permutations start with '1' when arranging digits 1..n, and how does that let you skip whole blocks at once?",
+        "If you convert k to 0-based `rem = k - 1`, which index of the sorted unused digits list belongs in the current position?",
+        "Maintain digits = ['1'..'n'] and fact = (n - 1)!; repeat n times: idx = floor(rem / fact), append digits.splice(idx, 1), rem %= fact, and if i > 0 divide fact by i."
+      ],
+      "optimal": "O(n²) time (from removing elements in a list), O(n) space.",
+      "keyterms": ["factorial number system", "lexicographical", "math", "permutation"]
+    }
+  },
+  {
+    "id": "rat-in-a-maze",
+    "title": "Rat in a Maze",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 23,
+    "difficulty": "Hard",
+    "topic": "Backtracking",
+    "subtopic": "Hard Combos",
+    "functionName": "ratInMaze",
+    "signature": "function ratInMaze(maze)",
+    "params": [
+      { "name": "maze", "type": "int[][]" }
+    ],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Find all non-revisiting paths from (0, 0) to (n - 1, n - 1) in an n x n binary maze using moves D, L, R, and U.",
+    "description": "Given an `n × n` grid `maze` of `1`s (open cells) and `0`s (blocked walls), return all valid paths from the top-left corner `(0, 0)` to the bottom-right corner `(n - 1, n - 1)` without revisiting any cell within a path.\n\nAllowed moves are `'D'` (down), `'L'` (left), `'R'` (right), and `'U'` (up). Return an empty array if the start or destination is blocked or no path exists; if `n === 1` and `maze[0][0] === 1`, return `[\"\"]`. Output order does not matter.",
+    "examples": [
+      {
+        "input": "maze = [[1,0,0,0],[1,1,0,1],[1,1,0,0],[0,1,1,1]]",
+        "output": "[\"DDRDRR\",\"DRDDRR\"]"
+      },
+      {
+        "input": "maze = [[0,1],[1,1]]",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 6",
+      "maze[r][c] ∈ {0, 1}"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      {
+        "args": [[[1, 0, 0, 0], [1, 1, 0, 1], [1, 1, 0, 0], [0, 1, 1, 1]]],
+        "expected": ["DDRDRR", "DRDDRR"]
+      },
+      { "args": [[[0, 1], [1, 1]]], "expected": [] },
+      { "args": [[[1, 1], [1, 0]]], "expected": [] },
+      { "args": [[[1]]], "expected": [""] },
+      { "args": [[[0]]], "expected": [] },
+      { "args": [[[1, 1], [1, 1]]], "expected": ["DR", "RD"] },
+      {
+        "args": [
+          [
+            [1, 0, 1, 1, 1],
+            [1, 0, 1, 0, 1],
+            [1, 0, 1, 0, 1],
+            [1, 0, 1, 0, 1],
+            [1, 1, 1, 0, 1]
+          ]
+        ],
+        "expected": ["DDDDRRUUUURRDDDD"]
+      },
+      {
+        "args": [
+          [
+            [1, 1, 1, 0],
+            [0, 0, 1, 0],
+            [1, 1, 1, 0],
+            [1, 1, 1, 1]
+          ]
+        ],
+        "expected": ["RRDDDR", "RRDDLDRR", "RRDDLLDRRR"]
+      }
+    ],
+    "mentor": {
+      "insight": "Run DFS from (0, 0) trying D, L, R, U in order. Mark each cell visited before recursing into it and unmark it on return so other paths may pass through it later.",
+      "pitfalls": [
+        "Forgetting to mark (0, 0) as visited before starting DFS allows paths to loop back onto the start cell",
+        "Failing to return [] early when maze[0][0] === 0 or maze[n - 1][n - 1] === 0",
+        "Omitting unmark-on-backtrack blocks alternative paths that share cells"
+      ],
+      "hint_ladder": [
+        "What edge cases on the start and end cells immediately guarantee zero valid paths?",
+        "How do you prevent a single path from walking in circles while still letting separate paths reuse the same cell?",
+        "Check blocked endpoints, mark visited[0][0] = true, and run dfs(r, c, path): push path at (n - 1, n - 1), else try each unvisited open neighbor in D/L/R/U order while toggling visited."
+      ],
+      "optimal": "O(4^(n²)) worst-case time (tightly pruned by walls and visited cells), O(n²) space.",
+      "keyterms": ["backtracking", "maze dfs", "visited matrix", "restore state"]
+    }
+  },
+  {
+    "id": "m-coloring-problem",
+    "title": "M-Coloring Problem",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 24,
+    "difficulty": "Hard",
+    "topic": "Backtracking",
+    "subtopic": "Hard Combos",
+    "functionName": "graphColoring",
+    "signature": "function graphColoring(n, edges, m)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" },
+      { "name": "m", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Determine whether an undirected graph with n vertices can be colored with at most m colors so no adjacent vertices share a color.",
+    "description": "Given an undirected graph with `n` vertices labeled `0` through `n - 1`, a list of undirected `edges` (`[u, v]`), and an integer `m`, return `true` if each vertex can be assigned a color in `1..m` such that no two connected vertices share the same color, and `false` otherwise.\n\nGraphs may be disconnected or contain isolated vertices.",
+    "examples": [
+      {
+        "input": "n = 4, edges = [[0,1],[1,2],[2,3],[3,0],[0,2]], m = 3",
+        "output": "true"
+      },
+      {
+        "input": "n = 4, edges = [[0,1],[1,2],[2,3],[3,0],[0,2]], m = 2",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 15",
+      "0 ≤ edges.length ≤ n · (n - 1) / 2",
+      "0 ≤ u, v < n, u ≠ v",
+      "1 ≤ m ≤ n"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [4, [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]], 3], "expected": true },
+      { "args": [4, [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]], 2], "expected": false },
+      { "args": [4, [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]], 3], "expected": false },
+      { "args": [4, [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]], 4], "expected": true },
+      { "args": [4, [[0, 1], [1, 2], [2, 3], [3, 0]], 2], "expected": true },
+      { "args": [5, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]], 2], "expected": false },
+      { "args": [6, [[0, 1], [2, 3], [3, 4], [4, 2]], 3], "expected": true },
+      { "args": [1, [], 1], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Build an adjacency list and assign colors to vertices 0 through n - 1 sequentially. For each vertex, try colors 1..m that differ from all already-colored neighbors, return true as soon as node === n, and reset color[node] = 0 when backtracking.",
+      "pitfalls": [
+        "Only traversing connected components from vertex 0 misses disconnected vertices; stepping by vertex index 0..n - 1 handles them automatically",
+        "Forgetting to add edges in both directions (u -> v and v -> u) for an undirected graph",
+        "Forgetting to reset color[node] = 0 after a failed branch leaves stale conflicts"
+      ],
+      "hint_ladder": [
+        "How do you handle disconnected graphs cleanly without needing a separate outer BFS/DFS?",
+        "Before assigning color c to vertex `node`, what condition must hold across all of its neighbors?",
+        "Recurse dfs(node): if node === n return true; loop c = 1..m, if no neighbor has color c set color[node] = c, return true if dfs(node + 1), else reset color[node] = 0."
+      ],
+      "optimal": "O(m^n) worst-case time (pruned by adjacency checks), O(n + E) space.",
+      "keyterms": ["graph coloring", "backtracking", "constraint satisfaction", "adjacency list"]
+    }
+  },
+  {
+    "id": "sudoku-solver",
+    "title": "Sudoku Solver",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 26,
+    "difficulty": "Hard",
+    "topic": "Backtracking",
+    "subtopic": "Hard Combos",
+    "functionName": "solveSudoku",
+    "signature": "function solveSudoku(board)",
+    "params": [
+      { "name": "board", "type": "char[][]" }
+    ],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Solve a 9x9 Sudoku board in-place so every row, column, and 3x3 sub-box holds digits '1' through '9' exactly once.",
+    "description": "Modify the given `9 × 9` Sudoku `board` **in-place** by replacing every empty cell `'.'` with a character digit from `'1'` to `'9'` so that:\n\n- Each row contains `'1'`–`'9'` without repetition.\n- Each column contains `'1'`–`'9'` without repetition.\n- Each of the nine `3 × 3` sub-boxes contains `'1'`–`'9'` without repetition.\n\nEvery test puzzle is guaranteed to have a unique valid solution.",
+    "examples": [
+      {
+        "input": "board = [[\"5\",\"3\",\".\",\".\",\"7\",\".\",\".\",\".\",\".\"],[\"6\",\".\",\".\",\"1\",\"9\",\"5\",\".\",\".\",\".\"],[\".\",\"9\",\"8\",\".\",\".\",\".\",\".\",\"6\",\".\"],[\"8\",\".\",\".\",\".\",\"6\",\".\",\".\",\".\",\"3\"],[\"4\",\".\",\".\",\"8\",\".\",\"3\",\".\",\".\",\"1\"],[\"7\",\".\",\".\",\".\",\"2\",\".\",\".\",\".\",\"6\"],[\".\",\"6\",\".\",\".\",\".\",\".\",\"2\",\"8\",\".\"],[\".\",\".\",\".\",\"4\",\"1\",\"9\",\".\",\".\",\"5\"],[\".\",\".\",\".\",\".\",\"8\",\".\",\".\",\"7\",\"9\"]]",
+        "output": "[[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]"
+      }
+    ],
+    "constraints": [
+      "board.length === 9 and board[i].length === 9",
+      "board[i][j] is a digit '1'..'9' or '.'",
+      "Each input board has exactly one valid solution"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[
+          ["5", "3", ".", ".", "7", ".", ".", ".", "."],
+          ["6", ".", ".", "1", "9", "5", ".", ".", "."],
+          [".", "9", "8", ".", ".", ".", ".", "6", "."],
+          ["8", ".", ".", ".", "6", ".", ".", ".", "3"],
+          ["4", ".", ".", "8", ".", "3", ".", ".", "1"],
+          ["7", ".", ".", ".", "2", ".", ".", ".", "6"],
+          [".", "6", ".", ".", ".", ".", "2", "8", "."],
+          [".", ".", ".", "4", "1", "9", ".", ".", "5"],
+          [".", ".", ".", ".", "8", ".", ".", "7", "9"]
+        ]],
+        "expected": [
+          ["5", "3", "4", "6", "7", "8", "9", "1", "2"],
+          ["6", "7", "2", "1", "9", "5", "3", "4", "8"],
+          ["1", "9", "8", "3", "4", "2", "5", "6", "7"],
+          ["8", "5", "9", "7", "6", "1", "4", "2", "3"],
+          ["4", "2", "6", "8", "5", "3", "7", "9", "1"],
+          ["7", "1", "3", "9", "2", "4", "8", "5", "6"],
+          ["9", "6", "1", "5", "3", "7", "2", "8", "4"],
+          ["2", "8", "7", "4", "1", "9", "6", "3", "5"],
+          ["3", "4", "5", "2", "8", "6", "1", "7", "9"]
+        ]
+      },
+      {
+        "args": [[
+          [".", ".", "9", "7", "4", "8", ".", ".", "."],
+          ["7", ".", ".", ".", ".", ".", ".", ".", "."],
+          [".", "2", ".", "1", ".", "9", ".", ".", "."],
+          [".", ".", "7", ".", ".", ".", "2", "4", "."],
+          [".", "6", "4", ".", "1", ".", "5", "9", "."],
+          [".", "9", "8", ".", ".", ".", "3", ".", "."],
+          [".", ".", ".", "8", ".", "3", ".", "2", "."],
+          [".", ".", ".", ".", ".", ".", ".", ".", "6"],
+          [".", ".", ".", "2", "7", "5", "9", ".", "."]
+        ]],
+        "expected": [
+          ["5", "1", "9", "7", "4", "8", "6", "3", "2"],
+          ["7", "8", "3", "6", "5", "2", "4", "1", "9"],
+          ["4", "2", "6", "1", "3", "9", "8", "7", "5"],
+          ["3", "5", "7", "9", "8", "6", "2", "4", "1"],
+          ["2", "6", "4", "3", "1", "7", "5", "9", "8"],
+          ["1", "9", "8", "5", "2", "4", "3", "6", "7"],
+          ["9", "7", "5", "8", "6", "3", "1", "2", "4"],
+          ["8", "3", "2", "4", "9", "1", "7", "5", "6"],
+          ["6", "4", "1", "2", "7", "5", "9", "8", "3"]
+        ]
+      },
+      {
+        "args": [[
+          ["5", "3", "4", "6", "7", "8", "9", "1", "2"],
+          ["6", "7", "2", "1", "9", "5", "3", "4", "8"],
+          ["1", "9", "8", "3", "4", "2", "5", "6", "7"],
+          ["8", "5", "9", "7", "6", "1", "4", "2", "3"],
+          ["4", "2", "6", "8", "5", "3", "7", "9", "1"],
+          ["7", "1", "3", "9", "2", "4", "8", "5", "6"],
+          ["9", "6", "1", "5", "3", "7", "2", "8", "4"],
+          ["2", "8", "7", "4", "1", "9", "6", "3", "5"],
+          ["3", "4", "5", "2", "8", "6", "1", "7", "."]
+        ]],
+        "expected": [
+          ["5", "3", "4", "6", "7", "8", "9", "1", "2"],
+          ["6", "7", "2", "1", "9", "5", "3", "4", "8"],
+          ["1", "9", "8", "3", "4", "2", "5", "6", "7"],
+          ["8", "5", "9", "7", "6", "1", "4", "2", "3"],
+          ["4", "2", "6", "8", "5", "3", "7", "9", "1"],
+          ["7", "1", "3", "9", "2", "4", "8", "5", "6"],
+          ["9", "6", "1", "5", "3", "7", "2", "8", "4"],
+          ["2", "8", "7", "4", "1", "9", "6", "3", "5"],
+          ["3", "4", "5", "2", "8", "6", "1", "7", "9"]
+        ]
+      },
+      {
+        "args": [[
+          ["1", ".", ".", "4", "8", "9", ".", ".", "6"],
+          ["7", "3", ".", ".", ".", ".", ".", "4", "."],
+          [".", ".", ".", ".", ".", "1", "2", "9", "5"],
+          [".", ".", "7", "1", "2", ".", "6", ".", "."],
+          ["5", ".", ".", "7", ".", "3", ".", ".", "8"],
+          [".", ".", "6", ".", "9", "5", "7", ".", "."],
+          ["9", "1", "4", "6", ".", ".", ".", ".", "."],
+          [".", "2", ".", ".", ".", ".", ".", "3", "7"],
+          ["8", ".", ".", "5", "1", "2", ".", ".", "4"]
+        ]],
+        "expected": [
+          ["1", "5", "2", "4", "8", "9", "3", "7", "6"],
+          ["7", "3", "9", "2", "5", "6", "8", "4", "1"],
+          ["4", "6", "8", "3", "7", "1", "2", "9", "5"],
+          ["3", "8", "7", "1", "2", "4", "6", "5", "9"],
+          ["5", "9", "1", "7", "6", "3", "4", "2", "8"],
+          ["2", "4", "6", "8", "9", "5", "7", "1", "3"],
+          ["9", "1", "4", "6", "3", "7", "5", "8", "2"],
+          ["6", "2", "5", "9", "4", "8", "1", "3", "7"],
+          ["8", "7", "3", "5", "1", "2", "9", "6", "4"]
+        ]
+      },
+      {
+        "args": [[
+          [".", ".", "3", ".", "2", ".", "6", ".", "."],
+          ["9", ".", ".", "3", ".", "5", ".", ".", "1"],
+          [".", ".", "1", "8", ".", "6", "4", ".", "."],
+          [".", ".", "8", "1", ".", "2", "9", ".", "."],
+          ["7", ".", ".", ".", ".", ".", ".", ".", "8"],
+          [".", ".", "6", "7", ".", "8", "2", ".", "."],
+          [".", ".", "2", "6", ".", "9", "5", ".", "."],
+          ["8", ".", ".", "2", ".", "3", ".", ".", "9"],
+          [".", ".", "5", ".", "1", ".", "3", ".", "."]
+        ]],
+        "expected": [
+          ["4", "8", "3", "9", "2", "1", "6", "5", "7"],
+          ["9", "6", "7", "3", "4", "5", "8", "2", "1"],
+          ["2", "5", "1", "8", "7", "6", "4", "9", "3"],
+          ["5", "4", "8", "1", "3", "2", "9", "7", "6"],
+          ["7", "2", "9", "5", "6", "4", "1", "3", "8"],
+          ["1", "3", "6", "7", "9", "8", "2", "4", "5"],
+          ["3", "7", "2", "6", "8", "9", "5", "1", "4"],
+          ["8", "1", "4", "2", "5", "3", "7", "6", "9"],
+          ["6", "9", "5", "4", "1", "7", "3", "8", "2"]
+        ]
+      }
+    ],
+    "mentor": {
+      "insight": "Collect the empty coordinates once and track occupied digits in three 9×10 boolean arrays (or bitmasks) for rows, columns, and 3×3 boxes (`floor(r / 3) * 3 + floor(c / 3)`). Backtrack over empty cells with O(1) conflict checks and stop as soon as all empties are filled.",
+      "pitfalls": [
+        "Continuing to backtrack after returning true overwrites the solved board back to '.'",
+        "Computing the box index incorrectly (mixing row/column integer division)",
+        "Forgetting to restore board[r][c] = '.' and clear all three constraint flags when a guess fails"
+      ],
+      "hint_ladder": [
+        "Which three constraints must hold before placing digit d at cell (r, c), and how can you check all three in O(1)?",
+        "Pre-collect all '.' cells into an `empties` list so each recursive step jumps straight to the next unknown cell.",
+        "Recurse dfs(idx): return true at empties.length; otherwise try digits 1..9 free in rows[r], cols[c], boxes[b], set board + flags, return true if dfs(idx + 1), else undo all four."
+      ],
+      "optimal": "O(9^E) worst-case time for E empty cells (vastly pruned in practice), O(E) stack space.",
+      "keyterms": ["sudoku", "backtracking", "constraint tracking", "in-place", "box index"]
+    }
+  },
+  {
+    "id": "expression-add-operators",
+    "title": "Expression Add Operators",
+    "section": "Recursion & Backtracking",
+    "sectionOrder": 7,
+    "order": 27,
+    "difficulty": "Hard",
+    "topic": "Backtracking",
+    "subtopic": "Hard Combos",
+    "functionName": "addOperators",
+    "signature": "function addOperators(num, target)",
+    "params": [
+      { "name": "num", "type": "string" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Insert +, -, or * between digits of num so the resulting expressions (without leading zeros) evaluate to target.",
+    "description": "Given a string of digits `num` and an integer `target`, insert binary operators `'+'`, `'-'`, or `'*'` between digits (or keep adjacent digits joined as multi-digit numbers) so the expression evaluates to `target` using standard precedence (`'*'` before `'+'` and `'-'`).\n\nOperands cannot have leading zeros (standalone `\"0\"` is valid, `\"05\"` is not). Return all valid expressions in any order.",
+    "examples": [
+      { "input": "num = \"123\", target = 6", "output": "[\"1*2*3\",\"1+2+3\"]" },
+      { "input": "num = \"232\", target = 8", "output": "[\"2*3+2\",\"2+3*2\"]" },
+      { "input": "num = \"105\", target = 5", "output": "[\"1*0+5\",\"10-5\"]" }
+    ],
+    "constraints": [
+      "1 ≤ num.length ≤ 10",
+      "num consists only of digits '0'..'9'",
+      "-2³¹ ≤ target ≤ 2³¹ - 1"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": ["123", 6], "expected": ["1*2*3", "1+2+3"] },
+      { "args": ["232", 8], "expected": ["2*3+2", "2+3*2"] },
+      { "args": ["105", 5], "expected": ["1*0+5", "10-5"] },
+      { "args": ["00", 0], "expected": ["0*0", "0+0", "0-0"] },
+      { "args": ["100", 0], "expected": ["1*0*0", "1*0+0", "1*0-0", "10*0"] },
+      { "args": ["1234", 10], "expected": ["1*2*3+4", "1+2+3+4"] },
+      { "args": ["5", 5], "expected": ["5"] },
+      { "args": ["3456237490", 9191], "expected": [] }
+    ],
+    "mentor": {
+      "insight": "Maintain both the running total `val` and the last signed additive term `prev` so multiplication respects precedence in O(1): replace `prev` by computing `val - prev + prev * cur` and passing `prev * cur` as the new `prev`.",
+      "pitfalls": [
+        "Evaluating left-to-right instead of rolling back `prev` breaks precedence on expressions like 2 + 3 * 2",
+        "Allowing multi-digit operands starting with '0' (like '05') instead of breaking when end > idx && num[idx] === '0'",
+        "Applying unary operators before the very first operand (idx === 0 must emit `part` with no leading operator); in C++/Java use 64-bit integers to avoid overflow"
+      ],
+      "hint_ladder": [
+        "If you already evaluated `2 + 3 = 5`, how do you adjust that total when the next token is `* 2` without re-parsing the whole string?",
+        "What two special rules apply at the very first operand (`idx === 0`) and when a slice starts with `'0'`?",
+        "Loop end from idx to n - 1: break if end > idx && num[idx] === '0'; if idx === 0 recurse (end+1, part, cur, cur); else branch +, -, and * using (val - prev + prev * cur, prev * cur)."
+      ],
+      "optimal": "O(n · 4^n) worst-case time, O(n) recursion depth.",
+      "keyterms": ["backtracking", "operator precedence", "undo prev", "leading zeros"]
+    }
+  }
+]

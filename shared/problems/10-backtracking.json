@@ -1,0 +1,582 @@
+[
+  {
+    "id": "subsets",
+    "title": "Subsets",
+    "section": "Backtracking",
+    "sectionOrder": 10,
+    "order": 1,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "functionName": "subsets",
+    "signature": "function subsets(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Given an array of distinct integers nums, return every possible subset (the power set) without duplicates.",
+    "description": "You are given an integer array `nums` containing unique values. Return its full power set—every subset from the empty set up to the whole array.\n\nNo duplicate subsets are allowed. You may return the subsets and their elements in any order.",
+    "examples": [
+      {
+        "input": "nums = [1,2,3]",
+        "output": "[[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]"
+      },
+      {
+        "input": "nums = [0]",
+        "output": "[[],[0]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10",
+      "-10 ≤ nums[i] ≤ 10",
+      "All values in nums are distinct"
+    ],
+    "compare": "sortedGroups",
+    "tests": [
+      { "args": [[1, 2, 3]], "expected": [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]] },
+      { "args": [[0]], "expected": [[], [0]] },
+      { "args": [[1, 2]], "expected": [[], [1], [2], [1, 2]] },
+      { "args": [[-1, 1]], "expected": [[], [-1], [1], [-1, 1]] },
+      {
+        "args": [[4, 2, 7, 1]],
+        "expected": [
+          [4, 2, 7, 1], [4, 2, 7], [4, 2, 1], [4, 2],
+          [4, 7, 1], [4, 7], [4, 1], [4],
+          [2, 7, 1], [2, 7], [2, 1], [2],
+          [7, 1], [7], [1], []
+        ]
+      }
+    ],
+    "mentor": {
+      "insight": "Each element faces a binary choice: include it in the current subset or skip it. Exploring both branches recursively generates all 2^n subsets cleanly.",
+      "pitfalls": [
+        "Pushing a live reference to the working array instead of copying it, leaving every result identical or empty",
+        "Forgetting to pop after the include branch before taking the exclude branch",
+        "Including the empty subset twice by recording at both internal nodes and leaves"
+      ],
+      "hint_ladder": [
+        "For a single element in nums, how many independent choices do you have when building a subset?",
+        "Picture a decision tree where level i decides whether nums[i] enters the current path.",
+        "Recurse with index i and a path array: push nums[i], recurse on i+1, pop, then recurse on i+1; copy path when i reaches nums.length."
+      ],
+      "optimal": "O(n · 2^n) time, O(n) recursion stack space (excluding output).",
+      "keyterms": ["backtracking", "power set", "decision tree", "snapshot copy", "dfs"]
+    }
+  },
+  {
+    "id": "combination-sum",
+    "title": "Combination Sum",
+    "section": "Backtracking",
+    "sectionOrder": 10,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "functionName": "combinationSum",
+    "signature": "function combinationSum(candidates, target)",
+    "params": [
+      { "name": "candidates", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Find all unique combinations of distinct positive integers in candidates that sum to target, reusing any candidate as many times as needed.",
+    "description": "Given distinct positive integers `candidates` and a positive integer `target`, return every unique combination of numbers from `candidates` whose sum equals `target`.\n\nEach number may be chosen an unlimited number of times. Two combinations count as distinct if at least one number appears a different number of times. Order does not matter.",
+    "examples": [
+      {
+        "input": "candidates = [2,3,6,7], target = 7",
+        "output": "[[2,2,3],[7]]"
+      },
+      {
+        "input": "candidates = [2,3,5], target = 8",
+        "output": "[[2,2,2,2],[2,3,3],[3,5]]"
+      },
+      {
+        "input": "candidates = [2], target = 1",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ candidates.length ≤ 30",
+      "2 ≤ candidates[i] ≤ 40 (distinct)",
+      "1 ≤ target ≤ 40"
+    ],
+    "compare": "sortedGroups",
+    "tests": [
+      { "args": [[2, 3, 6, 7], 7], "expected": [[2, 2, 3], [7]] },
+      { "args": [[2, 3, 5], 8], "expected": [[2, 2, 2, 2], [2, 3, 3], [3, 5]] },
+      { "args": [[2], 1], "expected": [] },
+      { "args": [[1], 3], "expected": [[1, 1, 1]] },
+      { "args": [[3, 4, 5], 9], "expected": [[3, 3, 3], [4, 5]] }
+    ],
+    "mentor": {
+      "insight": "To avoid counting permutations like [2,3,2] and [2,2,3] separately, enforce an index pointer: either stay on index i to reuse candidates[i], or move forward to i+1 and never look back.",
+      "pitfalls": [
+        "Looping from 0 at every step produces duplicate permutations instead of unique combinations",
+        "Missing the rem < 0 base case causes infinite recursion because candidates can be reused",
+        "Forgetting to copy the current path when recording a match"
+      ],
+      "hint_ladder": [
+        "How can you guarantee [2,2,3] is generated once without also generating [2,3,2] and [3,2,2]?",
+        "At index i, if you pick candidates[i] what index should you pass next, and what if you skip it?",
+        "Use dfs(i, remaining): record a copy when remaining is 0, stop if remaining < 0 or i hits the end, branch on (i, remaining - candidates[i]) and (i + 1, remaining)."
+      ],
+      "optimal": "O(2^(target / min)) worst-case time, O(target / min) recursion depth.",
+      "keyterms": ["backtracking", "unbounded reuse", "pruning", "combination", "remaining sum"]
+    }
+  },
+  {
+    "id": "permutations",
+    "title": "Permutations",
+    "section": "Backtracking",
+    "sectionOrder": 10,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "functionName": "permute",
+    "signature": "function permute(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return all possible orderings (permutations) of an array of distinct integers nums.",
+    "description": "Given an array `nums` of distinct integers, return all `n!` permutations of its elements.\n\nEach ordering must contain every element of `nums` exactly once. The list of permutations can be returned in any order.",
+    "examples": [
+      {
+        "input": "nums = [1,2,3]",
+        "output": "[[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]"
+      },
+      {
+        "input": "nums = [0,1]",
+        "output": "[[0,1],[1,0]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 6",
+      "-10 ≤ nums[i] ≤ 10",
+      "All values in nums are distinct"
+    ],
+    "compare": "sortedRows",
+    "tests": [
+      {
+        "args": [[1, 2, 3]],
+        "expected": [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
+      },
+      { "args": [[0, 1]], "expected": [[0, 1], [1, 0]] },
+      { "args": [[1]], "expected": [[1]] },
+      {
+        "args": [[-1, 0, 2]],
+        "expected": [[-1, 0, 2], [-1, 2, 0], [0, -1, 2], [0, 2, -1], [2, -1, 0], [2, 0, -1]]
+      }
+    ],
+    "mentor": {
+      "insight": "Unlike subsets, every position can pick any unused element from the entire array. Track used indices with a boolean array (or swap elements in place) and snapshot whenever the path reaches length n.",
+      "pitfalls": [
+        "Passing a start index like in combinations misses elements earlier in the array",
+        "Forgetting to mark used[i] back to false on backtrack",
+        "Calling path.includes(nums[i]) is O(n) per check; a boolean used array is cleaner and O(1)"
+      ],
+      "hint_ladder": [
+        "For the first slot of a permutation, which elements of nums are valid choices?",
+        "After picking one element, how do you remember which elements remain available for the next slot?",
+        "Keep a boolean used array of size n; loop i from 0 to n-1, skip used[i], mark and push, recurse, then pop and unmark."
+      ],
+      "optimal": "O(n · n!) time, O(n) auxiliary space (excluding output).",
+      "keyterms": ["permutation", "backtracking", "used array", "swap", "factorial"]
+    }
+  },
+  {
+    "id": "subsets-ii",
+    "title": "Subsets II",
+    "section": "Backtracking",
+    "sectionOrder": 10,
+    "order": 4,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "functionName": "subsetsWithDup",
+    "signature": "function subsetsWithDup(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return all unique subsets of an integer array nums that may contain duplicate values.",
+    "description": "Given an integer array `nums` that may contain duplicates, return every distinct subset in its power set.\n\nThe output must not contain duplicate subsets. You may return the subsets and their elements in any order.",
+    "examples": [
+      {
+        "input": "nums = [1,2,2]",
+        "output": "[[],[1],[1,2],[1,2,2],[2],[2,2]]"
+      },
+      {
+        "input": "nums = [0]",
+        "output": "[[],[0]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10",
+      "-10 ≤ nums[i] ≤ 10"
+    ],
+    "compare": "sortedGroups",
+    "tests": [
+      { "args": [[1, 2, 2]], "expected": [[], [1], [1, 2], [1, 2, 2], [2], [2, 2]] },
+      { "args": [[0]], "expected": [[], [0]] },
+      {
+        "args": [[4, 4, 4, 1, 4]],
+        "expected": [
+          [], [1], [1, 4], [1, 4, 4], [1, 4, 4, 4], [1, 4, 4, 4, 4],
+          [4], [4, 4], [4, 4, 4], [4, 4, 4, 4]
+        ]
+      },
+      { "args": [[2, 1, 2]], "expected": [[], [1], [1, 2], [1, 2, 2], [2], [2, 2]] },
+      {
+        "args": [[1, 1, 2, 2]],
+        "expected": [[], [1], [1, 1], [1, 1, 2], [1, 1, 2, 2], [1, 2], [1, 2, 2], [2], [2, 2]]
+      }
+    ],
+    "mentor": {
+      "insight": "Sort nums first so equal values sit side by side. At each recursion level, skip a value if it equals the previous candidate tried at the same level (i > start && nums[i] === nums[i - 1]), while still allowing equal values at deeper levels.",
+      "pitfalls": [
+        "Forgetting to sort nums before checking adjacent duplicates",
+        "Checking i > 0 instead of i > start accidentally forbids valid subsets like [2, 2]",
+        "Using numeric sort comparator (a, b) => a - b in JavaScript instead of default lexicographic sort"
+      ],
+      "hint_ladder": [
+        "When nums is unsorted like [2,1,2], why is it hard to notice you already tried starting with 2?",
+        "After sorting [1,2,2], when does picking the second 2 recreate a subset you already built?",
+        "At recursion frame start, record a copy of path, loop i from start to n-1, skip when i > start && nums[i] === nums[i-1], then push, recurse on i+1, and pop."
+      ],
+      "optimal": "O(n · 2^n) time, O(n) auxiliary space (excluding output).",
+      "keyterms": ["backtracking", "deduplication", "sorting", "i > start", "subset"]
+    }
+  },
+  {
+    "id": "combination-sum-ii",
+    "title": "Combination Sum II",
+    "section": "Backtracking",
+    "sectionOrder": 10,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "functionName": "combinationSum2",
+    "signature": "function combinationSum2(candidates, target)",
+    "params": [
+      { "name": "candidates", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Find all unique combinations in candidates that sum to target, using each array entry at most once even when candidates has duplicates.",
+    "description": "Given an integer array `candidates` (which may contain duplicate numbers) and an integer `target`, return all unique combinations whose sum equals `target`.\n\nEach entry in `candidates` may be used at most once per combination, and the returned list must not contain duplicate combinations. Order does not matter.",
+    "examples": [
+      {
+        "input": "candidates = [10,1,2,7,6,1,5], target = 8",
+        "output": "[[1,1,6],[1,2,5],[1,7],[2,6]]"
+      },
+      {
+        "input": "candidates = [2,5,2,1,2], target = 5",
+        "output": "[[1,2,2],[5]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ candidates.length ≤ 100",
+      "1 ≤ candidates[i] ≤ 50",
+      "1 ≤ target ≤ 30"
+    ],
+    "compare": "sortedGroups",
+    "tests": [
+      { "args": [[10, 1, 2, 7, 6, 1, 5], 8], "expected": [[1, 1, 6], [1, 2, 5], [1, 7], [2, 6]] },
+      { "args": [[2, 5, 2, 1, 2], 5], "expected": [[1, 2, 2], [5]] },
+      { "args": [[1, 1, 1], 2], "expected": [[1, 1]] },
+      { "args": [[3, 4], 2], "expected": [] },
+      { "args": [[1, 2, 2, 2, 5], 5], "expected": [[1, 2, 2], [5]] }
+    ],
+    "mentor": {
+      "insight": "Sort candidates, advance the recursive index to i + 1 so each element is used once, skip duplicate values at the same recursion level (i > start && candidates[i] === candidates[i - 1]), and break early once candidates[i] exceeds the remaining sum.",
+      "pitfalls": [
+        "Recursing with i instead of i + 1 reuses the same array element multiple times",
+        "Skipping i > 0 instead of i > start drops valid combinations like [1, 1, 6]",
+        "Not breaking when candidates[i] > rem wastes time exploring sorted tails"
+      ],
+      "hint_ladder": [
+        "How does this differ from Combination Sum in how often an index can be used and how duplicates appear?",
+        "After sorting candidates, how do you stop two identical 1s from creating two identical [1, 7] answers while still allowing [1, 1, 6]?",
+        "Loop i from start; if i > start and candidates[i] === candidates[i-1], continue; if candidates[i] > rem, break; otherwise push, recurse on (i+1, rem-candidates[i]), pop."
+      ],
+      "optimal": "O(2^n) worst-case time (tightly pruned), O(n) recursion depth.",
+      "keyterms": ["backtracking", "deduplication", "early break", "sorting", "i + 1"]
+    }
+  },
+  {
+    "id": "word-search",
+    "title": "Word Search",
+    "section": "Backtracking",
+    "sectionOrder": 10,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "functionName": "exist",
+    "signature": "function exist(board, word)",
+    "params": [
+      { "name": "board", "type": "char[][]" },
+      { "name": "word", "type": "string" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if word can be traced across horizontally or vertically adjacent cells in board without reusing any cell.",
+    "description": "Given an `m × n` grid of characters `board` and a string `word`, return `true` if `word` exists in the grid.\n\nWords are formed from sequentially adjacent cells (up, down, left, or right), and no cell may be used more than once in the same path.",
+    "examples": [
+      {
+        "input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCCED\"",
+        "output": "true"
+      },
+      {
+        "input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCB\"",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 6",
+      "1 ≤ word.length ≤ 15",
+      "board and word contain only English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          [["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]],
+          "ABCCED"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]],
+          "SEE"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]],
+          "ABCB"
+        ],
+        "expected": false
+      },
+      { "args": [[["a"]], "a"], "expected": true },
+      { "args": [[["a", "b"], ["c", "d"]], "acdb"], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Try starting a DFS from every cell matching word[0]. Temporarily mark the current cell as visited (e.g., overwrite with '#') before exploring its 4 neighbors, and always restore its original letter when backtracking.",
+      "pitfalls": [
+        "Forgetting to restore the cell when a branch fails blocks other valid paths through that cell",
+        "Checking bounds or character mismatch after mutating the cell corrupts the board",
+        "Allowing diagonal steps instead of strictly 4-directional adjacency"
+      ],
+      "hint_ladder": [
+        "If you start at a cell matching word[0], what information do you need to pass down to check the rest of the word?",
+        "How do you prevent the search from bouncing back onto a cell it already stepped on, without permanently altering the grid?",
+        "Run dfs(r, c, idx): return true when idx === word.length; bail on out-of-bounds or mismatch; save board[r][c], set it to '#', OR the 4 neighbor calls with idx+1, then restore it."
+      ],
+      "optimal": "O(m · n · 3^L) time (where L is word length), O(L) recursion stack space.",
+      "keyterms": ["backtracking", "grid dfs", "in-place visited", "restore state", "pruning"]
+    }
+  },
+  {
+    "id": "palindrome-partitioning",
+    "title": "Palindrome Partitioning",
+    "section": "Backtracking",
+    "sectionOrder": 10,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "functionName": "partition",
+    "signature": "function partition(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "string[][]",
+    "harness": "function",
+    "statement": "Split string s into all possible sequences of substrings where every substring is a palindrome.",
+    "description": "Given a string `s`, return every way to partition `s` so that each resulting substring is a palindrome.\n\nEach partition must cover `s` from left to right in order. The list of partitions can be returned in any order.",
+    "examples": [
+      {
+        "input": "s = \"aab\"",
+        "output": "[[\"a\",\"a\",\"b\"],[\"aa\",\"b\"]]"
+      },
+      {
+        "input": "s = \"a\"",
+        "output": "[[\"a\"]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 16",
+      "s consists of lowercase English letters"
+    ],
+    "compare": "sortedRows",
+    "tests": [
+      { "args": ["aab"], "expected": [["a", "a", "b"], ["aa", "b"]] },
+      { "args": ["a"], "expected": [["a"]] },
+      { "args": ["aaa"], "expected": [["a", "a", "a"], ["a", "aa"], ["aa", "a"], ["aaa"]] },
+      { "args": ["aba"], "expected": [["a", "b", "a"], ["aba"]] },
+      { "args": ["abba"], "expected": [["a", "b", "b", "a"], ["a", "bb", "a"], ["abba"]] }
+    ],
+    "mentor": {
+      "insight": "At index start, every valid next piece is a palindromic prefix s[start..end]. Choose each such prefix, push it to the current path, recurse from end + 1, and pop on return.",
+      "pitfalls": [
+        "Off-by-one slice bounds: s.slice(start, end + 1) because slice end is exclusive",
+        "Checking palindromes only on single characters or failing to handle even-length palindromes like 'bb'",
+        "Reordering substrings inside a partition instead of preserving left-to-right order"
+      ],
+      "hint_ladder": [
+        "If you stand at index start in s, what determines whether you can cut off a substring ending at index end?",
+        "Once you cut off a valid palindrome s[start..end], what smaller problem remains?",
+        "Use dfs(start): record a copy when start === s.length; otherwise loop end from start to n-1, and when s[start..end] is a palindrome, push it, recurse on end+1, and pop."
+      ],
+      "optimal": "O(n · 2^n) time, O(n) auxiliary space (optionally precompute palindrome DP table to make checks O(1)).",
+      "keyterms": ["backtracking", "palindrome", "two pointers", "prefix split", "partition"]
+    }
+  },
+  {
+    "id": "letter-combinations-of-a-phone-number",
+    "title": "Letter Combinations of a Phone Number",
+    "section": "Backtracking",
+    "sectionOrder": 10,
+    "order": 8,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "functionName": "letterCombinations",
+    "signature": "function letterCombinations(digits)",
+    "params": [
+      { "name": "digits", "type": "string" }
+    ],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Return all letter strings that the digit string could represent on a classic telephone keypad.",
+    "description": "Given a string `digits` containing digits from `2` to `9`, return every possible letter combination the digits can map to on a phone keypad (`2: abc`, `3: def`, `4: ghi`, `5: jkl`, `6: mno`, `7: pqrs`, `8: tuv`, `9: wxyz`).\n\nReturn an empty array if `digits` is empty. Any output order is accepted.",
+    "examples": [
+      {
+        "input": "digits = \"23\"",
+        "output": "[\"ad\",\"ae\",\"af\",\"bd\",\"be\",\"bf\",\"cd\",\"ce\",\"cf\"]"
+      },
+      {
+        "input": "digits = \"\"",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ digits.length ≤ 4",
+      "digits[i] is a digit in '2'..'9'"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": ["23"], "expected": ["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"] },
+      { "args": [""], "expected": [] },
+      { "args": ["2"], "expected": ["a", "b", "c"] },
+      {
+        "args": ["79"],
+        "expected": [
+          "pw", "px", "py", "pz",
+          "qw", "qx", "qy", "qz",
+          "rw", "rx", "ry", "rz",
+          "sw", "sx", "sy", "sz"
+        ]
+      },
+      {
+        "args": ["234"],
+        "expected": [
+          "adg", "adh", "adi", "aeg", "aeh", "aei", "afg", "afh", "afi",
+          "bdg", "bdh", "bdi", "beg", "beh", "bei", "bfg", "bfh", "bfi",
+          "cdg", "cdh", "cdi", "ceg", "ceh", "cei", "cfg", "cfh", "cfi"
+        ]
+      }
+    ],
+    "mentor": {
+      "insight": "Each digit index selects one letter from its keypad mapping, forming a fixed-depth Cartesian product tree of depth digits.length.",
+      "pitfalls": [
+        "Forgetting to return [] instead of [''] when digits is empty",
+        "Mistyping the keypad mapping for 7 ('pqrs') or 9 ('wxyz'), which have 4 letters instead of 3"
+      ],
+      "hint_ladder": [
+        "What should the function return immediately when digits is an empty string?",
+        "At position i in digits, how many branches fan out in the recursion tree?",
+        "Map each digit '2'..'9' to its letters; run dfs(i, current) pushing current when i === digits.length, else recursing on current + ch for each letter of digits[i]."
+      ],
+      "optimal": "O(n · 4^n) time, O(n) recursion stack space (excluding output).",
+      "keyterms": ["backtracking", "cartesian product", "digit map", "empty input", "dfs"]
+    }
+  },
+  {
+    "id": "n-queens",
+    "title": "N-Queens",
+    "section": "Backtracking",
+    "sectionOrder": 10,
+    "order": 9,
+    "difficulty": "Hard",
+    "topic": "Backtracking",
+    "functionName": "solveNQueens",
+    "signature": "function solveNQueens(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "string[][]",
+    "harness": "function",
+    "statement": "Place n queens on an n by n chessboard so no two share a row, column, or diagonal, and return all distinct board layouts.",
+    "description": "Given an integer `n`, return every distinct way to place `n` queens on an `n × n` chessboard such that no two queens attack each other horizontally, vertically, or diagonally.\n\nRepresent each solution as an array of `n` strings using `'Q'` for a queen and `'.'` for an empty square. Solutions may be returned in any order.",
+    "examples": [
+      {
+        "input": "n = 4",
+        "output": "[[\".Q..\",\"...Q\",\"Q...\",\"..Q.\"],[\"..Q.\",\"Q...\",\"...Q\",\".Q..\"]]"
+      },
+      {
+        "input": "n = 1",
+        "output": "[[\"Q\"]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 9"
+    ],
+    "compare": "sortedGroups",
+    "tests": [
+      { "args": [1], "expected": [["Q"]] },
+      { "args": [2], "expected": [] },
+      { "args": [3], "expected": [] },
+      {
+        "args": [4],
+        "expected": [
+          [".Q..", "...Q", "Q...", "..Q."],
+          ["..Q.", "Q...", "...Q", ".Q.."]
+        ]
+      },
+      {
+        "args": [5],
+        "expected": [
+          ["Q....", "..Q..", "....Q", ".Q...", "...Q."],
+          ["Q....", "...Q.", ".Q...", "....Q", "..Q.."],
+          [".Q...", "...Q.", "Q....", "..Q..", "....Q"],
+          [".Q...", "....Q", "..Q..", "Q....", "...Q."],
+          ["..Q..", "Q....", "...Q.", ".Q...", "....Q"],
+          ["..Q..", "....Q", ".Q...", "...Q.", "Q...."],
+          ["...Q.", "Q....", "..Q..", "....Q", ".Q..."],
+          ["...Q.", ".Q...", "....Q", "..Q..", "Q...."],
+          ["....Q", ".Q...", "...Q.", "Q....", "..Q.."],
+          ["....Q", "..Q..", "Q....", "...Q.", ".Q..."]
+        ]
+      }
+    ],
+    "mentor": {
+      "insight": "Place exactly one queen per row so row conflicts are impossible. Track occupied columns, main diagonals (r - c), and anti-diagonals (r + c) in O(1) sets so every safety check is constant time.",
+      "pitfalls": [
+        "Scanning the entire board to check attacks on every placement adds an O(n) factor per step",
+        "Mixing up r - c (top-left to bottom-right diagonal) and r + c (top-right to bottom-left diagonal)",
+        "Forgetting to remove c, r - c, and r + c from the sets and reset 'Q' back to '.' when backtracking"
+      ],
+      "hint_ladder": [
+        "If you place queens one row at a time from row 0 to row n-1, which type of attack is automatically impossible?",
+        "What arithmetic expression of (row, col) stays constant along a falling diagonal, and what stays constant along a rising diagonal?",
+        "Maintain sets for col, r - c, and r + c; at row r try each safe column c, place 'Q' and insert keys, recurse on r + 1, then undo all four updates."
+      ],
+      "optimal": "O(n!) time, O(n) auxiliary state space (board is n²).",
+      "keyterms": ["n-queens", "backtracking", "diagonal invariant", "r - c", "r + c"]
+    }
+  }
+]

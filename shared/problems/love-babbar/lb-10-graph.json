@@ -1,0 +1,1127 @@
+[
+  {
+    "id": "minimum-steps-by-knight",
+    "title": "Minimum Steps by Knight",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 40,
+    "difficulty": "Medium",
+    "topic": "BFS / Shortest Path",
+    "subtopic": "LB 450",
+    "functionName": "minStepToReachTarget",
+    "signature": "function minStepToReachTarget(n, start, target)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "start", "type": "int[]" },
+      { "name": "target", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum number of knight moves from start to target on a 1-indexed n × n chessboard, or -1 if unreachable.",
+    "description": "Given an `n × n` chessboard with **1-indexed** coordinates `[r, c]` (`1 ≤ r, c ≤ n`), a knight's `start` position, and a `target` position, return the minimum number of moves the knight needs to reach `target`.\n\nA knight moves in an L-shape: `±2` along one axis and `±1` along the other, without leaving the board. Return `-1` if `target` cannot be reached.",
+    "examples": [
+      {
+        "input": "n = 6, start = [4,5], target = [1,1]",
+        "output": "3",
+        "explanation": "One shortest path is (4,5) -> (2,4) -> (3,2) -> (1,1)."
+      },
+      {
+        "input": "n = 3, start = [1,1], target = [2,2]",
+        "output": "-1",
+        "explanation": "On a 3 × 3 board, the center square (2,2) has no valid knight moves."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 1000",
+      "1 ≤ start[0], start[1], target[0], target[1] ≤ n"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [6, [4, 5], [1, 1]], "expected": 3 },
+      { "args": [8, [1, 1], [8, 8]], "expected": 6 },
+      { "args": [1, [1, 1], [1, 1]], "expected": 0 },
+      { "args": [2, [1, 1], [1, 2]], "expected": -1 },
+      { "args": [3, [1, 1], [2, 2]], "expected": -1 },
+      { "args": [3, [1, 1], [3, 3]], "expected": 4 },
+      { "args": [4, [1, 1], [4, 4]], "expected": 2 },
+      { "args": [30, [1, 1], [30, 30]], "expected": 20 },
+      { "args": [5, [1, 1], [1, 2]], "expected": 3 },
+      { "args": [7, [2, 3], [6, 7]], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Treat each square as a node with edges for the 8 L-shaped knight jumps. Because every move has equal weight 1, BFS starting from `start` discovers `target` at the exact minimum step count, and returns -1 when the queue empties.",
+      "pitfalls": [
+        "Using 0-indexed bounds (0..n-1) instead of 1-indexed bounds (1..n)",
+        "Forgetting to check start === target before exploring neighbors",
+        "Marking squares visited on dequeue rather than enqueue, causing duplicate expansions"
+      ],
+      "hint_ladder": [
+        "Every knight move costs 1 step—which graph traversal guarantees the shortest path in an unweighted grid?",
+        "How do you handle boards like n = 2 or the center square of n = 3 where the knight cannot reach the target?",
+        "Short-circuit with 0 if start equals target. Run BFS from start using the 8 knight offsets, checking 1 <= nr, nc <= n and marking visited on enqueue. Return distance + 1 upon hitting target, or -1 if the queue drains."
+      ],
+      "optimal": "O(n²) worst-case time and O(n²) space for the visited table and queue.",
+      "keyterms": ["bfs", "shortest path", "chessboard", "1-indexed", "knight moves"]
+    }
+  },
+  {
+    "id": "topological-sort-order",
+    "title": "Lexicographically Smallest Topological Sort",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 41,
+    "difficulty": "Medium",
+    "topic": "Topological Sort / Min-Heap",
+    "subtopic": "LB 450",
+    "functionName": "topoSortLex",
+    "signature": "function topoSortLex(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return the lexicographically smallest topological ordering of a directed acyclic graph with n vertices labeled 0..n-1.",
+    "description": "Given a **directed acyclic graph (DAG)** with `n` vertices labeled `0` through `n - 1` and directed `edges` `[u, v]` (meaning `u` must appear before `v`), return the **lexicographically smallest** valid topological ordering.\n\nAt each step, when multiple vertices have all their prerequisites satisfied, pick the smallest vertex label so the output is unique.",
+    "examples": [
+      {
+        "input": "n = 6, edges = [[5,2],[5,0],[4,0],[4,1],[2,3],[3,1]]",
+        "output": "[4,5,0,2,3,1]",
+        "explanation": "Initially 4 and 5 have in-degree 0; picking 4 then 5 unlocks 0 and 2, so 0 is taken before 2."
+      },
+      {
+        "input": "n = 4, edges = []",
+        "output": "[0,1,2,3]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ edges.length ≤ 5 × 10⁴",
+      "0 ≤ u, v < n, u ≠ v, no duplicate edges",
+      "The graph is guaranteed to be a DAG"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [6, [[5, 2], [5, 0], [4, 0], [4, 1], [2, 3], [3, 1]]], "expected": [4, 5, 0, 2, 3, 1] },
+      { "args": [4, []], "expected": [0, 1, 2, 3] },
+      { "args": [1, []], "expected": [0] },
+      { "args": [4, [[3, 2], [2, 1], [1, 0]]], "expected": [3, 2, 1, 0] },
+      { "args": [5, [[2, 0], [4, 1], [1, 3]]], "expected": [2, 0, 4, 1, 3] },
+      { "args": [6, [[2, 5], [0, 3], [4, 3], [1, 2]]], "expected": [0, 1, 2, 4, 3, 5] },
+      { "args": [5, [[0, 2], [0, 3], [1, 2], [2, 4], [3, 4]]], "expected": [0, 1, 2, 3, 4] }
+    ],
+    "mentor": {
+      "insight": "Replace the FIFO queue in Kahn's algorithm with a min-heap. Always emitting the smallest currently unlocked (in-degree 0) vertex is greedily optimal at every position and produces the unique lexicographically smallest ordering.",
+      "pitfalls": [
+        "Using a plain FIFO queue or DFS post-order produces a valid topological sort, but not the lexicographically smallest one",
+        "Sorting only the initial zero-in-degree vertices without re-picking the minimum after unlocking new nodes",
+        "Reversing edge directions when building the adjacency list and in-degree counts"
+      ],
+      "hint_ladder": [
+        "In Kahn's algorithm, the queue holds every vertex whose prerequisites are all done. What happens if you swap that queue for another structure?",
+        "Suppose vertex 5 unlocks vertex 0 while vertex 6 is already waiting. Which vertex should be emitted next?",
+        "Compute indeg[] and adj[], push all vertices with indeg[i] === 0 into a min-heap, and repeatedly pop the smallest u, append u to the result, decrement indeg[v] for neighbors, and push v when indeg[v] reaches 0."
+      ],
+      "optimal": "O((V + E) log V) time, O(V + E) space.",
+      "keyterms": ["kahn's algorithm", "min-heap", "topological sort", "dag", "lexicographical order"]
+    }
+  },
+  {
+    "id": "min-time-each-job-dag",
+    "title": "Minimum Time Taken by Each Job in a DAG",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 42,
+    "difficulty": "Medium",
+    "topic": "Topological Sort / DAG DP",
+    "subtopic": "LB 450",
+    "functionName": "minTimeJobsDAG",
+    "signature": "function minTimeJobsDAG(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Given n unit-time jobs with directed dependencies in a DAG, return the earliest completion time for each job assuming unlimited parallelism.",
+    "description": "You have `n` jobs labeled `0` through `n - 1`, each taking **1 unit of time**, and directed dependency `edges` `[u, v]` meaning job `u` must finish before job `v` can start.\n\nWith unlimited workers running independent jobs in parallel, return an array `time` of length `n` where `time[i]` is the earliest time job `i` can finish (jobs with no prerequisites finish at time `1`).",
+    "examples": [
+      {
+        "input": "n = 5, edges = [[0,2],[1,2],[2,3],[4,3]]",
+        "output": "[1,1,2,3,1]",
+        "explanation": "Jobs 0, 1, 4 finish at 1. Job 2 waits for 0 and 1 so finishes at 2. Job 3 waits for 2 and 4 so finishes at 3."
+      },
+      {
+        "input": "n = 4, edges = [[0,1],[1,2],[2,3]]",
+        "output": "[1,2,3,4]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ edges.length ≤ 5 × 10⁴",
+      "0 ≤ u, v < n, u ≠ v, no duplicate edges",
+      "The dependency graph is guaranteed to be a DAG"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [10, [[0, 2], [0, 3], [0, 4], [1, 2], [1, 7], [1, 8], [2, 5], [3, 5], [3, 7], [4, 7], [5, 9], [6, 7], [7, 9]]],
+        "expected": [1, 1, 2, 2, 2, 3, 1, 3, 2, 4]
+      },
+      { "args": [4, []], "expected": [1, 1, 1, 1] },
+      { "args": [1, []], "expected": [1] },
+      { "args": [4, [[0, 1], [1, 2], [2, 3]]], "expected": [1, 2, 3, 4] },
+      { "args": [5, [[0, 2], [1, 2], [2, 3], [4, 3]]], "expected": [1, 1, 2, 3, 1] },
+      { "args": [6, [[5, 0], [4, 0], [5, 2], [2, 3], [3, 1], [4, 1]]], "expected": [2, 4, 2, 3, 1, 1] },
+      { "args": [4, [[0, 1], [0, 2], [1, 3], [2, 3]]], "expected": [1, 2, 2, 3] }
+    ],
+    "mentor": {
+      "insight": "A job can start only after its latest prerequisite finishes, so its completion time equals 1 plus the maximum completion time among its incoming neighbors (i.e., the longest path ending at that job). Kahn's algorithm evaluates this recurrence in a single pass.",
+      "pitfalls": [
+        "Using `min` or simple BFS level instead of `max` misses longer dependency chains reaching the same node",
+        "Starting prerequisite-free jobs at time 0 instead of 1",
+        "Updating time[v] only when indeg[v] hits 0 instead of relaxing on every incoming edge (u, v)"
+      ],
+      "hint_ladder": [
+        "If job v depends on two jobs finishing at time 1 and time 3, when can job v finish?",
+        "How does Kahn's topological traversal guarantee every prerequisite of v has finalized its completion time before v leaves the queue?",
+        "Initialize time[] to 1 and enqueue all indeg 0 jobs. On popping u, for each edge u -> v set time[v] = max(time[v], time[u] + 1), decrement indeg[v], and enqueue v when indeg[v] === 0."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space.",
+      "keyterms": ["kahn's algorithm", "topological sort", "longest path", "dag dp", "critical path"]
+    }
+  },
+  {
+    "id": "prims-mst-weight",
+    "title": "Minimum Spanning Tree Weight (Prim's Algorithm)",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 43,
+    "difficulty": "Medium",
+    "topic": "MST / Min-Heap",
+    "subtopic": "LB 450",
+    "functionName": "primMSTWeight",
+    "signature": "function primMSTWeight(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Compute the total weight of a Minimum Spanning Tree of a connected undirected weighted graph using Prim's algorithm.",
+    "description": "Given `n` vertices labeled `0` through `n - 1` and a list of weighted undirected `edges` `[u, v, w]` forming a **connected** graph, return the total weight of its **Minimum Spanning Tree (MST)**.\n\nEdge weights may be negative, zero, or positive, and parallel edges between the same pair of vertices may exist.",
+    "examples": [
+      {
+        "input": "n = 3, edges = [[0,1,5],[1,2,3],[0,2,1]]",
+        "output": "4",
+        "explanation": "Pick edges (0,2) with weight 1 and (1,2) with weight 3 for total weight 4."
+      },
+      {
+        "input": "n = 5, edges = [[0,1,2],[0,3,6],[1,2,3],[1,3,8],[1,4,5],[2,4,7],[3,4,9]]",
+        "output": "16"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "n - 1 ≤ edges.length ≤ 5 × 10⁴",
+      "0 ≤ u, v < n, -10⁴ ≤ w ≤ 10⁴",
+      "The graph is connected"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [3, [[0, 1, 5], [1, 2, 3], [0, 2, 1]]], "expected": 4 },
+      { "args": [5, [[0, 1, 2], [0, 3, 6], [1, 2, 3], [1, 3, 8], [1, 4, 5], [2, 4, 7], [3, 4, 9]]], "expected": 16 },
+      { "args": [1, []], "expected": 0 },
+      { "args": [2, [[0, 1, 42]]], "expected": 42 },
+      { "args": [4, [[0, 1, -3], [1, 2, -2], [2, 3, 5], [0, 3, -10], [1, 3, 4]]], "expected": -15 },
+      { "args": [4, [[0, 1, 10], [0, 1, 2], [1, 2, 3], [2, 3, 0]]], "expected": 5 },
+      { "args": [5, [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1], [1, 2, 5], [2, 3, 5]]], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Grow the MST one vertex at a time from vertex 0 using a min-heap of crossing edge weights `[weight, node]`. By the cut property, the cheapest edge leaving the visited set always belongs to some MST—even when weights are negative or parallel edges exist.",
+      "pitfalls": [
+        "Marking vertices visited when pushing to the heap instead of when popping prevents finding cheaper edges to the same vertex",
+        "Pushing cumulative distance (Dijkstra) instead of the single edge weight (Prim)",
+        "Forgetting to add edges in both directions for an undirected graph"
+      ],
+      "hint_ladder": [
+        "Suppose you already built a tree over a subset S of vertices. Which edge outside S is always safe to attach next?",
+        "Unlike Dijkstra, should the heap key be total path distance from vertex 0 or just the weight of the edge connecting into S?",
+        "Push [0, 0] into a min-heap and track visited[]. Pop [w, u]; if visited[u] skip it. Otherwise mark visited[u], add w to total, increment picked, and push [ew, v] for every unvisited neighbor v. Stop once picked === n."
+      ],
+      "optimal": "O(E log V) time, O(V + E) space using a binary min-heap.",
+      "keyterms": ["prim's algorithm", "mst", "min-heap", "cut property", "greedy"]
+    }
+  },
+  {
+    "id": "total-spanning-trees",
+    "title": "Total Number of Spanning Trees",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 44,
+    "difficulty": "Hard",
+    "topic": "Matrix-Tree Theorem / Gaussian Elimination",
+    "subtopic": "LB 450",
+    "functionName": "countSpanningTrees",
+    "signature": "function countSpanningTrees(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count the exact number of labeled spanning trees of a simple undirected graph using Kirchhoff's Matrix-Tree Theorem.",
+    "description": "Given `n` vertices labeled `0` through `n - 1` and undirected `edges` `[u, v]` of a simple graph (no self-loops or duplicate edges), return the **exact number of distinct spanning trees**.\n\nIf `n == 1`, there is `1` trivial spanning tree. If the graph is disconnected (and `n ≥ 2`), return `0`. Note that by Cayley's formula, a complete graph `K_n` has `n^(n-2)` spanning trees.",
+    "examples": [
+      {
+        "input": "n = 4, edges = [[0,1],[0,2],[0,3],[1,2],[2,3]]",
+        "output": "8",
+        "explanation": "Deleting one edge from K4 leaves 8 spanning trees."
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[1,2],[2,3],[3,4],[4,0]]",
+        "output": "5",
+        "explanation": "Removing any single edge of a 5-cycle yields a spanning tree."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 8",
+      "0 ≤ edges.length ≤ n(n - 1) / 2",
+      "0 ≤ u, v < n, u ≠ v, no duplicate edges"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [4, [[0, 1], [0, 2], [0, 3], [1, 2], [2, 3]]], "expected": 8 },
+      { "args": [4, [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3]]], "expected": 16 },
+      { "args": [5, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]]], "expected": 5 },
+      { "args": [1, []], "expected": 1 },
+      { "args": [3, [[0, 1]]], "expected": 0 },
+      { "args": [4, [[0, 1], [1, 2], [2, 3]]], "expected": 1 },
+      {
+        "args": [6, [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 4], [1, 5], [2, 3], [2, 4], [2, 5], [3, 4], [3, 5], [4, 5]]],
+        "expected": 1296
+      },
+      {
+        "args": [8, [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [3, 4], [3, 5], [3, 6], [3, 7], [4, 5], [4, 6], [4, 7], [5, 6], [5, 7], [6, 7]]],
+        "expected": 262144
+      },
+      { "args": [6, [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 5], [5, 3]]], "expected": 9 }
+    ],
+    "mentor": {
+      "insight": "Kirchhoff's Matrix-Tree Theorem states that the number of spanning trees equals any cofactor of the graph Laplacian `L = D - A`. Dropping the last row and column gives an `(n-1) × (n-1)` matrix whose determinant, computed via Gaussian elimination with partial pivoting, gives the exact count (0 if disconnected).",
+      "pitfalls": [
+        "Returning the determinant of the full Laplacian L instead of an (n-1) × (n-1) cofactor (the full Laplacian always has determinant 0)",
+        "Forgetting to negate the determinant sign on row swaps or skipping partial pivoting",
+        "Floating-point truncation with Math.floor instead of Math.round after elimination"
+      ],
+      "hint_ladder": [
+        "How is the graph Laplacian L defined from vertex degrees D and adjacency matrix A?",
+        "Why does Kirchhoff's theorem delete one row and its matching column before computing the determinant?",
+        "Build the top-left (n-1) × (n-1) minor of L directly: for each edge (u, v), increment mat[u][u] if u < n-1, mat[v][v] if v < n-1, and decrement mat[u][v] and mat[v][u] if both < n-1. Compute det via Gaussian elimination with partial pivoting (returning 0 on near-zero pivot) and return Math.round(Math.abs(det))."
+      ],
+      "optimal": "O(n³ + E) time, O(n²) space.",
+      "keyterms": ["kirchhoff's theorem", "laplacian matrix", "cofactor", "determinant", "gaussian elimination"]
+    }
+  },
+  {
+    "id": "travelling-salesman-problem",
+    "title": "Travelling Salesman Problem (Minimum Tour Cost)",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 45,
+    "difficulty": "Hard",
+    "topic": "Bitmask DP / Held-Karp",
+    "subtopic": "LB 450",
+    "functionName": "tspMinCost",
+    "signature": "function tspMinCost(dist)",
+    "params": [
+      { "name": "dist", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum cost of a Hamiltonian cycle starting and ending at city 0 that visits every city exactly once.",
+    "description": "Given an `n × n` cost matrix `dist` where `dist[u][v]` is the travel cost from city `u` to city `v` (possibly asymmetric, with `dist[u][u] = 0`), return the minimum total cost of a round-trip tour that starts at city `0`, visits every other city `1..n-1` **exactly once**, and returns to city `0`.\n\nIf `n == 1`, return `0`.",
+    "examples": [
+      {
+        "input": "dist = [[0,10,15,20],[10,0,35,25],[15,35,0,30],[20,25,30,0]]",
+        "output": "80",
+        "explanation": "The optimal tour 0 -> 1 -> 3 -> 2 -> 0 costs 10 + 25 + 30 + 15 = 80."
+      },
+      {
+        "input": "dist = [[0,10,15,20],[5,0,9,10],[6,13,0,12],[8,8,9,0]]",
+        "output": "35",
+        "explanation": "Asymmetric optimal tour 0 -> 1 -> 3 -> 2 -> 0 costs 10 + 10 + 9 + 6 = 35."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 12",
+      "dist.length === dist[i].length === n",
+      "0 ≤ dist[i][j] ≤ 10⁴, dist[i][i] === 0"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 10, 15, 20], [10, 0, 35, 25], [15, 35, 0, 30], [20, 25, 30, 0]]], "expected": 80 },
+      { "args": [[[0, 10, 15, 20], [5, 0, 9, 10], [6, 13, 0, 12], [8, 8, 9, 0]]], "expected": 35 },
+      { "args": [[[0]]], "expected": 0 },
+      { "args": [[[0, 7], [3, 0]]], "expected": 10 },
+      { "args": [[[0, 20, 42, 35], [20, 0, 30, 34], [42, 30, 0, 12], [35, 34, 12, 0]]], "expected": 97 },
+      { "args": [[[0, 3, 1, 5, 8], [3, 0, 6, 7, 9], [1, 6, 0, 4, 2], [5, 7, 4, 0, 3], [8, 9, 2, 3, 0]]], "expected": 16 },
+      {
+        "args": [[[0, 1, 100, 100, 100, 100], [100, 0, 1, 100, 100, 100], [100, 100, 0, 1, 100, 100], [100, 100, 100, 0, 1, 100], [100, 100, 100, 100, 0, 1], [1, 100, 100, 100, 100, 0]]],
+        "expected": 6
+      }
+    ],
+    "mentor": {
+      "insight": "A partial tour's future optimal completion depends only on the subset of visited cities (`mask`) and the current city (`u`). Held-Karp bitmask DP reduces `O(n!)` permutations to `O(n² · 2^n)` states, then closes the cycle by adding `dist[u][0]` for every end city `u`.",
+      "pitfalls": [
+        "Forgetting to add the return edge dist[u][0] from the final city back to 0",
+        "Assuming dist[u][v] === dist[v][u] in asymmetric instances",
+        "Missing the n === 1 base case (returns 0 without stepping to city 1..n-1)"
+      ],
+      "hint_ladder": [
+        "If two partial tours visit the exact same set of cities and both end at city u, do you need to remember the order of earlier cities?",
+        "How can you encode a subset of at most 12 cities cleanly as an array index?",
+        "Let dp[mask][u] be the minimum cost starting at 0, visiting `mask` (bit 0 set), and ending at u. Initialize dp[1][0] = 0. Iterate mask from 1 to (1<<n)-1 (stepping by 2), relax unvisited v with dp[mask | (1<<v)][v] = min(..., dp[mask][u] + dist[u][v]), and return min_u(dp[(1<<n)-1][u] + dist[u][0])."
+      ],
+      "optimal": "O(n² · 2^n) time, O(n · 2^n) space via Held-Karp DP.",
+      "keyterms": ["held-karp", "bitmask dp", "hamiltonian cycle", "tsp", "asymmetric graph"]
+    }
+  },
+  {
+    "id": "snakes-and-ladders",
+    "title": "Snakes and Ladders",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 46,
+    "difficulty": "Medium",
+    "topic": "BFS / Board Simulation",
+    "subtopic": "LB 450",
+    "functionName": "snakesAndLadders",
+    "signature": "function snakesAndLadders(board)",
+    "params": [
+      { "name": "board", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of 6-sided die rolls to travel from square 1 to square n² on a boustrophedon Snakes and Ladders board, or -1 if impossible.",
+    "description": "Given an `n × n` matrix `board` labeled `1` to `n²` in **boustrophedon** (alternating zig-zag) order starting from the bottom-left cell (`board[n-1][0]` is square `1`), each cell contains `-1` for a normal square or a destination square number indicating a snake or ladder.\n\nFrom square `curr`, a move rolls a 6-sided die to pick `next` in `[curr + 1, min(curr + 6, n²)]`. If `board` at `next` is not `-1`, you **must** move to that destination, **at most once per roll** (do not chain a second snake or ladder immediately). Return the minimum number of rolls to reach square `n²`, or `-1` if unreachable.",
+    "examples": [
+      {
+        "input": "board = [[-1,-1],[-1,3]]",
+        "output": "1",
+        "explanation": "Rolling 1 lands on square 2 (or 2 lands on 3, 3 lands on 4). Rolling 3 reaches square 4 in 1 move."
+      },
+      {
+        "input": "board = [[1,1,-1],[1,1,1],[-1,1,1]]",
+        "output": "-1",
+        "explanation": "Every square from 2 to 7 forces a return to square 1, blocking progress to 9."
+      }
+    ],
+    "constraints": [
+      "2 ≤ n ≤ 20",
+      "board[r][c] is either -1 or an integer in [1, n²]",
+      "Squares 1 and n² never have a snake or ladder"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, 35, -1, -1, 13, -1], [-1, -1, -1, -1, -1, -1], [-1, 15, -1, -1, -1, -1]]],
+        "expected": 4
+      },
+      { "args": [[[-1, -1], [-1, 3]]], "expected": 1 },
+      { "args": [[[-1, -1, -1], [-1, 9, 8], [-1, 8, 9]]], "expected": 1 },
+      { "args": [[[1, 1, -1], [1, 1, 1], [-1, 1, 1]]], "expected": -1 },
+      { "args": [[[-1, -1, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, -1]]], "expected": 3 },
+      {
+        "args": [[[-1, -1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [-1, 1, 1, 1, 1, 1]]],
+        "expected": -1
+      },
+      { "args": [[[-1, 4, -1], [6, 2, 6], [-1, 3, -1]]], "expected": 2 },
+      { "args": [[[-1, -1, -1, -1], [-1, -1, -1, -1], [16, -1, -1, -1], [-1, 8, -1, -1]]], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Each die roll is an unweighted edge from `sq` to the final square after applying at most one snake or ladder at `sq + roll`. Run BFS from square 1 with a helper converting 1-indexed square numbers to boustrophedon `(r, c)` coordinates.",
+      "pitfalls": [
+        "Forgetting to reverse column direction on odd rows counted from the bottom",
+        "Chaining multiple snakes or ladders inside the same single die roll",
+        "Marking the pre-jump square instead of the final destination square as visited"
+      ],
+      "hint_ladder": [
+        "Given square number `sq` (1..n²), how do you map `idx = sq - 1` to row from bottom and column depending on row parity?",
+        "When rolling onto a square that has a ladder whose destination itself is a snake, where does that single roll end?",
+        "Use BFS starting at [1, 0]. For roll 1..6, let next = sq + roll (break if > n²), map next to (r, c), replace next = board[r][c] if not -1 (once only!), return moves + 1 if next === n², else enqueue if unvisited."
+      ],
+      "optimal": "O(n²) time, O(n²) space.",
+      "keyterms": ["bfs", "boustrophedon", "coordinate mapping", "shortest path", "no chaining"]
+    }
+  },
+  {
+    "id": "has-negative-weight-cycle",
+    "title": "Detect Negative Weight Cycle",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 47,
+    "difficulty": "Medium",
+    "topic": "Bellman-Ford",
+    "subtopic": "LB 450",
+    "functionName": "hasNegWeightCycle",
+    "signature": "function hasNegWeightCycle(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Determine whether a directed weighted graph contains a negative-weight cycle in any connected component.",
+    "description": "Given `n` vertices labeled `0` through `n - 1` and a list of weighted directed `edges` `[u, v, w]` (which may include negative weights, self-loops, or parallel edges), return `true` if the graph contains **any** directed cycle whose total edge weight is **strictly negative**, and `false` otherwise.\n\nThe graph may be disconnected, so a negative cycle unreachable from vertex `0` must still return `true`.",
+    "examples": [
+      {
+        "input": "n = 3, edges = [[0,1,-1],[1,2,-2],[2,0,-3]]",
+        "output": "true",
+        "explanation": "Cycle 0 -> 1 -> 2 -> 0 has total weight -6 < 0."
+      },
+      {
+        "input": "n = 5, edges = [[0,1,4],[2,3,-1],[3,4,-1],[4,2,-1]]",
+        "output": "true",
+        "explanation": "Vertices 2-3-4 form a negative cycle even though they are disconnected from vertex 0."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 500",
+      "0 ≤ edges.length ≤ 5000",
+      "0 ≤ u, v < n, -10⁴ ≤ w ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [3, [[0, 1, -1], [1, 2, -2], [2, 0, -3]]], "expected": true },
+      { "args": [3, [[0, 1, 1], [1, 2, 2], [2, 0, -3]]], "expected": false },
+      { "args": [5, [[0, 1, 4], [2, 3, -1], [3, 4, -1], [4, 2, -1]]], "expected": true },
+      { "args": [1, [[0, 0, -1]]], "expected": true },
+      { "args": [1, [[0, 0, 0]]], "expected": false },
+      { "args": [4, [[0, 1, 1], [1, 2, 2], [2, 3, 3]]], "expected": false },
+      { "args": [4, [[0, 1, 2], [1, 2, -5], [2, 1, 2], [2, 3, 1]]], "expected": true },
+      { "args": [4, [[0, 1, 2], [1, 2, -4], [2, 1, 4], [0, 3, -10]]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Initializing `dist[i] = 0` for every vertex acts like adding a virtual super-source with 0-weight edges to every node. Running Bellman-Ford from that state detects negative cycles across ALL components—including disconnected ones and negative self-loops—in a single run.",
+      "pitfalls": [
+        "Initializing dist[0] = 0 and others to Infinity misses negative cycles in disconnected components",
+        "Using <= instead of < falsely flags zero-weight cycles as negative",
+        "Skipping the final n-th check pass when n === 1 fails to detect a negative self-loop"
+      ],
+      "hint_ladder": [
+        "Standard Bellman-Ford only reaches vertices connected to its source. What initial distances act as a virtual source connected to every vertex with weight 0?",
+        "After n - 1 full relaxation passes, what does it mean if any edge [u, v, w] still satisfies dist[u] + w < dist[v]?",
+        "Initialize dist = Array(n).fill(0). Repeat n - 1 times relaxing every edge (stopping early with false if no edge improves). Then scan edges once more and return true if any dist[u] + w < dist[v]."
+      ],
+      "optimal": "O(V · E) time, O(V) space.",
+      "keyterms": ["bellman-ford", "negative cycle", "super-source", "disconnected components", "edge relaxation"]
+    }
+  },
+  {
+    "id": "longest-path-in-dag",
+    "title": "Longest Path in a Weighted DAG",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 48,
+    "difficulty": "Hard",
+    "topic": "Topological Sort / DAG DP",
+    "subtopic": "LB 450",
+    "functionName": "longestPathDAG",
+    "signature": "function longestPathDAG(n, edges, src)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" },
+      { "name": "src", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Compute the longest path distance from src to every vertex in a weighted DAG, returning -1000000000 for unreachable vertices.",
+    "description": "Given a **weighted directed acyclic graph (DAG)** with `n` vertices (`0..n-1`), directed weighted `edges` `[u, v, w]` (weights may be negative, zero, or positive), and a source vertex `src`, return an array `dist` of length `n` where `dist[v]` is the **maximum** total weight of a path from `src` to `v`.\n\nFor any vertex unreachable from `src`, set `dist[v]` to `-1000000000` (`-10⁹`).",
+    "examples": [
+      {
+        "input": "n = 6, edges = [[0,1,5],[0,2,3],[1,3,6],[1,2,2],[2,4,4],[2,5,2],[2,3,7],[3,5,1],[3,4,-1],[4,5,-2]], src = 1",
+        "output": "[-1000000000,0,2,9,8,10]",
+        "explanation": "Vertex 0 is unreachable from 1; the longest path from 1 to 5 is 1 -> 2 -> 3 -> 5 with weight 2 + 7 + 1 = 10."
+      },
+      {
+        "input": "n = 4, edges = [[0,1,-5],[0,2,-2],[2,1,-1],[1,3,-3]], src = 0",
+        "output": "[0,-3,-2,-6]",
+        "explanation": "Even with all negative weights, 0 -> 2 -> 1 (-3) beats 0 -> 1 (-5)."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ edges.length ≤ 5 × 10⁴",
+      "0 ≤ u, v, src < n, -10⁴ ≤ w ≤ 10⁴",
+      "The graph is guaranteed to be a DAG"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [6, [[0, 1, 5], [0, 2, 3], [1, 3, 6], [1, 2, 2], [2, 4, 4], [2, 5, 2], [2, 3, 7], [3, 5, 1], [3, 4, -1], [4, 5, -2]], 1],
+        "expected": [-1000000000, 0, 2, 9, 8, 10]
+      },
+      { "args": [4, [[0, 1, -5], [0, 2, -2], [2, 1, -1], [1, 3, -3]], 0], "expected": [0, -3, -2, -6] },
+      { "args": [5, [[0, 1, 3], [2, 3, 10], [3, 4, 5]], 0], "expected": [0, 3, -1000000000, -1000000000, -1000000000] },
+      { "args": [1, [], 0], "expected": [0] },
+      { "args": [4, [[0, 1, 2], [0, 2, 10], [1, 2, 1], [2, 3, 4]], 0], "expected": [0, 2, 10, 14] },
+      { "args": [4, [[0, 1, -10], [1, 2, -5], [0, 2, -20], [2, 3, -1]], 0], "expected": [0, -10, -15, -16] },
+      { "args": [4, [[3, 0, 5], [0, 1, 2], [1, 2, 3]], 0], "expected": [0, 2, 5, -1000000000] }
+    ],
+    "mentor": {
+      "insight": "Unlike general graphs (where Longest Path is NP-hard), a DAG admits a linear-time solution: compute a topological order and relax outgoing edges `dist[v] = max(dist[v], dist[u] + w)` only from reachable vertices (`dist[u] !== -Infinity`), keeping negative weights cleanly separated from unreachability.",
+      "pitfalls": [
+        "Relaxing edges out of unreachable vertices contaminates downstream nodes with values like -1e9 + w",
+        "Initializing dist[] to 0 instead of -Infinity breaks graphs with negative-weight edges",
+        "Using the sentinel -1000000000 inside relaxation arithmetic instead of -Infinity"
+      ],
+      "hint_ladder": [
+        "Why does processing vertices in topological order allow single-pass longest-path relaxation even with negative weights?",
+        "How do you prevent an unreachable vertex from polluting its neighbors when edge weights are positive?",
+        "Find a topological ordering via Kahn's algorithm. Initialize dist[] to -Infinity and dist[src] = 0. For each u in topo order, if dist[u] === -Infinity skip it; else relax every edge (u, v, w) via max. Finally map -Infinity to -1000000000."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space.",
+      "keyterms": ["topological sort", "longest path", "dag", "negative weights", "sentinel"]
+    }
+  },
+  {
+    "id": "journey-to-the-moon",
+    "title": "Journey to the Moon",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 49,
+    "difficulty": "Medium",
+    "topic": "Connected Components / Combinatorics",
+    "subtopic": "LB 450",
+    "functionName": "journeyToMoon",
+    "signature": "function journeyToMoon(n, pairs)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "pairs", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count the number of unordered pairs of astronauts belonging to different countries given same-country pairs.",
+    "description": "There are `n` astronauts labeled `0` through `n - 1`, and a list of `pairs` `[u, v]` stating that astronauts `u` and `v` come from the same country. Same-country membership is transitive (connected components form countries, and unlisted astronauts are countries of size `1`).\n\nReturn the number of valid unordered pairs of astronauts from **two different countries**.",
+    "examples": [
+      {
+        "input": "n = 5, pairs = [[0,1],[2,3],[0,4]]",
+        "output": "6",
+        "explanation": "Components are {0,1,4} (size 3) and {2,3} (size 2), yielding 3 × 2 = 6 cross-country pairs."
+      },
+      {
+        "input": "n = 4, pairs = [[0,2]]",
+        "output": "5",
+        "explanation": "Component sizes are [2, 1, 1], giving C(4,2) - C(2,2) = 6 - 1 = 5 pairs."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 5 × 10⁴",
+      "0 ≤ pairs.length ≤ 10⁵",
+      "0 ≤ u, v < n"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [5, [[0, 1], [2, 3], [0, 4]]], "expected": 6 },
+      { "args": [4, [[0, 2]]], "expected": 5 },
+      { "args": [1, []], "expected": 0 },
+      { "args": [5, []], "expected": 10 },
+      { "args": [4, [[0, 1], [1, 2], [2, 3]]], "expected": 0 },
+      { "args": [6, [[0, 1], [2, 3], [4, 5], [0, 1]]], "expected": 12 },
+      { "args": [50000, [[0, 1]]], "expected": 1249974999 }
+    ],
+    "mentor": {
+      "insight": "Each country is a connected component of size `s_i`. Rather than summing `s_i * s_j` in `O(k²)` time, keep a running `remaining = n`: for each component size `s`, subtract `s` from `remaining` and add `s * remaining` to the answer in `O(1)`.",
+      "pitfalls": [
+        "Ignoring isolated astronauts (components of size 1) that do not appear in `pairs`",
+        "Looping over all pairs of component sizes takes O(n²) when pairs is empty",
+        "Double-counting unordered pairs (u, v) and (v, u)"
+      ],
+      "hint_ladder": [
+        "If the graph splits into component sizes c₁, c₂, ..., cₖ, how many cross-component pairs exist?",
+        "How can you accumulate Σ(cᵢ · cⱼ) for i < j in a single linear pass instead of nested loops?",
+        "Build connected components via BFS/DFS or Union-Find over all 0..n-1 vertices. Track remaining = n; for each component of size s, set remaining -= s and total += s * remaining."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space (or O(V) extra space with Union-Find).",
+      "keyterms": ["connected components", "union-find", "bfs", "combinatorics", "running sum"]
+    }
+  },
+  {
+    "id": "oliver-and-the-game",
+    "title": "Oliver and the Game",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 50,
+    "difficulty": "Medium",
+    "topic": "Euler Tour / Tree Ancestor Queries",
+    "subtopic": "LB 450",
+    "functionName": "oliverQueries",
+    "signature": "function oliverQueries(n, edges, queries)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" },
+      { "name": "queries", "type": "int[][]" }
+    ],
+    "returnType": "bool[]",
+    "harness": "function",
+    "starterOverrides": {
+      "javascript": "function oliverQueries(n, edges, queries) {\n  \n}\n",
+      "typescript": "function oliverQueries(n: number, edges: number[][], queries: number[][]): boolean[] {\n  \n}\n",
+      "python": "def oliver_queries(n: int, edges: list[list[int]], queries: list[list[int]]) -> list[bool]:\n    pass\n",
+      "java": "class Solution {\n    public boolean[] oliverQueries(int n, int[][] edges, int[][] queries) {\n        \n    }\n}\n",
+      "cpp": "class Solution {\npublic:\n    std::vector<bool> oliverQueries(int n, std::vector<std::vector<int>>& edges, std::vector<std::vector<int>>& queries) {\n        \n    }\n};\n",
+      "c": "bool* oliver_queries(int n, int** edges, int** queries) {\n    \n}\n",
+      "csharp": "public class Solution {\n    public bool[] OliverQueries(int n, int[][] edges, int[][] queries) {\n        \n    }\n}\n",
+      "rust": "impl Solution {\n    pub fn oliver_queries(n: i32, edges: Vec<Vec<i32>>, queries: Vec<Vec<i32>>) -> Vec<bool> {\n        todo!()\n    }\n}\n"
+    },
+    "statement": "Answer ancestor queries on a tree rooted at node 0 using Euler tour entry and exit timestamps.",
+    "description": "Given a tree of `n` nodes labeled `0` through `n - 1` **rooted at `0`**, its undirected `edges` `[u, v]` (order of endpoints in each edge is arbitrary), and a list of `queries` `[dir, x, y]`, return a boolean array answering each query:\n\n- If `dir == 0`, return `true` if `x` is an ancestor of `y` (moving away from the root from `x` can reach `y`).\n- If `dir == 1`, return `true` if `y` is an ancestor of `x` (moving toward the root from `x` can reach `y`).\n\nA node is considered an ancestor of itself (`x == y` always returns `true`).",
+    "examples": [
+      {
+        "input": "n = 9, edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[5,6],[5,7],[3,8]], queries = [[0,1,8],[1,8,1],[0,8,1],[1,1,8],[0,2,7],[0,1,2],[0,4,4]]",
+        "output": "[true,true,false,false,true,false,true]",
+        "explanation": "1 is an ancestor of 8 (via 3), 2 is an ancestor of 7 (via 5), 1 and 2 are siblings, and 4 is an ancestor of itself."
+      },
+      {
+        "input": "n = 1, edges = [], queries = [[0,0,0],[1,0,0]]",
+        "output": "[true,true]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "edges.length === n - 1 (forms a valid tree)",
+      "0 ≤ queries.length ≤ 10⁵",
+      "dir ∈ {0, 1}, 0 ≤ x, y < n"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          9,
+          [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [5, 6], [5, 7], [3, 8]],
+          [[0, 1, 8], [1, 8, 1], [0, 8, 1], [1, 1, 8], [0, 2, 7], [0, 1, 2], [0, 4, 4], [1, 6, 0], [0, 0, 8]]
+        ],
+        "expected": [true, true, false, false, true, false, true, true, true]
+      },
+      { "args": [1, [], [[0, 0, 0], [1, 0, 0]]], "expected": [true, true] },
+      {
+        "args": [5, [[3, 0], [4, 3], [2, 1], [1, 3]], [[0, 0, 2], [1, 2, 0], [0, 4, 2], [1, 4, 3], [0, 3, 1]]],
+        "expected": [true, true, false, true, true]
+      },
+      {
+        "args": [4, [[0, 1], [1, 2], [2, 3]], [[0, 0, 3], [0, 3, 0], [1, 3, 0], [1, 0, 3], [0, 1, 2], [1, 2, 1]]],
+        "expected": [true, false, true, false, true, true]
+      },
+      {
+        "args": [6, [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]], [[0, 1, 5], [1, 1, 5], [0, 0, 5], [1, 5, 0], [0, 3, 3]]],
+        "expected": [false, false, true, true, true]
+      },
+      {
+        "args": [3, [[0, 1], [1, 2]], []],
+        "expected": []
+      }
+    ],
+    "mentor": {
+      "insight": "A single DFS Euler tour from root `0` assigns each node entry time `tin[u]` and exit time `tout[u]`. Node `a` is an ancestor of `b` if and only if `b`'s subtree interval sits inside `a`'s: `tin[a] <= tin[b] && tout[b] <= tout[a]`, answering every query in O(1).",
+      "pitfalls": [
+        "Walking parent pointers per query degrades to O(n · q) on a deep chain",
+        "Using recursive DFS on trees with depth up to 10⁵ risks stack overflow—use an explicit stack",
+        "Assuming input edges are always oriented parent -> child instead of building an undirected adjacency list"
+      ],
+      "hint_ladder": [
+        "During a DFS from root 0, when is node b entered and exited relative to an ancestor a?",
+        "How do you rewrite both `dir === 0` and `dir === 1` using one `isAncestor(a, b)` helper?",
+        "Run an iterative DFS from 0 tracking parent[v], recording tin[u] on push and tout[u] = timer - 1 on pop. Then `isAncestor(a, b)` is `tin[a] <= tin[b] && tout[b] <= tout[a]`; answer dir 0 with `isAncestor(x, y)` and dir 1 with `isAncestor(y, x)`."
+      ],
+      "optimal": "O(n + q) time, O(n) space.",
+      "keyterms": ["euler tour", "tin tout", "subtree interval", "ancestor query", "iterative dfs"]
+    }
+  },
+  {
+    "id": "water-jug-bfs",
+    "title": "Water and Jug Minimum Steps",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 51,
+    "difficulty": "Medium",
+    "topic": "State-Space BFS",
+    "subtopic": "LB 450",
+    "functionName": "minWaterJugSteps",
+    "signature": "function minWaterJugSteps(cap1, cap2, target)",
+    "params": [
+      { "name": "cap1", "type": "int" },
+      { "name": "cap2", "type": "int" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum number of fill, empty, or pour operations so that either jug contains exactly target liters, or -1 if impossible.",
+    "description": "You have two initially empty jugs with capacities `cap1` and `cap2`. In one operation you may:\n\n1. Fill either jug completely.\n2. Empty either jug completely.\n3. Pour water from one jug into the other until the source is empty or the destination is full.\n\nReturn the **minimum number of operations** needed so that **either** jug holds exactly `target` liters (not their combined sum), or `-1` if it is impossible.",
+    "examples": [
+      {
+        "input": "cap1 = 3, cap2 = 5, target = 4",
+        "output": "6",
+        "explanation": "(0,0) -> (0,5) -> (3,2) -> (0,2) -> (2,0) -> (2,5) -> (3,4) puts 4 liters in jug 2 in 6 steps."
+      },
+      {
+        "input": "cap1 = 2, cap2 = 6, target = 5",
+        "output": "-1",
+        "explanation": "gcd(2, 6) = 2 does not divide 5, so 5 liters can never be measured."
+      }
+    ],
+    "constraints": [
+      "0 ≤ cap1, cap2 ≤ 1000",
+      "0 ≤ target ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [3, 5, 4], "expected": 6 },
+      { "args": [2, 6, 5], "expected": -1 },
+      { "args": [1, 1, 1], "expected": 1 },
+      { "args": [4, 6, 0], "expected": 0 },
+      { "args": [0, 5, 5], "expected": 1 },
+      { "args": [0, 5, 3], "expected": -1 },
+      { "args": [0, 0, 0], "expected": 0 },
+      { "args": [0, 0, 1], "expected": -1 },
+      { "args": [3, 5, 6], "expected": -1 },
+      { "args": [7, 11, 1], "expected": 8 },
+      { "args": [100, 99, 50], "expected": 196 }
+    ],
+    "mentor": {
+      "insight": "Model `(a, b)` jug volumes as graph states and run BFS from `(0, 0)` over the 6 transitions (2 fills, 2 empties, 2 pours). By Bézout's identity, `target` is reachable in a single jug iff `target <= max(cap1, cap2)` and `gcd(cap1, cap2)` divides `target`—pruning impossible queries immediately.",
+      "pitfalls": [
+        "Checking `target <= cap1 + cap2` instead of `target <= max(cap1, cap2)` when the goal is to hold `target` in one jug",
+        "Dividing by zero when both capacities are 0 (or missing target === 0 returning 0)",
+        "Computing pour amount incorrectly instead of `min(source, destCap - dest)`"
+      ],
+      "hint_ladder": [
+        "Before starting BFS, what quick arithmetic checks rule out impossible targets like (2, 6, 5) or (3, 5, 6)?",
+        "From state (a, b), list all 6 legal next states.",
+        "Return 0 if target === 0; return -1 if target > max(cap1, cap2) or gcd === 0 or target % gcd !== 0. Run BFS from (0, 0) generating the 6 next states with a visited set, returning steps + 1 once either jug equals target."
+      ],
+      "optimal": "O(cap1 + cap2) reachable states (every reachable state keeps at least one jug empty or full), O(cap1 + cap2) space.",
+      "keyterms": ["bfs", "state space", "bezout's identity", "gcd", "shortest path"]
+    }
+  },
+  {
+    "id": "min-edges-to-reverse",
+    "title": "Minimum Edges to Reverse to Reach Destination",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 52,
+    "difficulty": "Medium",
+    "topic": "0-1 BFS / Deque",
+    "subtopic": "LB 450",
+    "functionName": "minEdgeReversals",
+    "signature": "function minEdgeReversals(n, edges, src, dst)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" },
+      { "name": "src", "type": "int" },
+      { "name": "dst", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum number of directed edges to reverse to form a path from src to dst, or -1 if unreachable.",
+    "description": "Given `n` vertices labeled `0` through `n - 1`, directed `edges` `[u, v]`, a start vertex `src`, and a destination vertex `dst`, you may reverse any directed edge so it points `v -> u` at a cost of **1** (traversing an existing `u -> v` edge costs **0**).\n\nReturn the minimum number of edge reversals required to reach `dst` from `src`, or `-1` if `dst` is unreachable even with reversals.",
+    "examples": [
+      {
+        "input": "n = 7, edges = [[0,1],[2,1],[2,3],[5,1],[4,5],[6,4],[6,3]], src = 0, dst = 6",
+        "output": "2",
+        "explanation": "Reversing [2,1] and [6,3] gives 0 -> 1 -> 2 -> 3 -> 6 with 2 reversals."
+      },
+      {
+        "input": "n = 4, edges = [[0,1],[2,3]], src = 0, dst = 3",
+        "output": "-1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ edges.length ≤ 5 × 10⁴",
+      "0 ≤ u, v, src, dst < n"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [7, [[0, 1], [2, 1], [2, 3], [5, 1], [4, 5], [6, 4], [6, 3]], 0, 6], "expected": 2 },
+      { "args": [4, [[0, 1], [1, 2], [2, 3]], 0, 3], "expected": 0 },
+      { "args": [4, [[0, 1], [1, 2], [2, 3]], 3, 0], "expected": 3 },
+      { "args": [4, [[0, 1], [2, 3]], 0, 3], "expected": -1 },
+      { "args": [3, [[0, 1], [1, 2]], 1, 1], "expected": 0 },
+      { "args": [5, [[1, 0], [2, 1], [0, 3], [3, 4], [2, 4]], 0, 2], "expected": 1 },
+      { "args": [4, [[0, 1], [1, 0], [2, 1], [2, 3]], 0, 3], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Add each directed edge `[u, v]` as `(u -> v, cost 0)` and its reverse `(v -> u, cost 1)`. Because edge weights are only 0 or 1, **0-1 BFS** with a deque finds the shortest path in linear `O(V + E)` time—pushing cost-0 relaxations to the front and cost-1 relaxations to the back.",
+      "pitfalls": [
+        "Using standard BFS treats cost-0 and cost-1 edges equally and returns wrong answers",
+        "Using Array.shift() on a JS deque causes O(V²) worst-case time",
+        "Stopping on first dequeue of dst only works with proper deque front/back ordering (relaxing to completion is also simple and safe)"
+      ],
+      "hint_ladder": [
+        "How can you reframe reversing an edge as traveling across a weighted graph?",
+        "Since every edge has weight 0 or 1, which data structure avoids the log V overhead of Dijkstra's min-heap?",
+        "Build weighted adj[] with [v, 0] and [u, 1]. Run 0-1 BFS using a deque (e.g., front stack + back queue with head index). When nd = dist[u] + w < dist[v], update dist[v] and push v to front if w === 0 else back."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space using 0-1 BFS.",
+      "keyterms": ["0-1 bfs", "deque", "edge reversal", "shortest path", "graph modeling"]
+    }
+  },
+  {
+    "id": "has-eulerian-path-or-circuit",
+    "title": "Eulerian Path and Circuit Status",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 53,
+    "difficulty": "Medium",
+    "topic": "Eulerian Graph / Degree Parity",
+    "subtopic": "LB 450",
+    "functionName": "eulerianStatus",
+    "signature": "function eulerianStatus(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Determine if an undirected graph has an Eulerian circuit (2), an Eulerian path only (1), or neither (0), ignoring isolated vertices.",
+    "description": "Given an undirected graph with `n` vertices (`0..n-1`) and `edges` `[u, v]`, classify it ignoring isolated (degree-0) vertices:\n\n- Return `2` if it has an **Eulerian circuit** (a closed trail visiting every edge exactly once).\n- Return `1` if it has an **Eulerian path** but not a circuit.\n- Return `0` otherwise.\n\nIf the graph has no edges (`edges.length == 0`), return `2`.",
+    "examples": [
+      {
+        "input": "n = 5, edges = [[1,0],[0,2],[2,1],[0,3],[3,4]]",
+        "output": "1",
+        "explanation": "All non-isolated vertices are connected and exactly two vertices (0 and 4) have odd degree."
+      },
+      {
+        "input": "n = 5, edges = [[1,0],[0,2],[2,1],[0,3],[3,4],[4,0]]",
+        "output": "2",
+        "explanation": "All vertices have even degree and form one connected component."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ edges.length ≤ 5 × 10⁴",
+      "0 ≤ u, v < n, u ≠ v, no duplicate edges"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [5, [[1, 0], [0, 2], [2, 1], [0, 3], [3, 4]]], "expected": 1 },
+      { "args": [5, [[1, 0], [0, 2], [2, 1], [0, 3], [3, 4], [4, 0]]], "expected": 2 },
+      { "args": [5, [[1, 0], [0, 2], [2, 1], [0, 3], [3, 4], [1, 3]]], "expected": 0 },
+      { "args": [4, []], "expected": 2 },
+      { "args": [6, [[0, 1], [1, 2], [2, 0]]], "expected": 2 },
+      { "args": [6, [[0, 1], [1, 2], [3, 4], [4, 5]]], "expected": 0 },
+      { "args": [6, [[0, 1], [1, 2], [2, 0], [3, 4]]], "expected": 0 },
+      { "args": [1, []], "expected": 2 },
+      { "args": [2, [[0, 1]]], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "An undirected graph with edges has an Eulerian trail iff all non-isolated vertices belong to a single connected component and the count of odd-degree vertices is `0` (circuit -> 2) or `2` (open path -> 1); anything else returns 0. An empty edge set vacuously yields 2.",
+      "pitfalls": [
+        "Checking connectivity across isolated vertices instead of only degree > 0 vertices",
+        "Counting only odd degrees without checking connectivity misses graphs split into two separate triangles",
+        "Starting BFS/DFS from vertex 0 when vertex 0 happens to be isolated"
+      ],
+      "hint_ladder": [
+        "If two triangles are completely disconnected, every vertex has even degree—does an Eulerian circuit exist?",
+        "How do you handle isolated vertices when checking connectivity and the empty edge list?",
+        "If edges.length === 0 return 2. Compute vertex degrees, count active (deg > 0) and odd-degree vertices, start BFS/DFS from the first active vertex, return 0 if visited count !== active, else return odd === 0 ? 2 : odd === 2 ? 1 : 0."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space.",
+      "keyterms": ["eulerian circuit", "eulerian path", "odd degree", "connectivity", "isolated vertices"]
+    }
+  },
+  {
+    "id": "vertex-cover-min-size",
+    "title": "Minimum Vertex Cover Size",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 54,
+    "difficulty": "Hard",
+    "topic": "Branch & Bound / Bitmask",
+    "subtopic": "LB 450",
+    "functionName": "minVertexCover",
+    "signature": "function minVertexCover(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the exact minimum size of a vertex cover in an undirected graph with up to 15 vertices.",
+    "description": "Given an undirected graph with `n` vertices (`0..n-1`) and `edges` `[u, v]`, return the **minimum size** of a **vertex cover**—a subset `S` of vertices such that every edge `[u, v]` has at least one endpoint in `S`.\n\nBecause `n ≤ 15`, an exact branch-and-bound search is fast and guarantees the optimal size.",
+    "examples": [
+      {
+        "input": "n = 4, edges = [[0,1],[1,2],[2,3]]",
+        "output": "2",
+        "explanation": "{1, 2} (or {0, 2}, {1, 3}) covers all three edges."
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[0,2],[0,3],[0,4]]",
+        "output": "1",
+        "explanation": "Picking just the star center {0} covers every edge."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 15",
+      "0 ≤ edges.length ≤ n(n - 1) / 2",
+      "0 ≤ u, v < n, u ≠ v, no duplicate edges"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [4, [[0, 1], [1, 2], [2, 3]]], "expected": 2 },
+      { "args": [5, [[0, 1], [0, 2], [0, 3], [0, 4]]], "expected": 1 },
+      { "args": [4, [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]]], "expected": 3 },
+      { "args": [5, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]]], "expected": 3 },
+      { "args": [6, []], "expected": 0 },
+      { "args": [7, [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [4, 5], [4, 6]]], "expected": 3 },
+      { "args": [6, [[0, 1], [2, 3], [4, 5]]], "expected": 3 },
+      {
+        "args": [15, [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13], [0, 14], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 13], [1, 14], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14], [4, 5], [4, 6], [4, 7], [4, 8], [4, 9], [4, 10], [4, 11], [4, 12], [4, 13], [4, 14], [5, 6], [5, 7], [5, 8], [5, 9], [5, 10], [5, 11], [5, 12], [5, 13], [5, 14], [6, 7], [6, 8], [6, 9], [6, 10], [6, 11], [6, 12], [6, 13], [6, 14], [7, 8], [7, 9], [7, 10], [7, 11], [7, 12], [7, 13], [7, 14], [8, 9], [8, 10], [8, 11], [8, 12], [8, 13], [8, 14], [9, 10], [9, 11], [9, 12], [9, 13], [9, 14], [10, 11], [10, 12], [10, 13], [10, 14], [11, 12], [11, 13], [11, 14], [12, 13], [12, 14], [13, 14]]],
+        "expected": 14
+      },
+      {
+        "args": [12, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 6], [0, 6], [2, 8], [4, 10]]],
+        "expected": 6
+      }
+    ],
+    "mentor": {
+      "insight": "In any valid vertex cover, for a vertex `u` with uncovered neighbors, either `u` is picked (clearing all edges incident to `u`) or `u` is excluded (forcing ALL remaining neighbors of `u` into the cover). Branching on the maximum-degree vertex using bitmasks and pruning whenever `picked >= best` solves `n ≤ 15` almost instantaneously.",
+      "pitfalls": [
+        "Using a greedy max-degree heuristic alone fails on graphs where picking a slightly lower-degree vertex yields a smaller cover",
+        "Forgetting to prune branches when picked >= best",
+        "Counting edges covered by a vertex that was already removed from the remaining active mask"
+      ],
+      "hint_ladder": [
+        "For any vertex u with at least one uncovered edge, what are the only two valid choices for u in a vertex cover?",
+        "Why does branching on the highest-degree active vertex prune far faster than picking an arbitrary vertex?",
+        "Store adjacency as integer bitmasks adj[u]. In dfs(remaining, picked), prune if picked >= best. Pick the vertex u in remaining with highest popcount(adj[u] & remaining); if 0, update best = picked. Else branch: (1) include u -> dfs(remaining ^ (1<<u), picked + 1), (2) exclude u -> include all nbrs = adj[u] & remaining via dfs((remaining ^ (1<<u)) & ~nbrs, picked + popcount(nbrs))."
+      ],
+      "optimal": "O(1.47^n) practical branch-and-bound (with bitmask adjacency, O(n) space).",
+      "keyterms": ["vertex cover", "branch and bound", "bitmask", "np-hard", "pruning"]
+    }
+  },
+  {
+    "id": "count-triangles-graph",
+    "title": "Count Triangles in a Graph",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 55,
+    "difficulty": "Easy",
+    "topic": "Adjacency Matrix / Enumeration",
+    "subtopic": "LB 450",
+    "functionName": "countTriangles",
+    "signature": "function countTriangles(adj, directed)",
+    "params": [
+      { "name": "adj", "type": "int[][]" },
+      { "name": "directed", "type": "bool" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count the number of distinct triangles (3-cycles) in a directed or undirected graph given as a 0/1 adjacency matrix.",
+    "description": "Given an `n × n` `0/1` adjacency matrix `adj` (no self-loops, `adj[i][i] = 0`) and a boolean `directed`, return the number of distinct **triangles** in the graph.\n\n- When `directed` is `false`, count unordered triples `{i, j, k}` that are mutually connected.\n- When `directed` is `true`, count distinct directed 3-cycles `i -> j -> k -> i` (opposite orientations count separately).",
+    "examples": [
+      {
+        "input": "adj = [[0,1,1,0],[1,0,1,1],[1,1,0,1],[0,1,1,0]], directed = false",
+        "output": "2",
+        "explanation": "The two undirected triangles are {0,1,2} and {1,2,3}."
+      },
+      {
+        "input": "adj = [[0,1,1],[1,0,1],[1,1,0]], directed = true",
+        "output": "2",
+        "explanation": "Both 0 -> 1 -> 2 -> 0 and 0 -> 2 -> 1 -> 0 are distinct directed triangles."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 100",
+      "adj[i][j] ∈ {0, 1}, adj[i][i] === 0",
+      "If directed is false, adj is symmetric"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 1, 1, 0], [1, 0, 1, 1], [1, 1, 0, 1], [0, 1, 1, 0]], false], "expected": 2 },
+      { "args": [[[0, 0, 1, 0], [1, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0]], true], "expected": 2 },
+      { "args": [[[0, 1, 1], [1, 0, 1], [1, 1, 0]], true], "expected": 2 },
+      { "args": [[[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]], false], "expected": 4 },
+      { "args": [[[0, 1, 0], [0, 0, 1], [0, 0, 0]], true], "expected": 0 },
+      { "args": [[[0]], false], "expected": 0 },
+      { "args": [[[0, 1, 0, 1], [1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0]], false], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Count ordered triples of distinct vertices `(i, j, k)` satisfying `adj[i][j] && adj[j][k] && adj[k][i]`. Each directed 3-cycle is counted 3 times (one per starting vertex), while each undirected triangle is counted 6 times (all `3!` permutations)—divide by 3 or 6 accordingly.",
+      "pitfalls": [
+        "Dividing by 6 for directed graphs or by 3 for undirected graphs",
+        "Counting the same three vertices when i === j, j === k, or k === i if self-loops ever appeared",
+        "Forgetting that opposite directed 3-cycles on the same 3 vertices count as 2 separate triangles"
+      ],
+      "hint_ladder": [
+        "How many times does the triple loop `(i, j, k)` discover a single undirected triangle `{a, b, c}`?",
+        "Why is that multiplicity different for a directed 3-cycle `a -> b -> c -> a`?",
+        "Loop distinct i, j, k from 0..n-1; increment count whenever adj[i][j] && adj[j][k] && adj[k][i]. Return directed ? count / 3 : count / 6 (or equivalently trace(A³) / 3 or / 6)."
+      ],
+      "optimal": "O(n³) time, O(1) extra space.",
+      "keyterms": ["adjacency matrix", "triangles", "3-cycle", "symmetry division", "trace"]
+    }
+  },
+  {
+    "id": "two-clique-problem",
+    "title": "Two Clique Problem",
+    "section": "Graph",
+    "sectionOrder": 12,
+    "order": 56,
+    "difficulty": "Medium",
+    "topic": "Complement Graph / Bipartite Check",
+    "subtopic": "LB 450",
+    "functionName": "canDivideTwoCliques",
+    "signature": "function canDivideTwoCliques(adj)",
+    "params": [
+      { "name": "adj", "type": "int[][]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Determine whether an undirected graph's vertices can be partitioned into two cliques by checking if its complement graph is bipartite.",
+    "description": "Given an `n × n` symmetric `0/1` adjacency matrix `adj` of an undirected graph (`adj[i][i] = 0`), return `true` if the vertices can be partitioned into **two disjoint subsets** (one subset may be empty) such that every pair of vertices within the same subset is connected by an edge (i.e., each subset forms a **clique**).\n\nReturn `false` if no such partition exists.",
+    "examples": [
+      {
+        "input": "adj = [[0,1,1,1,0],[1,0,1,0,0],[1,1,0,0,0],[1,0,0,0,1],[0,0,0,1,0]]",
+        "output": "true",
+        "explanation": "Vertices {0,1,2} form a triangle clique and {3,4} form a 2-clique."
+      },
+      {
+        "input": "adj = [[0,0,0],[0,0,0],[0,0,0]]",
+        "output": "false",
+        "explanation": "With no edges, no two of the three vertices can share a clique, so 3 cliques are needed."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 500",
+      "adj is symmetric, adj[i][j] ∈ {0, 1}, adj[i][i] === 0"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 1, 1, 1, 0], [1, 0, 1, 0, 0], [1, 1, 0, 0, 0], [1, 0, 0, 0, 1], [0, 0, 0, 1, 0]]], "expected": true },
+      { "args": [[[0, 0, 0], [0, 0, 0], [0, 0, 0]]], "expected": false },
+      { "args": [[[0, 1, 1], [1, 0, 1], [1, 1, 0]]], "expected": true },
+      { "args": [[[0, 1, 0, 0, 1], [1, 0, 1, 0, 0], [0, 1, 0, 1, 0], [0, 0, 1, 0, 1], [1, 0, 0, 1, 0]]], "expected": false },
+      { "args": [[[0, 1, 0, 1], [1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0]]], "expected": true },
+      { "args": [[[0]]], "expected": true },
+      { "args": [[[0, 0], [0, 0]]], "expected": true },
+      { "args": [[[0, 1, 1, 0, 0, 0], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0], [0, 0, 1, 0, 1, 1], [0, 0, 0, 1, 0, 1], [0, 0, 0, 1, 1, 0]]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Two vertices lacking an edge between them **cannot** belong to the same clique. Therefore, partitioning `G` into two cliques is mathematically equivalent to 2-coloring the **complement graph** `G'` (connecting `u` and `v` whenever `u !== v && adj[u][v] === 0`)—so `G` splits into two cliques iff `G'` is bipartite.",
+      "pitfalls": [
+        "Treating diagonal entries adj[u][u] === 0 as self-loops in the complement graph (every node would conflict with itself!)",
+        "Only running bipartite BFS from vertex 0 misses odd cycles in other components of the complement graph",
+        "Trying to check if the original graph G itself is bipartite instead of its complement"
+      ],
+      "hint_ladder": [
+        "If there is NO edge between u and v in G, what does that require about their clique assignments?",
+        "What graph property holds iff you can assign every vertex one of two colors so no non-edge connects same-colored vertices?",
+        "Initialize color[] to -1. For every uncolored start vertex 0..n-1, run BFS over non-edges (v !== u && adj[u][v] === 0): color unvisited v with 1 - color[u], and return false if color[v] === color[u]."
+      ],
+      "optimal": "O(n²) time, O(n) extra space (without explicitly allocating the complement matrix).",
+      "keyterms": ["complement graph", "bipartite", "2-coloring", "clique partition", "bfs"]
+    }
+  }
+]

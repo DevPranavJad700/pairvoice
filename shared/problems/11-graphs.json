@@ -1,0 +1,896 @@
+[
+  {
+    "id": "number-of-islands",
+    "title": "Number of Islands",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 1,
+    "difficulty": "Medium",
+    "topic": "Graph DFS / BFS",
+    "functionName": "numIslands",
+    "signature": "function numIslands(grid)",
+    "params": [
+      { "name": "grid", "type": "char[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count the number of connected islands of '1' cells in a 2D binary grid where adjacency is horizontal or vertical.",
+    "description": "Given an `m × n` grid of characters containing `'1'` (land) and `'0'` (water), count how many distinct islands exist.\n\nAn island is a group of `'1'` cells connected horizontally or vertically. Assume water surrounds the entire grid.",
+    "examples": [
+      {
+        "input": "grid = [[\"1\",\"1\",\"1\",\"1\",\"0\"],[\"1\",\"1\",\"0\",\"1\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"0\",\"0\"]]",
+        "output": "1"
+      },
+      {
+        "input": "grid = [[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"1\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"1\",\"1\"]]",
+        "output": "3"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 300",
+      "grid[r][c] is '0' or '1'"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          [
+            ["1", "1", "1", "1", "0"],
+            ["1", "1", "0", "1", "0"],
+            ["1", "1", "0", "0", "0"],
+            ["0", "0", "0", "0", "0"]
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            ["1", "1", "0", "0", "0"],
+            ["1", "1", "0", "0", "0"],
+            ["0", "0", "1", "0", "0"],
+            ["0", "0", "0", "1", "1"]
+          ]
+        ],
+        "expected": 3
+      },
+      { "args": [[["0", "0"], ["0", "0"]]], "expected": 0 },
+      { "args": [[["1", "1"], ["1", "1"]]], "expected": 1 },
+      {
+        "args": [
+          [
+            ["1", "0", "1"],
+            ["0", "1", "0"],
+            ["1", "0", "1"]
+          ]
+        ],
+        "expected": 5
+      }
+    ],
+    "mentor": {
+      "insight": "Each unvisited '1' cell kicks off a flood-fill (DFS or BFS) that marks the whole connected component visited. The number of times you start a flood-fill equals the number of islands.",
+      "pitfalls": [
+        "Comparing against the number 1 instead of the string character '1'",
+        "Counting diagonal neighbors as part of the same island",
+        "In BFS, marking a cell visited when dequeuing instead of when enqueuing causes duplicate queue pushes"
+      ],
+      "hint_ladder": [
+        "When your outer scan hits a '1', how can you make sure you never count any other cell of that same island again?",
+        "Which graph traversal visits every horizontally and vertically connected land cell starting from (r, c)?",
+        "Loop over every cell; whenever grid[r][c] === '1', increment count and run DFS/BFS marking reachable '1's as '0' (or in a visited set)."
+      ],
+      "optimal": "O(m · n) time, O(m · n) worst-case recursion/queue space.",
+      "keyterms": ["flood fill", "connected components", "dfs", "bfs", "visited"]
+    }
+  },
+  {
+    "id": "clone-graph",
+    "title": "Clone Graph",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Graph DFS / BFS",
+    "functionName": "cloneGraph",
+    "signature": "function cloneGraph(node)",
+    "params": [
+      { "name": "node", "type": "GraphNode" }
+    ],
+    "returnType": "GraphNode",
+    "harness": "graphNode",
+    "statement": "Return a deep copy of a connected undirected graph given a reference to one of its nodes.",
+    "description": "Given a reference `node` in a connected undirected graph, return a deep copy of the entire graph. Each node has `{ val, neighbors }` where `val` is a unique 1-based label and `neighbors` lists adjacent nodes.\n\nIf `node` is `null`, return `null`. None of the returned nodes may reuse original input node objects.",
+    "examples": [
+      {
+        "input": "adjList = [[2,4],[1,3],[2,4],[1,3]]",
+        "output": "[[2,4],[1,3],[2,4],[1,3]]",
+        "explanation": "Node 1 connects to 2 and 4, node 2 to 1 and 3, forming a 4-cycle."
+      },
+      {
+        "input": "adjList = [[]]",
+        "output": "[[]]"
+      },
+      {
+        "input": "adjList = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 100",
+      "1 ≤ node.val ≤ 100 (unique per node)",
+      "No self-loops or parallel edges; graph is connected when non-empty"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[2, 4], [1, 3], [2, 4], [1, 3]]], "expected": [[2, 4], [1, 3], [2, 4], [1, 3]] },
+      { "args": [[[]]], "expected": [[]] },
+      { "args": [[]], "expected": [] },
+      { "args": [[[2], [1]]], "expected": [[2], [1]] },
+      { "args": [[[2, 3, 4], [1, 3], [1, 2], [1]]], "expected": [[2, 3, 4], [1, 3], [1, 2], [1]] }
+    ],
+    "mentor": {
+      "insight": "Maintain a hash map from each original node to its newly allocated clone. Insert the clone into the map before recursing on its neighbors so cycles resolve back to the already-created clone instead of looping infinitely.",
+      "pitfalls": [
+        "Forgetting to guard against null input when the graph is empty",
+        "Recording the clone in the map after cloning neighbors causes infinite recursion on cycles",
+        "Pushing original neighbor references instead of cloned neighbor references"
+      ],
+      "hint_ladder": [
+        "What happens if you recursively clone neighbors on a graph with a cycle and no bookkeeping?",
+        "What map lets you reuse a clone node the moment you encounter an original node a second time?",
+        "Create a Map(orig -> copy). In dfs(cur), return map.get(cur) if present; otherwise create copy, store it in map immediately, then push dfs(nbr) for each neighbor."
+      ],
+      "optimal": "O(V + E) time, O(V) space for the map and recursion stack.",
+      "keyterms": ["deep copy", "hash map", "cycles", "dfs", "GraphNode"]
+    }
+  },
+  {
+    "id": "max-area-of-island",
+    "title": "Max Area of Island",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Graph DFS / BFS",
+    "functionName": "maxAreaOfIsland",
+    "signature": "function maxAreaOfIsland(grid)",
+    "params": [
+      { "name": "grid", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the largest number of 4-directionally connected land (1) cells in a binary matrix, or 0 if there is no land.",
+    "description": "Given an `m × n` binary matrix `grid` where `1` represents land and `0` represents water, find the maximum area of any single island.\n\nAn island is formed by `1` cells connected horizontally or vertically. If no island exists, return `0`.",
+    "examples": [
+      {
+        "input": "grid = [[0,0,1,0,0],[0,1,1,1,0],[0,0,0,1,0]]",
+        "output": "5"
+      },
+      {
+        "input": "grid = [[0,0,0,0]]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 50",
+      "grid[r][c] is 0 or 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          [
+            [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+            [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0],
+            [0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0]
+          ]
+        ],
+        "expected": 6
+      },
+      { "args": [[[0, 0, 0, 0, 0, 0, 0, 0]]], "expected": 0 },
+      { "args": [[[1, 1, 1], [1, 1, 1]]], "expected": 6 },
+      { "args": [[[1, 0, 1], [0, 1, 0], [1, 0, 1]]], "expected": 1 },
+      {
+        "args": [
+          [
+            [1, 1, 0, 1, 1],
+            [1, 0, 0, 0, 1],
+            [1, 1, 1, 1, 1]
+          ]
+        ],
+        "expected": 11
+      }
+    ],
+    "mentor": {
+      "insight": "Same flood-fill pattern as Number of Islands, except each DFS call returns the size of the island it consumed: 1 plus the sum of its 4 neighbor calls.",
+      "pitfalls": [
+        "Forgetting to mark the cell as 0 before recursing causes double counting or infinite recursion",
+        "Treating diagonal neighbors as connected"
+      ],
+      "hint_ladder": [
+        "How does finding the largest island extend counting islands?",
+        "When dfs(r, c) visits a land cell, what number should it return?",
+        "Return 0 if out of bounds or not 1; otherwise flip grid[r][c] to 0 and return 1 + the sum of dfs on all four neighbors, tracking the max."
+      ],
+      "optimal": "O(m · n) time, O(m · n) worst-case recursion space.",
+      "keyterms": ["flood fill", "connected component size", "dfs", "grid"]
+    }
+  },
+  {
+    "id": "pacific-atlantic-water-flow",
+    "title": "Pacific Atlantic Water Flow",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 4,
+    "difficulty": "Medium",
+    "topic": "Multi-source DFS / BFS",
+    "functionName": "pacificAtlantic",
+    "signature": "function pacificAtlantic(heights)",
+    "params": [
+      { "name": "heights", "type": "int[][]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Find all grid coordinates from which rainwater can flow downhill (or flat) to both the Pacific (top/left) and Atlantic (bottom/right) oceans.",
+    "description": "You are given an `m × n` grid `heights` representing island elevations. The Pacific ocean borders the top and left edges; the Atlantic borders the bottom and right edges.\n\nWater flows horizontally or vertically to neighboring cells with height less than or equal to the current cell. Return all `[row, col]` coordinates whose water can reach both oceans, in any order.",
+    "examples": [
+      {
+        "input": "heights = [[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]",
+        "output": "[[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]"
+      },
+      {
+        "input": "heights = [[1]]",
+        "output": "[[0,0]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 200",
+      "0 ≤ heights[r][c] ≤ 10⁵"
+    ],
+    "compare": "sortedRows",
+    "tests": [
+      {
+        "args": [
+          [
+            [1, 2, 2, 3, 5],
+            [3, 2, 3, 4, 4],
+            [2, 4, 5, 3, 1],
+            [6, 7, 1, 4, 5],
+            [5, 1, 1, 2, 4]
+          ]
+        ],
+        "expected": [[0, 4], [1, 3], [1, 4], [2, 2], [3, 0], [3, 1], [4, 0]]
+      },
+      { "args": [[[1]]], "expected": [[0, 0]] },
+      { "args": [[[2, 2], [2, 2]]], "expected": [[0, 0], [0, 1], [1, 0], [1, 1]] },
+      { "args": [[[1, 2, 3]]], "expected": [[0, 0], [0, 1], [0, 2]] },
+      {
+        "args": [[[3, 3, 3], [3, 1, 3], [3, 3, 3]]],
+        "expected": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1], [2, 2]]
+      }
+    ],
+    "mentor": {
+      "insight": "Reverse the direction of water flow: instead of running DFS from every interior cell downhill, start from the Pacific border cells and climb uphill (neighbor >= current), do the same from the Atlantic border, and intersect the two visited sets.",
+      "pitfalls": [
+        "Using strictly greater (>) instead of >= misses flat plateaus where water can flow",
+        "Checking from every cell independently gives O((m·n)^2) work",
+        "Returning [col, row] instead of [row, col]"
+      ],
+      "hint_ladder": [
+        "Running a search from every cell to see if it reaches both oceans repeats a lot of work. What if you started from the oceans instead?",
+        "If water flows downhill from cell A to cell B, what inequality must hold when tracing backward from B to A?",
+        "Run DFS/BFS uphill (>=) from the top+left edges into a pac matrix and from the bottom+right edges into an atl matrix, then collect every cell marked true in both."
+      ],
+      "optimal": "O(m · n) time, O(m · n) space for the two visited matrices.",
+      "keyterms": ["reverse flow", "multi-source dfs", "ocean borders", "intersection", "grid"]
+    }
+  },
+  {
+    "id": "surrounded-regions",
+    "title": "Surrounded Regions",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Boundary DFS / BFS",
+    "functionName": "solve",
+    "signature": "function solve(board)",
+    "params": [
+      { "name": "board", "type": "char[][]" }
+    ],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Flip every 'O' region completely surrounded by 'X' into 'X' in place, leaving any 'O' connected to the border unchanged.",
+    "description": "Given an `m × n` grid `board` containing `'X'` and `'O'`, modify `board` in place so that every region of `'O'` cells completely enclosed by `'X'` is captured and turned into `'X'`.\n\nAny `'O'` cell on the outer border, or connected horizontally/vertically to a border `'O'`, cannot be surrounded and must stay `'O'`.",
+    "examples": [
+      {
+        "input": "board = [[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"O\",\"O\",\"X\"],[\"X\",\"X\",\"O\",\"X\"],[\"X\",\"O\",\"X\",\"X\"]]",
+        "output": "[[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"O\",\"X\",\"X\"]]"
+      },
+      {
+        "input": "board = [[\"X\"]]",
+        "output": "[[\"X\"]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 200",
+      "board[r][c] is 'X' or 'O'"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          [
+            ["X", "X", "X", "X"],
+            ["X", "O", "O", "X"],
+            ["X", "X", "O", "X"],
+            ["X", "O", "X", "X"]
+          ]
+        ],
+        "expected": [
+          ["X", "X", "X", "X"],
+          ["X", "X", "X", "X"],
+          ["X", "X", "X", "X"],
+          ["X", "O", "X", "X"]
+        ]
+      },
+      { "args": [[["X"]]], "expected": [["X"]] },
+      { "args": [[["O"]]], "expected": [["O"]] },
+      {
+        "args": [
+          [
+            ["X", "O", "X"],
+            ["X", "O", "X"],
+            ["X", "X", "X"]
+          ]
+        ],
+        "expected": [
+          ["X", "O", "X"],
+          ["X", "O", "X"],
+          ["X", "X", "X"]
+        ]
+      },
+      {
+        "args": [
+          [
+            ["O", "X", "X", "X"],
+            ["X", "O", "X", "X"],
+            ["X", "X", "O", "O"],
+            ["X", "X", "X", "X"]
+          ]
+        ],
+        "expected": [
+          ["O", "X", "X", "X"],
+          ["X", "X", "X", "X"],
+          ["X", "X", "O", "O"],
+          ["X", "X", "X", "X"]
+        ]
+      }
+    ],
+    "mentor": {
+      "insight": "Flip the question: mark the 'O' cells that cannot be captured by flooding from the 4 borders using a sentinel like '#'. Then sweep the board once: remaining 'O' becomes 'X', and '#' reverts to 'O'.",
+      "pitfalls": [
+        "Flipping 'O' to 'X' before confirming the entire region doesn't touch a border",
+        "Forgetting to restore the temporary sentinel '#' back to 'O'",
+        "Returning a new matrix instead of mutating board in place"
+      ],
+      "hint_ladder": [
+        "Which 'O' cells are guaranteed to survive capture?",
+        "If you start a DFS/BFS from every 'O' on the four edges, what does every untouched 'O' left afterward represent?",
+        "Flood border-connected 'O's to '#', then scan all cells: turn 'O' into 'X' and '#' back into 'O'."
+      ],
+      "optimal": "O(m · n) time, O(m · n) worst-case recursion/queue space.",
+      "keyterms": ["boundary flood fill", "in-place", "sentinel marker", "dfs", "capture"]
+    }
+  },
+  {
+    "id": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Multi-source BFS",
+    "functionName": "orangesRotting",
+    "signature": "function orangesRotting(grid)",
+    "params": [
+      { "name": "grid", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum minutes until every fresh orange rots when rotten oranges spread orthogonally each minute, or -1 if impossible.",
+    "description": "In an `m × n` grid, `0` is empty, `1` is a fresh orange, and `2` is a rotten orange. Every minute, each fresh orange adjacent (4-directionally) to a rotten orange becomes rotten.\n\nReturn the fewest minutes needed until no fresh orange remains, or `-1` if some fresh orange can never be reached.",
+    "examples": [
+      {
+        "input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
+        "output": "4"
+      },
+      {
+        "input": "grid = [[2,1,1],[0,1,1],[1,0,1]]",
+        "output": "-1"
+      },
+      {
+        "input": "grid = [[0,2]]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 10",
+      "grid[r][c] is 0, 1, or 2"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[2, 1, 1], [1, 1, 0], [0, 1, 1]]], "expected": 4 },
+      { "args": [[[2, 1, 1], [0, 1, 1], [1, 0, 1]]], "expected": -1 },
+      { "args": [[[0, 2]]], "expected": 0 },
+      { "args": [[[0]]], "expected": 0 },
+      { "args": [[[2, 1, 1, 1, 2], [1, 1, 0, 1, 1]]], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Because all rotten oranges spread simultaneously every minute, run multi-source BFS seeded with every initial '2' at minute 0. Process the queue level by level while tracking remaining fresh oranges.",
+      "pitfalls": [
+        "Running separate BFS passes per rotten orange instead of seeding them all together",
+        "Incrementing minutes on the final empty-expansion wave when fresh is already 0 (off-by-one)",
+        "Forgetting to return 0 when there are no fresh oranges initially"
+      ],
+      "hint_ladder": [
+        "Multiple rotten oranges spread at the same time—how should you initialize your BFS queue?",
+        "How do you track exact minutes passed without counting an extra minute after the last orange rots?",
+        "Enqueue all 2s and count fresh 1s; loop while queue isn't empty and fresh > 0, expanding one full queue level per minute, mutating 1->2 and decrementing fresh; return minutes if fresh === 0 else -1."
+      ],
+      "optimal": "O(m · n) time, O(m · n) queue space.",
+      "keyterms": ["multi-source bfs", "level-order", "shortest time", "fresh counter"]
+    }
+  },
+  {
+    "id": "walls-and-gates",
+    "title": "Walls and Gates",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "Multi-source BFS",
+    "functionName": "wallsAndGates",
+    "signature": "function wallsAndGates(rooms)",
+    "params": [
+      { "name": "rooms", "type": "int[][]" }
+    ],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Fill each empty room cell (2147483647) in place with its shortest distance to the nearest gate (0), avoiding walls (-1).",
+    "description": "You are given an `m × n` grid `rooms` where `-1` is a wall, `0` is a gate, and `2147483647` (`INF`) represents an empty room.\n\nModify `rooms` in place so each empty room holds the distance to its closest gate via 4-directional steps. Leave any unreachable room as `2147483647`.",
+    "examples": [
+      {
+        "input": "rooms = [[2147483647,-1,0,2147483647],[2147483647,2147483647,2147483647,-1],[2147483647,-1,2147483647,-1],[0,-1,2147483647,2147483647]]",
+        "output": "[[3,-1,0,1],[2,2,1,-1],[1,-1,2,-1],[0,-1,3,4]]"
+      },
+      {
+        "input": "rooms = [[-1]]",
+        "output": "[[-1]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 250",
+      "rooms[r][c] is -1, 0, or 2147483647"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          [
+            [2147483647, -1, 0, 2147483647],
+            [2147483647, 2147483647, 2147483647, -1],
+            [2147483647, -1, 2147483647, -1],
+            [0, -1, 2147483647, 2147483647]
+          ]
+        ],
+        "expected": [
+          [3, -1, 0, 1],
+          [2, 2, 1, -1],
+          [1, -1, 2, -1],
+          [0, -1, 3, 4]
+        ]
+      },
+      { "args": [[[0]]], "expected": [[0]] },
+      {
+        "args": [
+          [
+            [2147483647, -1, 2147483647],
+            [2147483647, -1, 0],
+            [2147483647, -1, 2147483647]
+          ]
+        ],
+        "expected": [
+          [2147483647, -1, 1],
+          [2147483647, -1, 0],
+          [2147483647, -1, 1]
+        ]
+      },
+      { "args": [[[-1, -1], [-1, -1]]], "expected": [[-1, -1], [-1, -1]] },
+      {
+        "args": [
+          [
+            [0, 2147483647, 2147483647, 2147483647, 0],
+            [-1, -1, 2147483647, -1, -1],
+            [2147483647, 2147483647, 2147483647, 2147483647, 2147483647]
+          ]
+        ],
+        "expected": [
+          [0, 1, 2, 1, 0],
+          [-1, -1, 3, -1, -1],
+          [6, 5, 4, 5, 6]
+        ]
+      }
+    ],
+    "mentor": {
+      "insight": "Seed a single multi-source BFS queue with all gates (0) simultaneously. Because BFS expands in strictly non-decreasing distance order, the very first time it touches an INF room gives its guaranteed shortest distance to any gate.",
+      "pitfalls": [
+        "Launching a separate BFS from every empty room wastes work (O(m²n²))",
+        "Using DFS instead of BFS visits rooms along suboptimal paths and requires revisiting",
+        "Not overwriting the room value before enqueuing lets the same cell enter the queue multiple times"
+      ],
+      "hint_ladder": [
+        "Instead of searching outward from every empty room, where can you start searching from once?",
+        "If every gate starts in the queue at distance 0, what is true the first time BFS reaches any INF cell?",
+        "Push all 0 cells into a queue; while dequeuing (r, c), for each 4-neighbor equal to 2147483647, set its value to rooms[r][c] + 1 and enqueue it."
+      ],
+      "optimal": "O(m · n) time, O(m · n) queue space.",
+      "keyterms": ["multi-source bfs", "shortest path", "gates", "in-place", "INF"]
+    }
+  },
+  {
+    "id": "course-schedule",
+    "title": "Course Schedule",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 8,
+    "difficulty": "Medium",
+    "topic": "Topological sort / Cycle detection",
+    "functionName": "canFinish",
+    "signature": "function canFinish(numCourses, prerequisites)",
+    "params": [
+      { "name": "numCourses", "type": "int" },
+      { "name": "prerequisites", "type": "int[][]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Determine whether all numCourses can be completed given [course, prereq] dependency pairs (i.e., whether the graph is acyclic).",
+    "description": "There are `numCourses` courses numbered `0` through `numCourses - 1`. Each pair `[a, b]` in `prerequisites` means course `b` must be finished before taking course `a`.\n\nReturn `true` if it is possible to finish every course, or `false` if a dependency cycle makes it impossible.",
+    "examples": [
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0]]",
+        "output": "true"
+      },
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "1 ≤ numCourses ≤ 2000",
+      "0 ≤ prerequisites.length ≤ 5000",
+      "Pairs are unique with 0 ≤ a, b < numCourses"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [2, [[1, 0]]], "expected": true },
+      { "args": [2, [[1, 0], [0, 1]]], "expected": false },
+      { "args": [4, [[1, 0], [2, 0], [3, 1], [3, 2]]], "expected": true },
+      { "args": [3, []], "expected": true },
+      { "args": [4, [[1, 0], [2, 1], [0, 2]]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Model prerequisites as directed edges prereq → course. You can finish all courses if and only if the graph has no directed cycle—check this with Kahn's algorithm (BFS peeling 0-indegree nodes) or 3-state DFS (unvisited, visiting, visited).",
+      "pitfalls": [
+        "Only using a single visited set in DFS misidentifies shared diamond dependencies as cycles",
+        "Forgetting disconnected components by only launching DFS from node 0",
+        "Reversing edge direction still works for cycle detection, but hurts when moving to Course Schedule II"
+      ],
+      "hint_ladder": [
+        "What graph property makes it impossible to complete a set of courses with prerequisites?",
+        "Which courses can you safely take right away on day one?",
+        "Build adjacency lists (prereq -> course) and indegree counts; enqueue all 0-indegree nodes, pop them while decrementing neighbor indegrees and counting popped nodes—return taken === numCourses."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space.",
+      "keyterms": ["topological sort", "Kahn's algorithm", "cycle detection", "indegree", "DAG"]
+    }
+  },
+  {
+    "id": "course-schedule-ii",
+    "title": "Course Schedule II",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 9,
+    "difficulty": "Medium",
+    "topic": "Topological sort",
+    "functionName": "findOrder",
+    "signature": "function findOrder(numCourses, prerequisites)",
+    "params": [
+      { "name": "numCourses", "type": "int" },
+      { "name": "prerequisites", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return a valid ordering to complete all numCourses satisfying every [course, prereq] dependency, or [] if impossible.",
+    "description": "Given `numCourses` labeled `0` to `numCourses - 1` and pairs `[a, b]` indicating course `b` must be taken before course `a`, return any valid sequence in which all courses can be taken.\n\nIf a cycle prevents completing all courses, return an empty array `[]`.",
+    "examples": [
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0]]",
+        "output": "[0,1]"
+      },
+      {
+        "input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
+        "output": "[0,1,2,3]"
+      },
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ numCourses ≤ 2000",
+      "0 ≤ prerequisites.length ≤ numCourses × (numCourses - 1)",
+      "Pairs are distinct"
+    ],
+    "compare": "anyOf",
+    "tests": [
+      { "args": [2, [[1, 0]]], "expected": [[0, 1]] },
+      {
+        "args": [4, [[1, 0], [2, 0], [3, 1], [3, 2]]],
+        "expected": [[0, 1, 2, 3], [0, 2, 1, 3]]
+      },
+      { "args": [1, []], "expected": [[0]] },
+      { "args": [2, [[1, 0], [0, 1]]], "expected": [[]] },
+      { "args": [4, [[1, 0], [2, 1], [3, 2]]], "expected": [[0, 1, 2, 3]] }
+    ],
+    "mentor": {
+      "insight": "Run Kahn's topological BFS from prereq → course edges, appending each popped course to the output array. If the output contains all numCourses items, it is guaranteed valid; otherwise a cycle exists and you return [].",
+      "pitfalls": [
+        "Building edges course → prereq yields the reversed order unless you reverse at the end",
+        "Forgetting to return [] when order.length < numCourses (partial order from a graph with a cycle)",
+        "Not including isolated courses that have no edges in prerequisites"
+      ],
+      "hint_ladder": [
+        "If you already solved Course Schedule with Kahn's algorithm, what order are courses popped from the queue?",
+        "Check your edge direction: if edge is prereq → course, which node has indegree 0 first?",
+        "Collect each popped 0-indegree node into order[]; decrement neighbors' indegrees and enqueue those reaching 0. Return order if order.length === numCourses, else []."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space.",
+      "keyterms": ["topological sort", "Kahn's algorithm", "indegree", "DAG", "cycle"]
+    }
+  },
+  {
+    "id": "redundant-connection",
+    "title": "Redundant Connection",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 10,
+    "difficulty": "Medium",
+    "topic": "Union-Find",
+    "functionName": "findRedundantConnection",
+    "signature": "function findRedundantConnection(edges)",
+    "params": [
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Given a tree on nodes 1..n plus one extra edge, return the edge that creates the cycle (last one in input if multiple qualify).",
+    "description": "An undirected graph started as a tree with nodes labeled `1` through `n`, then one extra edge was added to form a cycle. You are given all `n` edges in `edges`.\n\nReturn the edge that can be removed so the remaining graph is a tree again. If multiple edges qualify, return the one appearing last in `edges`.",
+    "examples": [
+      {
+        "input": "edges = [[1,2],[1,3],[2,3]]",
+        "output": "[2,3]"
+      },
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[1,4],[1,5]]",
+        "output": "[1,4]"
+      }
+    ],
+    "constraints": [
+      "3 ≤ n ≤ 1000",
+      "edges.length == n",
+      "No self-loops or duplicate edges"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 2], [1, 3], [2, 3]]], "expected": [2, 3] },
+      { "args": [[[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]], "expected": [1, 4] },
+      { "args": [[[1, 4], [3, 4], [1, 3], [1, 2], [4, 5]]], "expected": [1, 3] },
+      { "args": [[[3, 4], [1, 2], [2, 4], [3, 5], [2, 5]]], "expected": [2, 5] }
+    ],
+    "mentor": {
+      "insight": "Process edges in order with Disjoint Set Union (Union-Find). The very first edge whose two endpoints already share the same root closes the cycle and is automatically the last edge of the cycle in input order.",
+      "pitfalls": [
+        "Allocating parent array of length n instead of n + 1 for 1-indexed node labels",
+        "Omitting path compression or union by rank can degrade worst-case time toward O(n²)",
+        "Running DFS from scratch after every edge works but takes O(n²) time"
+      ],
+      "hint_ladder": [
+        "As you add edges one by one to an empty graph, how do you immediately recognize the edge that creates a cycle?",
+        "What data structure tracks connected components and merges them in near-constant time?",
+        "Initialize Union-Find for 1..n. For each [u, v], if find(u) === find(v) return [u, v]; otherwise union(u, v)."
+      ],
+      "optimal": "O(n · α(n)) time, O(n) space with Union-Find.",
+      "keyterms": ["union-find", "disjoint set", "path compression", "union by rank", "cycle"]
+    }
+  },
+  {
+    "id": "number-of-connected-components-in-an-undirected-graph",
+    "title": "Number of Connected Components in an Undirected Graph",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 11,
+    "difficulty": "Medium",
+    "topic": "Union-Find / DFS",
+    "functionName": "countComponents",
+    "signature": "function countComponents(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return how many connected components exist in an undirected graph with n vertices labeled 0..n-1 and the given edge list.",
+    "description": "You have an undirected graph with `n` vertices numbered `0` through `n - 1` and a list of undirected `edges` where `[u, v]` connects nodes `u` and `v`.\n\nReturn the total number of connected components in the graph.",
+    "examples": [
+      {
+        "input": "n = 5, edges = [[0,1],[1,2],[3,4]]",
+        "output": "2"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[1,2],[2,3],[3,4]]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ edges.length ≤ 5000",
+      "0 ≤ u, v < n, no self-loops or duplicate edges"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [5, [[0, 1], [1, 2], [3, 4]]], "expected": 2 },
+      { "args": [5, [[0, 1], [1, 2], [2, 3], [3, 4]]], "expected": 1 },
+      { "args": [4, []], "expected": 4 },
+      { "args": [1, []], "expected": 1 },
+      { "args": [6, [[0, 1], [1, 2], [0, 2], [3, 4]]], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "Start with n separate components in Union-Find and decrement the counter only when an edge merges two distinct roots. Alternatively, run DFS/BFS from each unvisited node and count starts.",
+      "pitfalls": [
+        "Decrementing the component count for redundant edges whose endpoints are already connected",
+        "Forgetting isolated nodes that never appear in edges",
+        "Forgetting to add edges in both directions when building an undirected adjacency list"
+      ],
+      "hint_ladder": [
+        "Before adding any edges, how many connected components does a graph of n nodes have?",
+        "When an edge [u, v] is processed, when does the component count drop by 1—and when does it stay the same?",
+        "Start components = n; use Union-Find with path compression and rank, decrementing components each time union(u, v) merges two different roots."
+      ],
+      "optimal": "O(n + E · α(n)) time, O(n) space with Union-Find (or O(V + E) with DFS/BFS).",
+      "keyterms": ["union-find", "connected components", "disjoint set", "dfs", "undirected graph"]
+    }
+  },
+  {
+    "id": "graph-valid-tree",
+    "title": "Graph Valid Tree",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 12,
+    "difficulty": "Medium",
+    "topic": "Union-Find / DFS",
+    "functionName": "validTree",
+    "signature": "function validTree(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Check whether an undirected graph of n nodes (0..n-1) and the given edges forms a single valid tree.",
+    "description": "Given `n` vertices numbered `0` through `n - 1` and a list of undirected `edges`, return `true` if these edges form a valid tree.\n\nA valid tree is fully connected and contains no cycles.",
+    "examples": [
+      {
+        "input": "n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]",
+        "output": "true"
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[1,2],[2,3],[1,3],[1,4]]",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 2000",
+      "0 ≤ edges.length ≤ 5000",
+      "No self-loops or duplicate edges"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [5, [[0, 1], [0, 2], [0, 3], [1, 4]]], "expected": true },
+      { "args": [5, [[0, 1], [1, 2], [2, 3], [1, 3], [1, 4]]], "expected": false },
+      { "args": [4, [[0, 1], [2, 3]]], "expected": false },
+      { "args": [1, []], "expected": true },
+      { "args": [4, [[0, 1], [1, 2], [0, 2]]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "A graph on n nodes is a tree iff it has exactly n - 1 edges AND is acyclic (or connected). Checking edges.length === n - 1 upfront lets Union-Find return false on any cycle and true immediately afterward.",
+      "pitfalls": [
+        "Only checking edges.length === n - 1 misses a graph with a cycle and a disconnected vertex",
+        "In DFS, treating the edge back to the immediate parent as a cycle",
+        "Forgetting that a single node with 0 edges (n = 1, edges = []) is a valid tree"
+      ],
+      "hint_ladder": [
+        "Exactly how many edges does a connected, acyclic graph on n nodes always have?",
+        "If edges.length === n - 1 and you still have a cycle, what else must also be true about connectivity?",
+        "First check edges.length === n - 1; then union every [u, v] in Union-Find and return false if find(u) === find(v), else true."
+      ],
+      "optimal": "O(n · α(n)) time, O(n) space with Union-Find (or O(n) with DFS).",
+      "keyterms": ["valid tree", "n - 1 edges", "union-find", "acyclic", "connected"]
+    }
+  },
+  {
+    "id": "word-ladder",
+    "title": "Word Ladder",
+    "section": "Graphs",
+    "sectionOrder": 11,
+    "order": 13,
+    "difficulty": "Hard",
+    "topic": "Shortest path BFS",
+    "functionName": "ladderLength",
+    "signature": "function ladderLength(beginWord, endWord, wordList)",
+    "params": [
+      { "name": "beginWord", "type": "string" },
+      { "name": "endWord", "type": "string" },
+      { "name": "wordList", "type": "string[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the length (in words) of the shortest transformation from beginWord to endWord changing one letter per step using only words in wordList, or 0 if none exists.",
+    "description": "Given `beginWord`, `endWord`, and a dictionary `wordList`, find the shortest transformation sequence starting at `beginWord` and ending at `endWord` where each step changes exactly one letter and every intermediate word (plus `endWord`) belongs to `wordList`.\n\nReturn the number of words in the shortest sequence, or `0` if no valid transformation exists.",
+    "examples": [
+      {
+        "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
+        "output": "5",
+        "explanation": "hit → hot → dot → dog → cog (5 words)"
+      },
+      {
+        "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\"]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ beginWord.length ≤ 10",
+      "endWord.length == beginWord.length",
+      "1 ≤ wordList.length ≤ 5000",
+      "All words contain lowercase English letters and are distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["hit", "cog", ["hot", "dot", "dog", "lot", "log", "cog"]], "expected": 5 },
+      { "args": ["hit", "cog", ["hot", "dot", "dog", "lot", "log"]], "expected": 0 },
+      { "args": ["a", "c", ["a", "b", "c"]], "expected": 2 },
+      { "args": ["hit", "cog", ["hot", "dot", "tog", "cog"]], "expected": 0 },
+      { "args": ["hot", "dog", ["hot", "dog", "dot"]], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "Treat words as unweighted graph nodes connected if they differ by one character, and run BFS for the shortest path. Group words by wildcard patterns (like h*t) so finding neighbors takes O(L) per pattern instead of scanning the entire word list.",
+      "pitfalls": [
+        "Forgetting to return 0 immediately when endWord isn't in wordList",
+        "Returning edge count instead of word count (beginWord itself counts as step 1)",
+        "Pairwise comparing every word takes O(N²·L) and times out on larger dictionaries"
+      ],
+      "hint_ladder": [
+        "Every valid single-letter change has cost 1—which graph algorithm guarantees the shortest path?",
+        "How can you find all words differing from 'hot' by one letter without comparing against every word in wordList?",
+        "Index words by wildcard keys like '*ot', 'h*t', 'ho*'; run BFS from [beginWord, 1], mark words visited on enqueue, and delete each pattern bucket after expanding it."
+      ],
+      "optimal": "O(N · L²) time and space (where N is wordList length and L is word length).",
+      "keyterms": ["bfs", "shortest path", "wildcard pattern", "word ladder", "adjacency bucket"]
+    }
+  }
+]

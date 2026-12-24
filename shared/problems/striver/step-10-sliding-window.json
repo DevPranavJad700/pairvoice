@@ -1,0 +1,588 @@
+[
+  {
+    "id": "max-consecutive-ones-iii",
+    "title": "Max Consecutive Ones III",
+    "section": "Sliding Window & Two Pointer",
+    "sectionOrder": 10,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Sliding window",
+    "subtopic": "Medium",
+    "functionName": "longestOnes",
+    "signature": "function longestOnes(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest contiguous subarray of binary values that contains at most k zeros.",
+    "description": "Given a binary array `nums` containing only `0`s and `1`s and an integer `k`, you may flip up to `k` zeros into ones.\n\nReturn the maximum length of a contiguous subarray consisting solely of `1`s after performing at most `k` flips.",
+    "examples": [
+      {
+        "input": "nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2",
+        "output": "6",
+        "explanation": "Flipping the two zeros in [0,1,1,1,1,0] yields six consecutive ones."
+      },
+      {
+        "input": "nums = [0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1], k = 3",
+        "output": "10",
+        "explanation": "Starting at index 2 and flipping three zeros gives a run of length 10."
+      },
+      {
+        "input": "nums = [0,0,0,0], k = 0",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "nums[i] is either 0 or 1",
+      "0 ≤ k ≤ nums.length"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0], 2], "expected": 6 },
+      { "args": [[0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1], 3], "expected": 10 },
+      { "args": [[0, 0, 0, 0], 0], "expected": 0 },
+      { "args": [[0, 0, 0, 0], 4], "expected": 4 },
+      { "args": [[1, 0, 1, 1, 0, 1, 1, 1], 0], "expected": 3 },
+      { "args": [[1, 1, 1], 2], "expected": 3 },
+      { "args": [[0], 1], "expected": 1 },
+      { "args": [[1, 0, 0, 1, 0, 1, 1], 1], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Reframe the problem as finding the longest contiguous window holding at most k zeros. Expand the right edge while counting zeros; whenever the zero count exceeds k, advance the left edge until the window is valid again (or shift left by one to keep the window non-shrinking).",
+      "pitfalls": [
+        "Treating k = 0 separately incorrectly instead of allowing the window to shrink past every zero",
+        "Forgetting to decrement the zero counter when a zero exits from the left edge",
+        "Using nested loops to test every starting index takes O(n²) time"
+      ],
+      "hint_ladder": [
+        "Instead of actually mutating the array, what condition tells you a subarray can become all ones using at most k flips?",
+        "How do you maintain the number of zeros inside a moving [left, right] window in O(1) time per step?",
+        "Track zeros as right advances; while zeros > k, subtract 1 if nums[left] === 0 and increment left; update best with right - left + 1."
+      ],
+      "optimal": "O(n) time, O(1) space with a two-pointer sliding window.",
+      "keyterms": ["sliding window", "zero budget", "two pointers", "variable window"]
+    }
+  },
+  {
+    "id": "fruit-into-baskets",
+    "title": "Fruit Into Baskets",
+    "section": "Sliding Window & Two Pointer",
+    "sectionOrder": 10,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Sliding window",
+    "subtopic": "Medium",
+    "functionName": "totalFruit",
+    "signature": "function totalFruit(fruits)",
+    "params": [{ "name": "fruits", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest contiguous subarray containing at most two distinct fruit types.",
+    "description": "A row of trees produces fruit types listed in `fruits`, where `fruits[i]` is the type grown on tree `i`.\n\nYou carry two baskets, and each basket can hold an unlimited quantity of a single fruit type. Pick a starting tree and collect one fruit from every consecutive tree moving right, stopping as soon as you encounter a third distinct type.\n\nReturn the maximum total number of fruits you can gather.",
+    "examples": [
+      {
+        "input": "fruits = [1,2,1]",
+        "output": "3",
+        "explanation": "All three trees contain only types 1 and 2."
+      },
+      {
+        "input": "fruits = [0,1,2,2]",
+        "output": "3",
+        "explanation": "Start at index 1 to collect [1,2,2]."
+      },
+      {
+        "input": "fruits = [1,2,3,2,2]",
+        "output": "4",
+        "explanation": "Start at index 1 to collect [2,3,2,2]."
+      }
+    ],
+    "constraints": [
+      "1 ≤ fruits.length ≤ 10⁵",
+      "0 ≤ fruits[i] < fruits.length"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 1]], "expected": 3 },
+      { "args": [[0, 1, 2, 2]], "expected": 3 },
+      { "args": [[1, 2, 3, 2, 2]], "expected": 4 },
+      { "args": [[3, 3, 3, 1, 2, 1, 1, 2, 3, 3, 4]], "expected": 5 },
+      { "args": [[7]], "expected": 1 },
+      { "args": [[5, 5, 5, 5]], "expected": 4 },
+      { "args": [[1, 2, 1, 2, 3, 2, 2, 2, 1]], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "This is exactly the longest contiguous subarray with at most 2 distinct values. Maintain a frequency Map over the sliding window; while map.size exceeds 2, decrement fruits[left], delete the key when its count hits 0, and advance left.",
+      "pitfalls": [
+        "Leaving keys with count 0 inside the Map breaks the map.size <= 2 distinct-type check",
+        "Dropping all occurrences of the previous type instead of shrinking one element at a time can discard valid earlier elements of the kept type (e.g. [1,2,1,2,3])",
+        "Assuming fruit types are always small consecutive integers starting from 0"
+      ],
+      "hint_ladder": [
+        "Strip away the tree story—what array property must the collected subarray satisfy?",
+        "Why do you need counts per fruit type inside your window rather than just a Set of present types?",
+        "Maintain a Map of counts in [left, right]; expand right, and while counts.size > 2 decrement fruits[left] (deleting at 0) and increment left, tracking max right - left + 1."
+      ],
+      "optimal": "O(n) time, O(1) space (the map holds at most 3 keys at any moment).",
+      "keyterms": ["sliding window", "at most 2 distinct", "frequency map", "delete zero key"]
+    }
+  },
+  {
+    "id": "binary-subarrays-with-sum",
+    "title": "Binary Subarrays With Sum",
+    "section": "Sliding Window & Two Pointer",
+    "sectionOrder": 10,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Sliding window",
+    "subtopic": "Medium",
+    "functionName": "numSubarraysWithSum",
+    "signature": "function numSubarraysWithSum(nums, goal)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "goal", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the number of non-empty contiguous subarrays in a binary array whose sum equals goal.",
+    "description": "Given a binary array `nums` (elements are `0` or `1`) and a non-negative integer `goal`, count how many non-empty contiguous subarrays have elements that add up to exactly `goal`.",
+    "examples": [
+      {
+        "input": "nums = [1,0,1,0,1], goal = 2",
+        "output": "4",
+        "explanation": "Subarrays [0..2], [0..3], [1..4], and [2..4] all sum to 2."
+      },
+      {
+        "input": "nums = [0,0,0,0,0], goal = 0",
+        "output": "15",
+        "explanation": "Every non-empty subarray sums to 0: 5 × 6 / 2 = 15."
+      },
+      {
+        "input": "nums = [1,1,1], goal = 4",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 3 × 10⁴",
+      "nums[i] is either 0 or 1",
+      "0 ≤ goal ≤ nums.length"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 0, 1, 0, 1], 2], "expected": 4 },
+      { "args": [[0, 0, 0, 0, 0], 0], "expected": 15 },
+      { "args": [[0, 0, 1, 0, 0], 0], "expected": 6 },
+      { "args": [[0, 0, 1, 0, 0], 1], "expected": 9 },
+      { "args": [[1, 1, 1], 4], "expected": 0 },
+      { "args": [[1, 1, 1], 0], "expected": 0 },
+      { "args": [[0], 0], "expected": 1 },
+      { "args": [[1, 0, 0, 1, 0, 1], 2], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "Zeros prevent a single exact-sum sliding window from knowing when to shrink, because shrinking across zeros does not change the sum. Because elements are non-negative, write an atMost(target) helper that counts subarrays with sum ≤ target and return atMost(goal) - atMost(goal - 1).",
+      "pitfalls": [
+        "Forgetting to return 0 from atMost(target) when target < 0 (breaks the goal === 0 case)",
+        "Trying to shrink a single window directly for sum === goal and missing leading/trailing zero combinations",
+        "Forgetting that for each valid right endpoint, right - left + 1 new subarrays end at right"
+      ],
+      "hint_ladder": [
+        "Why does a direct sliding window for 'sum equals goal' get tricky when zeros appear?",
+        "How can you express the count of subarrays with sum exactly equal to goal using counts of subarrays with sum at most some limit?",
+        "Compute countAtMost(goal) - countAtMost(goal - 1), returning 0 immediately if limit < 0; inside countAtMost, shrink left while sum > limit and add right - left + 1."
+      ],
+      "optimal": "O(n) time, O(1) space with atMost(goal) - atMost(goal - 1) (prefix-sum frequency map is also O(n) time, O(n) space).",
+      "keyterms": ["atMost trick", "sliding window", "non-negative prefix sum", "goal zero"]
+    }
+  },
+  {
+    "id": "count-number-of-nice-subarrays",
+    "title": "Count Number of Nice Subarrays",
+    "section": "Sliding Window & Two Pointer",
+    "sectionOrder": 10,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Sliding window",
+    "subtopic": "Medium",
+    "functionName": "numberOfSubarrays",
+    "signature": "function numberOfSubarrays(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the count of contiguous subarrays that contain exactly k odd integers.",
+    "description": "Given an array of integers `nums` and a positive integer `k`, a contiguous subarray is called **nice** if it contains exactly `k` odd numbers.\n\nReturn the total number of nice subarrays in `nums`.",
+    "examples": [
+      {
+        "input": "nums = [1,1,2,1,1], k = 3",
+        "output": "2",
+        "explanation": "The two nice subarrays are [1,1,2,1] and [1,2,1,1]."
+      },
+      {
+        "input": "nums = [2,4,6], k = 1",
+        "output": "0"
+      },
+      {
+        "input": "nums = [2,2,2,1,2,2,1,2,2,2], k = 2",
+        "output": "16"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 5 × 10⁴",
+      "1 ≤ nums[i] ≤ 10⁵",
+      "1 ≤ k ≤ nums.length"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 1, 2, 1, 1], 3], "expected": 2 },
+      { "args": [[2, 4, 6], 1], "expected": 0 },
+      { "args": [[2, 2, 2, 1, 2, 2, 1, 2, 2, 2], 2], "expected": 16 },
+      { "args": [[1], 1], "expected": 1 },
+      { "args": [[1, 3, 5], 2], "expected": 2 },
+      { "args": [[1, 2, 3, 4, 5], 2], "expected": 4 },
+      { "args": [[2, 1, 2, 1, 2, 1], 1], "expected": 10 }
+    ],
+    "mentor": {
+      "insight": "Map each number to its parity (nums[i] & 1): even becomes 0 and odd becomes 1. The problem reduces identically to Binary Subarrays With Sum, solvable in O(n) time and O(1) space via atMost(k) - atMost(k - 1).",
+      "pitfalls": [
+        "Counting even numbers incorrectly when trying to multiply gaps around a single window",
+        "Forgetting to guard atMost(limit) against limit < 0",
+        "Allocating an extra transformed copy of nums when parity can be computed on the fly with nums[i] & 1"
+      ],
+      "hint_ladder": [
+        "Does the exact value of a number matter, or only whether it is odd or even?",
+        "If you replace odd numbers with 1 and even numbers with 0, what problem does this become?",
+        "Use atMost(k) - atMost(k - 1) where atMost tracks oddCount += nums[right] & 1, shrinks left while oddCount > limit, and adds right - left + 1."
+      ],
+      "optimal": "O(n) time, O(1) space with atMost(k) - atMost(k - 1) on parity.",
+      "keyterms": ["parity reduction", "atMost trick", "sliding window", "odd count"]
+    }
+  },
+  {
+    "id": "number-of-substrings-containing-all-three-characters",
+    "title": "Number of Substrings Containing All Three Characters",
+    "section": "Sliding Window & Two Pointer",
+    "sectionOrder": 10,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "Sliding window",
+    "subtopic": "Medium",
+    "functionName": "numberOfSubstrings",
+    "signature": "function numberOfSubstrings(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the number of contiguous substrings of s that contain at least one 'a', at least one 'b', and at least one 'c'.",
+    "description": "Given a string `s` made up only of the characters `'a'`, `'b'`, and `'c'`, return the total number of contiguous substrings that include at least one occurrence of each of the three characters.",
+    "examples": [
+      {
+        "input": "s = \"abcabc\"",
+        "output": "10",
+        "explanation": "Substrings containing a, b, and c include \"abc\", \"abca\", \"abcab\", \"abcabc\", \"bca\", \"bcab\", \"bcabc\", \"cab\", \"cabc\", and \"abc\"."
+      },
+      {
+        "input": "s = \"aaacb\"",
+        "output": "3",
+        "explanation": "Valid substrings are \"aaacb\", \"aacb\", and \"acb\"."
+      },
+      {
+        "input": "s = \"abc\"",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 5 × 10⁴",
+      "s contains only the characters 'a', 'b', and 'c'"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["abcabc"], "expected": 10 },
+      { "args": ["aaacb"], "expected": 3 },
+      { "args": ["abc"], "expected": 1 },
+      { "args": ["aaa"], "expected": 0 },
+      { "args": ["aabb"], "expected": 0 },
+      { "args": ["ab"], "expected": 0 },
+      { "args": ["acbbcac"], "expected": 11 }
+    ],
+    "mentor": {
+      "insight": "For each right endpoint i, a substring s[start..i] contains all three characters if and only if start ≤ min(lastA, lastB, lastC). Initializing all three last-seen indices to -1 gives 1 + min(lastA, lastB, lastC) valid substrings ending at i in a single pass.",
+      "pitfalls": [
+        "Adding only 1 when all three are present instead of counting every valid starting index (or every valid right extension)",
+        "Double-counting overlapping valid windows across iterations",
+        "Missing that when any character has not appeared yet, min(...) is -1 so 1 + (-1) cleanly contributes 0"
+      ],
+      "hint_ladder": [
+        "Fix the right end of a substring at index i. If s[l..i] already contains a, b, and c, what about s[0..i], s[1..i], ..., s[l..i]?",
+        "What is the rightmost valid starting index l for substrings ending at i?",
+        "Keep last = [-1, -1, -1] for 'a', 'b', and 'c'. At each i, update last[s.charCodeAt(i) - 97] = i and add 1 + Math.min(last[0], last[1], last[2])."
+      ],
+      "optimal": "O(n) time, O(1) space tracking the last seen index of each character.",
+      "keyterms": ["last seen index", "sliding window", "count by endpoint", "three characters"]
+    }
+  },
+  {
+    "id": "maximum-points-you-can-obtain-from-cards",
+    "title": "Maximum Points You Can Obtain from Cards",
+    "section": "Sliding Window & Two Pointer",
+    "sectionOrder": 10,
+    "order": 8,
+    "difficulty": "Medium",
+    "topic": "Fixed sliding window",
+    "subtopic": "Medium",
+    "functionName": "maxScore",
+    "signature": "function maxScore(cardPoints, k)",
+    "params": [
+      { "name": "cardPoints", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Pick exactly k cards from either the start or the end of cardPoints to maximize the total sum.",
+    "description": "Cards with point values `cardPoints[i]` are lined up in a row. You must take exactly `k` cards; on each turn you may pick either the leftmost or the rightmost remaining card.\n\nReturn the maximum total score you can achieve.",
+    "examples": [
+      {
+        "input": "cardPoints = [1,2,3,4,5,6,1], k = 3",
+        "output": "12",
+        "explanation": "Take the last three cards: 6 + 5 + 1 = 12."
+      },
+      {
+        "input": "cardPoints = [2,2,2], k = 2",
+        "output": "4"
+      },
+      {
+        "input": "cardPoints = [9,7,7,9,7,7,9], k = 7",
+        "output": "55",
+        "explanation": "All cards must be taken."
+      }
+    ],
+    "constraints": [
+      "1 ≤ cardPoints.length ≤ 10⁵",
+      "1 ≤ cardPoints[i] ≤ 10⁴",
+      "1 ≤ k ≤ cardPoints.length"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, 6, 1], 3], "expected": 12 },
+      { "args": [[2, 2, 2], 2], "expected": 4 },
+      { "args": [[9, 7, 7, 9, 7, 7, 9], 7], "expected": 55 },
+      { "args": [[1, 1000, 1], 1], "expected": 1 },
+      { "args": [[1, 79, 80, 1, 1, 1, 200, 1], 3], "expected": 202 },
+      { "args": [[10, 1, 2, 3, 4, 5, 100], 1], "expected": 100 },
+      { "args": [[5, 10, 1, 1, 1, 10, 5], 4], "expected": 30 }
+    ],
+    "mentor": {
+      "insight": "Picking k cards from the two ends always leaves a contiguous block of n - k unpicked cards in the middle. Start with the sum of the first k cards as your score, then shift one pick at a time from the right end of the prefix to the right end of the array across all k + 1 splits.",
+      "pitfalls": [
+        "Picking greedily whichever end is currently larger fails when a small outer card unlocks a huge card right behind it (e.g. [1,79,80,1,1,1,200,1], k = 3)",
+        "Forgetting to consider k === cardPoints.length where the unpicked window has size 0",
+        "Checking all splits by recomputing slice sums takes O(k²) instead of O(k)"
+      ],
+      "hint_ladder": [
+        "Why does greedily picking the larger exposed end sometimes miss the optimal answer?",
+        "If you take i cards from the left, how many must come from the right, and how does the sum change when i decreases by 1?",
+        "Sum the first k cards as current and best; for i = k - 1 down to 0, replace cardPoints[i] with cardPoints[n - (k - i)] and update best."
+      ],
+      "optimal": "O(k) time, O(1) space by sliding across the k + 1 prefix/suffix splits.",
+      "keyterms": ["fixed window", "prefix and suffix", "complementary subarray", "card ends"]
+    }
+  },
+  {
+    "id": "longest-substring-with-at-most-k-distinct-characters",
+    "title": "Longest Substring with At Most K Distinct Characters",
+    "section": "Sliding Window & Two Pointer",
+    "sectionOrder": 10,
+    "order": 12,
+    "difficulty": "Medium",
+    "topic": "Sliding window",
+    "subtopic": "Hard",
+    "functionName": "lengthOfLongestSubstringKDistinct",
+    "signature": "function lengthOfLongestSubstringKDistinct(s, k)",
+    "params": [
+      { "name": "s", "type": "string" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest contiguous substring of s that contains at most k distinct characters.",
+    "description": "Given a string `s` and a non-negative integer `k`, find the length of the longest contiguous substring of `s` that has **at most** `k` distinct characters.\n\nIf `k` is `0` or `s` is empty, return `0`.",
+    "examples": [
+      {
+        "input": "s = \"eceba\", k = 2",
+        "output": "3",
+        "explanation": "The longest valid substring is \"ece\"."
+      },
+      {
+        "input": "s = \"aa\", k = 1",
+        "output": "2"
+      },
+      {
+        "input": "s = \"abcde\", k = 0",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 5 × 10⁴",
+      "0 ≤ k ≤ 50"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["eceba", 2], "expected": 3 },
+      { "args": ["aa", 1], "expected": 2 },
+      { "args": ["abcde", 0], "expected": 0 },
+      { "args": ["", 2], "expected": 0 },
+      { "args": ["abaccc", 2], "expected": 4 },
+      { "args": ["aabbcc", 10], "expected": 6 },
+      { "args": ["world", 1], "expected": 1 },
+      { "args": ["aababbccba", 2], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "Maintain a variable-size sliding window backed by a character frequency Map. Expand the right edge, and whenever map.size exceeds k, decrement the count of s[left], delete it from the Map if its count drops to 0, and increment left.",
+      "pitfalls": [
+        "Forgetting to return 0 immediately when k === 0 (or letting the window count length 1 before shrinking)",
+        "Not deleting keys whose count reaches 0, causing map.size to stay permanently inflated",
+        "Restricting the frequency table to 26 lowercase letters if s can contain arbitrary ASCII characters"
+      ],
+      "hint_ladder": [
+        "What should the answer be right away when k === 0 or s is empty?",
+        "As you expand the window to the right, how do you know in O(1) time when a character leaves the window completely?",
+        "Use a Map of character counts; for each right index increment s[right], while freq.size > k decrement s[left] (deleting at 0) and advance left, then update best with right - left + 1."
+      ],
+      "optimal": "O(n) time, O(min(k, |Σ|)) space with a frequency Map sliding window.",
+      "keyterms": ["sliding window", "at most k distinct", "frequency map", "k equals zero"]
+    }
+  },
+  {
+    "id": "subarrays-with-k-different-integers",
+    "title": "Subarrays with K Different Integers",
+    "section": "Sliding Window & Two Pointer",
+    "sectionOrder": 10,
+    "order": 13,
+    "difficulty": "Hard",
+    "topic": "Sliding window",
+    "subtopic": "Hard",
+    "functionName": "subarraysWithKDistinct",
+    "signature": "function subarraysWithKDistinct(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the number of contiguous subarrays of nums that contain exactly k distinct integers.",
+    "description": "Given an integer array `nums` and a positive integer `k`, count how many contiguous subarrays contain **exactly** `k` distinct values.",
+    "examples": [
+      {
+        "input": "nums = [1,2,1,2,3], k = 2",
+        "output": "7",
+        "explanation": "Valid subarrays are [1,2], [2,1], [1,2], [2,3], [1,2,1], [2,1,2], and [1,2,1,2]."
+      },
+      {
+        "input": "nums = [1,2,1,3,4], k = 3",
+        "output": "3",
+        "explanation": "Valid subarrays are [1,2,1,3], [2,1,3], and [1,3,4]."
+      },
+      {
+        "input": "nums = [1,1,1,1], k = 2",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 2 × 10⁴",
+      "1 ≤ nums[i], k ≤ nums.length"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 1, 2, 3], 2], "expected": 7 },
+      { "args": [[1, 2, 1, 3, 4], 3], "expected": 3 },
+      { "args": [[1, 1, 1, 1], 1], "expected": 10 },
+      { "args": [[1, 1, 1, 1], 2], "expected": 0 },
+      { "args": [[1, 2, 3, 4], 4], "expected": 1 },
+      { "args": [[1, 2, 3, 4], 1], "expected": 4 },
+      { "args": [[2, 1, 2, 1, 1, 3, 2], 2], "expected": 12 }
+    ],
+    "mentor": {
+      "insight": "A single sliding window cannot directly count exactly k distinct values because multiple left edges stay valid for the same right edge. Use the monotonic inclusion-exclusion identity: exactly(k) = atMost(k) - atMost(k - 1), where each valid right index contributes right - left + 1 subarrays.",
+      "pitfalls": [
+        "Forgetting to handle limit === 0 inside atMost(limit) when k === 1",
+        "Leaving zero-frequency keys in the Map breaks the distinct count",
+        "Advancing left greedily on a single window skips duplicate-rich valid subarrays like [1,2,1,2]"
+      ],
+      "hint_ladder": [
+        "Why is counting subarrays with *at most* k distinct elements easier with a sliding window than counting *exactly* k?",
+        "If you already know how to count subarrays with at most m distinct integers, how do you isolate those with strictly k distinct integers?",
+        "Write atMost(limit) returning 0 if limit <= 0; use a Map (deleting entries at count 0), shrink left while freq.size > limit, add right - left + 1, and return atMost(k) - atMost(k - 1)."
+      ],
+      "optimal": "O(n) time, O(k) space with atMost(k) - atMost(k - 1).",
+      "keyterms": ["atMost trick", "exact k distinct", "inclusion-exclusion", "sliding window"]
+    }
+  },
+  {
+    "id": "minimum-window-subsequence",
+    "title": "Minimum Window Subsequence",
+    "section": "Sliding Window & Two Pointer",
+    "sectionOrder": 10,
+    "order": 15,
+    "difficulty": "Hard",
+    "topic": "Two pointers",
+    "subtopic": "Hard",
+    "functionName": "minWindowSubsequence",
+    "signature": "function minWindowSubsequence(s1, s2)",
+    "params": [
+      { "name": "s1", "type": "string" },
+      { "name": "s2", "type": "string" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Return the shortest contiguous substring of s1 that contains s2 as a subsequence, breaking ties by earliest starting index (or \"\" if none exists).",
+    "description": "Given two lowercase English strings `s1` and `s2`, find the shortest contiguous substring of `s1` such that `s2` appears inside it as a **subsequence** (characters in the same relative order, not necessarily adjacent).\n\nIf no such window exists, return `\"\"`. If multiple substrings tie for the shortest length, return the one with the smallest starting index.",
+    "examples": [
+      {
+        "input": "s1 = \"abcdebdde\", s2 = \"bde\"",
+        "output": "\"bcde\"",
+        "explanation": "Both \"bcde\" (index 1) and \"bdde\" (index 5) have length 4, so the earlier substring \"bcde\" wins."
+      },
+      {
+        "input": "s1 = \"jmeqksfrsdcmsiwvaovztaqenprpvnbstl\", s2 = \"u\"",
+        "output": "\"\""
+      },
+      {
+        "input": "s1 = \"abc\", s2 = \"abc\"",
+        "output": "\"abc\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ s1.length ≤ 2 × 10⁴",
+      "1 ≤ s2.length ≤ 100",
+      "s1 and s2 consist of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["abcdebdde", "bde"], "expected": "bcde" },
+      { "args": ["jmeqksfrsdcmsiwvaovztaqenprpvnbstl", "u"], "expected": "" },
+      { "args": ["cnhczmccqouqadqtmjjzl", "mm"], "expected": "mccqouqadqtm" },
+      { "args": ["fgrqsqsnodwmxzkzxwqegkndaa", "fnok"], "expected": "fgrqsqsnodwmxzk" },
+      { "args": ["abc", "abc"], "expected": "abc" },
+      { "args": ["ab", "abc"], "expected": "" },
+      { "args": ["aaaaa", "aa"], "expected": "aa" },
+      { "args": ["xxapbxxaqbxx", "ab"], "expected": "apb" }
+    ],
+    "mentor": {
+      "insight": "Unlike minimum window substring, character order matters here so frequency maps do not apply. Scan forward to match s2 greedily and locate an end index, then scan backward from end to pull the start index as far right as possible (tightening the window). Update the best slice on strict length improvement so earlier starts win ties, then resume searching from start + 1.",
+      "pitfalls": [
+        "Using a frequency-map sliding window ignores the subsequence ordering constraint",
+        "Resuming the next search from end + 1 instead of start + 1 misses shorter overlapping windows",
+        "Using <= instead of < when comparing lengths breaks the earliest-start tie-breaking rule"
+      ],
+      "hint_ladder": [
+        "Once a forward scan finishes matching all of s2 at index end, is the index where you started matching necessarily the tightest start for that end?",
+        "How do you tighten the window ending at end, and where should your next forward search begin so you don't skip a shorter overlapping match?",
+        "Match s2 forward to get end; walk backward from end matching s2 in reverse to find the latest valid start; if end - start + 1 < bestLen update best, then set i = start + 1 and repeat."
+      ],
+      "optimal": "O(|s1| · |s2|) worst-case time, O(1) space with forward-backward two pointers (DP also runs in O(|s1| · |s2|) time).",
+      "keyterms": ["subsequence", "forward-backward scan", "two pointers", "tie breaking"]
+    }
+  }
+]

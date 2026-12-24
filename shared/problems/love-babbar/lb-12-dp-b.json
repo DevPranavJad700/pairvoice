@@ -1,0 +1,1025 @@
+[
+  {
+    "id": "count-ways-reach-score",
+    "title": "Reach a Given Score",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 57,
+    "difficulty": "Easy",
+    "topic": "Unbounded Knapsack DP",
+    "subtopic": "LB 450",
+    "functionName": "countScoreWays",
+    "signature": "function countScoreWays(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count unordered combinations of moves from {3, 5, 10} that sum to a target score n.",
+    "description": "In a game, each move adds `3`, `5`, or `10` points to the score. Given a target integer `n`, return the number of **distinct unordered combinations** of moves that total exactly `n`.\n\nTwo sequences that contain the same multiset of moves in a different order (such as `3 + 5` and `5 + 3`) count as a single way. There is `1` way to reach score `0` (take no moves).",
+    "examples": [
+      {
+        "input": "n = 20",
+        "output": "4",
+        "explanation": "The valid combinations are {10, 10}, {10, 5, 5}, {5, 5, 5, 5}, and {5, 3, 3, 3, 3, 3}."
+      },
+      {
+        "input": "n = 13",
+        "output": "2",
+        "explanation": "The valid combinations are {10, 3} and {5, 5, 3}."
+      },
+      {
+        "input": "n = 8",
+        "output": "1",
+        "explanation": "Only {3, 5} sums to 8 (ordering does not create a second combination)."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [20], "expected": 4 },
+      { "args": [13], "expected": 2 },
+      { "args": [8], "expected": 1 },
+      { "args": [0], "expected": 1 },
+      { "args": [1], "expected": 0 },
+      { "args": [2], "expected": 0 },
+      { "args": [3], "expected": 1 },
+      { "args": [15], "expected": 3 },
+      { "args": [30], "expected": 7 },
+      { "args": [100], "expected": 44 },
+      { "args": [1000], "expected": 3434 }
+    ],
+    "mentor": {
+      "insight": "This is unbounded coin change for combinations with denominations {3, 5, 10}. Looping over the move values in the outer loop and sums in the inner loop enforces a canonical move order so permutations like (3, 5) and (5, 3) are counted only once.",
+      "pitfalls": [
+        "Putting the sum loop outside the move loop counts ordered permutations instead of unordered combinations",
+        "Setting dp[0] = 0 leaves the entire table at zero because every valid combination builds from the empty sum",
+        "Assuming scores like 1 or 2 are unreachable only by checking n < 3, while missing values such as 4 or 7 that the DP handles naturally"
+      ],
+      "hint_ladder": [
+        "How does counting combinations differ from counting permutations in a coin-change DP?",
+        "If you process all uses of 3 first, then 5, then 10, can a move of 3 ever be appended after a move of 5?",
+        "Initialize dp of length n + 1 with dp[0] = 1. For each move in [3, 5, 10], iterate s from move to n and do dp[s] += dp[s - move]. Return dp[n]."
+      ],
+      "optimal": "O(n) time (3 passes over 0..n), O(n) space.",
+      "keyterms": ["coin change combinations", "unbounded knapsack", "loop order", "1D DP"]
+    }
+  },
+  {
+    "id": "count-balanced-binary-trees-height-h",
+    "title": "Count Balanced Binary Trees of Height H",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 58,
+    "difficulty": "Easy",
+    "topic": "1D DP / Trees",
+    "subtopic": "LB 450",
+    "functionName": "countBalancedTrees",
+    "signature": "function countBalancedTrees(h)",
+    "params": [
+      { "name": "h", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count unlabeled height-balanced binary trees of exact height h modulo 10⁹ + 7.",
+    "description": "Given a non-negative integer `h`, return the number of structurally distinct (unlabeled) **height-balanced binary trees** of exact height `h`, modulo `10⁹ + 7`.\n\nA binary tree is height-balanced if for every node, the heights of its left and right subtrees differ by at most `1`. Define height `0` (empty tree) and height `1` (single node) as having `1` valid tree each.",
+    "examples": [
+      {
+        "input": "h = 2",
+        "output": "3",
+        "explanation": "A root with two single-node children, only a left child, or only a right child gives 3 trees."
+      },
+      {
+        "input": "h = 3",
+        "output": "15",
+        "explanation": "Subtree height pairs (2,2), (2,1), and (1,2) contribute 3×3 + 3×1 + 1×3 = 15 trees."
+      },
+      {
+        "input": "h = 1",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "0 ≤ h ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 1 },
+      { "args": [1], "expected": 1 },
+      { "args": [2], "expected": 3 },
+      { "args": [3], "expected": 15 },
+      { "args": [4], "expected": 315 },
+      { "args": [5], "expected": 108675 },
+      { "args": [6], "expected": 878720798 },
+      { "args": [7], "expected": 396813529 },
+      { "args": [10], "expected": 658692454 },
+      { "args": [50], "expected": 138380870 },
+      { "args": [1000], "expected": 128183023 }
+    ],
+    "mentor": {
+      "insight": "To have exact height h while staying balanced, the root's left and right subtree heights must be (h - 1, h - 1), (h - 1, h - 2), or (h - 2, h - 1). That yields dp[h] = dp[h - 1] * (dp[h - 1] + 2 * dp[h - 2]) mod (10⁹ + 7).",
+      "pitfalls": [
+        "Multiplying two numbers near 10⁹ + 7 overflows 53-bit JavaScript safe integers—use BigInt before taking the modulus",
+        "Forgetting that (h - 1, h - 2) and (h - 2, h - 1) are distinct because left and right children are ordered",
+        "Treating dp[0] as 0 undercounts height 2 trees because a missing child is represented as height 0"
+      ],
+      "hint_ladder": [
+        "If a balanced tree has exact height h, what are the only valid pairs of heights for its left and right subtrees?",
+        "Express the count for height h in terms of counts for heights h - 1 and h - 2, noting that left and right children are distinguishable.",
+        "Start with prev2 = 1n, prev1 = 1n for heights 0 and 1. For i from 2 to h, compute cur = prev1 * (prev1 + 2n * prev2) % MOD and roll forward."
+      ],
+      "optimal": "O(h) time, O(1) space using BigInt modular arithmetic.",
+      "keyterms": ["AVL recurrence", "height-balanced tree", "modular multiplication", "rolling variables"]
+    }
+  },
+  {
+    "id": "smallest-sum-contiguous-subarray",
+    "title": "Smallest Sum Contiguous Subarray",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 59,
+    "difficulty": "Easy",
+    "topic": "Kadane's DP",
+    "subtopic": "LB 450",
+    "functionName": "smallestSubarraySum",
+    "signature": "function smallestSubarraySum(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum possible sum of any non-empty contiguous subarray of an integer array.",
+    "description": "Given a non-empty integer array `nums`, return the smallest sum achievable by any **non-empty contiguous subarray** of `nums`.\n\nA subarray may consist of a single element; if every entry is positive, the answer is the minimum element in `nums`.",
+    "examples": [
+      {
+        "input": "nums = [3,-4,2,-3,-1,7,-5]",
+        "output": "-6",
+        "explanation": "The subarray [-4, 2, -3, -1] has sum -6."
+      },
+      {
+        "input": "nums = [2,6,8,1,4]",
+        "output": "1",
+        "explanation": "All values are positive, so the single element [1] minimizes the sum."
+      },
+      {
+        "input": "nums = [-3,-2,-5,-1]",
+        "output": "-11",
+        "explanation": "Taking the entire array gives -11."
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁴ ≤ nums[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, -4, 2, -3, -1, 7, -5]], "expected": -6 },
+      { "args": [[2, 6, 8, 1, 4]], "expected": 1 },
+      { "args": [[-5]], "expected": -5 },
+      { "args": [[7]], "expected": 7 },
+      { "args": [[-3, -2, -5, -1]], "expected": -11 },
+      { "args": [[1, -2, 3, -4, 5, -6, 1]], "expected": -6 },
+      { "args": [[0, 0, 0]], "expected": 0 },
+      { "args": [[5, -10, 4, -8, 100, -15]], "expected": -15 },
+      { "args": [[10, -3, -4, 2, -6, 1, -2]], "expected": -12 }
+    ],
+    "mentor": {
+      "insight": "This is the exact mirror of Kadane's algorithm: at index i, the minimum subarray ending at i either restarts at nums[i] or extends the previous ending subarray, so cur = min(nums[i], cur + nums[i]). Track the global minimum across all i.",
+      "pitfalls": [
+        "Initializing best to 0 returns 0 instead of the smallest element on all-positive arrays",
+        "Resetting cur to 0 whenever cur becomes positive drops the single minimum element when every number is positive",
+        "Rejecting small positive bridges between larger negatives misses combined ranges like [-3, -4, 2, -6]"
+      ],
+      "hint_ladder": [
+        "At position i, when is it better to start a fresh subarray at nums[i] than to extend the minimum-sum subarray ending at i - 1?",
+        "Compare nums[i] against cur + nums[i]—if cur is already positive, extending makes the sum worse.",
+        "Initialize cur = best = nums[0]. For i from 1 to n - 1, update cur = min(nums[i], cur + nums[i]) and best = min(best, cur)."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["Kadane's algorithm", "minimum subarray", "1D DP", "non-empty"]
+    }
+  },
+  {
+    "id": "unbounded-knapsack",
+    "title": "Unbounded Knapsack",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 60,
+    "difficulty": "Medium",
+    "topic": "Unbounded Knapsack DP",
+    "subtopic": "LB 450",
+    "functionName": "unboundedKnapsack",
+    "signature": "function unboundedKnapsack(weights, values, capacity)",
+    "params": [
+      { "name": "weights", "type": "int[]" },
+      { "name": "values", "type": "int[]" },
+      { "name": "capacity", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Maximize total value fitting within capacity when each item type may be selected any number of times.",
+    "description": "You are given two arrays `weights` and `values` of equal length describing item types, and an integer `capacity`. You may include **zero or more copies of each item type** as long as the total weight does not exceed `capacity`.\n\nReturn the maximum total value achievable. If `capacity == 0` or no items are provided, return `0`.",
+    "examples": [
+      {
+        "input": "weights = [2,4,6], values = [5,11,13], capacity = 10",
+        "output": "27",
+        "explanation": "Take two copies of item 1 (weight 4, value 11) and one copy of item 0 (weight 2, value 5) for total weight 10 and value 27."
+      },
+      {
+        "input": "weights = [1,3,4,5], values = [10,40,50,70], capacity = 8",
+        "output": "110",
+        "explanation": "Take one item of weight 3 (value 40) and one of weight 5 (value 70)."
+      },
+      {
+        "input": "weights = [5,10,15], values = [10,30,20], capacity = 100",
+        "output": "300",
+        "explanation": "Ten copies of item 1 (weight 10, value 30) fill capacity 100 for value 300."
+      }
+    ],
+    "constraints": [
+      "0 ≤ weights.length == values.length ≤ 10³",
+      "1 ≤ weights[i] ≤ 10³",
+      "0 ≤ values[i] ≤ 10⁴",
+      "0 ≤ capacity ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 4, 6], [5, 11, 13], 10], "expected": 27 },
+      { "args": [[1, 3, 4, 5], [10, 40, 50, 70], 8], "expected": 110 },
+      { "args": [[5, 10, 15], [10, 30, 20], 100], "expected": 300 },
+      { "args": [[3, 4, 5], [10, 20, 30], 0], "expected": 0 },
+      { "args": [[], [], 10], "expected": 0 },
+      { "args": [[4, 5, 6], [10, 20, 30], 3], "expected": 0 },
+      { "args": [[2, 2, 3], [5, 9, 12], 7], "expected": 30 },
+      { "args": [[6, 10, 12], [12, 19, 25], 22], "expected": 44 },
+      { "args": [[3], [7], 11], "expected": 21 },
+      { "args": [[1, 5, 7], [2, 11, 16], 15], "expected": 34 }
+    ],
+    "mentor": {
+      "insight": "Unlike 0/1 knapsack which iterates capacity backward to prevent reuse, unbounded knapsack iterates capacity forward so dp[cap - w] may already include the current item. That compresses the entire DP to a single 1D array of size capacity + 1.",
+      "pitfalls": [
+        "Iterating capacity downward turns unbounded knapsack into 0/1 knapsack and disallows repeating an item",
+        "Picking greedily by value-to-weight ratio fails when leftover capacity cannot be filled cleanly (e.g., weights [2, 2, 3], values [5, 9, 12], capacity 7)",
+        "Dropping duplicate weights arbitrarily or assuming items are unique loses the higher-value copy"
+      ],
+      "hint_ladder": [
+        "In 1D DP for knapsack, what determines whether an item can be used multiple times?",
+        "If dp[cap] stores the best value for capacity cap, what happens when you sweep cap left-to-right from weights[i] to capacity?",
+        "Allocate dp = new Array(capacity + 1).fill(0). For each item (w, v), loop cap from w to capacity and set dp[cap] = max(dp[cap], dp[cap - w] + v). Return dp[capacity]."
+      ],
+      "optimal": "O(n · capacity) time, O(capacity) space.",
+      "keyterms": ["unbounded knapsack", "forward capacity loop", "1D DP", "item reuse"]
+    }
+  },
+  {
+    "id": "largest-independent-set-tree",
+    "title": "Largest Independent Set in a Binary Tree",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 61,
+    "difficulty": "Medium",
+    "topic": "Tree DP",
+    "subtopic": "LB 450",
+    "functionName": "largestIndepSetTree",
+    "signature": "function largestIndepSetTree(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Return the maximum number of nodes that can be chosen from a binary tree with no parent-child pair both selected.",
+    "description": "Given the `root` of a binary tree, return the size (**unweighted node count**) of the largest **independent set** of nodes.\n\nA subset of nodes is independent if no two selected nodes are directly connected by a parent-child edge. Node values (`Node.val`) are ignored when computing the count; return `0` for an empty tree.",
+    "examples": [
+      {
+        "input": "root = [10,20,30,40,50,null,60,null,null,70,80]",
+        "output": "5",
+        "explanation": "Choose nodes 10, 40, 60, 70, and 80—none share a parent-child edge."
+      },
+      {
+        "input": "root = [1,2,3,4,5]",
+        "output": "3",
+        "explanation": "Choose 1, 4, and 5 (skipping 2 and 3)."
+      },
+      {
+        "input": "root = []",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁵",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 20, 30, 40, 50, null, 60, null, null, 70, 80]], "expected": 5 },
+      { "args": [[1, 2, 3, 4, 5]], "expected": 3 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[42]], "expected": 1 },
+      { "args": [[1, 2, 3]], "expected": 2 },
+      { "args": [[1, 2, null, 3, null, 4]], "expected": 2 },
+      { "args": [[1, 2, null, 3, null, 4, null, 5]], "expected": 3 },
+      { "args": [[1, 2, 3, 4, null, null, 5, 6, null, null, 7]], "expected": 4 },
+      { "args": [[10, 20, 30, 40, 50, 60, 70]], "expected": 5 },
+      { "args": [[5, 2, 8, 1, null, null, 9, 3, 4, 6, 7]], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "For each node, track two states bottom-up: incl (1 plus the excl counts of both children) and excl (the sum of max(incl, excl) from each child). An iterative post-order pass avoids recursion-stack overflow on deep skewed trees.",
+      "pitfalls": [
+        "Summing node.val (as in House Robber III) instead of counting 1 per selected node",
+        "Alternating strictly by odd/even tree levels fails when skipping two consecutive levels on one branch is optimal",
+        "Naive recursion reaching into grandchildren without memoization runs in exponential time"
+      ],
+      "hint_ladder": [
+        "If you decide to include a node in the independent set, what constraint does that impose on its immediate children?",
+        "If you exclude a node, are its children forced to be included or can each child independently pick its better state?",
+        "Compute two values per node in post-order: incl = 1 + leftExcl + rightExcl, and excl = max(leftExcl, leftIncl) + max(rightExcl, rightIncl). Return max(incl, excl) at the root."
+      ],
+      "optimal": "O(n) time, O(n) space (iterative post-order avoids deep-tree stack overflow).",
+      "keyterms": ["Tree DP", "independent set", "include/exclude state", "post-order"]
+    }
+  },
+  {
+    "id": "coin-game-winner-three-choices",
+    "title": "Coin Game Winner with Three Choices",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 62,
+    "difficulty": "Medium",
+    "topic": "Game Theory DP",
+    "subtopic": "LB 450",
+    "functionName": "canFirstWinCoinGame",
+    "signature": "function canFirstWinCoinGame(n, x, y)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "x", "type": "int" },
+      { "name": "y", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Determine whether the first player wins a coin-removal game with allowed moves {1, x, y} under optimal play.",
+    "description": "Two players alternate taking coins from a pile starting with `n` coins. On each turn, a player must remove exactly `1`, `x`, or `y` coins (without removing more coins than remain). The player who takes the **last coin** (leaving `0`) wins.\n\nAssuming both players play optimally, return `true` if the first player can force a win, and `false` otherwise. If `n == 0`, the first player has no legal move and loses (`false`).",
+    "examples": [
+      {
+        "input": "n = 5, x = 3, y = 4",
+        "output": "true",
+        "explanation": "Player 1 removes 3 coins leaving 2; Player 2 can only remove 1 leaving 1; Player 1 takes the last coin."
+      },
+      {
+        "input": "n = 2, x = 3, y = 4",
+        "output": "false",
+        "explanation": "Only move 1 is legal, leaving 1 coin for Player 2 to win immediately."
+      },
+      {
+        "input": "n = 4, x = 2, y = 4",
+        "output": "true",
+        "explanation": "Player 1 removes all 4 coins on the first turn."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁵",
+      "1 ≤ x, y ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [5, 3, 4], "expected": true },
+      { "args": [2, 3, 4], "expected": false },
+      { "args": [1, 3, 4], "expected": true },
+      { "args": [0, 2, 3], "expected": false },
+      { "args": [3, 2, 4], "expected": false },
+      { "args": [4, 2, 4], "expected": true },
+      { "args": [6, 3, 4], "expected": true },
+      { "args": [10, 2, 3], "expected": true },
+      { "args": [12, 3, 5], "expected": false },
+      { "args": [100, 3, 7], "expected": false },
+      { "args": [7, 2, 2], "expected": true }
+    ],
+    "mentor": {
+      "insight": "A pile size i is a winning state if and only if at least one legal move leads to a losing state for the opponent: dp[i] = !dp[i - 1] || (i >= x && !dp[i - x]) || (i >= y && !dp[i - y]), with base case dp[0] = false.",
+      "pitfalls": [
+        "Marking dp[i] winning whenever a predecessor is winning instead of whenever a predecessor is losing",
+        "Attempting a closed-form modulo check like n % (x + 1), which breaks when two non-trivial step sizes x and y interact",
+        "Forgetting to guard i >= x and i >= y when x or y exceeds i (or exceeds n)"
+      ],
+      "hint_ladder": [
+        "With 0 coins left, is the player whose turn it is in a winning or losing position?",
+        "From i coins, when can you force a win using a move m ∈ {1, x, y}?",
+        "Create a boolean array dp[0..n] with dp[0] = false. For i = 1..n, set dp[i] = true if dp[i - 1] is false, or (i >= x && !dp[i - x]), or (i >= y && !dp[i - y]). Return dp[n]."
+      ],
+      "optimal": "O(n) time, O(n) space (a Uint8Array keeps memory compact).",
+      "keyterms": ["impartial game", "winning/losing states", "1D DP", "optimal play"]
+    }
+  },
+  {
+    "id": "count-derangements",
+    "title": "Count Derangements",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 63,
+    "difficulty": "Medium",
+    "topic": "Combinatorics DP",
+    "subtopic": "LB 450",
+    "functionName": "countDerangements",
+    "signature": "function countDerangements(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count permutations of n elements in which no element remains in its original position, modulo 10⁹ + 7.",
+    "description": "A **derangement** is a permutation of `n` distinct elements such that **no element appears at its original index** (`p[i] ≠ i` for all `i`).\n\nGiven a non-negative integer `n`, return the number of derangements of `n` elements modulo `10⁹ + 7`. By convention, `D(0) = 1` (the empty permutation has no fixed points) and `D(1) = 0`.",
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "2",
+        "explanation": "For [0, 1, 2], only [1, 2, 0] and [2, 0, 1] leave no element fixed."
+      },
+      {
+        "input": "n = 4",
+        "output": "9"
+      },
+      {
+        "input": "n = 1",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 1 },
+      { "args": [1], "expected": 0 },
+      { "args": [2], "expected": 1 },
+      { "args": [3], "expected": 2 },
+      { "args": [4], "expected": 9 },
+      { "args": [5], "expected": 44 },
+      { "args": [10], "expected": 1334961 },
+      { "args": [15], "expected": 66512367 },
+      { "args": [50], "expected": 77829876 },
+      { "args": [1000], "expected": 37043040 }
+    ],
+    "mentor": {
+      "insight": "Element 0 can move to any of n - 1 target slots k. Either element k moves straight back to slot 0 (leaving D(n - 2) derangements on the rest), or it does not (leaving D(n - 1) derangements). Thus D(n) = (n - 1) · (D(n - 1) + D(n - 2)) mod (10⁹ + 7).",
+      "pitfalls": [
+        "Forgetting to use BigInt before multiplying (n - 1) by (prev1 + prev2), which exceeds 2⁵³ - 1 for larger n",
+        "Mixing up the base cases D(0) = 1 and D(1) = 0, which breaks D(2) = 1",
+        "Using the rounded formula round(n! / e), which loses precision and cannot be computed mod 10⁹ + 7 directly"
+      ],
+      "hint_ladder": [
+        "Suppose element 0 is placed at index k (k ≠ 0). What two cases exist for where element k is placed?",
+        "Count the remaining valid assignments if element k goes to index 0, and if element k is forbidden from index 0.",
+        "Initialize prev2 = 1n, prev1 = 0n. For i from 2 to n, compute cur = BigInt(i - 1) * ((prev1 + prev2) % MOD) % MOD and slide (prev2, prev1)."
+      ],
+      "optimal": "O(n) time, O(1) space using BigInt modular arithmetic.",
+      "keyterms": ["derangements", "subfactorial", "combinatorics DP", "rolling variables"]
+    }
+  },
+  {
+    "id": "optimal-strategy-for-a-game",
+    "title": "Optimal Strategy for a Game",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 64,
+    "difficulty": "Medium",
+    "topic": "Interval DP / Game Theory",
+    "subtopic": "LB 450",
+    "functionName": "maxFirstPlayerScore",
+    "signature": "function maxFirstPlayerScore(coins)",
+    "params": [
+      { "name": "coins", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the maximum score the first player can guarantee by alternating end-picks from an even-length row of coins.",
+    "description": "You are given an **even-length** array `coins` representing a row of coin values. Two players alternate turns taking either the **first** or the **last** remaining coin in the row.\n\nAssuming both players play optimally to maximize their own total coin value, return the maximum total score the first player can guarantee.",
+    "examples": [
+      {
+        "input": "coins = [5,3,7,10]",
+        "output": "15",
+        "explanation": "Player 1 takes 5 (not 10!). Whether Player 2 takes 3 or 10, Player 1 secures 10 or 7 for at least 15."
+      },
+      {
+        "input": "coins = [8,15,3,7]",
+        "output": "22",
+        "explanation": "Player 1 takes 7, leaving [8, 15, 3]; Player 2 must surrender 15 after either end pick, giving 7 + 15 = 22."
+      },
+      {
+        "input": "coins = [20,30,2,2,2,10]",
+        "output": "42"
+      }
+    ],
+    "constraints": [
+      "2 ≤ coins.length ≤ 500",
+      "coins.length is even",
+      "0 ≤ coins[i] ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 3, 7, 10]], "expected": 15 },
+      { "args": [[8, 15, 3, 7]], "expected": 22 },
+      { "args": [[20, 30, 2, 2, 2, 10]], "expected": 42 },
+      { "args": [[2, 2]], "expected": 2 },
+      { "args": [[10, 1]], "expected": 10 },
+      { "args": [[1, 100, 2, 1]], "expected": 101 },
+      { "args": [[4, 4, 4, 4]], "expected": 8 },
+      { "args": [[3, 9, 1, 2, 10, 5]], "expected": 16 },
+      { "args": [[12, 5, 18, 2, 9, 14, 1, 7]], "expected": 40 },
+      { "args": [[1, 2, 100, 2, 1, 3, 4, 5]], "expected": 109 }
+    ],
+    "mentor": {
+      "insight": "Over interval [l..r], taking coins[l] lets an optimal opponent leave you the worse of [l+2..r] and [l+1..r-1]; taking coins[r] leaves the worse of [l+1..r-1] and [l..r-2]. Thus dp[l][r] = max(coins[l] + min(dp[l+2][r], dp[l+1][r-1]), coins[r] + min(dp[l+1][r-1], dp[l][r-2])).",
+      "pitfalls": [
+        "Always picking the larger visible end coin fails on [5, 3, 7, 10] where taking 10 exposes 7 to the opponent",
+        "Taking max instead of min over the opponent's response assumes the opponent helps you instead of playing optimally",
+        "Filling the table by increasing l instead of increasing interval length reads uncomputed subproblems"
+      ],
+      "hint_ladder": [
+        "If you pick coins[l], what two intervals might remain after the opponent takes their turn?",
+        "Assuming the opponent plays to minimize your future total, which of those two intervals will you be left with?",
+        "Fill dp[l][r] by increasing interval length len = 1..n (or use difference DP: adv[l][r] = max(c[l] - adv[l+1][r], c[r] - adv[l][r-1]) and return (sum + adv[0][n-1]) / 2)."
+      ],
+      "optimal": "O(n²) time, O(n²) space (reducible to O(n) space via rolling diagonal/score-difference DP).",
+      "keyterms": ["interval DP", "minimax", "two-player game", "optimal play"]
+    }
+  },
+  {
+    "id": "optimal-binary-search-tree",
+    "title": "Optimal Binary Search Tree",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 65,
+    "difficulty": "Hard",
+    "topic": "Interval DP",
+    "subtopic": "LB 450",
+    "functionName": "optimalBSTCost",
+    "signature": "function optimalBSTCost(keys, freq)",
+    "params": [
+      { "name": "keys", "type": "int[]" },
+      { "name": "freq", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Compute the minimum search cost of a BST built over sorted keys with given lookup frequencies, where cost equals sum(freq[i] * (depth[i] + 1)).",
+    "description": "You are given an array `keys` sorted in strictly ascending order and an equal-length array `freq`, where `freq[i]` is the search frequency of `keys[i]`. Construct a valid binary search tree containing all keys so that the total search cost\n\n`∑ freq[i] × (depth[i] + 1)`\n\nis minimized, where the root sits at `depth = 0` (level `1`). Return that minimum total cost, or `0` if `keys` is empty.",
+    "examples": [
+      {
+        "input": "keys = [10,12,20], freq = [34,8,50]",
+        "output": "142",
+        "explanation": "Place 20 at the root (level 1), 10 as its left child (level 2), and 12 as 10's right child (level 3): 50×1 + 34×2 + 8×3 = 142."
+      },
+      {
+        "input": "keys = [10,12], freq = [34,50]",
+        "output": "118",
+        "explanation": "Root 12 at level 1 and left child 10 at level 2 give 50×1 + 34×2 = 118."
+      },
+      {
+        "input": "keys = [10], freq = [7]",
+        "output": "7"
+      }
+    ],
+    "constraints": [
+      "0 ≤ keys.length == freq.length ≤ 200",
+      "keys is strictly increasing",
+      "1 ≤ freq[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 12], [34, 50]], "expected": 118 },
+      { "args": [[10, 12, 20], [34, 8, 50]], "expected": 142 },
+      { "args": [[10], [7]], "expected": 7 },
+      { "args": [[], []], "expected": 0 },
+      { "args": [[1, 2, 3, 4], [4, 2, 6, 3]], "expected": 26 },
+      { "args": [[1, 2, 3, 4, 5], [10, 10, 10, 10, 10]], "expected": 110 },
+      { "args": [[1, 2, 3, 4, 5], [1, 2, 100, 2, 1]], "expected": 114 },
+      { "args": [[5, 10, 15, 20, 25, 30], [3, 1, 2, 5, 4, 2]], "expected": 35 },
+      { "args": [[2, 4, 6, 8, 10], [20, 1, 1, 1, 20]], "expected": 71 }
+    ],
+    "mentor": {
+      "insight": "Whenever keys[root] is chosen as the root of range [l..r], every key in the left subtree [l..root-1] and right subtree [root+1..r] sinks one level deeper, increasing their combined cost by sum(freq[l..r]). Precomputing prefix sums makes each transition O(1).",
+      "pitfalls": [
+        "Always picking the highest-frequency key as the root ignores subtree balance and fails on skewed inputs like [20, 1, 1, 1, 20]",
+        "Forgetting to add the full interval sum freq[l..r] (adding only freq[root] forgets the +1 depth shift for descendants)",
+        "Recomputing sum(freq[l..r]) inside the innermost loop wastes a factor of n and makes the DP O(n⁴)"
+      ],
+      "hint_ladder": [
+        "When you push an already-optimal subtree down by one level under a new root, how much does its total search cost increase?",
+        "Notice the extra cost equals the total frequency of the entire interval [l..r], independent of which root you picked.",
+        "Build prefix sums of freq. Iterate length len = 1..n and interval [l..r]; set dp[l][r] = (pref[r+1] - pref[l]) + min over root in [l..r] of (dp[l][root-1] + dp[root+1][r])."
+      ],
+      "optimal": "O(n³) time with prefix sums (O(n²) with Knuth optimization), O(n²) space.",
+      "keyterms": ["interval DP", "Optimal BST", "prefix sums", "subtree depth shift"]
+    }
+  },
+  {
+    "id": "mobile-numeric-keypad",
+    "title": "Mobile Numeric Keypad",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 66,
+    "difficulty": "Medium",
+    "topic": "Grid / State DP",
+    "subtopic": "LB 450",
+    "functionName": "countKeypadSequences",
+    "signature": "function countKeypadSequences(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count digit sequences of length n formed on a phone keypad by staying on the current digit or stepping orthogonally to an adjacent digit, modulo 10⁹ + 7.",
+    "description": "Consider a standard numeric keypad:\n\n```\n1 2 3\n4 5 6\n7 8 9\n* 0 #\n```\n\nYou may start on any digit `0–9`. At each subsequent step, you may either **stay on the same digit** or move **up, down, left, or right** (no diagonals) to an adjacent digit; `*` and `#` cannot be pressed.\n\nGiven an integer `n`, return the total number of distinct sequences of length `n` modulo `10⁹ + 7`. If `n == 0`, return `0`.",
+    "examples": [
+      {
+        "input": "n = 1",
+        "output": "10",
+        "explanation": "Each digit 0 through 9 forms a single length-1 sequence."
+      },
+      {
+        "input": "n = 2",
+        "output": "36",
+        "explanation": "Summing each digit's self-plus-neighbor degrees (0:2, 1:3, 2:4, 3:3, 4:4, 5:5, 6:4, 7:3, 8:5, 9:3) gives 36."
+      },
+      {
+        "input": "n = 3",
+        "output": "138"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 0 },
+      { "args": [1], "expected": 10 },
+      { "args": [2], "expected": 36 },
+      { "args": [3], "expected": 138 },
+      { "args": [4], "expected": 532 },
+      { "args": [5], "expected": 2062 },
+      { "args": [10], "expected": 1806282 },
+      { "args": [15], "expected": 583522055 },
+      { "args": [25], "expected": 583202012 },
+      { "args": [100], "expected": 621703435 }
+    ],
+    "mentor": {
+      "insight": "A sequence count depends only on its current length and the digit it ends on. Predefine the 10 symmetric adjacency lists (including self-loops, excluding * and #) and roll a 10-element DP array step by step for n - 1 transitions.",
+      "pitfalls": [
+        "Forgetting that staying on the same digit (self-loop) is a valid transition",
+        "Allowing diagonal moves or stepping through * and # cells",
+        "Treating 0 as adjacent to 7 or 9 instead of only 0 and 8"
+      ],
+      "hint_ladder": [
+        "Besides the remaining length, what is the only piece of history needed to decide valid next presses?",
+        "For each digit d in 0..9, list itself plus its orthogonal digit neighbors (e.g., 0 connects to [0, 8], 5 connects to [5, 2, 4, 6, 8]).",
+        "Initialize prev = array of 10 ones. Repeat n - 1 times: next[d] = sum(prev[nb] for nb in moves[d]) % MOD. Return the sum of prev modulo MOD."
+      ],
+      "optimal": "O(n) time (fixed 36 transitions per step), O(1) space.",
+      "keyterms": ["state DP", "adjacency graph", "rolling array", "modular sum"]
+    }
+  },
+  {
+    "id": "boolean-parenthesization",
+    "title": "Boolean Parenthesization",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 67,
+    "difficulty": "Hard",
+    "topic": "Interval DP",
+    "subtopic": "LB 450",
+    "functionName": "countWaysTrue",
+    "signature": "function countWaysTrue(expr)",
+    "params": [
+      { "name": "expr", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count ways to parenthesize a boolean expression of T/F operands and &/|/^ operators so it evaluates to true, modulo 1003.",
+    "description": "Given a valid boolean expression string `expr` of odd length whose even indices are operands (`'T'` or `'F'`) and whose odd indices are binary operators (`'&'`, `'|'`, or `'^'`), return the number of ways to parenthesize `expr` so that it evaluates to **true**, **modulo `1003`**.\n\nDifferent parenthesizations correspond to distinct full binary expression trees over the operators.",
+    "examples": [
+      {
+        "input": "expr = \"T|T&F^T\"",
+        "output": "4",
+        "explanation": "The 4 true parenthesizations are ((T|T)&(F^T)), (T|(T&(F^T))), (((T|T)&F)^T), and (T|((T&F)^T))."
+      },
+      {
+        "input": "expr = \"T^F|F\"",
+        "output": "2",
+        "explanation": "Both ((T^F)|F) and (T^(F|F)) evaluate to true."
+      },
+      {
+        "input": "expr = \"F\"",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ expr.length ≤ 201",
+      "expr.length is odd",
+      "Even indices are 'T' or 'F'; odd indices are '&', '|', or '^'",
+      "Return the count modulo 1003"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["T|T&F^T"], "expected": 4 },
+      { "args": ["T^F|F"], "expected": 2 },
+      { "args": ["T"], "expected": 1 },
+      { "args": ["F"], "expected": 0 },
+      { "args": ["T&F"], "expected": 0 },
+      { "args": ["T^T"], "expected": 0 },
+      { "args": ["T|F&T^F"], "expected": 5 },
+      { "args": ["T&T|F^T&T"], "expected": 7 },
+      { "args": ["T|T&F^T|F&T^T"], "expected": 65 },
+      { "args": ["T|T|T^F&T|T^T|F&T|T"], "expected": 340 },
+      { "args": ["T|T&T|T^F|T&T|F^T|T|T"], "expected": 83 }
+    ],
+    "mentor": {
+      "insight": "A true root expression can depend on false subexpressions (especially for '^' and '|'). Track both dpT[l][r] (ways to evaluate to true) and dpF[l][r] (ways to evaluate to false) over operand spans [l..r], combining counts at every split operator modulo 1003.",
+      "pitfalls": [
+        "Using modulo 10⁹ + 7 out of habit instead of the specified modulus 1003",
+        "Tracking only true counts and forgetting that XOR and OR need false subexpression counts",
+        "Indexing expr incorrectly (operand i is at expr[2 * i], operator between k and k + 1 is at expr[2 * k + 1])"
+      ],
+      "hint_ladder": [
+        "To know how many ways (left ^ right) evaluates to true, is knowing only the true counts of left and right enough?",
+        "Write the exact true and false combination formulas for '&', '|', and '^' using (lt, lf) and (rt, rf).",
+        "Index m = (expr.length + 1) / 2 operands. Base dpT[i][i] / dpF[i][i] from expr[2*i]. For len = 2..m, split at k in [l..r-1] on expr[2*k+1], accumulate waysT and waysF, and store modulo 1003."
+      ],
+      "optimal": "O(m³) time, O(m²) space where m = (expr.length + 1) / 2.",
+      "keyterms": ["interval DP", "true/false states", "Catalan splits", "mod 1003"]
+    }
+  },
+  {
+    "id": "largest-zero-sum-submatrix",
+    "title": "Largest Submatrix with Sum Zero",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 68,
+    "difficulty": "Hard",
+    "topic": "2D Prefix Sum / Hash Map",
+    "subtopic": "LB 450",
+    "functionName": "largestZeroSumSubmatrix",
+    "signature": "function largestZeroSumSubmatrix(mat)",
+    "params": [
+      { "name": "mat", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the maximum area of an axis-aligned rectangular submatrix whose elements sum to zero.",
+    "description": "Given an `R × C` integer matrix `mat`, return the **area** (number of cells) of the largest non-empty axis-aligned rectangular submatrix whose elements sum to `0`.\n\nIf no submatrix has sum `0`, return `0`.",
+    "examples": [
+      {
+        "input": "mat = [[9,7,16,5],[1,-6,-7,3],[1,8,7,9],[7,-2,0,10]]",
+        "output": "6",
+        "explanation": "Rows 1..3 and columns 1..2 form [[-6,-7],[8,7],[-2,0]], summing to 0 with area 3×2 = 6."
+      },
+      {
+        "input": "mat = [[1,2,3],[-3,-2,-1],[1,7,5]]",
+        "output": "6",
+        "explanation": "The top two rows sum to 0 with area 2×3 = 6."
+      },
+      {
+        "input": "mat = [[1,2],[3,4]]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ R, C ≤ 200",
+      "-10⁴ ≤ mat[r][c] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[9, 7, 16, 5], [1, -6, -7, 3], [1, 8, 7, 9], [7, -2, 0, 10]]], "expected": 6 },
+      { "args": [[[1, 2, 3], [-3, -2, -1], [1, 7, 5]]], "expected": 6 },
+      { "args": [[[1, 2], [3, 4]]], "expected": 0 },
+      { "args": [[[0]]], "expected": 1 },
+      { "args": [[[5, -5]]], "expected": 2 },
+      { "args": [[[1], [-1], [2], [-2], [0]]], "expected": 5 },
+      { "args": [[[0, 0, 0], [0, 0, 0]]], "expected": 6 },
+      { "args": [[[2, -1], [-1, 2], [1, -2], [-2, 1], [3, -3]]], "expected": 10 },
+      { "args": [[[1, -1, 3, -3, 2], [2, -2, -3, 3, -2], [4, 5, 6, 7, 8]]], "expected": 10 },
+      { "args": [[[3, -1, -2], [-3, 1, 2], [4, -4, 1]]], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "Fix a pair of boundary rows (or columns, choosing the smaller dimension so time is O(min(R,C)² · max(R,C))). Compress the band into a 1D array of sums and find the longest zero-sum subarray using a prefix-sum hash map seeded with (0 → -1).",
+      "pitfalls": [
+        "Forgetting to seed the prefix map with 0 → -1 misses zero-sum subarrays starting at index 0",
+        "Overwriting the earliest index of a repeated prefix sum shrinks the discovered subarray span",
+        "Confusing perimeter or side length with area = (bottom - top + 1) * (right - left)"
+      ],
+      "hint_ladder": [
+        "How do you solve the 1D version: longest contiguous subarray with sum equal to 0?",
+        "If you fix top and bottom rows and sum each column between them, what does a zero-sum slice of that 1D array represent?",
+        "Sweep outer pairs (a, b) along the smaller matrix dimension, accumulate into acc[k], run a prefix-sum Map seeded with (0, -1), and record max (b - a + 1) * (k - firstIdx.get(prefix))."
+      ],
+      "optimal": "O(min(R, C)² · max(R, C)) time, O(max(R, C)) space.",
+      "keyterms": ["2D compression", "zero-sum subarray", "prefix-sum hash map", "dimension transpose"]
+    }
+  },
+  {
+    "id": "largest-equal-0s-1s-submatrix",
+    "title": "Largest Submatrix with Equal 0s and 1s",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 69,
+    "difficulty": "Hard",
+    "topic": "2D Prefix Sum / Hash Map",
+    "subtopic": "LB 450",
+    "functionName": "largestEqualZeroOneSubmatrix",
+    "signature": "function largestEqualZeroOneSubmatrix(mat)",
+    "params": [
+      { "name": "mat", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the maximum area of a rectangular submatrix containing an equal number of 0s and 1s in a binary matrix.",
+    "description": "Given an `R × C` binary matrix `mat` containing only `0` and `1`, return the **area** (number of cells) of the largest axis-aligned rectangular submatrix that contains an **equal count of `0`s and `1`s**.\n\nIf no such submatrix exists, return `0`.",
+    "examples": [
+      {
+        "input": "mat = [[0,0,1,1],[0,1,1,0],[1,1,1,0],[1,0,0,1]]",
+        "output": "8",
+        "explanation": "A 2×4 (or 4×2) submatrix contains exactly four 0s and four 1s, giving area 8."
+      },
+      {
+        "input": "mat = [[0,1,0],[1,0,1]]",
+        "output": "6",
+        "explanation": "The entire 2×3 matrix has three 0s and three 1s."
+      },
+      {
+        "input": "mat = [[1,1],[1,1]]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ R, C ≤ 200",
+      "mat[r][c] ∈ {0, 1}"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 0, 1, 1], [0, 1, 1, 0], [1, 1, 1, 0], [1, 0, 0, 1]]], "expected": 8 },
+      { "args": [[[0, 1, 0], [1, 0, 1]]], "expected": 6 },
+      { "args": [[[1, 1], [1, 1]]], "expected": 0 },
+      { "args": [[[0, 0], [0, 0]]], "expected": 0 },
+      { "args": [[[0]]], "expected": 0 },
+      { "args": [[[0, 1]]], "expected": 2 },
+      { "args": [[[1], [0], [1], [1], [0], [0]]], "expected": 6 },
+      { "args": [[[0, 1], [1, 1], [0, 0], [1, 0], [1, 1]]], "expected": 8 },
+      { "args": [[[0, 0, 0, 1], [1, 0, 1, 1], [0, 0, 1, 0]]], "expected": 8 },
+      { "args": [[[1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0], [0, 1, 0, 1]]], "expected": 16 },
+      { "args": [[[1, 1, 1, 1, 1], [1, 0, 1, 0, 1], [1, 1, 0, 1, 1], [1, 1, 1, 1, 1]]], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "Map each 0 to -1 and keep each 1 as +1. A submatrix has equally many 0s and 1s if and only if its transformed sum is 0, reducing the problem directly to Largest Zero-Sum Submatrix.",
+      "pitfalls": [
+        "Leaving 0 as 0 makes a zero-sum rectangle match all-zero regions instead of balanced 0/1 regions",
+        "Checking only squares instead of arbitrary rectangles misses wide or tall optimal regions",
+        "Forgetting to seed the prefix map with 0 → -1 or overwriting an earlier occurrence of the same prefix sum"
+      ],
+      "hint_ladder": [
+        "What numeric substitution turns 'count(1) == count(0)' into a simple sum condition?",
+        "Once 0 becomes -1 and 1 stays +1, how can you reuse 2D row/column compression and a prefix-sum map?",
+        "Pick the smaller dimension as the outer pair (a, b). Accumulate (val === 1 ? 1 : -1) across the band, track earliest prefix indices starting with (0, -1), and maximize (b - a + 1) * (k - firstIdx.get(prefix))."
+      ],
+      "optimal": "O(min(R, C)² · max(R, C)) time, O(max(R, C)) space.",
+      "keyterms": ["0 → -1 reduction", "2D compression", "prefix-sum hash map", "balanced binary submatrix"]
+    }
+  },
+  {
+    "id": "maximum-sum-rectangle-2d",
+    "title": "Maximum Sum Rectangle",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 70,
+    "difficulty": "Hard",
+    "topic": "2D Kadane's DP",
+    "subtopic": "LB 450",
+    "functionName": "maxSumRectangle",
+    "signature": "function maxSumRectangle(mat)",
+    "params": [
+      { "name": "mat", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the maximum sum of any non-empty axis-aligned rectangular submatrix, including when all entries are negative.",
+    "description": "Given a non-empty `R × C` integer matrix `mat`, return the maximum sum achievable by any **non-empty** axis-aligned rectangular submatrix.\n\nIf every entry in `mat` is negative, return the largest (least negative) single entry rather than `0`.",
+    "examples": [
+      {
+        "input": "mat = [[1,2,-1,-4,-20],[-8,-3,4,2,1],[3,8,10,1,3],[-4,-1,1,7,-6]]",
+        "output": "29",
+        "explanation": "Rows 1..3 and columns 1..3 form [[-3,4,2],[8,10,1],[-1,1,7]] with sum 29."
+      },
+      {
+        "input": "mat = [[-1,-2,-3],[-4,-5,-6]]",
+        "output": "-1",
+        "explanation": "Every element is negative, so the best non-empty rectangle is the single cell [-1]."
+      },
+      {
+        "input": "mat = [[-7]]",
+        "output": "-7"
+      }
+    ],
+    "constraints": [
+      "1 ≤ R, C ≤ 200",
+      "-10⁴ ≤ mat[r][c] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 2, -1, -4, -20], [-8, -3, 4, 2, 1], [3, 8, 10, 1, 3], [-4, -1, 1, 7, -6]]], "expected": 29 },
+      { "args": [[[-1, -2, -3], [-4, -5, -6]]], "expected": -1 },
+      { "args": [[[-7]]], "expected": -7 },
+      { "args": [[[12]]], "expected": 12 },
+      { "args": [[[-2, 5, -1, 4, -3]]], "expected": 8 },
+      { "args": [[[3], [-1], [4], [-2], [2]]], "expected": 6 },
+      { "args": [[[2, -5], [-1, 3], [4, 2], [-3, -1], [1, 2]]], "expected": 8 },
+      { "args": [[[0, 0], [0, 0]]], "expected": 0 },
+      { "args": [[[-10, -2, -3], [-5, -1, -4], [-8, -6, -7]]], "expected": -1 },
+      { "args": [[[5, -2, 3, -1], [-4, 6, -2, 5], [1, -3, 4, -2]]], "expected": 10 },
+      { "args": [[[-9, -9, -9, -9], [-9, 4, -1, -9], [-9, 3, 2, -9], [-9, -9, -9, -9]]], "expected": 8 }
+    ],
+    "mentor": {
+      "insight": "Compress every pair of rows (or columns, whichever dimension is smaller) into a 1D array of slice sums and run standard non-empty Kadane's algorithm over it. Initializing best = -Infinity and cur = acc[0] handles all-negative matrices seamlessly.",
+      "pitfalls": [
+        "Initializing best = 0 or clamping Kadane's running sum to 0 wrongly outputs 0 on all-negative matrices",
+        "Iterating outer pairs over the larger dimension when the matrix is very tall or very wide wastes time",
+        "Recomputing rectangle sums with 2D prefix sums in O(R²C²) instead of using 1D Kadane inside the pair loop"
+      ],
+      "hint_ladder": [
+        "If the top and bottom rows of a rectangle are fixed, how can you choose the best left and right columns in linear time?",
+        "Accumulate each column between row a and row b into acc[c]; now you just need the maximum non-empty subarray sum of acc.",
+        "Initialize best = -Infinity. Sweep pairs (a, b) along the smaller dimension, update acc[k] += mat_entry, and run cur = (k === 0 ? acc[k] : max(acc[k], cur + acc[k])), updating best = max(best, cur)."
+      ],
+      "optimal": "O(min(R, C)² · max(R, C)) time, O(max(R, C)) space.",
+      "keyterms": ["2D Kadane's algorithm", "row/column compression", "all-negative handling", "DP"]
+    }
+  },
+  {
+    "id": "best-time-stock-k-transactions",
+    "title": "Best Time to Buy and Sell Stock IV",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 71,
+    "difficulty": "Hard",
+    "topic": "Stocks DP",
+    "subtopic": "LB 450",
+    "functionName": "maxProfitK",
+    "signature": "function maxProfitK(k, prices)",
+    "params": [
+      { "name": "k", "type": "int" },
+      { "name": "prices", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the maximum profit from at most k buy-and-sell stock transactions given daily prices (holding at most one share at a time).",
+    "description": "You are given an integer `k` and an integer array `prices`, where `prices[i]` is the stock price on day `i`. You may complete **at most `k` transactions** (each transaction is one buy followed by one sell), and you cannot hold more than one share at a time—you must sell before buying again.\n\nReturn the maximum total profit achievable. If `k == 0` or fewer than two days exist, return `0`.",
+    "examples": [
+      {
+        "input": "k = 2, prices = [2,4,1]",
+        "output": "2",
+        "explanation": "Buy at 2 and sell at 4 for profit 2."
+      },
+      {
+        "input": "k = 2, prices = [3,2,6,5,0,3]",
+        "output": "7",
+        "explanation": "Buy at 2, sell at 6 (+4), then buy at 0, sell at 3 (+3) for 7."
+      },
+      {
+        "input": "k = 100, prices = [1,2,3,4,5]",
+        "output": "4",
+        "explanation": "With enough transactions to capture every rise, total profit is 4."
+      }
+    ],
+    "constraints": [
+      "0 ≤ k ≤ 100",
+      "0 ≤ prices.length ≤ 1000",
+      "0 ≤ prices[i] ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [2, [2, 4, 1]], "expected": 2 },
+      { "args": [2, [3, 2, 6, 5, 0, 3]], "expected": 7 },
+      { "args": [0, [1, 5, 3, 8]], "expected": 0 },
+      { "args": [3, []], "expected": 0 },
+      { "args": [3, [5]], "expected": 0 },
+      { "args": [100, [1, 2, 3, 4, 5]], "expected": 4 },
+      { "args": [2, [9, 7, 5, 3, 1]], "expected": 0 },
+      { "args": [1, [7, 1, 5, 3, 6, 4]], "expected": 5 },
+      { "args": [3, [3, 3, 5, 0, 0, 3, 1, 4]], "expected": 8 },
+      { "args": [2, [1, 2, 4, 2, 5, 7, 2, 4, 9, 0]], "expected": 13 },
+      { "args": [3, [12, 14, 17, 10, 14, 13, 12, 15]], "expected": 12 }
+    ],
+    "mentor": {
+      "insight": "When k >= floor(n / 2), transactions are effectively unlimited, so summing every positive day-over-day jump solves it in O(n). Otherwise track buy[t] and sell[t] for t = 1..k—the best balance while holding or flat after starting/completing t transactions.",
+      "pitfalls": [
+        "Allocating huge DP tables when k is large compared to n wastes time and memory instead of taking the unlimited-transactions shortcut",
+        "Initializing buy[t] to 0 instead of -Infinity blocks valid negative initial balances after buying",
+        "Taking the top k local upward slopes greedily fails when merging two peaks is better than taking a smaller separate rise"
+      ],
+      "hint_ladder": [
+        "How many non-overlapping buy-sell pairs can even fit inside an array of length n?",
+        "For the bounded case, define buy[t] as the max cash after buying the t-th share and sell[t] as the max cash after selling the t-th share.",
+        "If k >= n >> 1, sum max(0, prices[i] - prices[i - 1]). Else init buy[1..k] = -Infinity, sell[0..k] = 0; for each price p, update t from k down to 1: sell[t] = max(sell[t], buy[t] + p) and buy[t] = max(buy[t], sell[t - 1] - p). Return sell[k]."
+      ],
+      "optimal": "O(n · min(k, n/2)) time, O(min(k, n/2)) space (O(n) time, O(1) space when k ≥ n/2).",
+      "keyterms": ["state-machine DP", "transaction cap", "rolling arrays", "buy/sell states"]
+    }
+  }
+]

@@ -1,0 +1,970 @@
+[
+  {
+    "id": "max-value-in-bst",
+    "title": "Maximum Value in a BST",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 16,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "BST property",
+    "functionName": "maxValueBST",
+    "signature": "function maxValueBST(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Return the largest value in a BST by following right pointers to the rightmost node, or -1 if the tree is empty.",
+    "description": "Given the `root` of a Binary Search Tree (BST) containing non-negative integers, return the **maximum** value stored in the tree.\n\nIf the tree is empty (`root` is `null`), return `-1`.",
+    "examples": [
+      {
+        "input": "root = [5,4,6,3,null,null,7,1]",
+        "output": "7"
+      },
+      {
+        "input": "root = [10,5,null,2]",
+        "output": "10",
+        "explanation": "With no right subtree, the root itself holds the largest value."
+      },
+      {
+        "input": "root = []",
+        "output": "-1"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "0 ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 4, 6, 3, null, null, 7, 1]], "expected": 7 },
+      { "args": [[10, 5, null, 2]], "expected": 10 },
+      { "args": [[]], "expected": -1 },
+      { "args": [[42]], "expected": 42 },
+      { "args": [[10, null, 20, null, 30, null, 40]], "expected": 40 },
+      { "args": [[10, 5, 15, 2, 7, 12, 20]], "expected": 20 },
+      { "args": [[0]], "expected": 0 },
+      { "args": [[8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13]], "expected": 14 }
+    ],
+    "mentor": {
+      "insight": "In a BST every strictly larger value lies in the right subtree, so the maximum is simply the rightmost node—the first node with no right child.",
+      "pitfalls": [
+        "Accessing `root.right` when `root` is `null` instead of returning `-1`",
+        "Looping while `cur !== null` and losing the last valid node before returning `cur.val`",
+        "Traversing the whole tree instead of following only `right` pointers"
+      ],
+      "hint_ladder": [
+        "If a node has a right child in a BST, can that node ever hold the maximum value?",
+        "Which loop condition stops directly on the rightmost valid node?",
+        "Guard `if (!root) return -1;`, then advance `cur = cur.right` while `cur.right` exists and return `cur.val`."
+      ],
+      "optimal": "O(h) time, O(1) extra space iteratively.",
+      "keyterms": ["BST maximum", "rightmost node", "null guard"]
+    }
+  },
+  {
+    "id": "inorder-predecessor-and-successor-bst",
+    "title": "Inorder Predecessor and Successor in a BST",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 17,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "BST search",
+    "functionName": "predAndSuccBST",
+    "signature": "function predAndSuccBST(root, key)",
+    "params": [
+      { "name": "root", "type": "TreeNode" },
+      { "name": "key", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Find the inorder predecessor (strictly smaller) and successor (strictly larger) of key in a BST, returning [pred, succ] with -1 for absent values.",
+    "description": "Given the `root` of a Binary Search Tree (BST) with distinct non-negative integers and an integer `key`, return a two-element array `[pred, succ]` where:\n\n- `pred` is the largest value in the BST **strictly less** than `key`, or `-1` if none exists.\n- `succ` is the smallest value in the BST **strictly greater** than `key`, or `-1` if none exists.\n\n`key` does not need to exist in the tree.",
+    "examples": [
+      {
+        "input": "root = [10,2,11,1,5,null,null,null,null,3,6,null,4], key = 8",
+        "output": "[6,10]"
+      },
+      {
+        "input": "root = [8,4,12,2,6,10,14], key = 6",
+        "output": "[4,8]"
+      },
+      {
+        "input": "root = [8,4,12,2,6,10,14], key = 1",
+        "output": "[-1,2]",
+        "explanation": "No value is smaller than 1, and 2 is the smallest value larger than 1."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "0 ≤ Node.val, key ≤ 10⁵",
+      "All node values are distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 2, 11, 1, 5, null, null, null, null, 3, 6, null, 4], 8], "expected": [6, 10] },
+      { "args": [[8, 4, 12, 2, 6, 10, 14], 6], "expected": [4, 8] },
+      { "args": [[8, 4, 12, 2, 6, 10, 14], 1], "expected": [-1, 2] },
+      { "args": [[8, 4, 12, 2, 6, 10, 14], 2], "expected": [-1, 4] },
+      { "args": [[8, 4, 12, 2, 6, 10, 14], 14], "expected": [12, -1] },
+      { "args": [[8, 4, 12, 2, 6, 10, 14], 20], "expected": [14, -1] },
+      { "args": [[8, 4, 12, 2, 6, 10, 14], 8], "expected": [6, 10] },
+      { "args": [[8, 4, 12, 2, 6, 10, 14], 5], "expected": [4, 6] },
+      { "args": [[], 5], "expected": [-1, -1] },
+      { "args": [[5], 5], "expected": [-1, -1] },
+      { "args": [[5], 3], "expected": [-1, 5] },
+      { "args": [[5], 9], "expected": [5, -1] }
+    ],
+    "mentor": {
+      "insight": "Walk down from the root comparing `cur.val` with `key`. Every node smaller than `key` tightens `pred` before stepping right; every node larger tightens `succ` before stepping left. On an exact match, `pred` can still improve in `cur.left`'s rightmost node and `succ` in `cur.right`'s leftmost node.",
+      "pitfalls": [
+        "Stopping immediately on `cur.val === key` without checking the left and right subtrees",
+        "Overwriting ancestor `pred` or `succ` when `cur.left` or `cur.right` is null",
+        "Treating `key` itself as its own predecessor or successor"
+      ],
+      "hint_ladder": [
+        "When descending past a node with `cur.val < key`, which bound can it update and which subtree could hold a closer value?",
+        "If you land exactly on `key`, where inside `cur`'s subtrees could a tighter predecessor or successor hide?",
+        "Keep `pred = -1` and `succ = -1`. On `< key`, set `pred = cur.val` and go right; on `> key`, set `succ = cur.val` and go left; on `=== key`, take the rightmost of `cur.left` (if present) and leftmost of `cur.right` (if present)."
+      ],
+      "optimal": "O(h) time, O(1) extra space.",
+      "keyterms": ["inorder predecessor", "inorder successor", "BST search", "ancestor candidate"]
+    }
+  },
+  {
+    "id": "inorder-successor-pairs-bst",
+    "title": "Populate Inorder Successor Pairs in a BST",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 18,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Inorder traversal",
+    "functionName": "allInorderSuccessors",
+    "signature": "function allInorderSuccessors(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[][]",
+    "harness": "treeNode",
+    "statement": "Return [val, nextVal] pairs for every node in inorder traversal of a BST, using -1 as nextVal for the last node.",
+    "description": "Given the `root` of a Binary Search Tree (BST) containing non-negative integers, return a 2D array of `[val, nextVal]` pairs ordered by **inorder traversal**, where `nextVal` is the value of the node's inorder successor, or `-1` for the final node.\n\nIf the tree is empty, return `[]`.",
+    "examples": [
+      {
+        "input": "root = [10,8,12,3]",
+        "output": "[[3,8],[8,10],[10,12],[12,-1]]",
+        "explanation": "Inorder order is 3, 8, 10, 12; the last node has no successor so its next value is -1."
+      },
+      {
+        "input": "root = [5]",
+        "output": "[[5,-1]]"
+      },
+      {
+        "input": "root = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "0 ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 8, 12, 3]], "expected": [[3, 8], [8, 10], [10, 12], [12, -1]] },
+      { "args": [[5]], "expected": [[5, -1]] },
+      { "args": [[]], "expected": [] },
+      { "args": [[8, 4, 12, 2, 6, 10, 14]], "expected": [[2, 4], [4, 6], [6, 8], [8, 10], [10, 12], [12, 14], [14, -1]] },
+      { "args": [[5, 4, null, 3, null, 2, null, 1]], "expected": [[1, 2], [2, 3], [3, 4], [4, 5], [5, -1]] },
+      { "args": [[1, null, 2, null, 3, null, 4]], "expected": [[1, 2], [2, 3], [3, 4], [4, -1]] },
+      { "args": [[10, 5, 15, null, 7, 12]], "expected": [[5, 7], [7, 10], [10, 12], [12, 15], [15, -1]] }
+    ],
+    "mentor": {
+      "insight": "A reverse inorder traversal (right, node, left) visits each node immediately after its inorder successor. Maintaining a single `nextVal` variable initialized to `-1` lets you record `[node.val, nextVal]` in one pass—the exact same pattern used to populate `next` pointers in place.",
+      "pitfalls": [
+        "Forgetting to reverse the output array when collecting pairs during reverse inorder",
+        "Using `0` or `null` instead of `-1` for the final node's successor",
+        "Calling `searchBST` for every node, which degrades to O(n·h) time"
+      ],
+      "hint_ladder": [
+        "If you traverse nodes from largest to smallest, what do you already know when you arrive at a node?",
+        "After visiting a node during reverse inorder, what should `nextVal` become for the next node visited?",
+        "Traverse right, record `[node.val, nextVal]`, set `nextVal = node.val`, traverse left; finally reverse the collected list (or use standard inorder and fill the previous pair's second slot)."
+      ],
+      "optimal": "O(n) time, O(h) recursion stack (excluding the O(n) output array).",
+      "keyterms": ["reverse inorder", "inorder successor", "pointer threading"]
+    }
+  },
+  {
+    "id": "binary-tree-to-bst",
+    "title": "Convert Binary Tree to BST",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 19,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Inorder traversal",
+    "functionName": "binaryTreeToBST",
+    "signature": "function binaryTreeToBST(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "TreeNode",
+    "harness": "treeNode",
+    "statement": "Convert an arbitrary binary tree into a valid BST while preserving its exact structure by writing sorted values back in inorder.",
+    "description": "Given the `root` of a binary tree with distinct integer values, convert it into a valid **Binary Search Tree (BST)** while keeping the **exact original tree structure** (every node's left/right shape stays unchanged).\n\nBecause a strict BST has a unique sorted inorder sequence, the resulting tree is uniquely determined: sort all node values and assign them back during an inorder traversal.",
+    "examples": [
+      {
+        "input": "root = [1,2,3]",
+        "output": "[2,1,3]",
+        "explanation": "Sorted values [1,2,3] assigned in inorder (left, root, right) place 1 left, 2 at root, and 3 right."
+      },
+      {
+        "input": "root = [10,2,7,8,4]",
+        "output": "[8,4,10,2,7]",
+        "explanation": "Inorder positions receive sorted values [2,4,7,8,10] while keeping the exact tree shape."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵",
+      "All node values are distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3]], "expected": [2, 1, 3] },
+      { "args": [[10, 2, 7, 8, 4]], "expected": [8, 4, 10, 2, 7] },
+      { "args": [[]], "expected": [] },
+      { "args": [[5]], "expected": [5] },
+      { "args": [[10, 30, 15, 20, null, null, 5]], "expected": [15, 10, 20, 5, null, null, 30] },
+      { "args": [[5, 3, 7, 2, 4, 6, 8]], "expected": [5, 3, 7, 2, 4, 6, 8] },
+      { "args": [[4, 3, null, 2, null, 1]], "expected": [4, 3, null, 2, null, 1] },
+      { "args": [[-1, null, -5, null, -10]], "expected": [-10, null, -5, null, -1] },
+      { "args": [[20, -10, 5, 100, -50, null, 0]], "expected": [5, -10, 20, -50, 0, null, 100] }
+    ],
+    "mentor": {
+      "insight": "A binary tree's structure fixes the inorder visit order of its nodes, and a BST requires that inorder sequence to be sorted. Extracting all values, sorting them, and writing them back in inorder preserves the exact topology while guaranteeing the BST property.",
+      "pitfalls": [
+        "Using JavaScript's default `.sort()` without a numeric comparator `(a, b) => a - b` sorts numbers lexicographically",
+        "Rebuilding a balanced tree instead of mutating node values in place changes the tree structure",
+        "Using preorder instead of inorder when writing the sorted values back"
+      ],
+      "hint_ladder": [
+        "If the tree's shape cannot change, what must the sequence of node values look like under an inorder traversal?",
+        "Separate the problem into two traversals: extract and sort values, then overwrite nodes in what order?",
+        "Collect all `node.val` into `vals`, sort with `(a, b) => a - b`, then run inorder setting `node.val = vals[i++]`."
+      ],
+      "optimal": "O(n log n) time, O(n) extra space.",
+      "keyterms": ["inorder traversal", "structure preservation", "numeric sort"]
+    }
+  },
+  {
+    "id": "balance-a-bst",
+    "title": "Balance a Binary Search Tree",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 20,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Divide and conquer",
+    "functionName": "balanceBST",
+    "signature": "function balanceBST(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "TreeNode",
+    "harness": "treeNode",
+    "statement": "Rebuild a BST into a height-balanced BST using inorder extraction and deterministic mid = floor((l + r) / 2) splitting.",
+    "description": "Given the `root` of a Binary Search Tree (BST), return a **height-balanced** BST containing the same node values.\n\nTo ensure a deterministic output, extract the sorted values via inorder traversal and recursively build the tree from slice `[l, r]` by picking `mid = Math.floor((l + r) / 2)` as the root, `[l, mid - 1]` as the left subtree, and `[mid + 1, r]` as the right subtree.",
+    "examples": [
+      {
+        "input": "root = [1,null,2,null,3,null,4]",
+        "output": "[2,1,3,null,null,null,4]",
+        "explanation": "Sorted [1,2,3,4] picks mid = 1 (value 2) as root, [1] on the left, and [3,4] (picking 3 as root, 4 right) on the right."
+      },
+      {
+        "input": "root = [2,1,3]",
+        "output": "[2,1,3]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵",
+      "All node values are distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, null, 2, null, 3, null, 4]], "expected": [2, 1, 3, null, null, null, 4] },
+      { "args": [[2, 1, 3]], "expected": [2, 1, 3] },
+      { "args": [[]], "expected": [] },
+      { "args": [[7]], "expected": [7] },
+      { "args": [[5, 3, null, 1]], "expected": [3, 1, 5] },
+      { "args": [[10, 5, null, 2, null, 1, null, 0]], "expected": [2, 0, 5, null, 1, null, 10] },
+      { "args": [[1, null, 2, null, 3, null, 4, null, 5, null, 6, null, 7]], "expected": [4, 2, 6, 1, 3, 5, 7] },
+      { "args": [[1, null, 2, null, 3, null, 4, null, 5]], "expected": [3, 1, 4, null, 2, null, 5] },
+      { "args": [[4, 2, 6, 1, 3, 5, 7, null, null, null, null, null, null, null, 8]], "expected": [4, 2, 6, 1, 3, 5, 7, null, null, null, null, null, null, null, 8] }
+    ],
+    "mentor": {
+      "insight": "Because an inorder traversal of a BST is already sorted, you do not need rotations or sorting. Recursively choosing the middle index `mid = Math.floor((l + r) / 2)` as the root splits the remaining nodes evenly so subtree heights differ by at most 1 everywhere.",
+      "pitfalls": [
+        "Using `Math.ceil((l + r) / 2)` instead of `Math.floor((l + r) / 2)` produces a different balanced shape for even-length ranges",
+        "Sorting the collected values unnecessarily adds an extra log factor instead of relying on inorder traversal",
+        "Wrong base case (`l >= r` instead of `l > r`) drops single-node leaves"
+      ],
+      "hint_ladder": [
+        "How can you obtain all BST values in sorted order in O(n) time?",
+        "Given a sorted subarray `[l, r]`, which element minimizes the height difference between its left and right subtrees?",
+        "Collect `vals` via inorder. Define `build(l, r)`: return `null` if `l > r`, set `mid = Math.floor((l + r) / 2)`, and return `{ val: vals[mid], left: build(l, mid - 1), right: build(mid + 1, r) }`."
+      ],
+      "optimal": "O(n) time, O(n) extra space (DSW algorithm achieves O(1) extra space in place).",
+      "keyterms": ["balanced BST", "inorder traversal", "divide and conquer", "midpoint split"]
+    }
+  },
+  {
+    "id": "merge-two-bsts",
+    "title": "Merge Two BSTs",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 21,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Two pointers",
+    "functionName": "mergeTwoBSTs",
+    "signature": "function mergeTwoBSTs(root1, root2)",
+    "params": [
+      { "name": "root1", "type": "TreeNode" },
+      { "name": "root2", "type": "TreeNode" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Merge all values from two BSTs into a single sorted integer array, preserving duplicates.",
+    "description": "Given the roots `root1` and `root2` of two Binary Search Trees (BSTs), return an array containing **all** integer values from both trees in **non-decreasing sorted order** (preserving duplicates if a value appears multiple times).",
+    "examples": [
+      {
+        "input": "root1 = [2,1,4], root2 = [1,0,3]",
+        "output": "[0,1,1,2,3,4]"
+      },
+      {
+        "input": "root1 = [1,null,8], root2 = [8,1]",
+        "output": "[1,1,8,8]"
+      },
+      {
+        "input": "root1 = [], root2 = [5,3,7]",
+        "output": "[3,5,7]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes in each tree ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 1, 4], [1, 0, 3]], "expected": [0, 1, 1, 2, 3, 4] },
+      { "args": [[1, null, 8], [8, 1]], "expected": [1, 1, 8, 8] },
+      { "args": [[], [5, 3, 7]], "expected": [3, 5, 7] },
+      { "args": [[5, 3, 7], []], "expected": [3, 5, 7] },
+      { "args": [[], []], "expected": [] },
+      { "args": [[5, 3, 6, 2, 4], [2, 1, 3, null, null, null, 7, 6]], "expected": [1, 2, 2, 3, 3, 4, 5, 6, 6, 7] },
+      { "args": [[-5, -10, -2], [-3, -8, 4]], "expected": [-10, -8, -5, -3, -2, 4] },
+      { "args": [[10], [10]], "expected": [10, 10] }
+    ],
+    "mentor": {
+      "insight": "Run two synchronized iterative inorder iterators using explicit stacks. At each step, peek both stack tops, pop the smaller node, append its value, and push the left spine of its right child—achieving the merge in O(n₁ + n₂) time and only O(h₁ + h₂) auxiliary space.",
+      "pitfalls": [
+        "Forgetting to push the left spine of the popped node's `right` subtree skips nodes",
+        "Advancing both stacks when values are equal drops duplicate entries",
+        "Flattening both trees and sorting loses the optimal O(n₁ + n₂) time complexity"
+      ],
+      "hint_ladder": [
+        "How does merging two BSTs resemble the merge step of merge sort?",
+        "How can you simulate two inorder streams lazily without allocating two full arrays first?",
+        "Maintain stacks `s1` and `s2` seeded with each root's left spine. While either is non-empty, pop the stack with the smaller top value, append it, and push the left spine of its right child."
+      ],
+      "optimal": "O(n₁ + n₂) time, O(h₁ + h₂) extra space (excluding the output array).",
+      "keyterms": ["iterative inorder", "two stacks", "merge sort step", "BST iterator"]
+    }
+  },
+  {
+    "id": "kth-largest-in-bst",
+    "title": "Kth Largest Element in a BST",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 22,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Reverse inorder",
+    "functionName": "kthLargestBST",
+    "signature": "function kthLargestBST(root, k)",
+    "params": [
+      { "name": "root", "type": "TreeNode" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Return the 1-indexed kth largest element in a BST using reverse inorder traversal.",
+    "description": "Given the `root` of a Binary Search Tree (BST) and a 1-indexed integer `k`, return the **k-th largest** value in the tree.\n\nIf `k` is out of range or the tree is empty, return `-1`.",
+    "examples": [
+      {
+        "input": "root = [4,2,9], k = 2",
+        "output": "4",
+        "explanation": "Descending order is [9, 4, 2], so the 2nd largest value is 4."
+      },
+      {
+        "input": "root = [9,null,10], k = 1",
+        "output": "10"
+      }
+    ],
+    "constraints": [
+      "1 ≤ number of nodes ≤ 10⁴",
+      "1 ≤ k ≤ number of nodes",
+      "0 ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 2, 9], 2], "expected": 4 },
+      { "args": [[9, null, 10], 1], "expected": 10 },
+      { "args": [[4, 2, 9], 1], "expected": 9 },
+      { "args": [[4, 2, 9], 3], "expected": 2 },
+      { "args": [[10, 5, 15, 2, 7, 12, 20], 3], "expected": 12 },
+      { "args": [[10, 5, 15, 2, 7, 12, 20], 7], "expected": 2 },
+      { "args": [[8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13], 4], "expected": 8 },
+      { "args": [[5], 1], "expected": 5 },
+      { "args": [[5, 3, 7, 3, 4, 6, 7], 2], "expected": 7 }
+    ],
+    "mentor": {
+      "insight": "A reverse inorder traversal (right, node, left) visits BST values in non-increasing order. Stop on the `k`-th visited node so you only inspect `O(h + k)` nodes instead of traversing the entire tree.",
+      "pitfalls": [
+        "Traversing left-root-right returns the k-th smallest instead of the k-th largest",
+        "Treating `k` as 0-indexed instead of 1-indexed",
+        "Forgetting to move into `node.left` after popping in an iterative reverse inorder"
+      ],
+      "hint_ladder": [
+        "Which traversal order visits a BST from largest value to smallest value?",
+        "Can you use an explicit stack so you can return immediately when the countdown hits zero?",
+        "Repeatedly push right children, pop a node, decrement `k`; if `k === 0` return `node.val`, otherwise continue from `node.left`."
+      ],
+      "optimal": "O(h + k) time, O(h) extra space (O(1) space with reverse Morris traversal).",
+      "keyterms": ["reverse inorder", "order statistics", "early stopping"]
+    }
+  },
+  {
+    "id": "count-pairs-two-bsts",
+    "title": "Count Pairs from Two BSTs",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 23,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Two pointers",
+    "functionName": "countPairsTwoBSTs",
+    "signature": "function countPairsTwoBSTs(root1, root2, x)",
+    "params": [
+      { "name": "root1", "type": "TreeNode" },
+      { "name": "root2", "type": "TreeNode" },
+      { "name": "x", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Count pairs (a, b) with a in the first BST and b in the second BST such that a + b equals x.",
+    "description": "Given the roots `root1` and `root2` of two Binary Search Trees (each containing distinct integers) and a target integer `x`, return the number of pairs `(a, b)` where `a` is from the first BST, `b` is from the second BST, and `a + b == x`.",
+    "examples": [
+      {
+        "input": "root1 = [5,3,7,2,4,6,8], root2 = [10,6,15,3,8,11,18], x = 16",
+        "output": "3",
+        "explanation": "Valid pairs are (5, 11), (6, 10), and (8, 8)."
+      },
+      {
+        "input": "root1 = [1,null,3,2], root2 = [3,2,4,1], x = 4",
+        "output": "3",
+        "explanation": "Valid pairs are (1, 3), (2, 2), and (3, 1)."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes in each tree ≤ 10⁴",
+      "-10⁵ ≤ Node.val, x ≤ 10⁵",
+      "Values within each individual BST are distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 3, 7, 2, 4, 6, 8], [10, 6, 15, 3, 8, 11, 18], 16], "expected": 3 },
+      { "args": [[1, null, 3, 2], [3, 2, 4, 1], 4], "expected": 3 },
+      { "args": [[], [2, 1, 3], 3], "expected": 0 },
+      { "args": [[2, 1, 3], [], 3], "expected": 0 },
+      { "args": [[5], [7], 12], "expected": 1 },
+      { "args": [[5], [7], 11], "expected": 0 },
+      { "args": [[-5, -10, 0, null, null, -3, 5], [10, 5, 15], 5], "expected": 3 },
+      { "args": [[10, 5, 15, 2, 7, 12, 20], [8, 4, 12, 1, 6, 10, 14], 15], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Pair an ascending inorder iterator on `root1` with a descending reverse-inorder iterator on `root2`. Just like two pointers on two sorted arrays, advance the ascending stack when `sum < x`, retreat the descending stack when `sum > x`, and advance both on an exact match.",
+      "pitfalls": [
+        "Advancing only one iterator after `sum === x` works only if duplicates are absent, and still risks stalling or extra steps",
+        "Using `s1` and `s2` both in ascending order breaks the monotonic sum adjustment",
+        "Forgetting that values within each tree are distinct when reasoning about uniqueness of matches"
+      ],
+      "hint_ladder": [
+        "If you had both BSTs as sorted arrays, how would you count pairs summing to `x` in linear time?",
+        "Which two stack traversals let you start at the smallest value of tree 1 and the largest value of tree 2?",
+        "Seed `s1` with `root1`'s left spine and `s2` with `root2`'s right spine. Compare `top1.val + top2.val` to `x`: if equal increment count and advance both; if less advance `s1`; if greater advance `s2`."
+      ],
+      "optimal": "O(n₁ + n₂) time, O(h₁ + h₂) extra space.",
+      "keyterms": ["two pointers", "two stacks", "reverse inorder", "BST iterator"]
+    }
+  },
+  {
+    "id": "median-of-bst",
+    "title": "Median of a BST",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 24,
+    "difficulty": "Hard",
+    "subtopic": "LB 450",
+    "topic": "Morris traversal",
+    "functionName": "medianOfBST",
+    "signature": "function medianOfBST(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "double",
+    "harness": "treeNode",
+    "statement": "Find the median value of a BST (exact middle for odd node count, average of the two middle values for even count) in O(1) extra space using Morris traversal.",
+    "description": "Given the `root` of a Binary Search Tree (BST) with `n` nodes, return the **median** of all node values as a floating-point number:\n\n- If `n` is odd, return the `((n + 1) / 2)`-th smallest value.\n- If `n` is even, return the average of the `(n / 2)`-th and `(n / 2 + 1)`-th smallest values.\n- If the tree is empty, return `0`.\n\nTry to achieve **O(1) extra space** using Morris inorder traversal.",
+    "examples": [
+      {
+        "input": "root = [6,3,8,1,4,7,9]",
+        "output": "6",
+        "explanation": "Sorted values are [1,3,4,6,7,8,9]; the middle value is 6."
+      },
+      {
+        "input": "root = [6,3,8,1,4,7]",
+        "output": "5",
+        "explanation": "Sorted values are [1,3,4,6,7,8]; the median is (4 + 6) / 2 = 5."
+      },
+      {
+        "input": "root = [1,null,2]",
+        "output": "1.5"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "float",
+    "floatTolerance": 0.00001,
+    "tests": [
+      { "args": [[6, 3, 8, 1, 4, 7, 9]], "expected": 6 },
+      { "args": [[6, 3, 8, 1, 4, 7]], "expected": 5 },
+      { "args": [[1, null, 2]], "expected": 1.5 },
+      { "args": [[10]], "expected": 10 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[10, 5, 15, 2, 7, 12, 20, null, null, 6]], "expected": 8.5 },
+      { "args": [[5, 3, 7, 2, 4, null, 9, 1]], "expected": 4 },
+      { "args": [[10, 5, null, 2, null, 1, null, 0]], "expected": 2 },
+      { "args": [[-10, -20, -5, null, null, -7, -1]], "expected": -7 },
+      { "args": [[4, 2, 6, 1, 3, 5, 7, 0]], "expected": 3.5 }
+    ],
+    "mentor": {
+      "insight": "Two-pass Morris inorder traversal finds the median in O(n) time and O(1) extra space without recursion or a stack. Pass 1 counts `n` by threading each node's inorder predecessor back to `cur` and restoring it on return. Pass 2 captures the values at 0-indexed positions `floor((n - 1) / 2)` and `floor(n / 2)` and returns their average.",
+      "pitfalls": [
+        "Breaking out of Morris traversal early leaves temporary `pred.right = cur` threads intact, corrupting the tree",
+        "Using integer division for the even-length median drops the `.5` fractional part",
+        "Forgetting to check `pred.right !== cur` causes an infinite loop on threaded nodes"
+      ],
+      "hint_ladder": [
+        "Can you walk a BST in inorder without a recursion stack or explicit stack?",
+        "If you run Morris traversal twice, what does pass 1 compute and which two indices does pass 2 capture?",
+        "Count `n` with Morris inorder. On the second Morris pass, record `v1` at `idx === Math.floor((n - 1) / 2)` and `v2` at `idx === Math.floor(n / 2)`, finish restoring all threads, and return `(v1 + v2) / 2`."
+      ],
+      "optimal": "O(n) time, O(1) extra space (Morris inorder traversal).",
+      "keyterms": ["Morris traversal", "threaded binary tree", "O(1) space", "median"]
+    }
+  },
+  {
+    "id": "count-bst-nodes-in-range",
+    "title": "Count BST Nodes in a Given Range",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 25,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "BST pruning",
+    "functionName": "countNodesInRange",
+    "signature": "function countNodesInRange(root, low, high)",
+    "params": [
+      { "name": "root", "type": "TreeNode" },
+      { "name": "low", "type": "int" },
+      { "name": "high", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Count how many nodes in a BST have values in the inclusive range [low, high], pruning out-of-range subtrees.",
+    "description": "Given the `root` of a Binary Search Tree (BST) and two integers `low` and `high` (`low ≤ high`), return the number of nodes whose values lie within the **inclusive** range `[low, high]`.",
+    "examples": [
+      {
+        "input": "root = [10,5,50,1,null,40,100], low = 5, high = 45",
+        "output": "3",
+        "explanation": "Nodes 5, 10, and 40 fall inside [5, 45]."
+      },
+      {
+        "input": "root = [5,4,6,3,null,null,7], low = 2, high = 8",
+        "output": "5"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val, low, high ≤ 10⁵",
+      "low ≤ high"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 5, 50, 1, null, 40, 100], 5, 45], "expected": 3 },
+      { "args": [[5, 4, 6, 3, null, null, 7], 2, 8], "expected": 5 },
+      { "args": [[10, 5, 50, 1, null, 40, 100], 1, 1], "expected": 1 },
+      { "args": [[10, 5, 50, 1, null, 40, 100], 11, 39], "expected": 0 },
+      { "args": [[10, 5, 50, 1, null, 40, 100], 50, 100], "expected": 2 },
+      { "args": [[], 0, 100], "expected": 0 },
+      { "args": [[10], 10, 10], "expected": 1 },
+      { "args": [[10], 11, 20], "expected": 0 },
+      { "args": [[-5, -10, 5, -15, -7, 0, 10], -7, 5], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Use the BST ordering invariant to prune entire subtrees: if `node.val < low`, skip the left subtree completely; if `node.val > high`, skip the right subtree completely; otherwise count the node and recurse into both children.",
+      "pitfalls": [
+        "Using strict inequalities instead of inclusive bounds when checking `node.val` against `[low, high]`",
+        "Recursing into both children when `node.val < low` or `node.val > high` wastes work",
+        "Forgetting the null base case returning `0`"
+      ],
+      "hint_ladder": [
+        "If `node.val < low`, can any node in `node.left` be inside `[low, high]`?",
+        "What is the symmetric pruning rule when `node.val > high`?",
+        "Return `0` if `!node`. If `node.val < low`, recurse right; if `node.val > high`, recurse left; else return `1 + left + right`."
+      ],
+      "optimal": "O(h + k) time (where k is the number of nodes inside the range), O(h) stack space.",
+      "keyterms": ["BST pruning", "range query", "inclusive bounds"]
+    }
+  },
+  {
+    "id": "replace-with-least-greater-right",
+    "title": "Replace Every Element with the Least Greater Element on Its Right",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 26,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "BST insertion",
+    "functionName": "leastGreaterRight",
+    "signature": "function leastGreaterRight(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "For each element in nums, return the smallest strictly greater element to its right, or -1 if none exists.",
+    "description": "Given an array `nums` of non-negative integers, return a new array `result` of the same length where `result[i]` is the **least** (smallest) element strictly greater than `nums[i]` among all elements to its right (`nums[j]` for `j > i`).\n\nIf no strictly greater element exists to the right of `nums[i]`, set `result[i] = -1`.",
+    "examples": [
+      {
+        "input": "nums = [8,58,71,18,31,32,63,92,43,3,91,93,25,80,28]",
+        "output": "[18,63,80,25,32,43,80,93,80,25,93,-1,28,-1,-1]"
+      },
+      {
+        "input": "nums = [2,6,9,1,3,2]",
+        "output": "[3,9,-1,2,-1,-1]"
+      },
+      {
+        "input": "nums = [5,4,3,2,1]",
+        "output": "[-1,-1,-1,-1,-1]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁴",
+      "0 ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[8, 58, 71, 18, 31, 32, 63, 92, 43, 3, 91, 93, 25, 80, 28]], "expected": [18, 63, 80, 25, 32, 43, 80, 93, 80, 25, 93, -1, 28, -1, -1] },
+      { "args": [[2, 6, 9, 1, 3, 2]], "expected": [3, 9, -1, 2, -1, -1] },
+      { "args": [[5, 4, 3, 2, 1]], "expected": [-1, -1, -1, -1, -1] },
+      { "args": [[1, 2, 3, 4, 5]], "expected": [2, 3, 4, 5, -1] },
+      { "args": [[4, 4, 4, 4]], "expected": [-1, -1, -1, -1] },
+      { "args": [[10, 5, 10, 6, 10]], "expected": [-1, 6, -1, 10, -1] },
+      { "args": [[42]], "expected": [-1] },
+      { "args": [[]], "expected": [] },
+      { "args": [[0, 3, 1, 2, 0]], "expected": [1, -1, 2, -1, -1] }
+    ],
+    "mentor": {
+      "insight": "Scan `nums` from right to left while inserting each element into a BST of elements seen so far. During insertion, every time you step left because `val < cur.val`, `cur.val` becomes your tightest candidate inorder successor; if no left turn ever occurs, the answer is `-1`.",
+      "pitfalls": [
+        "Updating `succ` when `val === cur.val` falsely treats an equal value as strictly greater",
+        "Iterating left to right instead of right to left finds elements on the wrong side",
+        "Unbalanced BSTs degrade to O(n²) on already-sorted inputs; a self-balancing BST guarantees O(n log n)"
+      ],
+      "hint_ladder": [
+        "If you iterate from right to left, what data structure holds the suffix elements so you can query the smallest value `> nums[i]` while inserting `nums[i]`?",
+        "When walking down a BST to insert `val`, which turns reveal strictly greater ancestors?",
+        "Walk `i` from `nums.length - 1` down to `0`. Insert `nums[i]` into a BST: if `val < cur.val`, set `succ = cur.val` and go left; else go right without updating `succ`. Store `succ` at `res[i]`."
+      ],
+      "optimal": "O(n log n) average with a BST (O(n log n) worst case with a self-balancing BST/ordered set), O(n) space.",
+      "keyterms": ["BST insertion", "inorder successor", "right-to-left scan", "strict inequality"]
+    }
+  },
+  {
+    "id": "conflicting-appointments",
+    "title": "Find All Conflicting Appointments",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 27,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Sweep line",
+    "functionName": "conflictingAppointments",
+    "signature": "function conflictingAppointments(appointments)",
+    "params": [
+      { "name": "appointments", "type": "int[][]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return all pairs of original indices [i, j] (with i < j) whose half-open appointment intervals [start, end) overlap.",
+    "description": "Given an array `appointments` where `appointments[i] = [startᵢ, endᵢ]` represents a half-open interval `[startᵢ, endᵢ)`, return all conflicting **index pairs** `[i, j]` with `i < j` such that `startᵢ < endⱼ` and `startⱼ < endᵢ`.\n\nAppointments that only touch at an endpoint (`endᵢ == startⱼ`) do **not** conflict. Rows may be returned in any order (we sort pairs ascending by `[i, j]` for readability).",
+    "examples": [
+      {
+        "input": "appointments = [[1,5],[3,7],[2,6],[10,15],[5,6],[4,100]]",
+        "output": "[[0,1],[0,2],[0,5],[1,2],[1,4],[1,5],[2,4],[2,5],[3,5],[4,5]]",
+        "explanation": "Index 0 [1,5) touches index 4 [5,6) without overlapping, while index 5 [4,100) overlaps every other appointment."
+      },
+      {
+        "input": "appointments = [[1,3],[3,6],[6,9]]",
+        "output": "[]",
+        "explanation": "Touching endpoints do not conflict."
+      }
+    ],
+    "constraints": [
+      "0 ≤ appointments.length ≤ 10⁴",
+      "0 ≤ startᵢ < endᵢ ≤ 10⁶"
+    ],
+    "compare": "sortedRows",
+    "tests": [
+      {
+        "args": [[[1, 5], [3, 7], [2, 6], [10, 15], [5, 6], [4, 100]]],
+        "expected": [[0, 1], [0, 2], [0, 5], [1, 2], [1, 4], [1, 5], [2, 4], [2, 5], [3, 5], [4, 5]]
+      },
+      { "args": [[[1, 3], [3, 6], [6, 9]]], "expected": [] },
+      { "args": [[]], "expected": [] },
+      { "args": [[[2, 5]]], "expected": [] },
+      { "args": [[[5, 10], [1, 6]]], "expected": [[0, 1]] },
+      { "args": [[[1, 10], [2, 3], [4, 5]]], "expected": [[0, 1], [0, 2]] },
+      { "args": [[[1, 4], [1, 4], [1, 4]]], "expected": [[0, 1], [0, 2], [1, 2]] },
+      { "args": [[[10, 12], [1, 3], [2, 11], [11, 13]]], "expected": [[0, 2], [0, 3], [1, 2]] }
+    ],
+    "mentor": {
+      "insight": "Sort original indices by `(start, end)`. Once ordered by start time, interval `p` can only conflict with subsequent intervals `q > p` while `appointments[q][0] < appointments[p][1]`; the moment `start_q >= end_p`, no later interval can overlap `p` either.",
+      "pitfalls": [
+        "Treating touching intervals (`end_i === start_j`) as conflicts by using `<=` instead of `<`",
+        "Losing the original indices after sorting the intervals array directly",
+        "Returning `[j, i]` instead of normalized `[i, j]` with `i < j`"
+      ],
+      "hint_ladder": [
+        "Why is sorting an array of indices better than sorting `appointments` in place?",
+        "Once sorted by start time, when can you safely stop scanning forward for overlaps with interval `p`?",
+        "For each `p`, scan `q = p + 1` upward while `start_q < end_p`; record `[Math.min(i, j), Math.max(i, j)]` whenever `start_p < end_q`."
+      ],
+      "optimal": "O(n log n + k) time where k is the number of conflicting pairs (an augmented interval tree tracks max-end to answer single-conflict queries in O(log n)), O(n) extra space excluding output.",
+      "keyterms": ["interval overlap", "sweep line", "index sorting", "interval tree"]
+    }
+  },
+  {
+    "id": "is-valid-bst-preorder",
+    "title": "Verify Preorder Sequence in a BST",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 28,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Monotonic stack",
+    "functionName": "verifyPreorderBST",
+    "signature": "function verifyPreorderBST(preorder)",
+    "params": [
+      { "name": "preorder", "type": "int[]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if an array of distinct integers can represent the preorder traversal of a valid BST.",
+    "description": "Given an array `preorder` of **distinct** integers, return `true` if it is a valid preorder traversal sequence of a Binary Search Tree (BST), and `false` otherwise.\n\nAn empty or single-element array is considered valid.",
+    "examples": [
+      {
+        "input": "preorder = [5,2,1,3,6]",
+        "output": "true"
+      },
+      {
+        "input": "preorder = [5,2,6,1,3]",
+        "output": "false",
+        "explanation": "After moving into the right subtree of 5 (visiting 6), no later value may be smaller than 5."
+      }
+    ],
+    "constraints": [
+      "0 ≤ preorder.length ≤ 10⁴",
+      "-10⁵ ≤ preorder[i] ≤ 10⁵",
+      "All elements in preorder are distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 2, 1, 3, 6]], "expected": true },
+      { "args": [[5, 2, 6, 1, 3]], "expected": false },
+      { "args": [[]], "expected": true },
+      { "args": [[10]], "expected": true },
+      { "args": [[1, 2, 3, 4, 5]], "expected": true },
+      { "args": [[5, 4, 3, 2, 1]], "expected": true },
+      { "args": [[40, 30, 35, 80, 100]], "expected": true },
+      { "args": [[40, 30, 35, 20, 80, 100]], "expected": false },
+      { "args": [[10, 5, 2, 7, 6, 8, 15, 12, 20]], "expected": true },
+      { "args": [[10, 5, 2, 7, 1, 15]], "expected": false },
+      { "args": [[2, 3, 1]], "expected": false },
+      { "args": [[-5, -10, -12, -7, 0, -2, 3]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "A monotonic decreasing stack simulates descending left spines of the BST. Whenever the next value `x` exceeds the stack top, popping smaller ancestors transitions into the right subtree of the last popped node—setting a permanent lower bound `low` that no subsequent value may fall below.",
+      "pitfalls": [
+        "Forgetting to keep popping all ancestors smaller than `x` leaves `low` too small",
+        "Checking `x < low` against only the immediate previous node instead of the global popped lower bound",
+        "Using `<=` vs `<` loosely if duplicates could appear (strict BST requires `x > low`)"
+      ],
+      "hint_ladder": [
+        "In a BST preorder traversal, what happens as long as numbers keep decreasing?",
+        "When a number larger than the previous one arrives, which ancestor's right subtree did you just enter, and what lower bound applies from then on?",
+        "Maintain `low = -Infinity` and a stack. For each `x`: if `x <= low` return `false`; while stack top `< x`, set `low = stack.pop()`; push `x`. Return `true` at the end."
+      ],
+      "optimal": "O(n) time, O(n) space with a stack (O(1) extra space by reusing `preorder` as the stack).",
+      "keyterms": ["preorder traversal", "monotonic stack", "lower bound", "BST validation"]
+    }
+  },
+  {
+    "id": "bst-contains-dead-end",
+    "title": "Check Whether a BST Contains a Dead End",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 29,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "BST bounds",
+    "functionName": "hasDeadEndBST",
+    "signature": "function hasDeadEndBST(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "bool",
+    "harness": "treeNode",
+    "statement": "Return true if a BST of strictly positive integers contains a leaf where no new positive integer can be inserted as a child.",
+    "description": "Given the `root` of a Binary Search Tree (BST) containing **strictly positive** distinct integers (`Node.val ≥ 1`), return `true` if the tree contains a **dead end**.\n\nA dead end is a leaf node where no new strictly positive integer can be inserted as either its left or right child without violating the BST property (i.e. its allowed range `[lo, hi]` collapses to `[x, x]`, starting from `[1, ∞)` at the root).",
+    "examples": [
+      {
+        "input": "root = [8,5,9,2,7,null,null,1]",
+        "output": "true",
+        "explanation": "Leaf 1 has allowed range [1, 1] because values must be >= 1 and < 2, so nothing can be inserted beneath it."
+      },
+      {
+        "input": "root = [8,7,10,2,null,9,13]",
+        "output": "true",
+        "explanation": "Leaf 9 is trapped between 8 and 10, so its allowed range is [9, 9]."
+      },
+      {
+        "input": "root = [1]",
+        "output": "false",
+        "explanation": "Any integer >= 2 can still be inserted as the right child of 1."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "1 ≤ Node.val ≤ 10⁵",
+      "All node values are distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[8, 5, 9, 2, 7, null, null, 1]], "expected": true },
+      { "args": [[8, 7, 10, 2, null, 9, 13]], "expected": true },
+      { "args": [[1]], "expected": false },
+      { "args": [[2, 1]], "expected": true },
+      { "args": [[1, null, 2]], "expected": false },
+      { "args": [[]], "expected": false },
+      { "args": [[8, 5, 12, 3, 7, 10, 15]], "expected": false },
+      { "args": [[5, 3, 7, 2, 4, 6, 8]], "expected": true },
+      { "args": [[10, 6, 15, 3, 8, null, null, 1, 4]], "expected": false },
+      { "args": [[10, 6, 15, 3, 8, null, null, 2, 4, null, null, 1]], "expected": true },
+      { "args": [[20, 10, 30, 5, 15, null, null, null, null, 14, 16]], "expected": false },
+      { "args": [[20, 10, 30, 5, 15, null, null, null, null, 11, 16, null, 12, null, null, null, 13]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Propagate the tightest integer interval `[lo, hi]` allowed at each node, starting with `[1, Infinity]` at the root. Going left narrows the range to `[lo, node.val - 1]` and going right narrows it to `[node.val + 1, hi]`. A leaf is a dead end if and only if `lo === hi`.",
+      "pitfalls": [
+        "Starting `lo` at `-Infinity` instead of `1` misses dead ends at value `1` (such as leaf `1` under `2`)",
+        "Forgetting to check `!node.left && !node.right` when testing for a dead-end leaf",
+        "Checking only `node.val === 1` without checking `hi === 1` falsely flags root `[1]` as a dead end"
+      ],
+      "hint_ladder": [
+        "If node `x` sits inside an allowed integer interval `[lo, hi]`, when is it impossible to insert any child strictly less than or strictly greater than `x`?",
+        "What should the initial lower bound `lo` be when all node values must be strictly positive?",
+        "Run `dfs(node, 1, Infinity)`. If `!node` return `false`; if `!node.left && !node.right && lo === hi` return `true`; recurse left with `(lo, node.val - 1)` and right with `(node.val + 1, hi)`."
+      ],
+      "optimal": "O(n) time, O(h) extra space (a hash-set approach checks if every leaf `x` has both `x - 1` and `x + 1` present with `0` pre-inserted).",
+      "keyterms": ["BST bounds", "dead end", "positive integer constraint", "DFS interval"]
+    }
+  },
+  {
+    "id": "flatten-bst-to-sorted-list",
+    "title": "Flatten BST to Sorted List",
+    "section": "Binary Search Trees",
+    "sectionOrder": 7,
+    "order": 30,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Inorder traversal",
+    "functionName": "flattenBST",
+    "signature": "function flattenBST(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "TreeNode",
+    "harness": "treeNode",
+    "statement": "Flatten a BST in place into a right-skewed sorted tree where every node has left === null.",
+    "description": "Given the `root` of a Binary Search Tree (BST), rearrange its nodes into a **right-skewed sorted linked list** using the same `TreeNode` structure:\n\n- Nodes appear in ascending inorder sequence along `right` pointers.\n- Every node's `left` pointer must be `null`.\n- Return the new root (the smallest node), or `null` if the tree is empty.",
+    "examples": [
+      {
+        "input": "root = [5,3,7,2,4,6,8]",
+        "output": "[2,null,3,null,4,null,5,null,6,null,7,null,8]"
+      },
+      {
+        "input": "root = [5,1,null,null,4]",
+        "output": "[1,null,4,null,5]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 3, 7, 2, 4, 6, 8]], "expected": [2, null, 3, null, 4, null, 5, null, 6, null, 7, null, 8] },
+      { "args": [[5, 1, null, null, 4]], "expected": [1, null, 4, null, 5] },
+      { "args": [[]], "expected": [] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[1, null, 2, null, 3]], "expected": [1, null, 2, null, 3] },
+      { "args": [[3, 2, null, 1]], "expected": [1, null, 2, null, 3] },
+      { "args": [[0, -5, 5, -10, -2, 3, 10]], "expected": [-10, null, -5, null, -2, null, 0, null, 3, null, 5, null, 10] },
+      { "args": [[4, 2, 4, 1]], "expected": [1, null, 2, null, 4, null, 4] }
+    ],
+    "mentor": {
+      "insight": "Maintain a dummy head and a `tail` pointer while traversing the BST in inorder. As each node is visited, save its original `right` child, clear `node.left = null`, attach `tail.right = node`, advance `tail = node`, and finally recurse on the saved right child.",
+      "pitfalls": [
+        "Leaving `node.left` intact instead of setting it to `null` produces cycles or a non-skewed tree",
+        "Overwriting `tail.right` without terminating the final node's `right` pointer to `null` can retain stale links",
+        "Using preorder instead of inorder sorts by root-first rather than ascending BST order"
+      ],
+      "hint_ladder": [
+        "Which traversal visits the BST nodes in the exact order they should be linked?",
+        "How does a dummy sentinel node eliminate special-case handling for the smallest (new root) node?",
+        "In inorder, save `const right = node.right`, recurse left, set `node.left = null`, link `tail.right = node`, advance `tail = node`, then recurse on `right`. Finish with `tail.right = null` and return `dummy.right`."
+      ],
+      "optimal": "O(n) time, O(h) recursion stack space.",
+      "keyterms": ["flatten BST", "dummy head", "right-skewed tree", "inorder traversal"]
+    }
+  }
+]

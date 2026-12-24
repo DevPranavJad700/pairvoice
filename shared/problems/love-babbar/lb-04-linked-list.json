@@ -1,0 +1,1284 @@
+[
+  {
+    "id": "remove-loop-in-linked-list",
+    "title": "Remove Loop in Linked List",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 28,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Two pointers",
+    "functionName": "removeLoop",
+    "signature": "function removeLoop(head)",
+    "params": [
+      { "name": "head", "type": "ListNode" }
+    ],
+    "returnType": "void",
+    "harness": "removeLoop",
+    "statement": "Detect a cycle in a singly linked list and break it in place without losing or reordering any nodes.",
+    "description": "Given the `head` of a singly linked list that may contain a cycle, remove the loop **in place** so the tail node's `next` pointer becomes `null` while every node remains in its original sequence.\n\nIf the list is empty or already acyclic, leave it unchanged.\n\nIn the test cases, each input is shown as `[values, pos]`, where `pos` is the 0-based index that the tail links back to (`-1` means no loop). The runner constructs the linked list for you and passes only `head` to `removeLoop`.",
+    "examples": [
+      {
+        "input": "head = [1,3,4], pos = 1",
+        "output": "[1,3,4]",
+        "explanation": "The tail node 4 points back to node 3. Setting 4.next = null breaks the cycle and preserves [1, 3, 4]."
+      },
+      {
+        "input": "head = [1,8,3,4], pos = -1",
+        "output": "[1,8,3,4]",
+        "explanation": "There is no cycle, so the list stays unchanged."
+      },
+      {
+        "input": "head = [1,2,3], pos = 0",
+        "output": "[1,2,3]",
+        "explanation": "The tail links back to head. Setting 3.next = null removes the full-list cycle."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵",
+      "-1 ≤ pos < number of nodes"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 3, 4], 1], "expected": [1, 3, 4] },
+      { "args": [[1, 8, 3, 4], -1], "expected": [1, 8, 3, 4] },
+      { "args": [[1, 2, 3], 0], "expected": [1, 2, 3] },
+      { "args": [[1], 0], "expected": [1] },
+      { "args": [[1], -1], "expected": [1] },
+      { "args": [[], -1], "expected": [] },
+      { "args": [[1, 2], 1], "expected": [1, 2] },
+      { "args": [[1, 2], 0], "expected": [1, 2] },
+      { "args": [[1, 2, 3, 4, 5, 6], 3], "expected": [1, 2, 3, 4, 5, 6] },
+      { "args": [[10, 20, 30, 40, 50], 4], "expected": [10, 20, 30, 40, 50] },
+      { "args": [[-5, -2, 0, 2, 5, 8, 11], 0], "expected": [-5, -2, 0, 2, 5, 8, 11] }
+    ],
+    "mentor": {
+      "insight": "Use Floyd's tortoise-and-hare pointers to confirm a cycle and find a meeting point inside it. Once reset to head, advancing slow and fast one step at a time causes slow.next and fast.next to meet at the loop entry—except when the meeting point is already head, in which case walk fast around the ring until fast.next === head.",
+      "pitfalls": [
+        "Forgetting the special case where the loop starts at head (pos === 0), including a single-node self-loop",
+        "Breaking the link at the meeting node instead of the node whose next enters the cycle, which truncates the list",
+        "Not guarding against empty or single-node acyclic lists before dereferencing fast.next.next"
+      ],
+      "hint_ladder": [
+        "First detect whether a cycle exists using slow (+1) and fast (+2) pointers.",
+        "After resetting slow to head, why do slow and fast reach the cycle entry in the same number of steps?",
+        "Handle slow === fast (cycle begins at head) by advancing fast until fast.next === head; otherwise advance both until slow.next === fast.next, then set fast.next = null."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["Floyd's cycle detection", "loop entry", "in-place unlink", "self-loop"]
+    }
+  },
+  {
+    "id": "remove-duplicates-from-sorted-ll",
+    "title": "Remove Duplicates from Sorted List",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 29,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Linked list traversal",
+    "functionName": "removeDuplicatesSortedLL",
+    "signature": "function removeDuplicatesSortedLL(head)",
+    "params": [
+      { "name": "head", "type": "ListNode" }
+    ],
+    "returnType": "ListNode",
+    "harness": "listNode",
+    "statement": "Remove duplicate values from a sorted singly linked list in place so each distinct value appears once.",
+    "description": "Given the `head` of a singly linked list whose values are sorted in non-decreasing order, delete extra duplicate nodes so that every distinct value appears **exactly once**.\n\nReturn the head of the resulting sorted list.",
+    "examples": [
+      {
+        "input": "head = [2,2,4,5]",
+        "output": "[2,4,5]",
+        "explanation": "The repeated 2 is skipped, leaving [2, 4, 5]."
+      },
+      {
+        "input": "head = [1,1,1,1]",
+        "output": "[1]"
+      },
+      {
+        "input": "head = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵",
+      "The list is sorted in non-decreasing order."
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 2, 4, 5]], "expected": [2, 4, 5] },
+      { "args": [[1, 1, 1, 1]], "expected": [1] },
+      { "args": [[]], "expected": [] },
+      { "args": [[7]], "expected": [7] },
+      { "args": [[1, 2, 3, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[1, 2, 2, 3, 3, 3, 4, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[-5, -5, -2, 0, 0, 0, 3]], "expected": [-5, -2, 0, 3] },
+      { "args": [[1, 1, 2]], "expected": [1, 2] },
+      { "args": [[1, 2, 2]], "expected": [1, 2] },
+      { "args": [[0, 0, 0, 1, 2, 2, 9, 9, 9]], "expected": [0, 1, 2, 9] }
+    ],
+    "mentor": {
+      "insight": "Because duplicates are guaranteed to be adjacent in a sorted list, a single pointer compares cur.val with cur.next.val. When they match, bypass cur.next without advancing cur so runs of three or more equal nodes collapse cleanly.",
+      "pitfalls": [
+        "Advancing cur immediately after deleting cur.next, which leaves behind every other duplicate in long runs",
+        "Using a hash set unnecessarily instead of exploiting sorted order for O(1) space",
+        "Dereferencing cur.next without checking cur !== null on an empty input"
+      ],
+      "hint_ladder": [
+        "Where must all copies of a repeated value sit in a sorted list?",
+        "When cur.val === cur.next.val, should cur move forward or stay put after bypassing cur.next?",
+        "Loop while cur && cur.next: if equal, set cur.next = cur.next.next; otherwise set cur = cur.next."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["sorted deduplication", "pointer bypass", "adjacent duplicates"]
+    }
+  },
+  {
+    "id": "remove-duplicates-from-unsorted-ll",
+    "title": "Remove Duplicates from Unsorted List",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 30,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Hash set",
+    "functionName": "removeDuplicatesUnsortedLL",
+    "signature": "function removeDuplicatesUnsortedLL(head)",
+    "params": [
+      { "name": "head", "type": "ListNode" }
+    ],
+    "returnType": "ListNode",
+    "harness": "listNode",
+    "statement": "Remove duplicate values from an unsorted singly linked list while keeping the first occurrence of each value in its original order.",
+    "description": "Given the `head` of an unsorted singly linked list, remove every node whose value has already appeared earlier in the list.\n\nPreserve the **first occurrence** of each distinct value and keep those nodes in their original relative order. Return the head of the modified list.",
+    "examples": [
+      {
+        "input": "head = [5,2,2,4]",
+        "output": "[5,2,4]"
+      },
+      {
+        "input": "head = [2,2,2,2,2]",
+        "output": "[2]"
+      },
+      {
+        "input": "head = [4,1,3,1,4,2]",
+        "output": "[4,1,3,2]",
+        "explanation": "First occurrences appear in the order 4, 1, 3, 2."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 2, 2, 4]], "expected": [5, 2, 4] },
+      { "args": [[2, 2, 2, 2, 2]], "expected": [2] },
+      { "args": [[4, 1, 3, 1, 4, 2]], "expected": [4, 1, 3, 2] },
+      { "args": [[]], "expected": [] },
+      { "args": [[9]], "expected": [9] },
+      { "args": [[1, 2, 3, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[-1, 2, -1, 0, 2, 0, 3]], "expected": [-1, 2, 0, 3] },
+      { "args": [[3, 1, 2, 1, 3, 2, 1]], "expected": [3, 1, 2] },
+      { "args": [[10, 10, 20, 30, 10, 40, 20]], "expected": [10, 20, 30, 40] },
+      { "args": [[8, 7, 6, 5, 8]], "expected": [8, 7, 6, 5] }
+    ],
+    "mentor": {
+      "insight": "Maintain a hash set of values already kept while walking with cur and inspecting cur.next. Because head is always a first occurrence, seed the set with head.val; skip cur.next whenever its value is already in the set, otherwise record it and advance.",
+      "pitfalls": [
+        "Sorting the list destroys the required first-occurrence order",
+        "Advancing cur after deleting cur.next causes consecutive duplicates to slip through",
+        "Using nested loops takes O(n²) time instead of O(n) with a hash set"
+      ],
+      "hint_ladder": [
+        "How can you check in O(1) average time whether a node's value appeared earlier?",
+        "Why is inspecting cur.next easier than maintaining a separate prev pointer?",
+        "Seed a Set with head.val. While cur.next exists, unlink cur.next if seen, else add cur.next.val and advance cur."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["hash set", "first occurrence", "order preservation"]
+    }
+  },
+  {
+    "id": "move-last-to-front-ll",
+    "title": "Move Last Element to Front of List",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 31,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Pointer manipulation",
+    "functionName": "moveLastToFront",
+    "signature": "function moveLastToFront(head)",
+    "params": [
+      { "name": "head", "type": "ListNode" }
+    ],
+    "returnType": "ListNode",
+    "harness": "listNode",
+    "statement": "Move the tail node of a singly linked list to the front by relinking pointers in place.",
+    "description": "Given the `head` of a singly linked list, detach the **last** node and move it to the **front** of the list so it becomes the new head.\n\nReturn the updated head. Lists with zero or one node remain unchanged.",
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5]",
+        "output": "[5,1,2,3,4]"
+      },
+      {
+        "input": "head = [2,5,6,2,1]",
+        "output": "[1,2,5,6,2]"
+      },
+      {
+        "input": "head = [42]",
+        "output": "[42]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5]], "expected": [5, 1, 2, 3, 4] },
+      { "args": [[2, 5, 6, 2, 1]], "expected": [1, 2, 5, 6, 2] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[]], "expected": [] },
+      { "args": [[1, 2]], "expected": [2, 1] },
+      { "args": [[-3, 0, 3]], "expected": [3, -3, 0] },
+      { "args": [[7, 7, 7, 7]], "expected": [7, 7, 7, 7] },
+      { "args": [[9, 8, 7, 6, 5, 4]], "expected": [4, 9, 8, 7, 6, 5] },
+      { "args": [[1, 1, 2, 2, 3]], "expected": [3, 1, 1, 2, 2] },
+      { "args": [[100, -100]], "expected": [-100, 100] }
+    ],
+    "mentor": {
+      "insight": "Stop one step before the tail (tracking both prev and cur until cur.next is null). Disconnect the tail via prev.next = null, attach cur.next = head, and return cur as the new head.",
+      "pitfalls": [
+        "Forgetting to set prev.next = null, which creates a cycle spanning the whole list",
+        "Dereferencing prev.next on empty or single-node lists where prev is still null",
+        "Copying node values instead of relinking the actual nodes"
+      ],
+      "hint_ladder": [
+        "Which two nodes need their next pointers modified?",
+        "What happens if you attach the tail before the head without clearing the penultimate node's next pointer?",
+        "Guard !head || !head.next, walk prev/cur to the tail, set prev.next = null and cur.next = head, return cur."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["penultimate node", "tail relink", "cycle prevention"]
+    }
+  },
+  {
+    "id": "intersection-of-two-sorted-ll",
+    "title": "Intersection of Two Sorted Lists",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 32,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Two pointers",
+    "functionName": "intersectSortedLists",
+    "signature": "function intersectSortedLists(headA, headB)",
+    "params": [
+      { "name": "headA", "type": "ListNode" },
+      { "name": "headB", "type": "ListNode" }
+    ],
+    "returnType": "ListNode",
+    "harness": "listNode",
+    "statement": "Build a new sorted linked list containing the multiset intersection of two sorted singly linked lists.",
+    "description": "Given the heads `headA` and `headB` of two singly linked lists sorted in non-decreasing order, return a **new** sorted linked list containing their **multiset intersection**.\n\nIf a value appears `c₁` times in `headA` and `c₂` times in `headB`, include it `min(c₁, c₂)` times in the result. Return `null` (empty list) if there are no common values.",
+    "examples": [
+      {
+        "input": "headA = [1,2,3,4,6], headB = [2,4,6,8]",
+        "output": "[2,4,6]"
+      },
+      {
+        "input": "headA = [1,2,2,3,4], headB = [2,2,2,4]",
+        "output": "[2,2,4]",
+        "explanation": "2 appears twice in headA and three times in headB, so it appears min(2, 3) = 2 times."
+      },
+      {
+        "input": "headA = [1,3,5], headB = [2,4,6]",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ length of each list ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵",
+      "Both input lists are sorted in non-decreasing order."
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 6], [2, 4, 6, 8]], "expected": [2, 4, 6] },
+      { "args": [[1, 2, 2, 3, 4], [2, 2, 2, 4]], "expected": [2, 2, 4] },
+      { "args": [[1, 3, 5], [2, 4, 6]], "expected": [] },
+      { "args": [[], [1, 2, 3]], "expected": [] },
+      { "args": [[1, 2, 3], []], "expected": [] },
+      { "args": [[], []], "expected": [] },
+      { "args": [[5, 5, 5], [5, 5, 5, 5]], "expected": [5, 5, 5] },
+      { "args": [[-5, -3, -1, 0, 2], [-6, -3, 0, 0, 4]], "expected": [-3, 0] },
+      { "args": [[1, 1, 2, 3, 5, 8], [1, 2, 2, 3, 3, 8, 9]], "expected": [1, 2, 3, 8] },
+      { "args": [[10], [10]], "expected": [10] },
+      { "args": [[10], [20]], "expected": [] }
+    ],
+    "mentor": {
+      "insight": "Run a two-pointer merge scan across both sorted lists. Whenever a.val === b.val, append a fresh node with that value to a dummy-headed result list and advance both pointers; otherwise advance whichever pointer holds the smaller value.",
+      "pitfalls": [
+        "Skipping duplicates instead of emitting min(c₁, c₂) copies for the multiset intersection",
+        "Advancing only one pointer on equality, which duplicates matched nodes",
+        "Mutating the input lists instead of constructing new result nodes"
+      ],
+      "hint_ladder": [
+        "Because both lists are sorted, what does a.val < b.val tell you about a.val?",
+        "When a.val === b.val, why must you advance both pointers together to get multiset semantics?",
+        "Use a dummy tail node; on match append { val: a.val, next: null } and advance both a and b; else advance the smaller."
+      ],
+      "optimal": "O(m + n) time, O(1) auxiliary space (excluding the output list).",
+      "keyterms": ["two pointers", "merge scan", "multiset intersection", "dummy head"]
+    }
+  },
+  {
+    "id": "intersection-point-y-ll",
+    "title": "Intersection Point in Y-Shaped Lists",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 33,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Two pointers",
+    "functionName": "getIntersectionVal",
+    "signature": "function getIntersectionVal(headA, headB)",
+    "params": [
+      { "name": "headA", "type": "ListNode" },
+      { "name": "headB", "type": "ListNode" }
+    ],
+    "returnType": "ListNode",
+    "harness": "yList",
+    "statement": "Find the first shared node where two singly linked lists merge by reference, returning that ListNode or null if they do not intersect.",
+    "description": "Given the heads `headA` and `headB` of two singly linked lists, return the **first intersecting `ListNode`** (matched by node reference, not merely equal value), or `null` if the two lists never share a node.\n\nIn the test cases, each input is shown as `[arrA, arrB, skipA, skipB]`: when `skipA ≥ 0` and `skipB ≥ 1`, the runner links node `skipB - 1` of list B to node `skipA` of list A to form a Y-shaped intersection; `-1` means the lists are disjoint. The runner displays the returned node's `val`, or `-1` if you return `null`.",
+    "examples": [
+      {
+        "input": "arrA = [4,1,8,10,12], arrB = [5,6,2,8,10,12], skipA = 2, skipB = 3",
+        "output": "8",
+        "explanation": "List B links node 2 to list A's node 8, so the first shared node has value 8."
+      },
+      {
+        "input": "arrA = [1,9,11], arrB = [3,7,15], skipA = -1, skipB = -1",
+        "output": "-1",
+        "explanation": "The lists share no node, so returning null produces -1."
+      },
+      {
+        "input": "arrA = [1,2,3], arrB = [1,2,3], skipA = -1, skipB = -1",
+        "output": "-1",
+        "explanation": "Even though all values match, the two lists consist of distinct node objects."
+      }
+    ],
+    "constraints": [
+      "0 ≤ length of each list ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵",
+      "Both lists are acyclic; intersecting test cases use unique node values."
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 1, 8, 10, 12], [5, 6, 2, 8, 10, 12], 2, 3], "expected": 8 },
+      { "args": [[1, 9, 11], [3, 7, 15], -1, -1], "expected": -1 },
+      { "args": [[1, 2, 3], [1, 2, 3], -1, -1], "expected": -1 },
+      { "args": [[10, 20, 30, 40], [50, 60, 40], 3, 2], "expected": 40 },
+      { "args": [[7, 8, 9], [1, 2, 7, 8, 9], 0, 2], "expected": 7 },
+      { "args": [[1, 3, 5, 7, 9, 11], [2, 9, 11], 4, 1], "expected": 9 },
+      { "args": [[], [1, 2, 3], -1, -1], "expected": -1 },
+      { "args": [[1, 2, 3], [], -1, -1], "expected": -1 },
+      { "args": [[], [], -1, -1], "expected": -1 },
+      { "args": [[15, 25, 35, 45], [5, 15, 25, 35, 45], 0, 1], "expected": 15 }
+    ],
+    "mentor": {
+      "insight": "Start pointer a at headA and pointer b at headB. When either reaches null, redirect it to the other list's head. Both pointers traverse exactly lenA + lenB steps before ending at null (if disjoint) or meeting precisely at the first shared node.",
+      "pitfalls": [
+        "Comparing node.val instead of node identity (a === b), which falsely matches disjoint lists with equal values",
+        "Returning an integer value instead of the ListNode object itself—the test harness reads node.val",
+        "Checking a.next === null instead of a === null prevents disjoint lists from both terminating at null simultaneously"
+      ],
+      "hint_ladder": [
+        "If list A has length m and list B has length n, why might two pointers walking in lockstep miss each other?",
+        "What distance does each pointer travel if it jumps to the other list's head after reaching null?",
+        "Loop while (a !== b): set a = a ? a.next : headB and b = b ? b.next : headA; return a."
+      ],
+      "optimal": "O(m + n) time, O(1) space.",
+      "keyterms": ["head switching", "reference equality", "length alignment", "Y-intersection"]
+    }
+  },
+  {
+    "id": "quicksort-linked-list",
+    "title": "QuickSort on a Linked List",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 34,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Divide and conquer",
+    "functionName": "quickSortList",
+    "signature": "function quickSortList(head)",
+    "params": [
+      { "name": "head", "type": "ListNode" }
+    ],
+    "returnType": "ListNode",
+    "harness": "listNode",
+    "statement": "Sort a singly linked list in ascending order using QuickSort by partitioning and relinking nodes.",
+    "description": "Given the `head` of an unsorted singly linked list, sort it in **non-decreasing order** using the **QuickSort** partitioning strategy on linked list nodes.\n\nChoose a pivot, partition the nodes around it, recursively sort the smaller and greater partitions, and splice the sorted segments back together. Return the head of the sorted list.",
+    "examples": [
+      {
+        "input": "head = [4,2,1,3]",
+        "output": "[1,2,3,4]"
+      },
+      {
+        "input": "head = [-1,5,3,4,0]",
+        "output": "[-1,0,3,4,5]"
+      },
+      {
+        "input": "head = [3,1,3,2,3,1]",
+        "output": "[1,1,2,3,3,3]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 2, 1, 3]], "expected": [1, 2, 3, 4] },
+      { "args": [[-1, 5, 3, 4, 0]], "expected": [-1, 0, 3, 4, 5] },
+      { "args": [[3, 1, 3, 2, 3, 1]], "expected": [1, 1, 2, 3, 3, 3] },
+      { "args": [[]], "expected": [] },
+      { "args": [[9]], "expected": [9] },
+      { "args": [[2, 1]], "expected": [1, 2] },
+      { "args": [[1, 2, 3, 4, 5, 6]], "expected": [1, 2, 3, 4, 5, 6] },
+      { "args": [[6, 5, 4, 3, 2, 1]], "expected": [1, 2, 3, 4, 5, 6] },
+      { "args": [[7, 7, 7, 7, 7]], "expected": [7, 7, 7, 7, 7] },
+      { "args": [[10, -20, 30, -40, 0, 15, -5, 10]], "expected": [-40, -20, -5, 0, 10, 10, 15, 30] },
+      { "args": [[1, 9, 3, 7, 5, 2, 8, 4, 6]], "expected": [1, 2, 3, 4, 5, 6, 7, 8, 9] }
+    ],
+    "mentor": {
+      "insight": "A 3-way partition (< pivot, == pivot, > pivot) using dummy tails prevents O(n²) blowups when many nodes share the pivot value. Picking the middle node via slow/fast pointers also keeps already-sorted and reverse-sorted lists balanced, and returning { head, tail } makes stitching O(1) per call.",
+      "pitfalls": [
+        "Forgetting to detach cur.next = null while distributing nodes into buckets, which creates cycles",
+        "Using 2-way partitioning on all-equal inputs causes infinite recursion or O(n²) stack depth",
+        "Always choosing the head as pivot degrades to O(n²) on sorted and reverse-sorted lists"
+      ],
+      "hint_ladder": [
+        "Why is 3-way partitioning cleaner than swapping values in a singly linked list?",
+        "What base cases stop recursion when you pass a sublist head into your helper?",
+        "Find the middle node as pivot, split into less/equal/greater lists with cur.next = null, recurse on less and greater, and return both head and tail for O(1) concatenation."
+      ],
+      "optimal": "O(n log n) average time, O(log n) recursion stack space (worst-case O(n²) if pivots are consistently adversarial).",
+      "keyterms": ["3-way partition", "Dutch flag split", "linked list quicksort", "head-tail pair"]
+    }
+  },
+  {
+    "id": "is-circular-linked-list",
+    "title": "Check if Linked List is Circular",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 35,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Cycle detection",
+    "functionName": "isCircularList",
+    "signature": "function isCircularList(head)",
+    "params": [
+      { "name": "head", "type": "ListNode" }
+    ],
+    "returnType": "bool",
+    "harness": "listCycle",
+    "statement": "Determine whether a singly linked list is circular—meaning the tail node links directly back to the head node.",
+    "description": "Given the `head` of a singly linked list, return `true` if and only if the list is **circular**: it is non-empty and following `next` pointers from `head` eventually returns directly to `head` (so the tail links to `head`).\n\nReturn `false` if the list is empty, terminates at `null`, or contains a cycle that does **not** include `head` (a lasso / rho-shaped cycle).\n\nIn the test cases, each input is shown as `[values, pos]`, where `pos` is the 0-based target index of the tail pointer (`-1` means no cycle). The runner builds the list and passes only `head`.",
+    "examples": [
+      {
+        "input": "head = [1,2,3,4], pos = 0",
+        "output": "true",
+        "explanation": "The tail node 4 points back to head (index 0)."
+      },
+      {
+        "input": "head = [1,2,3,4], pos = 1",
+        "output": "false",
+        "explanation": "A cycle exists starting at node 2, not at head, so the list is not circular."
+      },
+      {
+        "input": "head = [], pos = -1",
+        "output": "false",
+        "explanation": "By this specification, an empty list is not circular."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵",
+      "-1 ≤ pos < number of nodes"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4], 0], "expected": true },
+      { "args": [[1, 2, 3, 4], 1], "expected": false },
+      { "args": [[], -1], "expected": false },
+      { "args": [[1], 0], "expected": true },
+      { "args": [[1], -1], "expected": false },
+      { "args": [[1, 2, 3, 4, 5], -1], "expected": false },
+      { "args": [[1, 2], 0], "expected": true },
+      { "args": [[1, 2], 1], "expected": false },
+      { "args": [[5, 6, 7, 8, 9], 4], "expected": false },
+      { "args": [[10, 20, 30], 0], "expected": true }
+    ],
+    "mentor": {
+      "insight": "A naive walk while (cur && cur !== head) hangs forever on a lasso-shaped cycle where the tail links to an interior node. Running Floyd's cycle detection first guarantees termination in O(n) time and O(1) space: if a cycle is found, walk one lap around the cycle checking whether any node equals head.",
+      "pitfalls": [
+        "Looping with while (cur && cur !== head) causes an infinite loop when pos > 0",
+        "Returning true for any detected cycle even when head is not part of the cycle",
+        "Disagreeing on empty list semantics—here an empty list explicitly returns false"
+      ],
+      "hint_ladder": [
+        "What happens to a single pointer starting at head.next if there is a loop at index 1?",
+        "How can you guarantee termination in O(1) space even when a cycle misses head?",
+        "Use slow/fast pointers to detect any cycle; if they meet, walk around the cycle once and return true iff you encounter head."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["circular list", "lasso cycle", "Floyd's cycle detection"]
+    }
+  },
+  {
+    "id": "split-circular-linked-list",
+    "title": "Split a Circular Linked List into Two Halves",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 36,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Circular linked list",
+    "functionName": "splitCircularValues",
+    "signature": "function splitCircularValues(arr)",
+    "params": [
+      { "name": "arr", "type": "int[]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Split a circular linked list represented by its ring order values into two circular halves, giving the first half the extra element when the length is odd.",
+    "description": "Given an integer array `arr` representing the node values of a circular singly linked list in traversal order (where the last element links back to the first), split the list into two halves and return `[firstHalf, secondHalf]`.\n\nIf `arr` has odd length, the **first half** receives the extra node. If `arr` is empty, return `[[], []]`; if `arr` has a single element `[x]`, return `[[x], []]`.",
+    "examples": [
+      {
+        "input": "arr = [1,5,7]",
+        "output": "[[1,5],[7]]",
+        "explanation": "Odd length 3 splits into 2 nodes in the first half and 1 in the second."
+      },
+      {
+        "input": "arr = [2,6,1,5]",
+        "output": "[[2,6],[1,5]]"
+      },
+      {
+        "input": "arr = [9]",
+        "output": "[[9],[]]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ arr.length ≤ 10⁴",
+      "-10⁵ ≤ arr[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 5, 7]], "expected": [[1, 5], [7]] },
+      { "args": [[2, 6, 1, 5]], "expected": [[2, 6], [1, 5]] },
+      { "args": [[9]], "expected": [[9], []] },
+      { "args": [[]], "expected": [[], []] },
+      { "args": [[10, 20]], "expected": [[10], [20]] },
+      { "args": [[1, 2, 3, 4, 5]], "expected": [[1, 2, 3], [4, 5]] },
+      { "args": [[1, 2, 3, 4, 5, 6]], "expected": [[1, 2, 3], [4, 5, 6]] },
+      { "args": [[-5, -2, 0, 2, 5, 8, 11]], "expected": [[-5, -2, 0, 2], [5, 8, 11]] },
+      { "args": [[4, 4, 4, 4]], "expected": [[4, 4], [4, 4]] },
+      { "args": [[10, 20, 30, 40, 50, 60, 70, 80, 90]], "expected": [[10, 20, 30, 40, 50], [60, 70, 80, 90]] }
+    ],
+    "mentor": {
+      "insight": "In a real circular linked list, advance slow by 1 and fast by 2 until fast.next === head (odd length) or fast.next.next === head (even length). For even length, shift fast forward once so it rests on the tail. Then split at slow: close slow.next = head1 and fast.next = head2.",
+      "pitfalls": [
+        "Using Math.floor(n / 2) instead of Math.ceil(n / 2) puts the extra element in the wrong half for odd lengths",
+        "Checking fast !== null when working on a circular pointer structure causes an infinite loop",
+        "Forgetting to advance fast one final step when fast.next.next === head leaves the second ring broken"
+      ],
+      "hint_ladder": [
+        "How do the stopping conditions for fast differ between odd and even lengths in a circular list?",
+        "After the loop finishes, which node is the tail of the first half and which is the head of the second half?",
+        "Stop when fast.next === head or fast.next.next === head; advance fast once in the even case, then set head2 = slow.next, fast.next = head2, and slow.next = head."
+      ],
+      "optimal": "O(n) time, O(n) space to materialize the returned arrays (O(1) extra space for pure pointer splitting).",
+      "keyterms": ["circular list split", "slow-fast pointers", "ring closure", "ceil midpoint"]
+    }
+  },
+  {
+    "id": "delete-from-circular-linked-list",
+    "title": "Delete from a Circular Linked List",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 37,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Circular linked list",
+    "functionName": "deleteFromCircular",
+    "signature": "function deleteFromCircular(arr, key)",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "key", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Delete the first occurrence of a target key from a circular linked list and return the remaining ring values starting from the new head.",
+    "description": "Given an array `arr` representing the node values of a circular singly linked list in traversal order and an integer `key`, delete the **first occurrence** of `key` (scanning from the head) and return the remaining ring values starting from the new head.\n\nIf `key` is not present, return the ring unchanged. If deleting `key` removes the only node, return `[]`.",
+    "examples": [
+      {
+        "input": "arr = [2,5,7,8,10], key = 7",
+        "output": "[2,5,8,10]"
+      },
+      {
+        "input": "arr = [2,5,7,8,10], key = 2",
+        "output": "[5,7,8,10]",
+        "explanation": "Deleting the head shifts the head pointer to 5, while the tail 10 links to 5."
+      },
+      {
+        "input": "arr = [5], key = 5",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ arr.length ≤ 10⁴",
+      "-10⁵ ≤ arr[i], key ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 5, 7, 8, 10], 7], "expected": [2, 5, 8, 10] },
+      { "args": [[2, 5, 7, 8, 10], 2], "expected": [5, 7, 8, 10] },
+      { "args": [[5], 5], "expected": [] },
+      { "args": [[5], 3], "expected": [5] },
+      { "args": [[], 1], "expected": [] },
+      { "args": [[1, 2, 3, 4], 4], "expected": [1, 2, 3] },
+      { "args": [[2, 1, 2, 3, 2], 2], "expected": [1, 2, 3, 2] },
+      { "args": [[1, 2, 3], 99], "expected": [1, 2, 3] },
+      { "args": [[-4, -2, 0, 2], -4], "expected": [-2, 0, 2] },
+      { "args": [[7, 7], 7], "expected": [7] }
+    ],
+    "mentor": {
+      "insight": "When deleting from a circular linked list, track prev starting at the tail and cur starting at head. In a single do-while lap, matching cur.val === key handles every case uniformly: return empty if cur is the sole node, otherwise link prev.next = cur.next and advance head if cur === head.",
+      "pitfalls": [
+        "Deleting all occurrences instead of stopping after the first match",
+        "Forgetting to update the tail's next pointer when deleting the head node",
+        "Infinite loop when deleting the sole node in the ring without an explicit check"
+      ],
+      "hint_ladder": [
+        "If you start prev at the tail node and cur at head, what pointer updates remove the head?",
+        "What special case occurs when cur === head and cur.next === head?",
+        "Walk one do-while lap; on first match handle the single-node case, else set prev.next = cur.next, update head if needed, and break."
+      ],
+      "optimal": "O(n) time, O(n) space to build/return the array (O(1) extra space on an existing circular list).",
+      "keyterms": ["circular deletion", "tail predecessor", "head shift", "do-while traversal"]
+    }
+  },
+  {
+    "id": "count-triplets-sorted-dll",
+    "title": "Count Triplets in a Sorted Doubly Linked List",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 38,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Two pointers",
+    "functionName": "countTripletsDLL",
+    "signature": "function countTripletsDLL(head, x)",
+    "params": [
+      { "name": "head", "type": "DoublyListNode" },
+      { "name": "x", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "dll",
+    "statement": "Count all distinct triplets of nodes in a strictly sorted doubly linked list whose values sum to x.",
+    "description": "Given the `head` of a doubly linked list containing **distinct** integers sorted in strictly ascending order and an integer target `x`, count the number of triplets `(a, b, c)` of distinct nodes such that `a.val + b.val + c.val === x`.\n\nEach unordered triple of nodes is counted once.",
+    "examples": [
+      {
+        "input": "head = [1,2,4,5,6,8,9], x = 17",
+        "output": "2",
+        "explanation": "The triplets summing to 17 are (2, 6, 9) and (4, 5, 8)."
+      },
+      {
+        "input": "head = [1,2,4,5,6,8,9], x = 15",
+        "output": "5",
+        "explanation": "The triplets are (1, 5, 9), (1, 6, 8), (2, 4, 9), (2, 5, 8), and (4, 5, 6)."
+      },
+      {
+        "input": "head = [1,2], x = 3",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10³",
+      "-10⁵ ≤ node.val, x ≤ 10⁵",
+      "All values in the list are distinct and sorted in strictly ascending order."
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 4, 5, 6, 8, 9], 17], "expected": 2 },
+      { "args": [[1, 2, 4, 5, 6, 8, 9], 15], "expected": 5 },
+      { "args": [[-5, -3, -1, 0, 2, 4, 6, 8], 3], "expected": 5 },
+      { "args": [[1, 2, 3], 6], "expected": 1 },
+      { "args": [[1, 2, 3], 7], "expected": 0 },
+      { "args": [[1, 2], 3], "expected": 0 },
+      { "args": [[], 0], "expected": 0 },
+      { "args": [[-10, -5, 0, 5, 10, 15], 0], "expected": 3 },
+      { "args": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 15], "expected": 10 },
+      { "args": [[1, 3, 5, 7, 9, 11, 13], 21], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "Locate tail once, then fix each anchor node in turn and run a classic inward two-pointer scan between anchor.next and tail using prev pointers. Because values are distinct and sorted, moving both pointers on a match never misses a pair and avoids double-counting.",
+      "pitfalls": [
+        "Only checking left !== right lets the pointers cross by one step and count reversed pairs twice—also check right.next !== left",
+        "Starting left at head instead of anchor.next reuses nodes and counts permutations multiple times",
+        "Copying into an array uses O(n) extra space when prev pointers already allow O(1) space"
+      ],
+      "hint_ladder": [
+        "How does having prev pointers let you solve 2-sum in a sorted doubly linked list in O(n) time and O(1) space?",
+        "After fixing anchor, which range of nodes should left and right scan to avoid duplicate triplets?",
+        "While left && right && left !== right && right.next !== left, compare left.val + right.val against x - anchor.val and step inward."
+      ],
+      "optimal": "O(n²) time, O(1) space.",
+      "keyterms": ["doubly linked list", "3-sum", "inward two pointers", "crossing guard"]
+    }
+  },
+  {
+    "id": "sort-k-sorted-dll",
+    "title": "Sort a k-Sorted Doubly Linked List",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 39,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Min-heap",
+    "functionName": "sortKSortedDLL",
+    "signature": "function sortKSortedDLL(head, k)",
+    "params": [
+      { "name": "head", "type": "DoublyListNode" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "DoublyListNode",
+    "harness": "dll",
+    "statement": "Sort a doubly linked list in which every node is at most k positions away from its final sorted index, preserving valid prev and next pointers.",
+    "description": "Given the `head` of a **k-sorted** (nearly sorted) doubly linked list—where every element is at most `k` positions away from where it belongs in ascending order—sort the list in non-decreasing order and return the new head.\n\nEnsure every `next` and `prev` pointer in the returned list is consistent, with `newHead.prev === null` and `tail.next === null`.",
+    "examples": [
+      {
+        "input": "head = [3,6,2,12,56,8], k = 2",
+        "output": "[2,3,6,8,12,56]"
+      },
+      {
+        "input": "head = [5,6,7,3,4,4], k = 3",
+        "output": "[3,4,4,5,6,7]"
+      },
+      {
+        "input": "head = [1,2,3,4], k = 0",
+        "output": "[1,2,3,4]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "0 ≤ k ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 6, 2, 12, 56, 8], 2], "expected": [2, 3, 6, 8, 12, 56] },
+      { "args": [[5, 6, 7, 3, 4, 4], 3], "expected": [3, 4, 4, 5, 6, 7] },
+      { "args": [[1, 2, 3, 4], 0], "expected": [1, 2, 3, 4] },
+      { "args": [[], 2], "expected": [] },
+      { "args": [[42], 3], "expected": [42] },
+      { "args": [[2, 1], 1], "expected": [1, 2] },
+      { "args": [[4, 3, 2, 1], 10], "expected": [1, 2, 3, 4] },
+      { "args": [[2, 1, 4, 3, 6, 5], 1], "expected": [1, 2, 3, 4, 5, 6] },
+      { "args": [[-1, -3, -2, 2, 0, 1], 2], "expected": [-3, -2, -1, 0, 1, 2] },
+      { "args": [[5, 5, 2, 2, 8, 6, 7], 2], "expected": [2, 2, 5, 5, 6, 7, 8] }
+    ],
+    "mentor": {
+      "insight": "Because the true smallest remaining element must lie within the next k + 1 nodes, keep a min-heap of size at most k + 1. Repeatedly pop the minimum node, append it to the sorted doubly linked list (setting both node.prev and tail.next), and push the next input node.",
+      "pitfalls": [
+        "Seeding the heap with k nodes instead of k + 1 misses an element that is exactly k steps out of place",
+        "Leaving stale prev or next pointers on popped nodes, especially forgetting newHead.prev = null or tail.next = null",
+        "Running full O(n log n) sort ignores the k-sorted guarantee"
+      ],
+      "hint_ladder": [
+        "If every node is at most k indices away from its target position, where must the global minimum reside?",
+        "How many nodes should the sliding min-heap hold initially?",
+        "Push up to k + 1 nodes into a min-heap; while non-empty, pop the min node, wire node.prev = tail and node.next = null, append to the output list, and push the next input node."
+      ],
+      "optimal": "O(n log(k + 1)) time, O(k + 1) extra space.",
+      "keyterms": ["k-sorted list", "min-heap", "sliding window", "prev pointer repair"]
+    }
+  },
+  {
+    "id": "rotate-dll-by-n",
+    "title": "Rotate Doubly Linked List by N Nodes",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 40,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Pointer manipulation",
+    "functionName": "rotateDLLLeft",
+    "signature": "function rotateDLLLeft(head, n)",
+    "params": [
+      { "name": "head", "type": "DoublyListNode" },
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "DoublyListNode",
+    "harness": "dll",
+    "statement": "Rotate a doubly linked list to the left (counter-clockwise) by n positions while maintaining all prev and next pointers.",
+    "description": "Given the `head` of a doubly linked list and a non-negative integer `n`, rotate the list **left** (counter-clockwise) by `n % length` nodes so the node originally at 0-based index `n % length` becomes the new head.\n\nEnsure all `prev` and `next` pointers are valid in the returned list, with `newHead.prev === null` and `newTail.next === null`.",
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5], n = 2",
+        "output": "[3,4,5,1,2]"
+      },
+      {
+        "input": "head = [1,2,3], n = 5",
+        "output": "[3,1,2]",
+        "explanation": "5 % 3 = 2, so rotate left by 2 nodes."
+      },
+      {
+        "input": "head = [1,2,3,4], n = 4",
+        "output": "[1,2,3,4]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "0 ≤ n ≤ 10⁹",
+      "-10⁵ ≤ node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5], 2], "expected": [3, 4, 5, 1, 2] },
+      { "args": [[1, 2, 3], 5], "expected": [3, 1, 2] },
+      { "args": [[1, 2, 3, 4], 4], "expected": [1, 2, 3, 4] },
+      { "args": [[1, 2, 3, 4], 0], "expected": [1, 2, 3, 4] },
+      { "args": [[], 3], "expected": [] },
+      { "args": [[7], 5], "expected": [7] },
+      { "args": [[10, 20], 1], "expected": [20, 10] },
+      { "args": [[10, 20], 2], "expected": [10, 20] },
+      { "args": [[-3, -2, -1, 0, 1, 2], 1], "expected": [-2, -1, 0, 1, 2, -3] },
+      { "args": [[1, 2, 3, 4, 5, 6], 11], "expected": [6, 1, 2, 3, 4, 5] }
+    ],
+    "mentor": {
+      "insight": "Compute the list length and tail pointer in one pass, reduce shift = n % len, and return immediately if shift === 0. Walk to newHead at index shift, sever the edge between newTail (newHead.prev) and newHead, and stitch tail.next = head with head.prev = tail.",
+      "pitfalls": [
+        "Rotating right instead of left (mixing up shift with len - shift)",
+        "Forgetting to take n % len when n >= len",
+        "Leaving newHead.prev pointing to newTail or forgetting head.prev = tail"
+      ],
+      "hint_ladder": [
+        "What happens when n is larger than or equal to the list length?",
+        "Which exact two edges change when you move the first shift nodes to the back?",
+        "Set newTail = newHead.prev, clear newTail.next = null and newHead.prev = null, then link tail.next = head and head.prev = tail."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["left rotation", "modulo normalization", "doubly linked splice"]
+    }
+  },
+  {
+    "id": "reverse-dll-in-groups-of-k",
+    "title": "Reverse Doubly Linked List in Groups of K",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 41,
+    "difficulty": "Hard",
+    "subtopic": "LB 450",
+    "topic": "Pointer manipulation",
+    "functionName": "reverseDLLGroups",
+    "signature": "function reverseDLLGroups(head, k)",
+    "params": [
+      { "name": "head", "type": "DoublyListNode" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "DoublyListNode",
+    "harness": "dll",
+    "statement": "Reverse a doubly linked list in consecutive chunks of size k, including any shorter trailing chunk, while preserving valid prev and next pointers.",
+    "description": "Given the `head` of a doubly linked list and a positive integer `k`, reverse the nodes in consecutive groups of size `k`.\n\nFollowing the classic doubly linked list variant, if the final group contains **fewer than `k` nodes**, **reverse that remaining group as well**. Ensure all `prev` and `next` pointers are valid in the returned list, with `newHead.prev === null` and `tail.next === null`.",
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5,6,7,8], k = 3",
+        "output": "[3,2,1,6,5,4,8,7]",
+        "explanation": "Chunks [1,2,3], [4,5,6], and trailing [7,8] are all reversed."
+      },
+      {
+        "input": "head = [1,2,3,4,5,6], k = 2",
+        "output": "[2,1,4,3,6,5]"
+      },
+      {
+        "input": "head = [1,2,3,4,5], k = 3",
+        "output": "[3,2,1,5,4]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "1 ≤ k ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, 6, 7, 8], 3], "expected": [3, 2, 1, 6, 5, 4, 8, 7] },
+      { "args": [[1, 2, 3, 4, 5, 6], 2], "expected": [2, 1, 4, 3, 6, 5] },
+      { "args": [[1, 2, 3, 4, 5], 3], "expected": [3, 2, 1, 5, 4] },
+      { "args": [[1, 2, 3, 4, 5], 1], "expected": [1, 2, 3, 4, 5] },
+      { "args": [[1, 2, 3, 4, 5], 5], "expected": [5, 4, 3, 2, 1] },
+      { "args": [[1, 2, 3, 4, 5], 8], "expected": [5, 4, 3, 2, 1] },
+      { "args": [[42], 3], "expected": [42] },
+      { "args": [[], 2], "expected": [] },
+      { "args": [[10, 20, 30, 40, 50, 60, 70], 4], "expected": [40, 30, 20, 10, 70, 60, 50] },
+      { "args": [[-3, -2, -1, 0, 1, 2], 2], "expected": [-2, -3, 0, -1, 2, 1] }
+    ],
+    "mentor": {
+      "insight": "Process the list iteratively chunk by chunk. Inside each chunk of up to k nodes, reverse pointers by setting cur.next = groupPrev and cur.prev = next. After the chunk finishes, connect groupPrev.prev = prevGroupTail and prevGroupTail.next = groupPrev, then advance prevGroupTail to the chunk's original head.",
+      "pitfalls": [
+        "Leaving the final partial chunk unreversed—unlike LeetCode 25, this classic variant reverses the remainder too",
+        "Using recursion risks stack overflow on long lists with small k",
+        "Forgetting to set the first reversed chunk's prev = null or the final chunk tail's next = null"
+      ],
+      "hint_ladder": [
+        "After reversing one chunk of k nodes, which node becomes that chunk's new head and which becomes its new tail?",
+        "Why does setting cur.prev = next during reversal already fix every internal backward pointer inside the chunk?",
+        "Save groupOrigHead before reversing; afterward wire groupPrev.prev = prevGroupTail, link prevGroupTail.next (or set newHead), update prevGroupTail = groupOrigHead, and terminate prevGroupTail.next = null at the end."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["group reversal", "doubly linked list", "pointer swap", "iterative stitching"]
+    }
+  },
+  {
+    "id": "flatten-multilevel-sorted-lists",
+    "title": "Flatten Sorted Multilevel Linked Lists",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 42,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Min-heap",
+    "functionName": "flattenSortedLists",
+    "signature": "function flattenSortedLists(lists)",
+    "params": [
+      { "name": "lists", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Merge k sorted sub-lists representing bottom-linked columns of a multilevel linked list into one sorted array.",
+    "description": "In the classic multilevel linked list flattening problem, a horizontal chain of head nodes each hangs a sorted vertical sub-list below it. Here those vertical sub-lists are given as `lists`, where each `lists[i]` is sorted in non-decreasing order.\n\nFlatten all sub-lists into a **single** sorted array containing every element in non-decreasing order.",
+    "examples": [
+      {
+        "input": "lists = [[5,7,8,30],[10,20],[19,22,50],[28,35,40,45]]",
+        "output": "[5,7,8,10,19,20,22,28,30,35,40,45,50]"
+      },
+      {
+        "input": "lists = [[5,7,8,30],[10,20]]",
+        "output": "[5,7,8,10,20,30]"
+      },
+      {
+        "input": "lists = [[],[]]",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ lists.length ≤ 10³",
+      "0 ≤ total number of elements ≤ 5 × 10⁴",
+      "-10⁵ ≤ lists[i][j] ≤ 10⁵",
+      "Each lists[i] is sorted in non-decreasing order."
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[5, 7, 8, 30], [10, 20], [19, 22, 50], [28, 35, 40, 45]]], "expected": [5, 7, 8, 10, 19, 20, 22, 28, 30, 35, 40, 45, 50] },
+      { "args": [[[5, 7, 8, 30], [10, 20]]], "expected": [5, 7, 8, 10, 20, 30] },
+      { "args": [[[], []]], "expected": [] },
+      { "args": [[]], "expected": [] },
+      { "args": [[[1, 2, 3]]], "expected": [1, 2, 3] },
+      { "args": [[[-5, 0, 5], [], [-10, 0, 2], [-3]]], "expected": [-10, -5, -3, 0, 0, 2, 5] },
+      { "args": [[[2, 2, 2], [1, 2], [2, 3]]], "expected": [1, 2, 2, 2, 2, 2, 3] },
+      { "args": [[[10], [5], [1], [8], [3]]], "expected": [1, 3, 5, 8, 10] },
+      { "args": [[[1, 4, 7], [2, 5, 8], [3, 6, 9]]], "expected": [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+      { "args": [[[], [42], []]], "expected": [42] }
+    ],
+    "mentor": {
+      "insight": "Seed a min-heap with the head element (value, row, col) of every non-empty sub-list. Repeatedly pop the globally smallest item, append it to the result, and push the next element from that same row if one exists—achieving O(N log k) instead of repeated linear merges.",
+      "pitfalls": [
+        "Pushing empty inner arrays into the heap causes undefined values",
+        "Merging lists sequentially one by one from left to right costs O(N·k) time instead of O(N log k)",
+        "Concatenating and sorting ignores the pre-sorted structure of each sub-list"
+      ],
+      "hint_ladder": [
+        "Among all unconsumed elements, where must the smallest value sit?",
+        "What metadata should each heap entry carry so you know what to push after popping it?",
+        "Push { val, r, c: 0 } for every non-empty row; pop min, emit val, and push { val: lists[r][c+1], r, c: c+1 } when in bounds."
+      ],
+      "optimal": "O(N log k) time, O(k) auxiliary heap space (plus O(N) output), where N is total elements and k is number of non-empty lists.",
+      "keyterms": ["k-way merge", "min-heap", "multilevel flattening"]
+    }
+  },
+  {
+    "id": "multiply-two-linked-lists",
+    "title": "Multiply Two Linked Lists",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 43,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Modular arithmetic",
+    "functionName": "multiplyLists",
+    "signature": "function multiplyLists(head1, head2)",
+    "params": [
+      { "name": "head1", "type": "ListNode" },
+      { "name": "head2", "type": "ListNode" }
+    ],
+    "returnType": "int",
+    "harness": "listNode",
+    "statement": "Compute the product of two non-negative integers represented as MSB-first digit linked lists, modulo 1000000007.",
+    "description": "Given the heads `head1` and `head2` of two singly linked lists where each node stores a single decimal digit (`0–9`) in **most-significant-digit-first** order, return the product of the two numbers modulo `1000000007` (`10⁹ + 7`).\n\nAn empty list represents the number `0`, and leading zeros are allowed.",
+    "examples": [
+      {
+        "input": "head1 = [3,2], head2 = [2]",
+        "output": "64"
+      },
+      {
+        "input": "head1 = [1,0,0], head2 = [1,0]",
+        "output": "1000"
+      },
+      {
+        "input": "head1 = [0], head2 = [9,9,9]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ length of each list ≤ 10⁴",
+      "0 ≤ node.val ≤ 9"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 2], [2]], "expected": 64 },
+      { "args": [[1, 0, 0], [1, 0]], "expected": 1000 },
+      { "args": [[0], [9, 9, 9]], "expected": 0 },
+      { "args": [[], [1, 2, 3]], "expected": 0 },
+      { "args": [[9, 9, 9, 9, 9, 9, 9, 9, 9], [9, 9, 9, 9, 9, 9, 9, 9, 9]], "expected": 64 },
+      { "args": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5], [9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 9, 8, 7, 6, 5]], "expected": 100638300 },
+      { "args": [[0, 0, 5], [0, 6]], "expected": 30 },
+      { "args": [[1, 0, 0, 0, 0, 0, 0, 0, 0, 7], [1, 0, 0, 0, 0, 0, 0, 0, 0, 7]], "expected": 0 },
+      { "args": [[1, 0, 0, 0, 0, 0, 0, 0, 0, 8], [1, 0, 0, 0, 0, 0, 0, 0, 0, 9]], "expected": 2 },
+      { "args": [[4, 2, 7], [3, 5, 1]], "expected": 149877 },
+      { "args": [[1], [1]], "expected": 1 },
+      { "args": [[9, 9, 9], [9, 9, 9]], "expected": 998001 }
+    ],
+    "mentor": {
+      "insight": "Because multiplication preserves residues modulo M = 10⁹ + 7, fold each list independently as val = (val * 10 + digit) % M. Use 64-bit integers or BigInt for the final (a * b) % M since values near 10⁹ can square to ~10¹⁸, exceeding JavaScript's 53-bit Number.MAX_SAFE_INTEGER.",
+      "pitfalls": [
+        "Multiplying two JS numbers near 10⁹ overflows MAX_SAFE_INTEGER (~9 × 10¹⁵) and silently loses low bits",
+        "Waiting until after parsing the full digit list to apply modulo overflows standard integer types",
+        "Treating digits as least-significant-first instead of MSB-first"
+      ],
+      "hint_ladder": [
+        "How does (x * y) mod M relate to (x mod M) and (y mod M)?",
+        "How can you accumulate a digit list MSB-first while keeping the intermediate value strictly below M?",
+        "Accumulate a and b modulo 1000000007n with BigInt, then return Number((a * b) % 1000000007n)."
+      ],
+      "optimal": "O(m + n) time, O(1) space.",
+      "keyterms": ["modular arithmetic", "MSB-first digits", "overflow safety", "BigInt"]
+    }
+  },
+  {
+    "id": "delete-nodes-greater-on-right",
+    "title": "Delete Nodes Having Greater Value on Right",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 44,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Reversal / monotonic scan",
+    "functionName": "removeNodesGreaterRight",
+    "signature": "function removeNodesGreaterRight(head)",
+    "params": [
+      { "name": "head", "type": "ListNode" }
+    ],
+    "returnType": "ListNode",
+    "harness": "listNode",
+    "statement": "Remove every node from a singly linked list that has a strictly greater value anywhere to its right.",
+    "description": "Given the `head` of a singly linked list, remove every node that has another node with a **strictly greater** value somewhere to its right.\n\nNodes whose value equals the maximum to their right are **kept**. Return the head of the modified list.",
+    "examples": [
+      {
+        "input": "head = [5,2,13,3,8]",
+        "output": "[13,8]",
+        "explanation": "5 and 2 are smaller than 13, and 3 is smaller than 8."
+      },
+      {
+        "input": "head = [1,1,1,1]",
+        "output": "[1,1,1,1]",
+        "explanation": "No node has a strictly greater value to its right."
+      },
+      {
+        "input": "head = [12,15,10,11,5,6,2,3]",
+        "output": "[15,11,6,3]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 2, 13, 3, 8]], "expected": [13, 8] },
+      { "args": [[1, 1, 1, 1]], "expected": [1, 1, 1, 1] },
+      { "args": [[12, 15, 10, 11, 5, 6, 2, 3]], "expected": [15, 11, 6, 3] },
+      { "args": [[10, 20, 30, 40]], "expected": [40] },
+      { "args": [[40, 30, 20, 10]], "expected": [40, 30, 20, 10] },
+      { "args": [[7]], "expected": [7] },
+      { "args": [[]], "expected": [] },
+      { "args": [[-5, -2, -8, -3, -10]], "expected": [-2, -3, -10] },
+      { "args": [[5, 5, 2, 5, 1, 3, 3]], "expected": [5, 5, 5, 3, 3] },
+      { "args": [[1, 2, 1, 2, 1]], "expected": [2, 2, 1] }
+    ],
+    "mentor": {
+      "insight": "A node survives iff its value is at least the suffix maximum to its right. Reverse the list so suffix scans become a single left-to-right pass, track the running maxVal (dropping nodes strictly smaller than maxVal), and reverse back to restore original order in O(1) extra space.",
+      "pitfalls": [
+        "Only comparing against the immediate next node instead of all nodes to the right",
+        "Deleting equal values by using <= instead of <",
+        "Initializing maxVal to 0 instead of the reversed head's value breaks lists with all negative numbers"
+      ],
+      "hint_ladder": [
+        "Why is it awkward to check suffix maximums directly from left to right?",
+        "What transformation turns 'maximum to the right' into 'maximum seen so far'?",
+        "Reverse the list, initialize maxVal = revHead.val, unlink any cur.next with cur.next.val < maxVal (else update maxVal), and reverse again."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["suffix maximum", "list reversal", "monotonic filtering"]
+    }
+  },
+  {
+    "id": "segregate-even-and-odd-ll",
+    "title": "Segregate Even and Odd Nodes in a List",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 45,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Dummy lists",
+    "functionName": "segregateEvenOdd",
+    "signature": "function segregateEvenOdd(head)",
+    "params": [
+      { "name": "head", "type": "ListNode" }
+    ],
+    "returnType": "ListNode",
+    "harness": "listNode",
+    "statement": "Reorder a singly linked list stably so all nodes with even values appear before all nodes with odd values.",
+    "description": "Given the `head` of a singly linked list of integers, modify it so that every node with an **even value** appears before every node with an **odd value**, preserving the **original relative order** within both the even group and the odd group.\n\nNote: negative values follow standard parity (`-2` and `0` are even; `-3` is odd). Return the head of the segregated list.",
+    "examples": [
+      {
+        "input": "head = [17,15,8,9,2,4,6]",
+        "output": "[8,2,4,6,17,15,9]"
+      },
+      {
+        "input": "head = [1,3,5,7]",
+        "output": "[1,3,5,7]"
+      },
+      {
+        "input": "head = [-3,-2,-1,0,1,2]",
+        "output": "[-2,0,2,-3,-1,1]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[17, 15, 8, 9, 2, 4, 6]], "expected": [8, 2, 4, 6, 17, 15, 9] },
+      { "args": [[1, 3, 5, 7]], "expected": [1, 3, 5, 7] },
+      { "args": [[2, 4, 6, 8]], "expected": [2, 4, 6, 8] },
+      { "args": [[-3, -2, -1, 0, 1, 2]], "expected": [-2, 0, 2, -3, -1, 1] },
+      { "args": [[]], "expected": [] },
+      { "args": [[5]], "expected": [5] },
+      { "args": [[8]], "expected": [8] },
+      { "args": [[1, 2, 3, 4, 5, 6]], "expected": [2, 4, 6, 1, 3, 5] },
+      { "args": [[0, 1, 0, -5, -4, 3]], "expected": [0, 0, -4, 1, -5, 3] },
+      { "args": [[9, 7, 5, 2]], "expected": [2, 9, 7, 5] }
+    ],
+    "mentor": {
+      "insight": "Distribute nodes into two dummy-headed chains—even and odd—by checking cur.val % 2 === 0 and detaching cur.next = null as you append. At the end, stitch evenTail.next = oddDummy.next and return evenDummy.next, which cleanly handles empty lists and all-even or all-odd inputs.",
+      "pitfalls": [
+        "Checking cur.val % 2 === 1 fails on negative odd numbers in JavaScript/C/Java because -3 % 2 === -1",
+        "Confusing this problem (grouping by node VALUE parity) with Odd Even Linked List (grouping by node INDEX parity)",
+        "Forgetting to clear cur.next = null on the last appended node creates a cycle linking the odd tail back to an even node"
+      ],
+      "hint_ladder": [
+        "How does dummy-head partitioning avoid special cases when either group is empty?",
+        "Why is cur.val % 2 === 0 safer than cur.val % 2 === 1?",
+        "Maintain evenDummy/evenTail and oddDummy/oddTail, clear cur.next after saving next, append by parity, then connect evenTail.next = oddDummy.next."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["stable partition", "value parity", "dummy nodes", "negative modulo"]
+    }
+  },
+  {
+    "id": "first-non-repeating-in-stream",
+    "title": "First Non-Repeating Character in a Stream",
+    "section": "Linked List",
+    "sectionOrder": 5,
+    "order": 46,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Queue / frequency tracking",
+    "functionName": "firstNonRepeatingStream",
+    "signature": "function firstNonRepeatingStream(stream)",
+    "params": [
+      { "name": "stream", "type": "string" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "For each prefix of a lowercase character stream, output the first character seen exactly once so far, or '#' if none exists.",
+    "description": "Given a string `stream` of lowercase English letters arriving one character at a time, return a string of the same length where index `i` holds the **first non-repeating character** among `stream[0..i]`.\n\nIf every character seen so far has appeared more than once, place `'#'` at index `i`.",
+    "examples": [
+      {
+        "input": "stream = \"aabc\"",
+        "output": "\"a#bb\"",
+        "explanation": "Prefixes: 'a' -> 'a', 'aa' -> '#', 'aab' -> 'b', 'aabc' -> 'b'."
+      },
+      {
+        "input": "stream = \"zz\"",
+        "output": "\"z#\""
+      },
+      {
+        "input": "stream = \"aabcbcd\"",
+        "output": "\"a#bbc#d\""
+      }
+    ],
+    "constraints": [
+      "0 ≤ stream.length ≤ 10⁵",
+      "stream consists only of lowercase English letters ('a'–'z')."
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["aabc"], "expected": "a#bb" },
+      { "args": ["zz"], "expected": "z#" },
+      { "args": [""], "expected": "" },
+      { "args": ["a"], "expected": "a" },
+      { "args": ["aa"], "expected": "a#" },
+      { "args": ["abcdef"], "expected": "aaaaaa" },
+      { "args": ["abcabc"], "expected": "aaabc#" },
+      { "args": ["aabcbcd"], "expected": "a#bbc#d" },
+      { "args": ["geeksforgeeksandgeeksquizfor"], "expected": "ggggggggkkksfffffffffffffora" },
+      { "args": ["abacbcd"], "expected": "aabbc#d" },
+      { "args": ["xxyzx"], "expected": "x#yyy" },
+      { "args": ["ppqqrrs"], "expected": "p#q#r#s" }
+    ],
+    "mentor": {
+      "insight": "Maintain a 26-slot frequency array and a FIFO queue of first-seen candidate characters. For each incoming letter, increment its count, push it onto the queue only on count === 1, then lazily discard candidates at the front whose count exceeds 1. The front element (or '#') is always the answer.",
+      "pitfalls": [
+        "Using Array.shift() on a queue in JavaScript or rescanning the prefix turns an O(n) stream algorithm into O(n²)",
+        "Forgetting to keep popping repeatedly with a while loop—multiple front candidates may have become duplicates",
+        "Deleting a character's frequency entry when popping it makes its third occurrence look like a first occurrence"
+      ],
+      "hint_ladder": [
+        "Once a character appears twice, can it ever become unique again later in the stream?",
+        "How does keeping counts forever let you lazily evict invalid candidates from the front of a FIFO queue (or doubly linked list)?",
+        "Increment freq[ch], push ch when freq[ch] === 1, advance qHead while freq[queue[qHead]] > 1, and append queue[qHead] or '#'."
+      ],
+      "optimal": "O(n) time (each of the at most 26 letters is enqueued and dequeued at most once), O(1) auxiliary space (excluding the output string).",
+      "keyterms": ["FIFO queue", "frequency array", "lazy eviction", "streaming algorithm"]
+    }
+  }
+]

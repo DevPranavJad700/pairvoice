@@ -1,0 +1,1353 @@
+[
+  {
+    "id": "lcm-and-gcd",
+    "title": "LCM and GCD",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 17,
+    "difficulty": "Easy",
+    "topic": "Math",
+    "subtopic": "Basic Maths",
+    "functionName": "lcmAndGcd",
+    "signature": "function lcmAndGcd(a, b)",
+    "params": [
+      { "name": "a", "type": "int" },
+      { "name": "b", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Given two positive integers a and b, return a two-element array [lcm, gcd] containing their least common multiple and greatest common divisor.",
+    "description": "Given two positive integers `a` and `b`, compute both their **Least Common Multiple (LCM)** and their **Greatest Common Divisor (GCD)**.\n\nReturn the result as a two-element array `[lcm, gcd]`.",
+    "examples": [
+      {
+        "input": "a = 5, b = 10",
+        "output": "[10,5]",
+        "explanation": "The smallest positive multiple of both 5 and 10 is 10, and their largest common divisor is 5."
+      },
+      {
+        "input": "a = 14, b = 8",
+        "output": "[56,2]",
+        "explanation": "GCD(14, 8) = 2, so LCM(14, 8) = (14 / 2) × 8 = 56."
+      }
+    ],
+    "constraints": [
+      "1 ≤ a, b ≤ 10⁴",
+      "The resulting LCM fits within a signed 32-bit integer"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [5, 10], "expected": [10, 5] },
+      { "args": [14, 8], "expected": [56, 2] },
+      { "args": [1, 1], "expected": [1, 1] },
+      { "args": [1, 9999], "expected": [9999, 1] },
+      { "args": [13, 17], "expected": [221, 1] },
+      { "args": [12, 12], "expected": [12, 12] },
+      { "args": [10000, 9999], "expected": [99990000, 1] },
+      { "args": [48, 18], "expected": [144, 6] },
+      { "args": [9973, 9973], "expected": [9973, 9973] }
+    ],
+    "mentor": {
+      "insight": "Use the Euclidean algorithm to compute gcd(a, b) in logarithmic time by repeatedly replacing (x, y) with (y, x % y) until y is zero. Then derive lcm(a, b) directly from the identity lcm(a, b) = (a / gcd(a, b)) * b, dividing before multiplying to avoid unnecessary intermediate overflow.",
+      "pitfalls": [
+        "Returning [gcd, lcm] in the wrong order instead of [lcm, gcd]",
+        "Computing (a * b) / gcd instead of (a / gcd) * b, which overflows 32-bit integers on larger inputs in typed languages",
+        "Iterating linearly from 1 to min(a, b) to find gcd instead of using modulo reduction"
+      ],
+      "hint_ladder": [
+        "How does replacing (a, b) with (b, a % b) affect the set of common divisors?",
+        "Once you know gcd(a, b), what arithmetic identity immediately yields lcm(a, b)?",
+        "Run while (y !== 0) { const rem = x % y; x = y; y = rem; } to get g = x, then compute l = (a / g) * b and return [l, g]."
+      ],
+      "optimal": "O(log(min(a, b))) time; O(1) space.",
+      "keyterms": ["Euclidean algorithm", "GCD", "LCM", "modulo", "overflow-safe division"]
+    }
+  },
+  {
+    "id": "sum-of-all-divisors-1-to-n",
+    "title": "Sum of All Divisors from 1 to n",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 18,
+    "difficulty": "Easy",
+    "topic": "Math",
+    "subtopic": "Basic Maths",
+    "functionName": "sumOfDivisors",
+    "signature": "function sumOfDivisors(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "long",
+    "harness": "function",
+    "statement": "Let f(i) denote the sum of all positive divisors of i. Given a positive integer n, return the sum of f(i) for all i from 1 to n.",
+    "description": "Define `f(i)` as the sum of all positive divisors of a positive integer `i` (including `1` and `i`).\n\nGiven an integer `n`, return the total `f(1) + f(2) + ... + f(n)`.",
+    "examples": [
+      {
+        "input": "n = 4",
+        "output": "15",
+        "explanation": "f(1)=1, f(2)=1+2=3, f(3)=1+3=4, f(4)=1+2+4=7, and 1+3+4+7 = 15."
+      },
+      {
+        "input": "n = 5",
+        "output": "21",
+        "explanation": "Adding f(5)=1+5=6 to 15 gives 21."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁶",
+      "The answer fits within both a signed 64-bit integer and JavaScript Number.MAX_SAFE_INTEGER"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [1], "expected": 1 },
+      { "args": [2], "expected": 4 },
+      { "args": [4], "expected": 15 },
+      { "args": [5], "expected": 21 },
+      { "args": [10], "expected": 87 },
+      { "args": [28], "expected": 660 },
+      { "args": [100], "expected": 8299 },
+      { "args": [1000], "expected": 823081 },
+      { "args": [1000000], "expected": 822468118437 }
+    ],
+    "mentor": {
+      "insight": "Flip the summation order: instead of factoring every integer i from 1 to n, count how many times each divisor d appears across 1..n. Any integer d divides exactly floor(n / d) numbers in 1..n, so the total is simply sum_{d=1..n} d * floor(n / d).",
+      "pitfalls": [
+        "Factoring each i in O(sqrt(i)) produces O(n sqrt(n)) time, which is unnecessarily slow for n = 10⁶",
+        "Using floating-point division without Math.floor adds fractional errors to the sum",
+        "Using a 32-bit signed integer accumulator in Java/C++ overflows for large n (use long / long long)"
+      ],
+      "hint_ladder": [
+        "Rather than asking which divisors belong to a number i, ask which numbers in 1..n are multiples of a fixed divisor d.",
+        "How many multiples of d exist in the interval [1, n]?",
+        "Loop d from 1 to n and accumulate d * Math.floor(n / d). As a follow-up, notice floor(n / d) takes only O(sqrt(n)) distinct values, letting you group equal quotients for O(sqrt(n)) time."
+      ],
+      "optimal": "O(n) time and O(1) space using divisor contribution (O(sqrt(n)) with harmonic quotient grouping).",
+      "keyterms": ["double counting", "divisor contribution", "floor division", "harmonic grouping", "64-bit integer"]
+    }
+  },
+  {
+    "id": "insert-before-value-in-dll",
+    "title": "Insert Before a Value in a Doubly Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 33,
+    "difficulty": "Easy",
+    "topic": "Linked List",
+    "subtopic": "Doubly LL",
+    "functionName": "insertBeforeValue",
+    "signature": "function insertBeforeValue(head, val, target)",
+    "params": [
+      { "name": "head", "type": "DoublyListNode" },
+      { "name": "val", "type": "int" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "DoublyListNode",
+    "harness": "dll",
+    "statement": "Insert a new node with value val immediately before the first node whose value equals target in a doubly linked list, preserving all prev and next links. If the list is empty or target is not found, return the list unchanged.",
+    "description": "Given the `head` of a doubly linked list (`{ val, prev, next }`), an integer `val`, and an integer `target`, insert a new node holding `val` immediately **before the first node** whose value equals `target`.\n\nReturn the updated head of the list. If the list is empty or no node contains `target`, leave the list unchanged. All `prev` and `next` pointers must remain consistent, with `head.prev === null`.",
+    "examples": [
+      {
+        "input": "head = [10,20,30], val = 15, target = 20",
+        "output": "[10,15,20,30]",
+        "explanation": "The new node 15 is wired between 10 and 20 with both next and prev pointers updated."
+      },
+      {
+        "input": "head = [10,20,30], val = 5, target = 10",
+        "output": "[5,10,20,30]",
+        "explanation": "Because target matches the head node, the new node becomes the new head with prev = null."
+      }
+    ],
+    "constraints": [
+      "0 ≤ length of list ≤ 10⁴",
+      "-10⁵ ≤ node.val, val, target ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 20, 30], 15, 20], "expected": [10, 15, 20, 30] },
+      { "args": [[10, 20, 30], 5, 10], "expected": [5, 10, 20, 30] },
+      { "args": [[10, 20, 30], 25, 30], "expected": [10, 20, 25, 30] },
+      { "args": [[], 5, 10], "expected": [] },
+      { "args": [[1, 2, 3], 9, 99], "expected": [1, 2, 3] },
+      { "args": [[7], 3, 7], "expected": [3, 7] },
+      { "args": [[7], 3, 8], "expected": [7] },
+      { "args": [[4, 2, 4, 2], 9, 2], "expected": [4, 9, 2, 4, 2] }
+    ],
+    "mentor": {
+      "insight": "Locate the first node cur with cur.val === target. Create the new node with prev = cur.prev and next = cur, then splice it in: if cur.prev exists, point cur.prev.next to the new node and keep returning head; otherwise the new node becomes the new head.",
+      "pitfalls": [
+        "Forgetting to update head when target is found at the very first node (cur.prev === null)",
+        "Overwriting cur.prev before saving it or updating cur.prev.next, which breaks the backward chain",
+        "Continuing the scan after inserting, which inserts before duplicate target values instead of only the first"
+      ],
+      "hint_ladder": [
+        "Which four pointer fields change when a new node is inserted right before an interior node cur?",
+        "What changes when cur happens to be the head (cur.prev === null), empty list, or target is absent?",
+        "Scan until cur === null || cur.val === target. If cur === null return head. Create node = { val, prev: cur.prev, next: cur }. If cur.prev !== null set cur.prev.next = node, cur.prev = node, return head; else set cur.prev = node and return node."
+      ],
+      "optimal": "O(n) time; O(1) auxiliary space.",
+      "keyterms": ["doubly linked list", "prev pointer", "head insertion", "pointer rewiring", "first occurrence"]
+    }
+  },
+  {
+    "id": "delete-head-of-dll",
+    "title": "Delete Head of a Doubly Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 34,
+    "difficulty": "Easy",
+    "topic": "Linked List",
+    "subtopic": "Doubly LL",
+    "functionName": "deleteHead",
+    "signature": "function deleteHead(head)",
+    "params": [
+      { "name": "head", "type": "DoublyListNode" }
+    ],
+    "returnType": "DoublyListNode",
+    "harness": "dll",
+    "statement": "Remove the head node of a doubly linked list and return the new head with prev set to null, or null if the list becomes empty.",
+    "description": "Given the `head` of a doubly linked list (`{ val, prev, next }`), delete the first node and return the new head.\n\nEnsure the new head has `prev = null` and the removed node is detached. If the list is empty or has only one node, return `null`.",
+    "examples": [
+      {
+        "input": "head = [1,2,3]",
+        "output": "[2,3]",
+        "explanation": "Node 1 is removed, and node 2 becomes the new head with prev = null."
+      },
+      {
+        "input": "head = [1]",
+        "output": "[]",
+        "explanation": "Deleting the only node leaves an empty list (null)."
+      }
+    ],
+    "constraints": [
+      "0 ≤ length of list ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[]], "expected": [] },
+      { "args": [[1]], "expected": [] },
+      { "args": [[1, 2]], "expected": [2] },
+      { "args": [[1, 2, 3]], "expected": [2, 3] },
+      { "args": [[10, 20, 30, 40, 50]], "expected": [20, 30, 40, 50] },
+      { "args": [[-5, 0, 5]], "expected": [0, 5] },
+      { "args": [[7, 7, 7]], "expected": [7, 7] }
+    ],
+    "mentor": {
+      "insight": "Handle empty and single-node lists immediately by returning null. Otherwise advance to newHead = head.next, clear newHead.prev = null so the new head has no dangling back-link, detach head.next = null, and return newHead.",
+      "pitfalls": [
+        "Forgetting to set newHead.prev = null leaves a stale pointer to the deleted node",
+        "Dereferencing head.next when head is null causes a runtime error",
+        "Returning head instead of newHead leaves the original list intact"
+      ],
+      "hint_ladder": [
+        "What should be returned when head is null or head.next is null?",
+        "After moving the head reference to head.next, which pointer on the new head still points to the removed node?",
+        "If (head === null || head.next === null) return null; otherwise save newHead = head.next, set newHead.prev = null and head.next = null, and return newHead."
+      ],
+      "optimal": "O(1) time; O(1) space.",
+      "keyterms": ["doubly linked list", "head deletion", "prev pointer", "detaching node", "edge case"]
+    }
+  },
+  {
+    "id": "delete-tail-of-dll",
+    "title": "Delete Tail of a Doubly Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 35,
+    "difficulty": "Easy",
+    "topic": "Linked List",
+    "subtopic": "Doubly LL",
+    "functionName": "deleteTail",
+    "signature": "function deleteTail(head)",
+    "params": [
+      { "name": "head", "type": "DoublyListNode" }
+    ],
+    "returnType": "DoublyListNode",
+    "harness": "dll",
+    "statement": "Remove the last node of a doubly linked list and return the updated head, or null if the list becomes empty.",
+    "description": "Given the `head` of a doubly linked list (`{ val, prev, next }`), delete the tail (last) node and return the updated head.\n\nDetach both directions between the old tail and its predecessor. If the list is empty or contains only one node, return `null`.",
+    "examples": [
+      {
+        "input": "head = [1,2,3]",
+        "output": "[1,2]",
+        "explanation": "Node 3 is detached by setting node 2's next to null and node 3's prev to null."
+      },
+      {
+        "input": "head = [42]",
+        "output": "[]",
+        "explanation": "Removing the sole node returns null."
+      }
+    ],
+    "constraints": [
+      "0 ≤ length of list ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[]], "expected": [] },
+      { "args": [[42]], "expected": [] },
+      { "args": [[1, 2]], "expected": [1] },
+      { "args": [[1, 2, 3]], "expected": [1, 2] },
+      { "args": [[10, 20, 30, 40, 50]], "expected": [10, 20, 30, 40] },
+      { "args": [[-5, 0, 5]], "expected": [-5, 0] },
+      { "args": [[7, 7, 7]], "expected": [7, 7] }
+    ],
+    "mentor": {
+      "insight": "Unlike a singly linked list where you must stop one node early, a doubly linked list lets you walk directly to the tail cur and access its predecessor via cur.prev. After guarding the empty and single-node cases, break both cur.prev.next = null and cur.prev = null, then return head.",
+      "pitfalls": [
+        "Forgetting the single-node case (head.next === null) causes a null dereference on cur.prev.next",
+        "Clearing only cur.prev without clearing cur.prev.next leaves the deleted tail attached to the list",
+        "Advancing the head pointer instead of a separate cursor variable loses the start of the list"
+      ],
+      "hint_ladder": [
+        "Which two list lengths immediately produce an empty (null) result after tail deletion?",
+        "Why does having a prev pointer simplify stopping at the tail compared to a singly linked list?",
+        "If (head === null || head.next === null) return null. Advance cur while (cur.next !== null), then set cur.prev.next = null, cur.prev = null, and return head."
+      ],
+      "optimal": "O(n) time (O(1) if a tail pointer is maintained); O(1) space.",
+      "keyterms": ["doubly linked list", "tail deletion", "prev pointer", "next pointer", "null guard"]
+    }
+  },
+  {
+    "id": "design-browser-history",
+    "title": "Design Browser History",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 36,
+    "difficulty": "Medium",
+    "topic": "Design",
+    "subtopic": "Design LL",
+    "functionName": "BrowserHistory",
+    "signature": "class BrowserHistory { visit(url); back(steps); forward(steps) }",
+    "params": [
+      { "name": "homepage", "type": "string" }
+    ],
+    "classMethods": [
+      {
+        "name": "visit",
+        "params": [{ "name": "url", "type": "string" }],
+        "returnType": "void"
+      },
+      {
+        "name": "back",
+        "params": [{ "name": "steps", "type": "int" }],
+        "returnType": "string"
+      },
+      {
+        "name": "forward",
+        "params": [{ "name": "steps", "type": "int" }],
+        "returnType": "string"
+      }
+    ],
+    "harness": "classDesign",
+    "statement": "Design a single-tab BrowserHistory initialized with homepage supporting visit(url) (clearing forward history), back(steps), and forward(steps).",
+    "description": "Implement the `BrowserHistory` class for a single browser tab:\n- `BrowserHistory(homepage)` initializes the history with `homepage` as the current page.\n- `visit(url)` moves from the current page to `url` and clears all forward history.\n- `back(steps)` moves up to `steps` pages back in history (clamped at the homepage) and returns the resulting current URL.\n- `forward(steps)` moves up to `steps` pages forward in history (clamped at the latest reachable page) and returns the resulting current URL.",
+    "examples": [
+      {
+        "input": "[\"BrowserHistory\",\"visit\",\"visit\",\"visit\",\"back\",\"back\",\"forward\",\"visit\",\"forward\",\"back\",\"back\"] / [[\"home.dev\"],[\"a.dev\"],[\"b.dev\"],[\"c.dev\"],[1],[1],[1],[\"d.dev\"],[2],[2],[7]]",
+        "output": "[null,null,null,null,\"b.dev\",\"a.dev\",\"b.dev\",null,\"d.dev\",\"a.dev\",\"home.dev\"]",
+        "explanation": "Visiting \"d.dev\" from \"b.dev\" discards \"c.dev\", so forward(2) stays at \"d.dev\"."
+      }
+    ],
+    "constraints": [
+      "1 ≤ homepage.length, url.length ≤ 100",
+      "1 ≤ steps ≤ 1000",
+      "At most 5000 total calls across visit, back, and forward"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["BrowserHistory", "visit", "visit", "visit", "back", "back", "forward", "visit", "forward", "back", "back"],
+          [["home.dev"], ["a.dev"], ["b.dev"], ["c.dev"], [1], [1], [1], ["d.dev"], [2], [2], [7]]
+        ],
+        "expected": [null, null, null, null, "b.dev", "a.dev", "b.dev", null, "d.dev", "a.dev", "home.dev"]
+      },
+      {
+        "args": [
+          ["BrowserHistory", "back", "forward", "back"],
+          [["start.io"], [1], [1], [100]]
+        ],
+        "expected": [null, "start.io", "start.io", "start.io"]
+      },
+      {
+        "args": [
+          ["BrowserHistory", "visit", "visit", "back", "back", "visit", "forward", "back"],
+          [["h"], ["p1"], ["p2"], [1], [1], ["p3"], [5], [1]]
+        ],
+        "expected": [null, null, null, "p1", "h", null, "p3", "h"]
+      },
+      {
+        "args": [
+          ["BrowserHistory", "visit", "visit", "back", "forward", "back", "back"],
+          [["a"], ["a"], ["a"], [1], [1], [1], [1]]
+        ],
+        "expected": [null, null, null, "a", "a", "a", "a"]
+      },
+      {
+        "args": [
+          ["BrowserHistory", "visit", "visit", "visit", "back", "forward", "forward", "back"],
+          [["0"], ["1"], ["2"], ["3"], [50], [2], [50], [1]]
+        ],
+        "expected": [null, null, null, null, "0", "2", "3", "2"]
+      },
+      {
+        "args": [
+          ["BrowserHistory", "visit", "back", "back", "forward", "forward"],
+          [["root"], ["x"], [0], [1], [0], [1]]
+        ],
+        "expected": [null, null, "x", "root", "root", "x"]
+      },
+      {
+        "args": [
+          ["BrowserHistory", "visit", "visit", "back", "visit", "back", "visit", "forward", "back", "back"],
+          [["m"], ["n"], ["o"], [1], ["p"], [2], ["q"], [3], [1], [1]]
+        ],
+        "expected": [null, null, null, "n", null, "m", null, "q", "m", "m"]
+      }
+    ],
+    "mentor": {
+      "insight": "While a doubly linked list models browsing naturally in O(steps) per move, a dynamic array paired with two indices — cur (current page) and end (last valid forward page) — gives strict O(1) time for visit, back, and forward by overwriting entries after cur and resetting end = cur without reallocating or slicing.",
+      "pitfalls": [
+        "Forgetting to invalidate forward history on visit(), allowing forward() to jump to stale overwritten URLs",
+        "Using array.length - 1 as the forward limit instead of tracking a separate logical end pointer when reusing slots",
+        "Failing to clamp cur to [0, end], causing out-of-bounds undefined returns"
+      ],
+      "hint_ladder": [
+        "Compare a doubly linked list versus an array with a cursor: which one handles forward(100) and back(100) in O(1)?",
+        "If you overwrite history[cur + 1] during visit instead of slicing the array, what extra index prevents forward() from entering old branches?",
+        "Keep history = [homepage], cur = 0, end = 0. On visit(url): cur++, history[cur] = url, end = cur. On back(steps): cur = Math.max(0, cur - steps) and return history[cur]. On forward(steps): cur = Math.min(end, cur + steps) and return history[cur]."
+      ],
+      "optimal": "O(1) time per visit/back/forward; O(number of stored URLs) space.",
+      "keyterms": ["dynamic array", "logical end pointer", "cursor clamping", "forward history truncation", "doubly linked list"]
+    }
+  },
+  {
+    "id": "clear-kth-bit",
+    "title": "Clear the k-th Bit",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 19,
+    "difficulty": "Easy",
+    "topic": "Bit Manipulation",
+    "subtopic": "Learn Bit Manipulation",
+    "functionName": "clearKthBit",
+    "signature": "function clearKthBit(n, k)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given a non-negative 31-bit integer n and a 0-indexed bit position k, return n with its k-th bit forced to 0.",
+    "description": "Given a non-negative 31-bit integer `n` and a 0-indexed bit position `k` (`0` is the least significant bit), return the integer obtained by setting the `k`-th bit of `n` to `0`.\n\nIf the `k`-th bit is already `0`, return `n` unchanged.",
+    "examples": [
+      {
+        "input": "n = 13, k = 2",
+        "output": "9",
+        "explanation": "13 in binary is 1101. Clearing bit 2 produces 1001, which is 9."
+      },
+      {
+        "input": "n = 13, k = 1",
+        "output": "13",
+        "explanation": "Bit 1 of 1101 is already 0, so the value remains 13."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 2³¹ - 1",
+      "0 ≤ k ≤ 30"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [13, 2], "expected": 9 },
+      { "args": [13, 1], "expected": 13 },
+      { "args": [1, 0], "expected": 0 },
+      { "args": [0, 5], "expected": 0 },
+      { "args": [2147483647, 30], "expected": 1073741823 },
+      { "args": [2147483647, 0], "expected": 2147483646 },
+      { "args": [1073741824, 30], "expected": 0 },
+      { "args": [42, 3], "expected": 34 },
+      { "args": [255, 7], "expected": 127 }
+    ],
+    "mentor": {
+      "insight": "Build a single-bit mask with (1 << k), invert it with bitwise NOT so every bit is 1 except bit k, and apply bitwise AND: n & ~(1 << k). This preserves every other bit and forces bit k to 0 regardless of its previous value.",
+      "pitfalls": [
+        "Using XOR (n ^ (1 << k)) instead of AND-NOT, which accidentally sets bit k to 1 when it was already 0",
+        "Confusing 0-indexed bit positions with 1-indexed positions (shifting by k - 1 instead of k)",
+        "Forgetting that shifting 1 << 31 sets the sign bit in 32-bit signed arithmetic (safe here since k ≤ 30)"
+      ],
+      "hint_ladder": [
+        "What single-bit mask has a 1 solely at bit position k?",
+        "How do you invert that mask so bitwise AND leaves all other bits unchanged and forces bit k to 0?",
+        "Return n & ~(1 << k)."
+      ],
+      "optimal": "O(1) time; O(1) space.",
+      "keyterms": ["bitmask", "bitwise AND", "bitwise NOT", "0-indexed bit", "clearing a bit"]
+    }
+  },
+  {
+    "id": "toggle-kth-bit",
+    "title": "Toggle the k-th Bit",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 20,
+    "difficulty": "Easy",
+    "topic": "Bit Manipulation",
+    "subtopic": "Learn Bit Manipulation",
+    "functionName": "toggleKthBit",
+    "signature": "function toggleKthBit(n, k)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given a non-negative 31-bit integer n and a 0-indexed bit position k, flip the k-th bit of n and return the result.",
+    "description": "Given a non-negative 31-bit integer `n` and a 0-indexed bit position `k` (`0` is the least significant bit), flip the `k`-th bit of `n` (`0` becomes `1`, `1` becomes `0`) and return the resulting integer.",
+    "examples": [
+      {
+        "input": "n = 13, k = 1",
+        "output": "15",
+        "explanation": "13 is 1101 in binary; flipping bit 1 yields 1111 (15)."
+      },
+      {
+        "input": "n = 13, k = 2",
+        "output": "9",
+        "explanation": "Flipping bit 2 of 1101 yields 1001 (9)."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 2³¹ - 1",
+      "0 ≤ k ≤ 30"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [13, 1], "expected": 15 },
+      { "args": [13, 2], "expected": 9 },
+      { "args": [0, 0], "expected": 1 },
+      { "args": [1, 0], "expected": 0 },
+      { "args": [0, 30], "expected": 1073741824 },
+      { "args": [1073741824, 30], "expected": 0 },
+      { "args": [2147483647, 30], "expected": 1073741823 },
+      { "args": [42, 4], "expected": 58 },
+      { "args": [100, 2], "expected": 96 }
+    ],
+    "mentor": {
+      "insight": "Bitwise XOR flips a bit wherever the mask has 1 and leaves it unchanged wherever the mask has 0. Combining n with (1 << k) via XOR toggles only the k-th bit in a single instruction.",
+      "pitfalls": [
+        "Using bitwise OR (n | (1 << k)), which can only set the bit and never clears a 1",
+        "Using 1-based indexing (k - 1) instead of 0-based bit indexing",
+        "Converting to a binary string and mutating characters when a constant-time bit operation suffices"
+      ],
+      "hint_ladder": [
+        "Which bitwise operator leaves a bit unchanged when paired with 0 and flips it when paired with 1?",
+        "What mask contains a 1 only at position k and 0 everywhere else?",
+        "Return n ^ (1 << k)."
+      ],
+      "optimal": "O(1) time; O(1) space.",
+      "keyterms": ["bitmask", "bitwise XOR", "left shift", "toggle bit", "0-indexed bit"]
+    }
+  },
+  {
+    "id": "remove-last-set-bit",
+    "title": "Remove the Rightmost Set Bit",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 21,
+    "difficulty": "Easy",
+    "topic": "Bit Manipulation",
+    "subtopic": "Learn Bit Manipulation",
+    "functionName": "removeLastSetBit",
+    "signature": "function removeLastSetBit(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given a non-negative 31-bit integer n, clear its rightmost (least significant) set bit and return the result (0 if n is 0).",
+    "description": "Given a non-negative 31-bit integer `n`, return the integer obtained by clearing the **rightmost (least significant) `1` bit** in the binary representation of `n`.\n\nIf `n` is `0` (no bits are set), return `0`.",
+    "examples": [
+      {
+        "input": "n = 12",
+        "output": "8",
+        "explanation": "12 is 1100 in binary; clearing the rightmost 1 (at bit 2) yields 1000 (8)."
+      },
+      {
+        "input": "n = 0",
+        "output": "0",
+        "explanation": "Zero has no set bits, so the result stays 0."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 0 },
+      { "args": [1], "expected": 0 },
+      { "args": [12], "expected": 8 },
+      { "args": [13], "expected": 12 },
+      { "args": [16], "expected": 0 },
+      { "args": [40], "expected": 32 },
+      { "args": [1073741824], "expected": 0 },
+      { "args": [2147483647], "expected": 2147483646 },
+      { "args": [96], "expected": 64 }
+    ],
+    "mentor": {
+      "insight": "Subtracting 1 from a positive integer n flips its rightmost 1 bit to 0 and flips every trailing 0 bit to 1, while leaving all higher bits untouched. Applying n & (n - 1) therefore clears precisely the rightmost set bit — the core identity behind Brian Kernighan's bit-counting algorithm.",
+      "pitfalls": [
+        "Confusing n & (n - 1) (clears rightmost set bit) with n & -n (isolates rightmost set bit)",
+        "Forgetting to check n === 0 in languages where signed underflow or unsigned wraparound could be unexpected (returning 0 explicitly is clearest)",
+        "Using a loop to search for the lowest set bit when one bitwise expression solves it in O(1)"
+      ],
+      "hint_ladder": [
+        "In binary, what happens to the rightmost 1 bit and the trailing 0 bits to its right when you compute n - 1?",
+        "How do the bits strictly to the left of the rightmost 1 compare between n and n - 1?",
+        "Return n === 0 ? 0 : n & (n - 1)."
+      ],
+      "optimal": "O(1) time; O(1) space.",
+      "keyterms": ["Brian Kernighan trick", "lowest set bit", "bitwise AND", "two's complement", "power of two"]
+    }
+  },
+  {
+    "id": "implement-min-heap",
+    "title": "Implement Min Heap",
+    "section": "Heaps / Priority Queues",
+    "sectionOrder": 11,
+    "order": 19,
+    "difficulty": "Medium",
+    "topic": "Heap",
+    "subtopic": "Learning",
+    "functionName": "MinHeap",
+    "signature": "class MinHeap { push(val); pop(); peek(); size() }",
+    "params": [],
+    "classMethods": [
+      {
+        "name": "push",
+        "params": [{ "name": "val", "type": "int" }],
+        "returnType": "void"
+      },
+      {
+        "name": "pop",
+        "params": [],
+        "returnType": "int"
+      },
+      {
+        "name": "peek",
+        "params": [],
+        "returnType": "int"
+      },
+      {
+        "name": "size",
+        "params": [],
+        "returnType": "int"
+      }
+    ],
+    "harness": "classDesign",
+    "statement": "Implement a binary MinHeap supporting push(val), pop() (returning -1 when empty), peek() (returning -1 when empty), and size().",
+    "description": "Implement a binary `MinHeap` class backed by a dynamic array:\n- `push(val)` inserts integer `val` into the heap.\n- `pop()` removes and returns the minimum element, or returns `-1` if the heap is empty.\n- `peek()` returns the minimum element without removing it, or returns `-1` if the heap is empty.\n- `size()` returns the current number of elements in the heap.",
+    "examples": [
+      {
+        "input": "[\"MinHeap\",\"push\",\"push\",\"push\",\"peek\",\"pop\",\"peek\",\"size\",\"pop\",\"pop\",\"pop\"] / [[],[5],[2],[8],[],[],[],[],[],[],[]]",
+        "output": "[null,null,null,null,2,2,5,2,5,8,-1]",
+        "explanation": "Elements exit in ascending order; popping an empty heap returns -1."
+      }
+    ],
+    "constraints": [
+      "At most 10⁴ total operations",
+      "-10⁹ ≤ val ≤ 10⁹",
+      "pop() and peek() return -1 if and only if the heap is empty (note: -1 may still be pushed as a valid element)"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["MinHeap", "push", "push", "push", "peek", "pop", "peek", "size", "pop", "pop", "pop"],
+          [[], [5], [2], [8], [], [], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, 2, 2, 5, 2, 5, 8, -1]
+      },
+      {
+        "args": [
+          ["MinHeap", "pop", "peek", "size", "push", "peek", "pop", "pop", "peek", "size"],
+          [[], [], [], [], [42], [], [], [], [], []]
+        ],
+        "expected": [null, -1, -1, 0, null, 42, 42, -1, -1, 0]
+      },
+      {
+        "args": [
+          ["MinHeap", "push", "push", "push", "push", "pop", "pop", "pop", "pop", "size"],
+          [[], [3], [1], [3], [1], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, 1, 1, 3, 3, 0]
+      },
+      {
+        "args": [
+          ["MinHeap", "push", "push", "push", "push", "size", "peek", "pop", "pop", "pop", "pop", "pop"],
+          [[], [-1], [-10], [0], [-1], [], [], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, 4, -10, -10, -1, -1, 0, -1]
+      },
+      {
+        "args": [
+          ["MinHeap", "push", "push", "push", "push", "push", "pop", "pop", "pop", "pop", "pop"],
+          [[], [1], [2], [3], [4], [5], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, null, 1, 2, 3, 4, 5]
+      },
+      {
+        "args": [
+          ["MinHeap", "push", "push", "push", "push", "push", "pop", "pop", "pop", "pop", "pop"],
+          [[], [5], [4], [3], [2], [1], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, null, 1, 2, 3, 4, 5]
+      },
+      {
+        "args": [
+          ["MinHeap", "push", "push", "pop", "push", "push", "peek", "pop", "push", "size", "pop", "pop", "pop"],
+          [[], [10], [4], [], [7], [1], [], [], [-5], [], [], [], []]
+        ],
+        "expected": [null, null, null, 4, null, null, 1, 1, null, 3, -5, 7, 10]
+      }
+    ],
+    "mentor": {
+      "insight": "Store a complete binary tree implicitly in a 0-indexed array where index i has parent floor((i - 1) / 2), left child 2i + 1, and right child 2i + 2. Maintain the min-heap invariant (parent <= children) by appending and sifting up on push, and by moving the last element to index 0 and sifting down toward the smaller child on pop.",
+      "pitfalls": [
+        "Using wrong 0-indexed child/parent formulas (e.g., mixing 1-indexed 2i/2i+1 with 0-indexed root)",
+        "Forgetting the single-element case in pop(): overwriting heap[0] = heap.pop() after popping the only element puts it back in the array",
+        "Checking only left child or stopping siftDown after swapping with the larger child instead of the smaller of both children"
+      ],
+      "hint_ladder": [
+        "How are parent, left child, and right child indices computed for node i in a 0-indexed array representation of a complete binary tree?",
+        "Why do we swap the root with the last array element during pop() instead of calling shift()?",
+        "push appends and swaps upward while heap[i] < heap[parent]. pop returns -1 if empty, saves heap[0], pops the last item, and if the array is still non-empty places it at index 0 and swaps downward with the smaller child until both children are >= current."
+      ],
+      "optimal": "O(log n) push and pop, O(1) peek and size; O(n) space.",
+      "keyterms": ["binary heap", "complete binary tree", "sift up", "sift down", "priority queue"]
+    }
+  },
+  {
+    "id": "implement-max-heap",
+    "title": "Implement Max Heap",
+    "section": "Heaps / Priority Queues",
+    "sectionOrder": 11,
+    "order": 20,
+    "difficulty": "Medium",
+    "topic": "Heap",
+    "subtopic": "Learning",
+    "functionName": "MaxHeap",
+    "signature": "class MaxHeap { push(val); pop(); peek(); size() }",
+    "params": [],
+    "classMethods": [
+      {
+        "name": "push",
+        "params": [{ "name": "val", "type": "int" }],
+        "returnType": "void"
+      },
+      {
+        "name": "pop",
+        "params": [],
+        "returnType": "int"
+      },
+      {
+        "name": "peek",
+        "params": [],
+        "returnType": "int"
+      },
+      {
+        "name": "size",
+        "params": [],
+        "returnType": "int"
+      }
+    ],
+    "harness": "classDesign",
+    "statement": "Implement a binary MaxHeap supporting push(val), pop() (returning -1 when empty), peek() (returning -1 when empty), and size().",
+    "description": "Implement a binary `MaxHeap` class backed by a dynamic array:\n- `push(val)` inserts integer `val` into the heap.\n- `pop()` removes and returns the maximum element, or returns `-1` if the heap is empty.\n- `peek()` returns the maximum element without removing it, or returns `-1` if the heap is empty.\n- `size()` returns the current number of elements in the heap.",
+    "examples": [
+      {
+        "input": "[\"MaxHeap\",\"push\",\"push\",\"push\",\"peek\",\"pop\",\"peek\",\"size\",\"pop\",\"pop\",\"pop\"] / [[],[5],[2],[8],[],[],[],[],[],[],[]]",
+        "output": "[null,null,null,null,8,8,5,2,5,2,-1]",
+        "explanation": "Elements exit in descending order; popping an empty heap returns -1."
+      }
+    ],
+    "constraints": [
+      "At most 10⁴ total operations",
+      "-10⁹ ≤ val ≤ 10⁹",
+      "pop() and peek() return -1 if and only if the heap is empty (note: -1 may still be pushed as a valid element)"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["MaxHeap", "push", "push", "push", "peek", "pop", "peek", "size", "pop", "pop", "pop"],
+          [[], [5], [2], [8], [], [], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, 8, 8, 5, 2, 5, 2, -1]
+      },
+      {
+        "args": [
+          ["MaxHeap", "pop", "peek", "size", "push", "peek", "pop", "pop", "peek", "size"],
+          [[], [], [], [], [42], [], [], [], [], []]
+        ],
+        "expected": [null, -1, -1, 0, null, 42, 42, -1, -1, 0]
+      },
+      {
+        "args": [
+          ["MaxHeap", "push", "push", "push", "push", "pop", "pop", "pop", "pop", "size"],
+          [[], [3], [9], [3], [9], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, 9, 9, 3, 3, 0]
+      },
+      {
+        "args": [
+          ["MaxHeap", "push", "push", "push", "push", "size", "peek", "pop", "pop", "pop", "pop", "pop"],
+          [[], [-1], [-10], [0], [-1], [], [], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, 4, 0, 0, -1, -1, -10, -1]
+      },
+      {
+        "args": [
+          ["MaxHeap", "push", "push", "push", "push", "push", "pop", "pop", "pop", "pop", "pop"],
+          [[], [1], [2], [3], [4], [5], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, null, 5, 4, 3, 2, 1]
+      },
+      {
+        "args": [
+          ["MaxHeap", "push", "push", "push", "push", "push", "pop", "pop", "pop", "pop", "pop"],
+          [[], [5], [4], [3], [2], [1], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, null, 5, 4, 3, 2, 1]
+      },
+      {
+        "args": [
+          ["MaxHeap", "push", "push", "pop", "push", "push", "peek", "pop", "push", "size", "pop", "pop", "pop"],
+          [[], [10], [4], [], [7], [15], [], [], [20], [], [], [], []]
+        ],
+        "expected": [null, null, null, 10, null, null, 15, 15, null, 3, 20, 7, 4]
+      }
+    ],
+    "mentor": {
+      "insight": "A MaxHeap uses the exact same 0-indexed complete binary tree array layout as a MinHeap — parent floor((i - 1) / 2), children 2i + 1 and 2i + 2 — with the comparison inverted so every parent is >= both children. Sift up on push and sift down toward the larger child on pop.",
+      "pitfalls": [
+        "Re-inserting the popped element at index 0 when the heap just became empty (size went from 1 to 0)",
+        "Swapping with the first child greater than parent instead of picking the strictly larger of left and right children",
+        "Using heap[0] falsy check (if (!this.heap[0])) instead of length === 0, which breaks when 0 is the maximum element"
+      ],
+      "hint_ladder": [
+        "In a max-heap stored in a 0-indexed array, which inequality must hold between a node and its children?",
+        "During siftDown, when both children exceed the parent, which child must be promoted to the parent position?",
+        "push appends and sifts up while heap[i] > heap[parent]. pop returns -1 when empty, extracts heap[0], pops the last element, and if length > 0 assigns it to index 0 and sifts down choosing the largest among idx, left, and right."
+      ],
+      "optimal": "O(log n) push and pop, O(1) peek and size; O(n) space.",
+      "keyterms": ["binary heap", "max-heap property", "sift up", "sift down", "complete binary tree"]
+    }
+  },
+  {
+    "id": "minimum-time-to-burn-binary-tree",
+    "title": "Minimum Time to Burn Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 31,
+    "difficulty": "Hard",
+    "topic": "Binary Tree",
+    "subtopic": "Hard",
+    "functionName": "minTimeToBurn",
+    "signature": "function minTimeToBurn(root, target)",
+    "params": [
+      { "name": "root", "type": "TreeNode" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "A fire starts at the node with value target and spreads to its parent, left child, and right child every second. Return the minimum seconds needed to burn the entire binary tree (0 for empty or single-node trees).",
+    "description": "Given the `root` of a binary tree with **unique** node values and an integer `target`, a fire starts at the node whose value is `target` at time `0`.\n\nEach second, the fire spreads simultaneously from every burning node to its unburned direct neighbors: its **left child**, **right child**, and **parent**. Return the minimum number of seconds required to burn the entire tree. Return `0` if the tree is empty or contains only one node.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5,null,6,null,null,7,8,null,9,null,null,null,null,null,10], target = 8",
+        "output": "7",
+        "explanation": "The farthest node from 8 is 10 via the path 8 → 5 → 2 → 1 → 3 → 6 → 9 → 10 (7 edges = 7 seconds)."
+      },
+      {
+        "input": "root = [1,2,null,3,null,4,null,5], target = 3",
+        "output": "2",
+        "explanation": "Fire reaches 1 (via 2) and 5 (via 4) simultaneously in 2 seconds."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "All node values are unique",
+      "If non-empty, target is guaranteed to exist in the tree"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[], 1], "expected": 0 },
+      { "args": [[42], 42], "expected": 0 },
+      { "args": [[1, 2, 3, 4, 5, null, 6, null, null, 7, 8, null, 9, null, null, null, null, null, 10], 8], "expected": 7 },
+      { "args": [[1, 2, 3, 4, 5, null, 6, null, null, 7, 8, null, 9, null, null, null, null, null, 10], 1], "expected": 4 },
+      { "args": [[1, 2, null, 3, null, 4, null, 5], 1], "expected": 4 },
+      { "args": [[1, 2, null, 3, null, 4, null, 5], 3], "expected": 2 },
+      { "args": [[1, 2, 3, 4, 5, null, 6, 7, null, null, null, null, 8], 5], "expected": 5 },
+      { "args": [[10, null, 20], 20], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Because fire spreads upward as well as downward, treat the tree as an undirected graph by recording each node's parent in a hash map while locating the target node. Then run a multi-level BFS starting at the target node; the number of BFS rounds that actually ignite at least one new neighbor equals the total burn time.",
+      "pitfalls": [
+        "Incrementing the timer on the final BFS layer when no new nodes catch fire (off-by-one error returning distance + 1)",
+        "Forgetting to maintain a visited set, causing fire to bounce infinitely between parent and child",
+        "Only exploring downward subtrees from target and ignoring paths that climb through ancestors to sibling subtrees"
+      ],
+      "hint_ladder": [
+        "What graph traversal gives the exact shortest distance (and therefore max distance) from target when edges can go to left, right, and parent?",
+        "What missing pointer do tree nodes lack for upward traversal, and how can you record it in one pass?",
+        "Run a BFS/DFS from root populating a parent Map and capturing start where node.val === target. Run level-order BFS from start with a visited Set, exploring left, right, and parent.get(node); increment minutes only when the next frontier is non-empty."
+      ],
+      "optimal": "O(n) time; O(n) space.",
+      "keyterms": ["BFS", "parent pointer map", "undirected tree", "level-order frontier", "eccentricity"]
+    }
+  },
+  {
+    "id": "morris-inorder-traversal",
+    "title": "Morris Inorder Traversal",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 32,
+    "difficulty": "Medium",
+    "topic": "Binary Tree",
+    "subtopic": "Hard",
+    "functionName": "morrisInorder",
+    "signature": "function morrisInorder(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Return the inorder traversal (left, root, right) of a binary tree. The optimal Morris threading approach uses O(1) auxiliary space and restores all modified pointers.",
+    "description": "Given the `root` of a binary tree, return an array containing its **inorder traversal** (`left → root → right`).\n\nTarget **O(1) auxiliary space** (excluding the output array) using **Morris Traversal**: temporarily thread each node's inorder predecessor's `right` pointer back to the node, and restore it to `null` before exiting so the original tree structure is completely preserved.",
+    "examples": [
+      {
+        "input": "root = [4,2,6,1,3,5,7]",
+        "output": "[1,2,3,4,5,6,7]",
+        "explanation": "Inorder traversal of a binary search tree visits values in ascending order."
+      },
+      {
+        "input": "root = [1,null,2,3]",
+        "output": "[1,3,2]",
+        "explanation": "Node 1 has no left child so it is emitted immediately, followed by 3 then 2."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ node.val ≤ 10⁵",
+      "Tree pointers must be restored to their original structure before returning"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[]], "expected": [] },
+      { "args": [[7]], "expected": [7] },
+      { "args": [[4, 2, 6, 1, 3, 5, 7]], "expected": [1, 2, 3, 4, 5, 6, 7] },
+      { "args": [[1, null, 2, 3]], "expected": [1, 3, 2] },
+      { "args": [[5, 4, null, 3, null, 2, null, 1]], "expected": [1, 2, 3, 4, 5] },
+      { "args": [[1, null, 2, null, 3, null, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[0, -3, 5, -10, 0, null, 9]], "expected": [-10, -3, 0, 0, 5, 9] },
+      { "args": [[10, 5, 15, 2, 8, null, 20, null, 3, 6, 9, 17, null, null, 4]], "expected": [2, 3, 4, 5, 6, 8, 9, 10, 15, 17, 20] }
+    ],
+    "mentor": {
+      "insight": "Normally recursion or an explicit stack remembers where to return after finishing curr.left. Morris traversal removes that O(h) space by temporarily linking the rightmost node in curr.left (curr's inorder predecessor) directly to curr; the second time curr is reached via that thread, the thread is removed to restore the tree, curr.val is recorded, and traversal moves to curr.right.",
+      "pitfalls": [
+        "Forgetting the second stop condition pre.right !== curr when finding the predecessor causes an infinite loop on an already-threaded subtree",
+        "Leaving temporary pre.right = curr threads intact mutates the tree into a graph with cycles",
+        "Recording curr.val when creating the thread instead of when removing it outputs preorder instead of inorder"
+      ],
+      "hint_ladder": [
+        "Which node in curr.left is visited last during an inorder traversal of the left subtree?",
+        "How can you distinguish the first time you visit curr (before its left subtree) from the second time (after finishing its left subtree)?",
+        "While curr !== null: if curr.left === null, push curr.val and move curr = curr.right. Else walk pre from curr.left while pre.right !== null && pre.right !== curr. If pre.right === null, set pre.right = curr and curr = curr.left; otherwise set pre.right = null, push curr.val, and curr = curr.right."
+      ],
+      "optimal": "O(n) amortized time (each edge traversed at most 3 times); O(1) auxiliary space.",
+      "keyterms": ["Morris traversal", "threaded binary tree", "inorder predecessor", "O(1) space", "pointer restoration"]
+    }
+  },
+  {
+    "id": "requirements-for-unique-tree",
+    "title": "Requirements for a Unique Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 33,
+    "difficulty": "Easy",
+    "topic": "Binary Tree",
+    "subtopic": "Hard",
+    "functionName": "isPossible",
+    "signature": "function isPossible(a, b)",
+    "params": [
+      { "name": "a", "type": "int" },
+      { "name": "b", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Given two traversal identifiers (1 = preorder, 2 = inorder, 3 = postorder), return true if and only if those two traversals uniquely determine any binary tree with distinct node values.",
+    "description": "Each classic depth-first traversal of a binary tree is assigned an integer code:\n- `1` = **Preorder** (`root → left → right`)\n- `2` = **Inorder** (`left → root → right`)\n- `3` = **Postorder** (`left → right → root`)\n\nAssuming all node values in the tree are distinct, return `true` if the pair of traversals `(a, b)` is sufficient to **uniquely** reconstruct the binary tree, and `false` otherwise.",
+    "examples": [
+      {
+        "input": "a = 1, b = 2",
+        "output": "true",
+        "explanation": "Preorder identifies the root while inorder splits the remaining nodes into exact left and right subtrees."
+      },
+      {
+        "input": "a = 1, b = 3",
+        "output": "false",
+        "explanation": "Preorder [1, 2] and postorder [2, 1] match both when 2 is a left child and when 2 is a right child of 1."
+      }
+    ],
+    "constraints": [
+      "a, b ∈ {1, 2, 3}"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [1, 1], "expected": false },
+      { "args": [1, 2], "expected": true },
+      { "args": [1, 3], "expected": false },
+      { "args": [2, 1], "expected": true },
+      { "args": [2, 2], "expected": false },
+      { "args": [2, 3], "expected": true },
+      { "args": [3, 1], "expected": false },
+      { "args": [3, 2], "expected": true },
+      { "args": [3, 3], "expected": false }
+    ],
+    "mentor": {
+      "insight": "A binary tree with distinct values is uniquely determined if and only if you have two distinct traversals and one of them is inorder (code 2). Preorder (first element) or postorder (last element) pins down the root, while inorder partitions the remaining nodes cleanly into left and right subtrees; without inorder, a single child can sit on either the left or the right.",
+      "pitfalls": [
+        "Assuming preorder + postorder works for general binary trees (it only works uniquely for full binary trees where every node has 0 or 2 children)",
+        "Forgetting to reject identical traversals like (2, 2) where two copies of inorder carry no root information",
+        "Forgetting that distinctness of node values is required — duplicate values break unique splitting even with inorder"
+      ],
+      "hint_ladder": [
+        "Test the two-node trees (1 with left child 2) and (1 with right child 2): which traversals produce identical outputs for both?",
+        "Why is inorder alone insufficient, and why does pairing it with either preorder or postorder remove all ambiguity?",
+        "Return a !== b && (a === 2 || b === 2)."
+      ],
+      "optimal": "O(1) time; O(1) space.",
+      "keyterms": ["preorder", "inorder", "postorder", "unique reconstruction", "full binary tree"]
+    }
+  },
+  {
+    "id": "bst-iterator",
+    "title": "Binary Search Tree Iterator",
+    "section": "Binary Search Trees",
+    "sectionOrder": 14,
+    "order": 16,
+    "difficulty": "Medium",
+    "topic": "BST",
+    "subtopic": "Practice",
+    "functionName": "BSTIterator",
+    "signature": "class BSTIterator { next(); hasNext() }",
+    "params": [
+      { "name": "preorder", "type": "int[]" }
+    ],
+    "classMethods": [
+      {
+        "name": "next",
+        "params": [],
+        "returnType": "int"
+      },
+      {
+        "name": "hasNext",
+        "params": [],
+        "returnType": "bool"
+      }
+    ],
+    "harness": "classDesign",
+    "statement": "Implement BSTIterator initialized from the preorder traversal array of a BST with distinct integers, supporting next() and hasNext() in ascending inorder order with O(h) iterator stack space.",
+    "description": "Implement the `BSTIterator` class that yields the elements of a Binary Search Tree in **ascending (inorder)** sequence.\n\nBecause the class harness passes raw JSON arguments, the constructor receives `preorder`: an array of distinct integers giving the preorder traversal of a valid BST (which uniquely determines the tree). If `preorder` is empty, the iterator represents an empty tree.\n- `next()` returns the next smallest number in the BST (guaranteed to be called only when `hasNext()` is `true`).\n- `hasNext()` returns `true` if there is at least one unvisited number remaining, otherwise `false`.",
+    "examples": [
+      {
+        "input": "[\"BSTIterator\",\"next\",\"next\",\"hasNext\",\"next\",\"hasNext\",\"next\",\"hasNext\",\"next\",\"hasNext\"] / [[[7,3,15,9,20]],[],[],[],[],[],[],[],[],[]]",
+        "output": "[null,3,7,true,9,true,15,true,20,false]",
+        "explanation": "The preorder [7,3,15,9,20] defines root 7 with left 3 and right 15 (children 9, 20), so inorder yields 3, 7, 9, 15, 20."
+      }
+    ],
+    "constraints": [
+      "0 ≤ preorder.length ≤ 10⁴",
+      "-10⁹ ≤ preorder[i] ≤ 10⁹",
+      "All values in preorder are distinct and form a valid BST preorder traversal",
+      "Every next() call is guaranteed to be valid (hasNext() is true)"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["BSTIterator", "next", "next", "hasNext", "next", "hasNext", "next", "hasNext", "next", "hasNext"],
+          [[[7, 3, 15, 9, 20]], [], [], [], [], [], [], [], [], []]
+        ],
+        "expected": [null, 3, 7, true, 9, true, 15, true, 20, false]
+      },
+      {
+        "args": [
+          ["BSTIterator", "hasNext", "hasNext"],
+          [[[]], [], []]
+        ],
+        "expected": [null, false, false]
+      },
+      {
+        "args": [
+          ["BSTIterator", "hasNext", "next", "hasNext"],
+          [[[42]], [], [], []]
+        ],
+        "expected": [null, true, 42, false]
+      },
+      {
+        "args": [
+          ["BSTIterator", "hasNext", "next", "next", "hasNext", "next", "next", "next", "hasNext"],
+          [[[5, 4, 3, 2, 1]], [], [], [], [], [], [], [], []]
+        ],
+        "expected": [null, true, 1, 2, true, 3, 4, 5, false]
+      },
+      {
+        "args": [
+          ["BSTIterator", "next", "hasNext", "next", "next", "next", "next", "hasNext"],
+          [[[1, 2, 3, 4, 5]], [], [], [], [], [], [], []]
+        ],
+        "expected": [null, 1, true, 2, 3, 4, 5, false]
+      },
+      {
+        "args": [
+          ["BSTIterator", "next", "next", "next", "next", "next", "next", "next", "hasNext"],
+          [[[0, -10, -20, -5, 10, 5, 20]], [], [], [], [], [], [], [], []]
+        ],
+        "expected": [null, -20, -10, -5, 0, 5, 10, 20, false]
+      },
+      {
+        "args": [
+          ["BSTIterator", "hasNext", "next", "next", "next", "next", "next", "next", "next", "next", "hasNext"],
+          [[[10, 2, 8, 4, 6, 15, 12, 14]], [], [], [], [], [], [], [], [], [], []]
+        ],
+        "expected": [null, true, 2, 4, 6, 8, 10, 12, 14, 15, false]
+      },
+      {
+        "args": [
+          ["BSTIterator", "next", "next", "next", "hasNext"],
+          [[[8, 3, 10]], [], [], [], []]
+        ],
+        "expected": [null, 3, 8, 10, false]
+      }
+    ],
+    "mentor": {
+      "insight": "A lazy inorder iterator pauses the classic iterative inorder traversal using an explicit stack holding only the current left spine — O(h) space instead of flattening all n nodes upfront. Here we first reconstruct the BST from preorder in O(n) with a monotonic stack (skip that step if given a TreeNode directly), push the root's left spine, and on each next() pop the top node and push the left spine of its right child.",
+      "pitfalls": [
+        "Flattening the entire BST into a sorted array up front violates the O(h) iterator memory goal asked in interviews",
+        "Pushing only node.right instead of the entire left spine of node.right skips smaller nodes in the right subtree",
+        "Forgetting to guard an empty preorder array causes a crash reading preorder[0]"
+      ],
+      "hint_ladder": [
+        "In a BST, how can you reconstruct the tree from its preorder traversal in O(n) using a monotonic stack?",
+        "Once you have root, which nodes must be on the iterator stack initially so the smallest node is on top?",
+        "Initialize with _pushLeft(root). On next(), pop node, call _pushLeft(node.right) if node.right exists, and return node.val. hasNext() simply checks stack.length > 0."
+      ],
+      "optimal": "O(1) amortized time per next(), O(1) hasNext(), O(h) iterator stack space (after O(n) BST construction from preorder).",
+      "keyterms": ["BST iterator", "controlled recursion", "left spine stack", "amortized O(1)", "preorder reconstruction"]
+    }
+  },
+  {
+    "id": "disjoint-set-union",
+    "title": "Disjoint Set Union (Union-Find)",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 41,
+    "difficulty": "Medium",
+    "topic": "Graph",
+    "subtopic": "MST / DSU",
+    "functionName": "DisjointSet",
+    "signature": "class DisjointSet { unionByRank(u, v); unionBySize(u, v); connected(u, v); getSize(x); getCount() }",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "classMethods": [
+      {
+        "name": "unionByRank",
+        "params": [
+          { "name": "u", "type": "int" },
+          { "name": "v", "type": "int" }
+        ],
+        "returnType": "void"
+      },
+      {
+        "name": "unionBySize",
+        "params": [
+          { "name": "u", "type": "int" },
+          { "name": "v", "type": "int" }
+        ],
+        "returnType": "void"
+      },
+      {
+        "name": "connected",
+        "params": [
+          { "name": "u", "type": "int" },
+          { "name": "v", "type": "int" }
+        ],
+        "returnType": "bool"
+      },
+      {
+        "name": "getSize",
+        "params": [{ "name": "x", "type": "int" }],
+        "returnType": "int"
+      },
+      {
+        "name": "getCount",
+        "params": [],
+        "returnType": "int"
+      }
+    ],
+    "harness": "classDesign",
+    "statement": "Implement a 0-indexed DisjointSet supporting path compression with unionByRank, unionBySize, connected, getSize, and getCount.",
+    "description": "Implement the `DisjointSet` (Union-Find) data structure over `n` vertices indexed `0` to `n - 1`:\n- `DisjointSet(n)` initializes `n` singleton components (`getCount() === n`, each with size `1`).\n- `unionByRank(u, v)` merges the components of `u` and `v` using union by rank (no-op if already connected). Keep component sizes and count updated.\n- `unionBySize(u, v)` merges the components of `u` and `v` using union by size (no-op if already connected). Keep component sizes and count updated.\n- `connected(u, v)` returns `true` if `u` and `v` belong to the same component.\n- `getSize(x)` returns the number of vertices in `x`'s component.\n- `getCount()` returns the current number of disjoint components.",
+    "examples": [
+      {
+        "input": "[\"DisjointSet\",\"unionByRank\",\"unionByRank\",\"unionByRank\",\"unionByRank\",\"unionByRank\",\"connected\",\"getSize\",\"getSize\",\"getCount\",\"unionByRank\",\"connected\",\"getSize\",\"getCount\"] / [[7],[0,1],[1,2],[3,4],[5,6],[4,5],[0,3],[2],[6],[],[2,6],[0,3],[4],[]]",
+        "output": "[null,null,null,null,null,null,false,3,4,2,null,true,7,1]",
+        "explanation": "Before merging (2,6), components are {0,1,2} (size 3) and {3,4,5,6} (size 4); after merging them, all 7 vertices share one component."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁵",
+      "0 ≤ u, v, x < n",
+      "At most 10⁵ total method calls"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["DisjointSet", "unionByRank", "unionByRank", "unionByRank", "unionByRank", "unionByRank", "connected", "getSize", "getSize", "getCount", "unionByRank", "connected", "getSize", "getCount"],
+          [[7], [0, 1], [1, 2], [3, 4], [5, 6], [4, 5], [0, 3], [2], [6], [], [2, 6], [0, 3], [4], []]
+        ],
+        "expected": [null, null, null, null, null, null, false, 3, 4, 2, null, true, 7, 1]
+      },
+      {
+        "args": [
+          ["DisjointSet", "unionBySize", "unionBySize", "unionBySize", "connected", "getSize", "getCount", "unionBySize", "connected", "getSize", "getCount"],
+          [[7], [0, 1], [1, 2], [3, 4], [0, 2], [1], [], [2, 4], [0, 4], [3], []]
+        ],
+        "expected": [null, null, null, null, true, 3, 4, null, true, 5, 3]
+      },
+      {
+        "args": [
+          ["DisjointSet", "connected", "getSize", "getCount", "unionByRank", "unionBySize", "getSize", "getCount"],
+          [[1], [0, 0], [0], [], [0, 0], [0, 0], [0], []]
+        ],
+        "expected": [null, true, 1, 1, null, null, 1, 1]
+      },
+      {
+        "args": [
+          ["DisjointSet", "unionByRank", "unionByRank", "unionBySize", "getSize", "getCount", "connected"],
+          [[4], [0, 1], [1, 0], [0, 1], [0], [], [0, 1]]
+        ],
+        "expected": [null, null, null, null, 2, 3, true]
+      },
+      {
+        "args": [
+          ["DisjointSet", "getCount"],
+          [[0], []]
+        ],
+        "expected": [null, 0]
+      },
+      {
+        "args": [
+          ["DisjointSet", "unionByRank", "unionBySize", "getSize", "getCount", "unionByRank", "unionBySize", "connected", "getSize", "getCount"],
+          [[6], [0, 1], [2, 3], [2], [], [1, 2], [4, 5], [0, 3], [0], []]
+        ],
+        "expected": [null, null, null, 2, 4, null, null, true, 4, 2]
+      },
+      {
+        "args": [
+          ["DisjointSet", "getCount", "unionBySize", "getCount", "unionBySize", "getCount", "unionBySize", "getCount", "unionBySize", "getCount", "unionBySize", "getCount", "connected", "getSize"],
+          [[6], [], [0, 1], [], [1, 2], [], [2, 3], [], [3, 4], [], [4, 5], [], [0, 5], [3]]
+        ],
+        "expected": [null, 6, null, 5, null, 4, null, 3, null, 2, null, 1, true, 6]
+      },
+      {
+        "args": [
+          ["DisjointSet", "unionByRank", "unionByRank", "unionByRank", "unionByRank", "connected", "getSize", "getCount", "unionBySize", "unionBySize", "getSize", "getCount", "connected"],
+          [[8], [0, 1], [2, 3], [4, 5], [6, 7], [1, 2], [5], [], [1, 3], [4, 6], [2], [], [0, 7]]
+        ],
+        "expected": [null, null, null, null, null, false, 2, 4, null, null, 4, 2, false]
+      }
+    ],
+    "mentor": {
+      "insight": "Combine path compression during find (flattening parent pointers directly to the root) with union by rank or union by size (always attaching the shorter/smaller tree under the taller/larger root). Together they achieve amortized O(α(n)) time per operation, where α is the practically constant inverse Ackermann function.",
+      "pitfalls": [
+        "Updating size[root] or decrementing count when ru === rv (already in the same component) corrupts both size and count",
+        "Forgetting to update size[] inside unionByRank breaks getSize() and mixed unionByRank/unionBySize sequences",
+        "Querying parent[x] directly instead of find(x) returns stale non-root nodes before path compression runs"
+      ],
+      "hint_ladder": [
+        "Why does always attaching the smaller tree under the larger tree keep heights logarithmic even without path compression?",
+        "What guard must come first in both unionByRank and unionBySize so redundant edges don't double-count sizes?",
+        "Maintain parent, rank, size, and count arrays. Write find(x) with iterative or recursive path compression. In both unions, find roots ru and rv, return early if ru === rv, attach the smaller-rank (or smaller-size) root under the other, add the absorbed size to the surviving root, and decrement count."
+      ],
+      "optimal": "O(α(n)) amortized time per operation; O(n) space.",
+      "keyterms": ["disjoint set union", "path compression", "union by rank", "union by size", "inverse Ackermann"]
+    }
+  },
+  {
+    "id": "articulation-points",
+    "title": "Articulation Points in a Graph",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 42,
+    "difficulty": "Hard",
+    "topic": "Graph",
+    "subtopic": "Other",
+    "functionName": "articulationPoints",
+    "signature": "function articulationPoints(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Find all articulation points (cut vertices) in an undirected graph of n vertices (0..n-1) that may be disconnected or contain parallel edges. Return them sorted ascending, or [-1] if none exist.",
+    "description": "Given an undirected graph with `n` vertices labeled `0` to `n - 1` and a list of undirected edges `edges` where each entry is `[u, v]`, return all **articulation points** (cut vertices) in **strictly ascending order**.\n\nA vertex is an articulation point if removing it (along with all edges incident to it) strictly increases the number of connected components in the graph. The graph may be **disconnected** and may contain **parallel edges** or **self-loops**. If no articulation points exist, return `[-1]`.",
+    "examples": [
+      {
+        "input": "n = 5, edges = [[0,1],[1,4],[2,4],[2,3],[3,4]]",
+        "output": "[1,4]",
+        "explanation": "Removing vertex 1 isolates vertex 0; removing vertex 4 separates {0,1} from {2,3}."
+      },
+      {
+        "input": "n = 4, edges = [[0,1],[1,2],[2,3],[3,0]]",
+        "output": "[-1]",
+        "explanation": "Every vertex lies on the single cycle, so removing any one vertex leaves the other three connected."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ edges.length ≤ 10⁵",
+      "0 ≤ u, v < n"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [5, [[0, 1], [1, 4], [2, 4], [2, 3], [3, 4]]], "expected": [1, 4] },
+      { "args": [4, [[0, 1], [1, 2], [2, 3], [3, 0]]], "expected": [-1] },
+      { "args": [5, [[0, 1], [1, 2], [2, 3], [3, 4]]], "expected": [1, 2, 3] },
+      { "args": [5, [[0, 1], [0, 2], [0, 3], [0, 4]]], "expected": [0] },
+      { "args": [4, []], "expected": [-1] },
+      { "args": [8, [[0, 1], [1, 2], [3, 4], [4, 5], [5, 3], [6, 7]]], "expected": [1] },
+      { "args": [5, [[2, 0], [0, 1], [1, 2], [2, 3], [3, 4], [4, 2]]], "expected": [2] },
+      { "args": [4, [[0, 1], [0, 1], [1, 2], [1, 2], [2, 3], [2, 2], [0, 0]]], "expected": [1, 2] },
+      { "args": [7, [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4], [4, 5], [5, 3], [1, 6]]], "expected": [1, 3] }
+    ],
+    "mentor": {
+      "insight": "Run Tarjan's DFS tracking discovery time tin[u] and lowest reachable discovery time low[u]. A non-root vertex u is an articulation point iff some DFS tree child v satisfies low[v] >= tin[u] (no back edge from v's subtree jumps strictly above u), while a DFS root is an articulation point iff it has more than one DFS tree child.",
+      "pitfalls": [
+        "Updating low[u] = Math.min(low[u], low[v]) on a back edge to an already-visited ancestor instead of tin[v], which breaks the cut-vertex condition when ancestors are removed",
+        "Using strict '>' (the bridge condition) instead of '>=' (the articulation point condition) for non-root vertices",
+        "Pushing vertex u into the answer array directly inside the child loop instead of setting a boolean flag isAP[u] = true causes duplicate entries"
+      ],
+      "hint_ladder": [
+        "How does the DFS condition for a cut vertex differ from the condition for a bridge, and why must the DFS root be treated as a separate case?",
+        "When exploring a back edge (u, v) to an already-visited non-parent vertex v, should you fold tin[v] or low[v] into low[u]?",
+        "Ignore self-loops (u === v) and loop DFS over every unvisited vertex for disconnected graphs. Track tin, low, isAP, and DFS tree children count. On unvisited child v: recurse, low[u] = Math.min(low[u], low[v]), and if parent !== -1 && low[v] >= tin[u] set isAP[u] = true. On visited v !== parent: low[u] = Math.min(low[u], tin[v]). After the loop, if parent === -1 && children > 1 set isAP[u] = true."
+      ],
+      "optimal": "O(V + E) time; O(V + E) space.",
+      "keyterms": ["Tarjan's algorithm", "articulation point", "discovery time", "low-link value", "DFS tree"]
+    }
+  }
+]

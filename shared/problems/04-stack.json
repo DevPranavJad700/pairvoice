@@ -1,0 +1,401 @@
+[
+  {
+    "id": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "section": "Stack",
+    "sectionOrder": 4,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Stack",
+    "functionName": "isValid",
+    "signature": "function isValid(s)",
+    "harness": "function",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "bool",
+    "statement": "Return true if every bracket in s is closed by the same type in the correct order.",
+    "description": "Given a string `s` containing just the characters `(`, `)`, `{`, `}`, `[` and `]`, decide whether it is valid.\n\nA string is valid when every open bracket is closed by the same type of bracket, and brackets close in the correct order.",
+    "examples": [
+      { "input": "s = \"()[]{}\"", "output": "true" },
+      { "input": "s = \"(]\"", "output": "false" },
+      { "input": "s = \"([])\"", "output": "true" }
+    ],
+    "constraints": ["1 ≤ s.length ≤ 10⁴", "s contains only brackets"],
+    "compare": "exact",
+    "tests": [
+      { "args": ["()"], "expected": true },
+      { "args": ["()[]{}"], "expected": true },
+      { "args": ["(]"], "expected": false },
+      { "args": ["([])"], "expected": true },
+      { "args": ["([)]"], "expected": false },
+      { "args": ["(("], "expected": false },
+      { "args": ["]"], "expected": false }
+    ],
+    "mentor": {
+      "insight": "The most recent unmatched opener must be closed first: last in, first out, so use a stack. Push openers; on a closer, the top of the stack must be its matching opener.",
+      "pitfalls": [
+        "Only counting brackets misses order, like '([)]'",
+        "Forgetting to check the stack is empty at the end, like '(('",
+        "Popping from an empty stack on a leading closer"
+      ],
+      "hint_ladder": [
+        "When you see a closing bracket, which opening bracket must it match: the first one or the most recent one?",
+        "Which data structure gives you the most recent item first?",
+        "Push openers; on a closer, pop and compare with a map of closer to opener; at the end the stack must be empty."
+      ],
+      "optimal": "O(n) time, O(n) space with a stack.",
+      "keyterms": ["parentheses", "stack", "LIFO", "push", "pop"]
+    }
+  },
+  {
+    "id": "min-stack",
+    "title": "Min Stack",
+    "section": "Stack",
+    "sectionOrder": 4,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Stack design",
+    "functionName": "MinStack",
+    "signature": "class MinStack { constructor(); push(val); pop(); top(); getMin(); }",
+    "harness": "classDesign",
+    "params": [],
+    "classMethods": [
+      { "name": "push", "params": [{ "name": "val", "type": "int" }], "returnType": "void" },
+      { "name": "pop", "params": [], "returnType": "void" },
+      { "name": "top", "params": [], "returnType": "int" },
+      { "name": "getMin", "params": [], "returnType": "int" }
+    ],
+    "statement": "Design a stack supporting push, pop, top, and retrieving the minimum element, all in O(1) time.",
+    "description": "Implement the `MinStack` class supporting `push(val)`, `pop()`, `top()`, and `getMin()`.\n\nEach operation must run in `O(1)` time. Calls to `pop`, `top`, and `getMin` are guaranteed to run on a non-empty stack.",
+    "examples": [
+      {
+        "input": "[\"MinStack\",\"push\",\"push\",\"push\",\"getMin\",\"pop\",\"top\",\"getMin\"]\n[[],[-2],[0],[-3],[],[],[],[]]",
+        "output": "[null,null,null,null,-3,null,0,-2]"
+      }
+    ],
+    "constraints": [
+      "-2³¹ ≤ val ≤ 2³¹ - 1",
+      "At most 3 × 10⁴ calls across all operations",
+      "pop, top, and getMin are only called on non-empty stacks"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["MinStack", "push", "push", "push", "getMin", "pop", "top", "getMin"],
+          [[], [-2], [0], [-3], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, -3, null, 0, -2]
+      },
+      {
+        "args": [
+          ["MinStack", "push", "push", "push", "getMin", "pop", "getMin", "pop", "getMin"],
+          [[], [0], [1], [0], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, 0, null, 0, null, 0]
+      },
+      {
+        "args": [
+          ["MinStack", "push", "top", "getMin", "pop", "push", "getMin", "top"],
+          [[], [5], [], [], [], [-10], [], []]
+        ],
+        "expected": [null, null, 5, 5, null, null, -10, -10]
+      },
+      {
+        "args": [
+          ["MinStack", "push", "push", "push", "pop", "top", "getMin"],
+          [[], [3], [2], [1], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, 2, 2]
+      }
+    ],
+    "mentor": {
+      "insight": "A single minimum variable breaks when you pop the minimum. Instead, store the running minimum alongside each stack entry (or maintain a parallel min stack) so popping automatically restores the previous minimum in O(1).",
+      "pitfalls": [
+        "Scanning the stack inside getMin gives O(n) instead of O(1)",
+        "Using strict < instead of <= when pushing to a sparse auxiliary min stack drops duplicate minimums",
+        "Using a single minVal variable without tracking history before that minimum"
+      ],
+      "hint_ladder": [
+        "Why doesn't a single minSoFar variable work after you call pop()?",
+        "At the moment a new element is pushed, what else could you remember so that when it's later popped you immediately know the previous minimum?",
+        "Either store [val, currentMin] pairs on one stack, or push Math.min(val, prevMin) onto a matching minStack on every push and pop both together."
+      ],
+      "optimal": "O(1) time per operation, O(n) space.",
+      "keyterms": ["MinStack", "auxiliary stack", "running minimum", "O(1)"]
+    }
+  },
+  {
+    "id": "evaluate-reverse-polish-notation",
+    "title": "Evaluate Reverse Polish Notation",
+    "section": "Stack",
+    "sectionOrder": 4,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Stack",
+    "functionName": "evalRPN",
+    "signature": "function evalRPN(tokens)",
+    "harness": "function",
+    "params": [{ "name": "tokens", "type": "string[]" }],
+    "returnType": "int",
+    "statement": "Evaluate an arithmetic expression in postfix (Reverse Polish) notation using +, -, *, and integer division truncating toward zero.",
+    "description": "Given an array of strings `tokens` representing a valid arithmetic expression in Reverse Polish Notation, evaluate it and return the integer result.\n\nSupported operators are `+`, `-`, `*`, and `/`. Division between two integers truncates toward zero.",
+    "examples": [
+      {
+        "input": "tokens = [\"2\",\"1\",\"+\",\"3\",\"*\"]",
+        "output": "9",
+        "explanation": "((2 + 1) * 3) = 9"
+      },
+      {
+        "input": "tokens = [\"4\",\"13\",\"5\",\"/\",\"+\"]",
+        "output": "6",
+        "explanation": "(4 + (13 / 5)) = 6"
+      }
+    ],
+    "constraints": [
+      "1 ≤ tokens.length ≤ 10⁴",
+      "Each token is an operator or an integer in [-200, 200]",
+      "Expression is valid and never divides by zero"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [["2", "1", "+", "3", "*"]], "expected": 9 },
+      { "args": [["4", "13", "5", "/", "+"]], "expected": 6 },
+      {
+        "args": [["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"]],
+        "expected": 22
+      },
+      { "args": [["42"]], "expected": 42 },
+      { "args": [["-7", "3", "/"]], "expected": -2 }
+    ],
+    "mentor": {
+      "insight": "In postfix notation, every operator consumes the two most recently produced operands. Push numbers onto a stack; on an operator, pop the right operand first, then the left operand, apply the operator, and push the result back.",
+      "pitfalls": [
+        "Reversing operand order for '-' and '/': the first pop is the right-hand operand",
+        "Using Math.floor instead of Math.trunc for negative division (-7 / 3 should be -2, not -3)",
+        "Treating negative integer strings like '-11' as the '-' operator"
+      ],
+      "hint_ladder": [
+        "When you read an operator token, which two values does it combine?",
+        "Which order do the two popped values go in for subtraction and division?",
+        "Push Number(token) for operands; for operators pop b then a, compute with Math.trunc for '/', and push the result."
+      ],
+      "optimal": "O(n) time, O(n) space with a stack.",
+      "keyterms": ["RPN", "postfix", "stack", "Math.trunc", "operand order"]
+    }
+  },
+  {
+    "id": "generate-parentheses",
+    "title": "Generate Parentheses",
+    "section": "Stack",
+    "sectionOrder": 4,
+    "order": 4,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "functionName": "generateParenthesis",
+    "signature": "function generateParenthesis(n)",
+    "harness": "function",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "string[]",
+    "statement": "Generate all combinations of n pairs of well-formed parentheses in any order.",
+    "description": "Given `n` pairs of parentheses, generate and return every distinct combination of well-formed parentheses.\n\nYou may return the combinations in any order.",
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "[\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]"
+      },
+      { "input": "n = 1", "output": "[\"()\"]" }
+    ],
+    "constraints": ["1 ≤ n ≤ 8"],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": [1], "expected": ["()"] },
+      { "args": [2], "expected": ["(())", "()()"] },
+      { "args": [3], "expected": ["((()))", "(()())", "(())()", "()(())", "()()()"] },
+      {
+        "args": [4],
+        "expected": [
+          "(((())))",
+          "((()()))",
+          "((())())",
+          "((()))()",
+          "(()(()))",
+          "(()()())",
+          "(()())()",
+          "(())(())",
+          "(())()()",
+          "()((()))",
+          "()(()())",
+          "()(())()",
+          "()()(())",
+          "()()()()"
+        ]
+      }
+    ],
+    "mentor": {
+      "insight": "Build each valid string incrementally via backtracking while tracking open and close counts. You can add '(' whenever open < n, and you can add ')' only whenever close < open so the prefix never goes invalid.",
+      "pitfalls": [
+        "Generating all 2^(2n) strings and filtering wastes exponential work on invalid prefixes",
+        "Allowing ')' when close === open creates invalid prefixes like '())'",
+        "Forgetting to undo the last character when reusing a mutable path array"
+      ],
+      "hint_ladder": [
+        "As you build a string left to right, when is it still legal to append '('? When is it legal to append ')'?",
+        "What two integer counters tell you immediately whether adding either bracket stays valid?",
+        "Recurse with (open, close, path): emit when path.length === 2 * n, branch '(' if open < n, and branch ')' if close < open."
+      ],
+      "optimal": "O(4^n / sqrt(n)) Catalan output size and time, O(n) recursion stack space.",
+      "keyterms": ["backtracking", "Catalan", "open count", "close count", "pruning"]
+    }
+  },
+  {
+    "id": "daily-temperatures",
+    "title": "Daily Temperatures",
+    "section": "Stack",
+    "sectionOrder": 4,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Monotonic stack",
+    "functionName": "dailyTemperatures",
+    "signature": "function dailyTemperatures(temperatures)",
+    "harness": "function",
+    "params": [{ "name": "temperatures", "type": "int[]" }],
+    "returnType": "int[]",
+    "statement": "For each day, return how many days you must wait until a warmer temperature, or 0 if no warmer day follows.",
+    "description": "Given an integer array `temperatures` representing daily temperatures, return an array `answer` where `answer[i]` is the number of days after day `i` until a strictly warmer temperature appears.\n\nIf no future day is warmer, set `answer[i]` to `0`.",
+    "examples": [
+      {
+        "input": "temperatures = [73,74,75,71,69,72,76,73]",
+        "output": "[1,1,4,2,1,1,0,0]"
+      },
+      { "input": "temperatures = [30,40,50,60]", "output": "[1,1,1,0]" }
+    ],
+    "constraints": ["1 ≤ temperatures.length ≤ 10⁵", "30 ≤ temperatures[i] ≤ 100"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[73, 74, 75, 71, 69, 72, 76, 73]], "expected": [1, 1, 4, 2, 1, 1, 0, 0] },
+      { "args": [[30, 40, 50, 60]], "expected": [1, 1, 1, 0] },
+      { "args": [[30, 60, 90]], "expected": [1, 1, 0] },
+      { "args": [[70, 70, 70]], "expected": [0, 0, 0] },
+      { "args": [[90, 80, 70, 60]], "expected": [0, 0, 0, 0] }
+    ],
+    "mentor": {
+      "insight": "Keep a monotonically decreasing stack of indices whose warmer day has not appeared yet. Whenever today's temperature is strictly greater than the temperature at the top index, pop that index and record i - prevIndex.",
+      "pitfalls": [
+        "Scanning forward from every day gives O(n squared)",
+        "Using >= instead of > treats equal temperatures as warmer",
+        "Pushing temperatures instead of indices loses the distance calculation"
+      ],
+      "hint_ladder": [
+        "If several cooler days are waiting for a warmer one, which day gets resolved first when a warm day arrives?",
+        "What should you store on the stack so you can both compare temperatures and compute how many days elapsed?",
+        "Pre-fill answer with 0s; push day indices onto a decreasing stack, popping while temperatures[i] > temperatures[top] and setting answer[prev] = i - prev."
+      ],
+      "optimal": "O(n) time (each index is pushed and popped at most once), O(n) space.",
+      "keyterms": ["monotonic stack", "next greater element", "indices", "daily temperatures"]
+    }
+  },
+  {
+    "id": "car-fleet",
+    "title": "Car Fleet",
+    "section": "Stack",
+    "sectionOrder": 4,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Monotonic stack",
+    "functionName": "carFleet",
+    "signature": "function carFleet(target, position, speed)",
+    "harness": "function",
+    "params": [
+      { "name": "target", "type": "int" },
+      { "name": "position", "type": "int[]" },
+      { "name": "speed", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "statement": "Cars drive toward target without passing; faster cars catch up and slow down to form fleets. Return how many fleets reach target.",
+    "description": "There are `n` cars heading toward the same destination at mile `target`. Car `i` starts at `position[i]` and moves at constant speed `speed[i]`.\n\nA car cannot pass another car ahead of it; if it catches up, it merges into that fleet and matches the fleet's speed (cars catching up right at `target` still form one fleet). Return the number of car fleets that arrive at `target`.",
+    "examples": [
+      {
+        "input": "target = 12, position = [10,8,0,5,3], speed = [2,4,1,1,3]",
+        "output": "3",
+        "explanation": "Fleets: (10,8), (5,3), and (0)"
+      },
+      {
+        "input": "target = 100, position = [0,2,4], speed = [4,2,1]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ position.length = speed.length ≤ 10⁵",
+      "0 < target ≤ 10⁶",
+      "All positions are unique and strictly less than target",
+      "0 < speed[i] ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]], "expected": 3 },
+      { "args": [10, [3], [3]], "expected": 1 },
+      { "args": [100, [0, 2, 4], [4, 2, 1]], "expected": 1 },
+      { "args": [10, [6, 8], [3, 2]], "expected": 2 },
+      { "args": [10, [0, 4, 2], [2, 1, 3]], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Sort cars by starting position from closest to target backward. Compute each car's solo arrival time (target - pos) / speed. A trailing car merges into the fleet ahead iff its arrival time is <= the fleet's time; otherwise it starts a new, slower fleet.",
+      "pitfalls": [
+        "Sorting from farthest to closest makes it hard to know which car slows down first",
+        "Using strict < instead of <= misses cars that meet exactly at the target line",
+        "Rounding arrival time to an integer instead of floating-point division"
+      ],
+      "hint_ladder": [
+        "Which car can never be blocked by any other car?",
+        "If you sweep from the car closest to target backward, when does a trailing car catch up to the fleet ahead before the finish line?",
+        "Sort (pos, speed) descending by pos; track the current lead fleet time (or push times onto a stack) and increment fleets only when time > leadTime."
+      ],
+      "optimal": "O(n log n) time for sorting, O(n) space.",
+      "keyterms": ["car fleet", "arrival time", "sort descending", "monotonic stack"]
+    }
+  },
+  {
+    "id": "largest-rectangle-histogram",
+    "title": "Largest Rectangle in Histogram",
+    "section": "Stack",
+    "sectionOrder": 4,
+    "order": 7,
+    "difficulty": "Hard",
+    "topic": "Monotonic stack",
+    "functionName": "largestRectangleArea",
+    "signature": "function largestRectangleArea(heights)",
+    "harness": "function",
+    "params": [{ "name": "heights", "type": "int[]" }],
+    "returnType": "int",
+    "statement": "Given bar heights of width 1, return the area of the largest rectangle that fits inside the histogram.",
+    "description": "Given an array of integers `heights` representing the histogram's bar height where the width of each bar is `1`, return the area of the largest rectangle in the histogram.",
+    "examples": [
+      { "input": "heights = [2,1,5,6,2,3]", "output": "10" },
+      { "input": "heights = [2,4]", "output": "4" }
+    ],
+    "constraints": ["1 ≤ heights.length ≤ 10⁵", "0 ≤ heights[i] ≤ 10⁴"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 1, 5, 6, 2, 3]], "expected": 10 },
+      { "args": [[2, 4]], "expected": 4 },
+      { "args": [[2, 1, 2]], "expected": 3 },
+      { "args": [[0]], "expected": 0 },
+      { "args": [[6, 2, 5, 4, 5, 1, 6]], "expected": 12 }
+    ],
+    "mentor": {
+      "insight": "Maintain a monotonically increasing stack of bar indices. When a shorter bar arrives, popped bars just hit their right boundary; their left boundary is the new top of the stack. Append a sentinel height 0 at the end to flush remaining bars.",
+      "pitfalls": [
+        "Expanding left and right from every bar takes O(n squared)",
+        "Forgetting to flush remaining bars in the stack after the loop (sentinel 0 solves this cleanly)",
+        "Off-by-one width calculation: if stack is empty after popping, width is i, else i - stack[top] - 1"
+      ],
+      "hint_ladder": [
+        "If bar i is the shortest bar in a rectangle, how far left and right can that rectangle stretch?",
+        "What stack ordering tells you immediately when a previous bar just hit a shorter bar to its right?",
+        "Push indices onto an increasing stack; iterate i from 0 to heights.length (treating end as height 0), popping taller bars and computing height * width."
+      ],
+      "optimal": "O(n) time, O(n) space with a monotonic increasing stack.",
+      "keyterms": ["histogram", "monotonic stack", "sentinel", "rectangle area"]
+    }
+  }
+]

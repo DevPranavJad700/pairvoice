@@ -1,0 +1,878 @@
+[
+  {
+    "id": "chocolate-distribution-problem",
+    "title": "Chocolate Distribution Problem",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 37,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Sorting & sliding window",
+    "functionName": "minChocolateDiff",
+    "signature": "function minChocolateDiff(packets, students)",
+    "params": [
+      { "name": "packets", "type": "int[]" },
+      { "name": "students", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Pick one chocolate packet for each student so the gap between the largest and smallest chosen packet is minimized; return -1 if students is 0 or exceeds packets.length.",
+    "description": "Given an integer array `packets` where each entry represents the number of chocolates in a packet, and an integer `students`, assign exactly one distinct packet to each student.\n\nReturn the minimum possible difference between the largest and smallest packet count among the chosen packets. If `students` is `0` or greater than `packets.length`, return `-1`.",
+    "examples": [
+      {
+        "input": "packets = [3,4,1,9,56,7,9,12], students = 5",
+        "output": "6",
+        "explanation": "Choosing [3, 4, 7, 9, 9] gives 9 - 3 = 6"
+      },
+      {
+        "input": "packets = [7,3,2,4,9,12,56], students = 3",
+        "output": "2",
+        "explanation": "Choosing [2, 3, 4] gives 4 - 2 = 2"
+      },
+      {
+        "input": "packets = [12,4,7], students = 5",
+        "output": "-1"
+      }
+    ],
+    "constraints": [
+      "0 ≤ packets.length ≤ 10⁵",
+      "0 ≤ packets[i] ≤ 10⁹",
+      "0 ≤ students ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 4, 1, 9, 56, 7, 9, 12], 5], "expected": 6 },
+      { "args": [[7, 3, 2, 4, 9, 12, 56], 3], "expected": 2 },
+      { "args": [[3, 4, 1, 9, 56], 5], "expected": 55 },
+      { "args": [[12, 4, 7], 5], "expected": -1 },
+      { "args": [[12, 4, 7], 0], "expected": -1 },
+      { "args": [[5, 5, 5, 5], 2], "expected": 0 },
+      { "args": [[10], 1], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Once the packet sizes are sorted, any optimal selection of m packets forms a contiguous window of length m, because skipping a middle value can only widen the max-minus-min gap. Slide a fixed window across the sorted array and track the smallest endpoint difference.",
+      "pitfalls": [
+        "Forgetting to return -1 when students === 0 or students > packets.length",
+        "Off-by-one loop bound stopping before the last window i = n - students",
+        "Mutating the caller's array when sorting if immutability matters"
+      ],
+      "hint_ladder": [
+        "If the packet counts were sorted from smallest to largest, would an optimal choice ever skip an element between its min and max?",
+        "After sorting, how many candidate selections of size students do you need to examine?",
+        "Sort a copy ascending, then for i from 0 to n - students, take the minimum of sorted[i + students - 1] - sorted[i]."
+      ],
+      "optimal": "O(n log n) time, O(n) space (or O(1) extra space sorting in place).",
+      "keyterms": ["sorting", "sliding window", "minimum range", "edge case"]
+    }
+  },
+  {
+    "id": "minimize-the-heights-ii",
+    "title": "Minimize the Heights II",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 38,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Greedy & sorting",
+    "functionName": "getMinDiffHeights",
+    "signature": "function getMinDiffHeights(arr, k)",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Add or subtract k to every tower height exactly once without letting any height drop below 0, and return the smallest possible max-minus-min difference.",
+    "description": "Given an array `arr` of non-negative tower heights and a non-negative integer `k`, you must modify **every** element exactly once by either adding `k` or subtracting `k`.\n\nNo resulting tower height may be negative (`< 0`). Return the minimum possible difference between the tallest and shortest tower after the modification.",
+    "examples": [
+      {
+        "input": "arr = [1,5,8,10], k = 2",
+        "output": "5",
+        "explanation": "Changing to [3, 3, 6, 8] gives 8 - 3 = 5"
+      },
+      {
+        "input": "arr = [3,9,12,16,20], k = 3",
+        "output": "11",
+        "explanation": "Changing to [6, 12, 9, 13, 17] gives 17 - 6 = 11"
+      },
+      {
+        "input": "arr = [2,5,9], k = 6",
+        "output": "7",
+        "explanation": "Decreasing 5 by 6 would go negative; shifting all towers by +6 keeps the spread at 9 - 2 = 7"
+      }
+    ],
+    "constraints": [
+      "1 ≤ arr.length ≤ 10⁵",
+      "0 ≤ arr[i] ≤ 10⁷",
+      "0 ≤ k ≤ 10⁷"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 5, 8, 10], 2], "expected": 5 },
+      { "args": [[3, 9, 12, 16, 20], 3], "expected": 11 },
+      { "args": [[2, 5, 9], 6], "expected": 7 },
+      { "args": [[1, 5, 10], 4], "expected": 4 },
+      { "args": [[1, 2, 3], 2], "expected": 2 },
+      { "args": [[2, 6, 3, 4, 7, 2, 10, 3, 2, 1], 5], "expected": 7 },
+      { "args": [[1, 8, 10, 6, 4, 6, 9, 1], 7], "expected": 9 },
+      { "args": [[5], 10], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Sort the heights first. In an optimal valid choice, a prefix gets +k and the remaining suffix gets -k (flipping a lower tower down while pushing a higher tower up can never narrow the span). Test every split i where sorted[i+1] - k stays non-negative, comparing against the baseline sorted[n-1] - sorted[0].",
+      "pitfalls": [
+        "Allowing negative heights by skipping the sorted[i + 1] - k < 0 guard (that solves variant I, not II)",
+        "Assuming only the smallest element gets +k and the largest gets -k without checking inner split boundaries",
+        "Using min = sorted[0] + k without taking min with sorted[i + 1] - k, or max = sorted[n - 1] - k without taking max with sorted[i] + k"
+      ],
+      "hint_ladder": [
+        "If tower x <= tower y, why would it never help to subtract k from x while adding k to y?",
+        "After sorting, if indices 0..i go up by k and indices i+1..n-1 go down by k, which four values determine the new min and max?",
+        "Initialize ans = a[n-1] - a[0]. For each i in 0..n-2 with a[i+1] - k >= 0, compute lo = min(a[0]+k, a[i+1]-k) and hi = max(a[i]+k, a[n-1]-k) and update ans."
+      ],
+      "optimal": "O(n log n) time, O(n) space (or O(1) extra space sorting in place).",
+      "keyterms": ["greedy", "sorting", "partition split", "non-negative constraint"]
+    }
+  },
+  {
+    "id": "common-elements-in-three-sorted-arrays",
+    "title": "Common Elements in Three Sorted Arrays",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 39,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Three pointers",
+    "functionName": "commonInThreeSorted",
+    "signature": "function commonInThreeSorted(a, b, c)",
+    "params": [
+      { "name": "a", "type": "int[]" },
+      { "name": "b", "type": "int[]" },
+      { "name": "c", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return the unique integers common to three sorted arrays a, b, and c in ascending order.",
+    "description": "Given three arrays `a`, `b`, and `c` sorted in non-decreasing order, return a sorted array of all **distinct** values that appear in every one of the three arrays.",
+    "examples": [
+      {
+        "input": "a = [1,5,10,20,40,80], b = [6,7,20,80,100], c = [3,4,15,20,30,70,80,120]",
+        "output": "[20,80]"
+      },
+      {
+        "input": "a = [1,1,1,2,2,2], b = [1,1,2,2,2], c = [1,1,1,1,2,2,2,2]",
+        "output": "[1,2]",
+        "explanation": "Duplicates are included only once"
+      }
+    ],
+    "constraints": [
+      "0 ≤ a.length, b.length, c.length ≤ 10⁵",
+      "-10⁹ ≤ a[i], b[j], c[k] ≤ 10⁹",
+      "Each array is sorted in non-decreasing order"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 5, 10, 20, 40, 80], [6, 7, 20, 80, 100], [3, 4, 15, 20, 30, 70, 80, 120]], "expected": [20, 80] },
+      { "args": [[1, 1, 1, 2, 2, 2], [1, 1, 2, 2, 2], [1, 1, 1, 1, 2, 2, 2, 2]], "expected": [1, 2] },
+      { "args": [[1, 2, 3], [4, 5, 6], [7, 8, 9]], "expected": [] },
+      { "args": [[-5, -2, 0, 3], [-5, 0, 2, 3], [-6, -5, 3, 4]], "expected": [-5, 3] },
+      { "args": [[], [1, 2], [1, 2]], "expected": [] },
+      { "args": [[7, 7], [7], [7, 7, 7]], "expected": [7] }
+    ],
+    "mentor": {
+      "insight": "Walk all three sorted arrays simultaneously with pointers i, j, and k. If all three values match, record the value once (checking against the last pushed item to deduplicate) and advance all three pointers; otherwise advance the pointer pointing to the smallest value.",
+      "pitfalls": [
+        "Forgetting to deduplicate repeated common values when duplicates exist in all three arrays",
+        "Using hash sets allocates O(n) extra space when the sorted property allows O(1) auxiliary space",
+        "Advancing only one pointer on a match can still work if deduplicating, but advancing all three is cleaner"
+      ],
+      "hint_ladder": [
+        "Because all three arrays are sorted, what can you safely conclude about the smallest among a[i], b[j], and c[k] when they are not all equal?",
+        "How can you avoid emitting duplicates without maintaining a separate Set?",
+        "Loop while i < a.length && j < b.length && k < c.length; on equality push if out is empty or out[out.length - 1] !== a[i] and increment i, j, k; else increment whichever pointer is strictly smallest."
+      ],
+      "optimal": "O(n1 + n2 + n3) time, O(1) extra space beyond the output array.",
+      "keyterms": ["three pointers", "sorted arrays", "deduplication", "intersection"]
+    }
+  },
+  {
+    "id": "smallest-subarray-with-sum-greater-than-x",
+    "title": "Smallest Subarray With Sum Greater Than X",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 40,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Sliding window",
+    "functionName": "smallestSubarrayGreaterX",
+    "signature": "function smallestSubarrayGreaterX(nums, x)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "x", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum length of a contiguous subarray of non-negative integers whose sum is strictly greater than x, or 0 if none exists.",
+    "description": "Given an array of **non-negative** integers `nums` and an integer `x`, return the length of the shortest contiguous subarray whose sum is **strictly greater than** `x`.\n\nIf no such subarray exists, return `0`.",
+    "examples": [
+      {
+        "input": "nums = [1,4,45,6,0,19], x = 51",
+        "output": "3",
+        "explanation": "The subarray [4, 45, 6] has sum 55 > 51"
+      },
+      {
+        "input": "nums = [1,10,5,2,7], x = 9",
+        "output": "1",
+        "explanation": "The subarray [10] already exceeds 9"
+      },
+      {
+        "input": "nums = [1,2,3], x = 6",
+        "output": "0",
+        "explanation": "Total sum is 6, which is not strictly greater than 6"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "0 ≤ nums[i] ≤ 10⁴",
+      "0 ≤ x ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 4, 45, 6, 0, 19], 51], "expected": 3 },
+      { "args": [[1, 10, 5, 2, 7], 9], "expected": 1 },
+      { "args": [[1, 2, 3], 6], "expected": 0 },
+      { "args": [[1, 4, 45, 6, 10, 19], 51], "expected": 3 },
+      { "args": [[1, 11, 100, 1, 0, 200, 3, 2, 1, 250], 280], "expected": 4 },
+      { "args": [[5], 4], "expected": 1 },
+      { "args": [[5], 5], "expected": 0 },
+      { "args": [[0, 0, 5], 0], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Because every value is non-negative, expanding the right end never decreases the window sum and shrinking the left end never increases it. Expand right until sum > x, then greedily shrink left while sum remains strictly greater than x, recording the shortest valid length.",
+      "pitfalls": [
+        "Using >= x instead of strictly > x fails when a subarray sum equals x exactly",
+        "Forgetting to convert an untouched Infinity sentinel back to 0 when no valid window exists",
+        "Assuming this sliding window works with negative numbers (it requires non-negative values)"
+      ],
+      "hint_ladder": [
+        "When all numbers are non-negative, once a window already has sum > x, can adding more elements on the right ever give a shorter answer starting at the same left index?",
+        "How do you shrink the window safely once sum > x?",
+        "Maintain left = 0, sum = 0, best = Infinity. For right from 0 to n - 1, add nums[right]; while sum > x, update best = min(best, right - left + 1), subtract nums[left], and increment left."
+      ],
+      "optimal": "O(n) time, O(1) space with a variable-size sliding window.",
+      "keyterms": ["sliding window", "two pointers", "strict inequality", "non-negative array"]
+    }
+  },
+  {
+    "id": "three-way-partitioning",
+    "title": "Three-Way Partitioning",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 41,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Partitioning",
+    "functionName": "threeWayPartition",
+    "signature": "function threeWayPartition(arr, a, b)",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "a", "type": "int" },
+      { "name": "b", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return arr stably partitioned into elements < a, then elements in [a, b] inclusive, then elements > b, preserving relative order inside each group.",
+    "description": "Given an integer array `arr` and two bounds `a ≤ b`, return a new array containing all elements of `arr` arranged into three regions:\n\n1. All elements strictly less than `a`, in their original relative order.\n2. All elements in the inclusive range `[a, b]`, in their original relative order.\n3. All elements strictly greater than `b`, in their original relative order.",
+    "examples": [
+      {
+        "input": "arr = [1,14,5,20,4,2,54,20,87,98,3,1,32], a = 14, b = 20",
+        "output": "[1,5,4,2,3,1,14,20,20,54,87,98,32]"
+      },
+      {
+        "input": "arr = [4,1,3,2,5], a = 3, b = 3",
+        "output": "[1,2,3,4,5]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ arr.length ≤ 10⁵",
+      "-10⁹ ≤ arr[i] ≤ 10⁹",
+      "-10⁹ ≤ a ≤ b ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 14, 5, 20, 4, 2, 54, 20, 87, 98, 3, 1, 32], 14, 20], "expected": [1, 5, 4, 2, 3, 1, 14, 20, 20, 54, 87, 98, 32] },
+      { "args": [[4, 1, 3, 2, 5], 3, 3], "expected": [1, 2, 3, 4, 5] },
+      { "args": [[1, 2, 3], 10, 20], "expected": [1, 2, 3] },
+      { "args": [[30, 25, 40], 10, 20], "expected": [30, 25, 40] },
+      { "args": [[15, 10, 20, 12], 10, 20], "expected": [15, 10, 20, 12] },
+      { "args": [[-5, 0, 5, -2, 3, -10], -2, 3], "expected": [-5, -10, 0, -2, 3, 5] },
+      { "args": [[], 1, 5], "expected": [] }
+    ],
+    "mentor": {
+      "insight": "For a stable partition, collect elements into three buckets (less, middle, greater) in a single pass and concatenate them. Note as a follow-up that if stability is not required, the classic in-place Dutch National Flag algorithm partitions in O(n) time and O(1) extra space using low, mid, and high pointers.",
+      "pitfalls": [
+        "Treating endpoints a and b as exclusive instead of inclusive in the middle bucket",
+        "Using unstable swaps when this specification requires preserving relative order within each region",
+        "In the in-place Dutch National Flag follow-up, incrementing mid after swapping with high (the swapped-in element is unexamined)"
+      ],
+      "hint_ladder": [
+        "How many passes do you need if you place each element into one of three lists based on its comparison with a and b?",
+        "Make sure values equal to a or b land in the middle list so boundaries are inclusive.",
+        "Scan arr once pushing into less (< a), mid (<= b), or high (> b), then return less.concat(mid, high); discuss in-place Dutch National Flag as the O(1) space unstable variant."
+      ],
+      "optimal": "O(n) time, O(n) space for the stable version (O(1) extra space with unstable in-place Dutch National Flag).",
+      "keyterms": ["three-way partition", "Dutch National Flag", "stability", "buckets"]
+    }
+  },
+  {
+    "id": "minimum-swaps-and-k-together",
+    "title": "Minimum Swaps and K Together",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 42,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Sliding window",
+    "functionName": "minSwapsKTogether",
+    "signature": "function minSwapsKTogether(arr, k)",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of swaps between any two elements needed to bring all values <= k into a single contiguous subarray.",
+    "description": "Given an integer array `arr` and an integer `k`, you may swap any two elements in one move.\n\nReturn the minimum number of swaps required so that every element less than or equal to `k` lies together in one contiguous subarray.",
+    "examples": [
+      {
+        "input": "arr = [2,1,5,6,3], k = 3",
+        "output": "1",
+        "explanation": "Swap 5 and 3 to get [2, 1, 3, 6, 5]"
+      },
+      {
+        "input": "arr = [2,7,9,5,8,7,4], k = 6",
+        "output": "2",
+        "explanation": "Three elements are <= 6; every length-3 window contains at least two elements > 6"
+      }
+    ],
+    "constraints": [
+      "1 ≤ arr.length ≤ 10⁵",
+      "-10⁹ ≤ arr[i], k ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 1, 5, 6, 3], 3], "expected": 1 },
+      { "args": [[2, 7, 9, 5, 8, 7, 4], 6], "expected": 2 },
+      { "args": [[10, 12, 20, 20, 5, 19, 19, 12, 1, 20, 1], 1], "expected": 1 },
+      { "args": [[4, 16, 3, 8, 13, 2, 19, 4, 12, 2, 7, 17, 4, 19, 1], 9], "expected": 3 },
+      { "args": [[5, 6, 7], 3], "expected": 0 },
+      { "args": [[1, 2, 3], 5], "expected": 0 },
+      { "args": [[9, 2, 8], 3], "expected": 0 },
+      { "args": [[-5, 4, -1, 6, 0], 0], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Let good be the total count of elements <= k. Wherever those good elements end up, they must fill some contiguous window of length good. The swaps required for a candidate window equal the count of bad elements (> k) currently sitting inside it, so slide a fixed window of size good and minimize bad.",
+      "pitfalls": [
+        "Using strict < k instead of <= k",
+        "Forgetting that when good <= 1 or good === arr.length, zero swaps are needed",
+        "Counting elements <= k globally without fixing the window length to good"
+      ],
+      "hint_ladder": [
+        "If there are g elements <= k in total, what must the length of their final contiguous block be?",
+        "For one fixed target block of length g, how many swaps bring all g qualifying elements into it?",
+        "Count good = elements <= k; count bad = elements > k in arr[0..good-1]; slide the window of length good updating bad in O(1) per step and return the minimum bad seen."
+      ],
+      "optimal": "O(n) time, O(1) space using a fixed-size sliding window.",
+      "keyterms": ["sliding window", "fixed window", "swap count", "partitioning"]
+    }
+  },
+  {
+    "id": "kth-smallest-element-in-sorted-matrix",
+    "title": "Kth Smallest Element in a Sorted Matrix",
+    "section": "Matrix",
+    "sectionOrder": 2,
+    "order": 11,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Binary search",
+    "functionName": "kthSmallestMatrix",
+    "signature": "function kthSmallestMatrix(matrix, k)",
+    "params": [
+      { "name": "matrix", "type": "int[][]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the kth smallest element (1-indexed, counting duplicates) in an n x n matrix whose rows and columns are sorted in non-decreasing order.",
+    "description": "Given an `n × n` integer matrix `matrix` where every row and every column is sorted in non-decreasing order, return the `k`th smallest element in sorted order (1-indexed, counting duplicates).",
+    "examples": [
+      {
+        "input": "matrix = [[1,5,9],[10,11,13],[12,13,15]], k = 8",
+        "output": "13",
+        "explanation": "Sorted elements are [1, 5, 9, 10, 11, 12, 13, 13, 15]"
+      },
+      {
+        "input": "matrix = [[-5]], k = 1",
+        "output": "-5"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 300",
+      "matrix.length === matrix[i].length === n",
+      "-10⁹ ≤ matrix[i][j] ≤ 10⁹",
+      "1 ≤ k ≤ n²"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 5, 9], [10, 11, 13], [12, 13, 15]], 8], "expected": 13 },
+      { "args": [[[-5]], 1], "expected": -5 },
+      { "args": [[[1, 2], [1, 3]], 2], "expected": 1 },
+      { "args": [[[-10, -5], [-4, 0]], 3], "expected": -4 },
+      { "args": [[[1, 5, 9], [10, 11, 13], [12, 13, 15]], 1], "expected": 1 },
+      { "args": [[[1, 5, 9], [10, 11, 13], [12, 13, 15]], 9], "expected": 15 },
+      { "args": [[[1, 3, 5], [6, 7, 12], [11, 14, 14]], 6], "expected": 11 }
+    ],
+    "mentor": {
+      "insight": "Binary search the answer value over [matrix[0][0], matrix[n-1][n-1]]. For any candidate mid, count how many entries are <= mid in O(n) by walking from the bottom-left corner (moving up when > mid, else adding row + 1 and moving right). The smallest value with count >= k is guaranteed to lie in the matrix.",
+      "pitfalls": [
+        "Using Math.floor on (lo + hi) / 2 carelessly without handling negative bounds (JS floating division with Math.floor works cleanly for negative values; bitwise >> truncates toward 0 and breaks negative ranges)",
+        "Assuming matrix rows concatenated are fully sorted (element [1][0] can be smaller than [0][2])",
+        "Flattening and sorting takes O(n^2 log n) and O(n^2) space instead of O(n log range) with O(1) space"
+      ],
+      "hint_ladder": [
+        "Can you binary search over values between the top-left minimum and bottom-right maximum rather than indices?",
+        "Starting at the bottom-left corner (n - 1, 0), how quickly can you count entries <= mid using row and column sortedness?",
+        "While lo < hi, compute mid = lo + Math.floor((hi - lo) / 2). If countLessEqual(mid) < k set lo = mid + 1 else hi = mid; return lo. A min-heap merging sorted rows is a valid O(k log n) alternative."
+      ],
+      "optimal": "O(n log(max - min)) time, O(1) space via value-space binary search (or O(k log n) with a min-heap).",
+      "keyterms": ["binary search on answer", "sorted matrix", "staircase walk", "min-heap"]
+    }
+  },
+  {
+    "id": "common-elements-in-all-rows",
+    "title": "Common Elements in All Rows",
+    "section": "Matrix",
+    "sectionOrder": 2,
+    "order": 12,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Hash set",
+    "functionName": "commonInAllRows",
+    "signature": "function commonInAllRows(mat)",
+    "params": [{ "name": "mat", "type": "int[][]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return all distinct integers that appear in every row of the matrix, in any order.",
+    "description": "Given an `m × n` integer matrix `mat`, return an array containing every **distinct** value that occurs at least once in every row. The returned elements may be in any order.",
+    "examples": [
+      {
+        "input": "mat = [[1,2,1,4,8],[3,7,8,5,1],[8,7,7,3,1],[8,1,2,7,9]]",
+        "output": "[1,8]"
+      },
+      {
+        "input": "mat = [[5,2,5,2]]",
+        "output": "[2,5]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 500",
+      "-10⁹ ≤ mat[i][j] ≤ 10⁹"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": [[[1, 2, 1, 4, 8], [3, 7, 8, 5, 1], [8, 7, 7, 3, 1], [8, 1, 2, 7, 9]]], "expected": [1, 8] },
+      { "args": [[[5, 2, 5, 2]]], "expected": [2, 5] },
+      { "args": [[[1, 2], [3, 4], [5, 6]]], "expected": [] },
+      { "args": [[[-1, 0, -1], [-1, 2, 0], [0, -1, 3]]], "expected": [-1, 0] },
+      { "args": [[[7, 7], [7, 7], [7, 7]]], "expected": [7] },
+      { "args": [[[1, 1, 2], [1, 3, 4], [5, 1, 6]]], "expected": [1] }
+    ],
+    "mentor": {
+      "insight": "Maintain the candidate set of values present in all rows seen so far using a Map storing the last row index where each candidate appeared (initialized from row 0 with value 0). On row r, only advance keys whose stored value equals r - 1 to r, which prevents duplicates within a single row from double-counting.",
+      "pitfalls": [
+        "Incrementing a naive frequency counter without checking per-row deduplication allows [7, 7] in one row to impersonate two rows",
+        "Returning duplicate entries when row 0 contains repeated values",
+        "Forgetting to stop early if the candidate intersection becomes empty"
+      ],
+      "hint_ladder": [
+        "Which elements can possibly appear in every row of the matrix?",
+        "How can you avoid counting the same value twice when it repeats inside a single row?",
+        "Seed a Map with row 0 elements mapped to 0. For each row r from 1 to m - 1, for each x in row r, if map.get(x) === r - 1 set map.set(x, r). Return all keys whose final value equals m - 1."
+      ],
+      "optimal": "O(m * n) time, O(n) space.",
+      "keyterms": ["hash map", "row intersection", "deduplication", "matrix"]
+    }
+  },
+  {
+    "id": "find-duplicate-characters-in-string",
+    "title": "Find Duplicate Characters in a String",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 31,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Frequency map",
+    "functionName": "duplicateChars",
+    "signature": "function duplicateChars(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Return all unique characters appearing at least twice in s, sorted in ascending character-code order (case-sensitive, ignoring no characters).",
+    "description": "Given a string `s`, return an array of every **distinct** character that appears at least twice in `s`, sorted in ascending code-unit (ASCII/UTF-16) order.\n\nMatching is case-sensitive, and no characters (including spaces or punctuation) are ignored.",
+    "examples": [
+      {
+        "input": "s = \"geeksforgeeks\"",
+        "output": "[\"e\",\"g\",\"k\",\"s\"]"
+      },
+      {
+        "input": "s = \"abc\"",
+        "output": "[]"
+      },
+      {
+        "input": "s = \"aAaA\"",
+        "output": "[\"A\",\"a\"]",
+        "explanation": "Uppercase 'A' (65) sorts before lowercase 'a' (97)"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 10⁵",
+      "s consists of printable ASCII characters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["geeksforgeeks"], "expected": ["e", "g", "k", "s"] },
+      { "args": ["abc"], "expected": [] },
+      { "args": ["aAaA"], "expected": ["A", "a"] },
+      { "args": ["ab cd ab"], "expected": [" ", "a", "b"] },
+      { "args": [""], "expected": [] },
+      { "args": ["zzz"], "expected": ["z"] }
+    ],
+    "mentor": {
+      "insight": "Count occurrences of every character in a hash map (or fixed ASCII count array), filter keys with count >= 2, and sort them in ascending code-unit order.",
+      "pitfalls": [
+        "Using localeCompare instead of standard code-unit ordering puts 'a' before 'A' in most locales",
+        "Skipping whitespace or lowercasing characters when the problem is case-sensitive and ignores no characters",
+        "Emitting a character multiple times when it occurs three or more times"
+      ],
+      "hint_ladder": [
+        "What data structure counts occurrences for arbitrary characters in a single pass?",
+        "Once you have each character's frequency, which characters belong in the answer?",
+        "Populate a Map<char, count>, collect entries where count >= 2, and call .sort() (default UTF-16 code-unit order)."
+      ],
+      "optimal": "O(n + k log k) time (or O(n) with a fixed 128-slot ASCII table), O(k) space where k is distinct characters.",
+      "keyterms": ["frequency map", "case-sensitive", "code-unit order", "duplicates"]
+    }
+  },
+  {
+    "id": "count-bracket-reversals",
+    "title": "Count Bracket Reversals",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 32,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Stack & counting",
+    "functionName": "minBracketReversals",
+    "signature": "function minBracketReversals(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of bracket flips needed to balance a string of '{' and '}', or -1 if its length is odd.",
+    "description": "Given a string `s` consisting solely of `'{'` and `'}'`, each move reverses one bracket (`'{'` ↔ `'}'`).\n\nReturn the minimum number of reversals required to make `s` balanced, or `-1` if balancing is impossible.",
+    "examples": [
+      {
+        "input": "s = \"}{{}}{{\"",
+        "output": "-1",
+        "explanation": "Odd length strings can never be balanced"
+      },
+      {
+        "input": "s = \"}{\"",
+        "output": "2",
+        "explanation": "Flip both brackets to form \"{}\""
+      },
+      {
+        "input": "s = \"}{{}{{{\"",
+        "output": "-1"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 10⁵",
+      "s[i] is either '{' or '}'"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["}{{}}{{"], "expected": -1 },
+      { "args": ["}{"], "expected": 2 },
+      { "args": ["}{{}{{"], "expected": 3 },
+      { "args": ["{}{}"], "expected": 0 },
+      { "args": [""], "expected": 0 },
+      { "args": ["{{{{}}"], "expected": 1 },
+      { "args": ["}{{{}}"], "expected": 2 },
+      { "args": ["}}}}}}"], "expected": 3 },
+      { "args": ["}}}}{{"], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "Cancel every already-matched '{}' pair as you scan left to right using counters open and close (equivalent to a stack). Only unmatched '}' followed by unmatched '{' remain, with open + close even. Every pair of identical unmatched brackets takes 1 flip, while a leftover '}{' pair takes 2, yielding ceil(open / 2) + ceil(close / 2).",
+      "pitfalls": [
+        "Forgetting to return -1 immediately when s.length is odd",
+        "Computing (open + close) / 2 fails on '}{', which requires 2 reversals instead of 1",
+        "Allocating a stack unnecessarily when two integer counters hold the same state in O(1) space"
+      ],
+      "hint_ladder": [
+        "Can an odd-length bracket string ever be balanced by flipping individual characters?",
+        "If you remove all matched '{}' pairs, what shape does the remaining string always have?",
+        "Track open = 0, close = 0; on '{' increment open, on '}' decrement open if open > 0 else increment close. Return Math.ceil(open / 2) + Math.ceil(close / 2)."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["brackets", "stack cancellation", "greedy", "parity"]
+    }
+  },
+  {
+    "id": "longest-repeating-subsequence",
+    "title": "Longest Repeating Subsequence",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 33,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Dynamic programming",
+    "functionName": "longestRepeatingSubseq",
+    "signature": "function longestRepeatingSubseq(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest subsequence of s that occurs at least twice using different indices at every corresponding character (LCS of s with itself where i !== j).",
+    "description": "Given a string `s`, return the length of the longest subsequence that appears at least twice such that no character in the first occurrence shares the same index as its corresponding character in the second occurrence.\n\nIn other words, compute the longest common subsequence of `s` with itself with the restriction `i !== j` whenever matching `s[i]` with `s[j]`. (Note that an index may appear in one position of the first subsequence and a different position of the second, as in `\"aaa\"` → `2`.)",
+    "examples": [
+      {
+        "input": "s = \"axxzxy\"",
+        "output": "2",
+        "explanation": "The subsequence \"xx\" matches indices [1,2] with [2,4]"
+      },
+      {
+        "input": "s = \"aab\"",
+        "output": "1",
+        "explanation": "The subsequence \"a\" matches index 0 with index 1"
+      },
+      {
+        "input": "s = \"abcd\"",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 1000",
+      "s consists of English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["axxzxy"], "expected": 2 },
+      { "args": ["aab"], "expected": 1 },
+      { "args": ["aabb"], "expected": 2 },
+      { "args": ["aaa"], "expected": 2 },
+      { "args": ["abcd"], "expected": 0 },
+      { "args": ["abba"], "expected": 1 },
+      { "args": ["abab"], "expected": 2 },
+      { "args": [""], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "This problem reduces directly to Longest Common Subsequence of s with itself, adding the single constraint i !== j on the match transition so a character cannot match itself at the same position.",
+      "pitfalls": [
+        "Forbidding all index overlap between the two subsequences misses valid answers like 'aaa' -> 2 (indices [0,1] and [1,2])",
+        "Forgetting the i !== j guard trivially returns s.length",
+        "Returning substring length instead of subsequence length"
+      ],
+      "hint_ladder": [
+        "How does finding two occurrences of the same subsequence relate to Longest Common Subsequence?",
+        "What extra condition prevents every character from matching itself?",
+        "Use LCS DP table dp[i][j]: if s[i-1] === s[j-1] && i !== j set 1 + dp[i-1][j-1], else max(dp[i-1][j], dp[i][j-1]). Space can be rolled to O(n)."
+      ],
+      "optimal": "O(n²) time, O(n) space with rolling 1D DP (or O(n²) with the full table).",
+      "keyterms": ["LCS", "dynamic programming", "subsequence", "index constraint"]
+    }
+  },
+  {
+    "id": "value-equal-to-index-value",
+    "title": "Value Equal to Index Value",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 36,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Linear scan",
+    "functionName": "valueEqualToIndex",
+    "signature": "function valueEqualToIndex(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return all 1-based indices i (in ascending order) where nums[i - 1] === i.",
+    "description": "Given an integer array `nums`, find every **1-based** position `i` (`1 ≤ i ≤ nums.length`) such that `nums[i - 1] === i`, and return those values in ascending order.",
+    "examples": [
+      {
+        "input": "nums = [15,2,45,12,7]",
+        "output": "[2]",
+        "explanation": "At 1-based index 2, nums[1] = 2"
+      },
+      {
+        "input": "nums = [1]",
+        "output": "[1]"
+      },
+      {
+        "input": "nums = [2,3,4,5]",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[15, 2, 45, 12, 7]], "expected": [2] },
+      { "args": [[1]], "expected": [1] },
+      { "args": [[1, 2, 3, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[2, 3, 4, 5]], "expected": [] },
+      { "args": [[0, 2, 3, 10, 5]], "expected": [2, 3, 5] },
+      { "args": [[-1, 0, 3, 4]], "expected": [3, 4] }
+    ],
+    "mentor": {
+      "insight": "Because the array is unsorted and may contain duplicates or negative numbers, you must inspect every position once. Collect i + 1 whenever nums[i] === i + 1.",
+      "pitfalls": [
+        "Comparing nums[i] === i (0-based) instead of nums[i] === i + 1 (1-based)",
+        "Assuming binary search works here (the input is not guaranteed to be sorted or strictly increasing)",
+        "Stopping at the first match instead of returning all matching indices"
+      ],
+      "hint_ladder": [
+        "For 0-based loop index i, what is its corresponding 1-based position?",
+        "Can you skip any element if nums is unsorted?",
+        "Loop i from 0 to nums.length - 1; if nums[i] === i + 1, push i + 1 to the result array."
+      ],
+      "optimal": "O(n) time, O(1) extra space beyond the output array.",
+      "keyterms": ["1-based indexing", "linear scan", "fixed point"]
+    }
+  },
+  {
+    "id": "minimum-swaps-to-sort-array",
+    "title": "Minimum Swaps to Sort Array",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 37,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Cycle decomposition",
+    "functionName": "minSwapsToSort",
+    "signature": "function minSwapsToSort(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of swaps between any two elements needed to sort an array of distinct integers in ascending order.",
+    "description": "Given an integer array `nums` containing **distinct** elements, you may swap any two elements in one move.\n\nReturn the minimum number of swaps required to sort `nums` in strictly ascending order.",
+    "examples": [
+      {
+        "input": "nums = [2,8,5,4]",
+        "output": "1",
+        "explanation": "Swap 8 and 4 to obtain [2, 4, 5, 8]"
+      },
+      {
+        "input": "nums = [10,19,6,3,5]",
+        "output": "2",
+        "explanation": "Swap (10, 3) and (19, 5)"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹",
+      "All elements in nums are distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 8, 5, 4]], "expected": 1 },
+      { "args": [[10, 19, 6, 3, 5]], "expected": 2 },
+      { "args": [[1, 5, 4, 3, 2]], "expected": 2 },
+      { "args": [[1, 2, 3, 4]], "expected": 0 },
+      { "args": [[4, 3, 2, 1]], "expected": 2 },
+      { "args": [[2, 3, 4, 5, 1]], "expected": 4 },
+      { "args": [[-3, 10, -1, 0]], "expected": 2 },
+      { "args": [[7]], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Pair each value with its original index and sort by value. The resulting index mapping forms disjoint permutation cycles; resolving a cycle of length c takes exactly c - 1 swaps, so the total minimum swaps is the sum of (c - 1) across all cycles.",
+      "pitfalls": [
+        "Simulating bubble sort or insertion sort counts adjacent inversions rather than arbitrary-pair swaps",
+        "Using greedy selection-sort style swaps without careful index map updates yields O(n^2) time or double-counted moves",
+        "Forgetting to mark nodes visited when tracing a cycle"
+      ],
+      "hint_ladder": [
+        "After sorting (value, originalIndex) pairs by value, where does each original element belong?",
+        "If you draw directed edges from each position i to the original index of the element that belongs there, what graph structure appears?",
+        "Maintain a visited boolean array. For each unvisited index i, follow j = pairs[j][1] counting cycleSize until returning to i, and add cycleSize - 1 to swaps."
+      ],
+      "optimal": "O(n log n) time, O(n) space.",
+      "keyterms": ["cycle decomposition", "permutation", "sorting", "visited array"]
+    }
+  },
+  {
+    "id": "find-pair-given-difference",
+    "title": "Find Pair Given Difference",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 38,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Hash set",
+    "functionName": "hasPairWithDiff",
+    "signature": "function hasPairWithDiff(arr, targetDiff)",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "targetDiff", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if there exist two distinct indices i !== j with |arr[i] - arr[j]| === targetDiff, paying careful attention when targetDiff is 0.",
+    "description": "Given an integer array `arr` and a non-negative integer `targetDiff`, return `true` if there exist two **distinct** indices `i !== j` such that `|arr[i] - arr[j]| === targetDiff`, and `false` otherwise.\n\nWhen `targetDiff` is `0`, a valid pair exists only if at least one value appears twice.",
+    "examples": [
+      {
+        "input": "arr = [5,20,3,2,5,80], targetDiff = 78",
+        "output": "true",
+        "explanation": "|80 - 2| = 78"
+      },
+      {
+        "input": "arr = [90,70,20,80,50], targetDiff = 45",
+        "output": "false"
+      },
+      {
+        "input": "arr = [1,2,3,4], targetDiff = 0",
+        "output": "false",
+        "explanation": "No duplicate element exists to pair with itself"
+      }
+    ],
+    "constraints": [
+      "1 ≤ arr.length ≤ 10⁵",
+      "-10⁹ ≤ arr[i] ≤ 10⁹",
+      "0 ≤ targetDiff ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 20, 3, 2, 5, 80], 78], "expected": true },
+      { "args": [[90, 70, 20, 80, 50], 45], "expected": false },
+      { "args": [[1, 2, 3, 4], 0], "expected": false },
+      { "args": [[1, 2, 3, 2], 0], "expected": true },
+      { "args": [[-10, -3, 4], 7], "expected": true },
+      { "args": [[5], 0], "expected": false },
+      { "args": [[1, 100], 99], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Scan once with a hash set of previously seen numbers. Before adding x, check whether x + targetDiff or x - targetDiff is already in the set. Checking before inserting guarantees distinct indices and automatically handles targetDiff === 0 by returning true only on a duplicate.",
+      "pitfalls": [
+        "Inserting all elements into a Set first and checking set.has(x + targetDiff) falsely returns true for every non-empty array when targetDiff === 0",
+        "Checking only x + targetDiff misses pairs where the larger value was seen earlier",
+        "With the sort + two-pointer alternative, letting both pointers land on the same index breaks targetDiff === 0"
+      ],
+      "hint_ladder": [
+        "For the current value x, which two earlier values could pair with x to give an absolute difference of targetDiff?",
+        "What goes wrong when targetDiff is 0 if you populate the entire hash set before checking?",
+        "Create seen = new Set(). For each x in arr, if seen.has(x + d) || seen.has(x - d) return true; then seen.add(x). Return false at the end."
+      ],
+      "optimal": "O(n) time, O(n) space with a hash set (or O(n log n) time, O(1) space sorting + two pointers ensuring i !== j).",
+      "keyterms": ["hash set", "difference pair", "zero edge case", "two pointers"]
+    }
+  }
+]

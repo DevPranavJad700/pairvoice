@@ -1,0 +1,373 @@
+[
+  {
+    "id": "reconstruct-itinerary",
+    "title": "Reconstruct Itinerary",
+    "section": "Advanced Graphs",
+    "sectionOrder": 12,
+    "order": 1,
+    "difficulty": "Hard",
+    "topic": "Eulerian path (Hierholzer)",
+    "functionName": "findItinerary",
+    "signature": "function findItinerary(tickets)",
+    "params": [
+      { "name": "tickets", "type": "string[][]" }
+    ],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Use every [from, to] airline ticket exactly once starting at 'JFK', returning the lexicographically smallest complete itinerary.",
+    "description": "Given a list of airline `tickets` where `[from, to]` represents a one-way flight, reconstruct an itinerary that starts at `'JFK'` and uses every ticket exactly once.\n\nAt least one valid itinerary is guaranteed to exist. If multiple itineraries exist, return the lexicographically smallest one.",
+    "examples": [
+      {
+        "input": "tickets = [[\"MUC\",\"LHR\"],[\"JFK\",\"MUC\"],[\"SFO\",\"SJC\"],[\"LHR\",\"SFO\"]]",
+        "output": "[\"JFK\",\"MUC\",\"LHR\",\"SFO\",\"SJC\"]"
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"KUL\"],[\"JFK\",\"NRT\"],[\"NRT\",\"JFK\"]]",
+        "output": "[\"JFK\",\"NRT\",\"JFK\",\"KUL\"]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ tickets.length ≤ 300",
+      "Each airport code has 3 uppercase letters",
+      "A valid itinerary starting at 'JFK' always exists"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[["MUC", "LHR"], ["JFK", "MUC"], ["SFO", "SJC"], ["LHR", "SFO"]]],
+        "expected": ["JFK", "MUC", "LHR", "SFO", "SJC"]
+      },
+      {
+        "args": [[["JFK", "SFO"], ["JFK", "ATL"], ["SFO", "ATL"], ["ATL", "JFK"], ["ATL", "SFO"]]],
+        "expected": ["JFK", "ATL", "JFK", "SFO", "ATL", "SFO"]
+      },
+      {
+        "args": [[["JFK", "KUL"], ["JFK", "NRT"], ["NRT", "JFK"]]],
+        "expected": ["JFK", "NRT", "JFK", "KUL"]
+      },
+      {
+        "args": [[["JFK", "SFO"], ["JFK", "SFO"], ["SFO", "JFK"]]],
+        "expected": ["JFK", "SFO", "JFK", "SFO"]
+      },
+      {
+        "args": [[["JFK", "LAX"]]],
+        "expected": ["JFK", "LAX"]
+      }
+    ],
+    "mentor": {
+      "insight": "This is finding the lexicographically smallest Eulerian path starting at 'JFK' using Hierholzer's algorithm. Sort each airport's outgoing destinations in reverse order, greedily pop the smallest flight in DFS, and append the airport in post-order—then reverse the result.",
+      "pitfalls": [
+        "Naively picking the smallest destination in pre-order gets trapped in a dead end (like JFK -> KUL)",
+        "Using a Set drops duplicate tickets, which are valid and must each be used once",
+        "Using shift() on ascending arrays makes pops O(E); sorting descending and using pop() is O(1)"
+      ],
+      "hint_ladder": [
+        "Try [['JFK','KUL'],['JFK','NRT'],['NRT','JFK']]: why does greedily visiting 'KUL' first fail?",
+        "When your DFS runs out of outgoing flights at an airport, where in the final itinerary must that airport sit?",
+        "Sort each airport's neighbor list descending; DFS while popping the smallest destination, push airport to route after its loop finishes, and reverse route at the end."
+      ],
+      "optimal": "O(E log E) time for sorting flights, O(E) space.",
+      "keyterms": ["Eulerian path", "Hierholzer's algorithm", "post-order dfs", "dead end", "lexicographical"]
+    }
+  },
+  {
+    "id": "min-cost-to-connect-all-points",
+    "title": "Min Cost to Connect All Points",
+    "section": "Advanced Graphs",
+    "sectionOrder": 12,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Minimum spanning tree",
+    "functionName": "minCostConnectPoints",
+    "signature": "function minCostConnectPoints(points)",
+    "params": [
+      { "name": "points", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum total Manhattan distance required to connect all 2D points into a single connected graph.",
+    "description": "Given an array of `points` where `points[i] = [xi, yi]`, connect all points so that every pair has a path between them. The cost of an edge between two points is their Manhattan distance: `|xi - xj| + |yi - yj|`.\n\nReturn the minimum total edge cost needed to connect every point.",
+    "examples": [
+      {
+        "input": "points = [[0,0],[2,2],[3,10],[5,2],[7,0]]",
+        "output": "20"
+      },
+      {
+        "input": "points = [[3,12],[-2,5],[-4,1]]",
+        "output": "18"
+      }
+    ],
+    "constraints": [
+      "1 ≤ points.length ≤ 1000",
+      "-10⁶ ≤ xi, yi ≤ 10⁶",
+      "All points are distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]], "expected": 20 },
+      { "args": [[[3, 12], [-2, 5], [-4, 1]]], "expected": 18 },
+      { "args": [[[0, 0]]], "expected": 0 },
+      { "args": [[[1, 1], [4, 5]]], "expected": 7 },
+      { "args": [[[0, 0], [0, 3], [4, 0], [4, 3]]], "expected": 10 }
+    ],
+    "mentor": {
+      "insight": "This asks for the Minimum Spanning Tree of a complete graph of n points. Because E = O(n²), array-based Prim's algorithm runs in optimal O(n²) time and O(n) space without allocating all n² edges or a heap.",
+      "pitfalls": [
+        "Using Euclidean distance instead of Manhattan distance |x1 - x2| + |y1 - y2|",
+        "Building and sorting all O(n²) edges for Kruskal's algorithm uses O(n² log n) time and O(n²) memory",
+        "Forgetting to skip points already inside the MST when picking the next minimum"
+      ],
+      "hint_ladder": [
+        "What classic graph structure connects all vertices with minimum total edge weight?",
+        "Since every pair of points has an edge, does Prim's algorithm need to materialize all n² edges upfront?",
+        "Maintain inMst[] and minDist[] initialized to Infinity with minDist[0] = 0. Repeat n times: pick the unvisited point u with smallest minDist, add minDist[u] to total, and relax minDist[v] against Manhattan distance(u, v)."
+      ],
+      "optimal": "O(n²) time, O(n) space with array-based Prim's algorithm.",
+      "keyterms": ["MST", "Prim's algorithm", "Manhattan distance", "Kruskal", "dense graph"]
+    }
+  },
+  {
+    "id": "network-delay-time",
+    "title": "Network Delay Time",
+    "section": "Advanced Graphs",
+    "sectionOrder": 12,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Dijkstra's algorithm",
+    "functionName": "networkDelayTime",
+    "signature": "function networkDelayTime(times, n, k)",
+    "params": [
+      { "name": "times", "type": "int[][]" },
+      { "name": "n", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return how long it takes for a signal sent from node k to reach all n nodes along directed weighted edges times = [u, v, w], or -1 if unreachable.",
+    "description": "A directed network has `n` nodes labeled `1` to `n`. Each entry `[u, v, w]` in `times` gives a directed edge from `u` to `v` with travel time `w`.\n\nA signal leaves node `k` at time `0`. Return the time until every node receives the signal, or `-1` if any node can never be reached.",
+    "examples": [
+      {
+        "input": "times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2",
+        "output": "2"
+      },
+      {
+        "input": "times = [[1,2,1]], n = 2, k = 2",
+        "output": "-1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ n ≤ 100",
+      "1 ≤ times.length ≤ 6000",
+      "1 ≤ u, v ≤ n (u ≠ v), 0 ≤ w ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[2, 1, 1], [2, 3, 1], [3, 4, 1]], 4, 2], "expected": 2 },
+      { "args": [[[1, 2, 1]], 2, 1], "expected": 1 },
+      { "args": [[[1, 2, 1]], 2, 2], "expected": -1 },
+      { "args": [[[1, 2, 10], [1, 3, 2], [3, 2, 3], [2, 4, 1]], 4, 1], "expected": 6 },
+      { "args": [[[1, 2, 0], [2, 3, 2], [1, 3, 5]], 3, 1], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Because all edge weights are non-negative, the answer is the maximum shortest-path distance from k across nodes 1..n. Run Dijkstra's algorithm with a min-heap; if any node stays at Infinity, return -1.",
+      "pitfalls": [
+        "Using plain BFS ignores edge weights and finds fewest hops instead of smallest time",
+        "Summing shortest distances instead of taking their maximum (signal travels in parallel)",
+        "Forgetting to skip stale heap entries where popped distance > dist[u]"
+      ],
+      "hint_ladder": [
+        "Since the signal spreads along all outgoing edges simultaneously, which single node determines the final answer?",
+        "Why does standard BFS fail when edges have weights, and what algorithm fixes that for non-negative weights?",
+        "Run Dijkstra from k using a min-heap of [time, node], relaxing dist[v] = min(dist[v], time + w) and skipping stale pops; return max(dist[1..n]) or -1 if any is Infinity."
+      ],
+      "optimal": "O(E log V) time, O(V + E) space with a min-heap.",
+      "keyterms": ["Dijkstra", "min-heap", "shortest path", "relaxation", "non-negative weights"]
+    }
+  },
+  {
+    "id": "swim-in-rising-water",
+    "title": "Swim in Rising Water",
+    "section": "Advanced Graphs",
+    "sectionOrder": 12,
+    "order": 4,
+    "difficulty": "Hard",
+    "topic": "Modified Dijkstra / Binary search",
+    "functionName": "swimInWater",
+    "signature": "function swimInWater(grid)",
+    "params": [
+      { "name": "grid", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the earliest time t at which you can swim 4-directionally from (0, 0) to (n-1, n-1) when a cell is passable once grid[r][c] <= t.",
+    "description": "Given an `n × n` grid of distinct elevations `0..n² - 1`, at time `t` water fills every cell whose elevation is at most `t`.\n\nMoving between adjacent flooded cells takes zero time. Return the minimum `t` needed to travel horizontally or vertically from `(0, 0)` to `(n - 1, n - 1)`.",
+    "examples": [
+      {
+        "input": "grid = [[0,2],[1,3]]",
+        "output": "3"
+      },
+      {
+        "input": "grid = [[0,1,2,3,4],[24,23,22,21,5],[12,13,14,15,16],[11,17,18,19,20],[10,9,8,7,6]]",
+        "output": "16"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 50",
+      "grid contains a permutation of 0..n² - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 2], [1, 3]]], "expected": 3 },
+      {
+        "args": [
+          [
+            [0, 1, 2, 3, 4],
+            [24, 23, 22, 21, 5],
+            [12, 13, 14, 15, 16],
+            [11, 17, 18, 19, 20],
+            [10, 9, 8, 7, 6]
+          ]
+        ],
+        "expected": 16
+      },
+      { "args": [[[0]]], "expected": 0 },
+      { "args": [[[0, 8, 7], [1, 2, 6], [9, 3, 4]]], "expected": 4 },
+      { "args": [[[8, 1, 2], [7, 6, 3], [5, 4, 0]]], "expected": 8 }
+    ],
+    "mentor": {
+      "insight": "We want the path from (0,0) to (n-1,n-1) that minimizes the maximum cell elevation along the path. Run modified Dijkstra with a min-heap ordered by max elevation seen so far (initialized to grid[0][0]); the first time you pop (n-1, n-1) gives the optimal answer.",
+      "pitfalls": [
+        "Starting heap cost at 0 instead of grid[0][0] fails when the top-left cell is elevated",
+        "Summing edge weights instead of taking Math.max(curMax, grid[nr][nc])",
+        "Marking cells visited only when popping instead of enqueueing causes duplicate heap entries"
+      ],
+      "hint_ladder": [
+        "Instead of minimizing the sum of elevations along a path, what quantity are you trying to minimize?",
+        "How can Dijkstra's priority queue always expand the lowest reachable elevation frontier next?",
+        "Seed a min-heap with [grid[0][0], 0, 0] and mark (0,0) seen; repeatedly pop [t, r, c], return t at (n-1, n-1), and push unseen neighbors with [Math.max(t, grid[nr][nc]), nr, nc]."
+      ],
+      "optimal": "O(n² log n) time, O(n²) space (binary search + DFS also achieves O(n² log n)).",
+      "keyterms": ["modified Dijkstra", "minimax path", "min-heap", "binary search", "monotonic"]
+    }
+  },
+  {
+    "id": "alien-dictionary",
+    "title": "Alien Dictionary",
+    "section": "Advanced Graphs",
+    "sectionOrder": 12,
+    "order": 5,
+    "difficulty": "Hard",
+    "topic": "Topological sort",
+    "functionName": "alienOrder",
+    "signature": "function alienOrder(words)",
+    "params": [
+      { "name": "words", "type": "string[]" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Infer a valid character ordering for an alien alphabet from a sorted list of words, or return '' if the constraints are contradictory.",
+    "description": "You are given a list of strings `words` sorted lexicographically according to an unknown alphabet order.\n\nReturn any string listing every unique letter appearing in `words` in a valid alphabetical order consistent with the list. If no valid order exists (such as a cycle or a longer word preceding its own prefix), return `\"\"`.",
+    "examples": [
+      {
+        "input": "words = [\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]",
+        "output": "\"wertf\""
+      },
+      {
+        "input": "words = [\"z\",\"x\",\"z\"]",
+        "output": "\"\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ words.length ≤ 100",
+      "1 ≤ words[i].length ≤ 100",
+      "words[i] contains only lowercase English letters"
+    ],
+    "compare": "anyOf",
+    "tests": [
+      { "args": [["wrt", "wrf", "er", "ett", "rftt"]], "expected": ["wertf"] },
+      { "args": [["z", "x"]], "expected": ["zx"] },
+      { "args": [["z", "x", "z"]], "expected": [""] },
+      { "args": [["abc", "ab"]], "expected": [""] },
+      { "args": [["ac", "ab", "b"]], "expected": ["acb", "cab"] }
+    ],
+    "mentor": {
+      "insight": "Compare each adjacent pair of words: the very first differing index adds a directed edge a[j] → b[j]. Watch for two gotchas: a longer word appearing before its own prefix is immediately invalid, and duplicate edges must not inflate indegrees. Then run Kahn's topological sort.",
+      "pitfalls": [
+        "Missing the invalid prefix rule (e.g., ['abc', 'ab'] produces no differing character but is impossible)",
+        "Incrementing indegree twice when the same precedence edge appears in multiple word pairs",
+        "Forgetting to include letters that appear in words with zero edges in the graph"
+      ],
+      "hint_ladder": [
+        "When comparing two consecutive sorted words, how many character-order rules can you safely extract?",
+        "What if one word is a strict prefix of the word right before it, like 'abc' before 'ab'?",
+        "Initialize a Set adjacency map and indegree map for every unique character; extract the first mismatch edge from each adjacent pair (deduped via Set), return '' on invalid prefix, and run Kahn's BFS—returning '' if the output misses any character."
+      ],
+      "optimal": "O(C) time (where C is the total number of characters across words), O(1) space for fixed 26-letter alphabet.",
+      "keyterms": ["topological sort", "Kahn's algorithm", "prefix contradiction", "deduplicated edges", "cycle"]
+    }
+  },
+  {
+    "id": "cheapest-flights-within-k-stops",
+    "title": "Cheapest Flights Within K Stops",
+    "section": "Advanced Graphs",
+    "sectionOrder": 12,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Bellman-Ford / Layered BFS",
+    "functionName": "findCheapestPrice",
+    "signature": "function findCheapestPrice(n, flights, src, dst, k)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "flights", "type": "int[][]" },
+      { "name": "src", "type": "int" },
+      { "name": "dst", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum flight price from src to dst using at most k intermediate stops, or -1 if no such route exists.",
+    "description": "There are `n` cities connected by directed `flights`, where each entry is `[from, to, price]`.\n\nReturn the cheapest total price from `src` to `dst` using at most `k` intermediate stops (meaning at most `k + 1` flight segments). If no valid route exists, return `-1`.",
+    "examples": [
+      {
+        "input": "n = 4, flights = [[0,1,100],[1,2,100],[2,0,100],[1,3,600],[2,3,200]], src = 0, dst = 3, k = 1",
+        "output": "700"
+      },
+      {
+        "input": "n = 3, flights = [[0,1,100],[1,2,100],[0,2,500]], src = 0, dst = 2, k = 0",
+        "output": "500"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 100",
+      "0 ≤ flights.length ≤ n × (n - 1) / 2",
+      "1 ≤ price ≤ 10⁴",
+      "0 ≤ src, dst, k < n (src ≠ dst)"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [4, [[0, 1, 100], [1, 2, 100], [2, 0, 100], [1, 3, 600], [2, 3, 200]], 0, 3, 1],
+        "expected": 700
+      },
+      { "args": [3, [[0, 1, 100], [1, 2, 100], [0, 2, 500]], 0, 2, 1], "expected": 200 },
+      { "args": [3, [[0, 1, 100], [1, 2, 100], [0, 2, 500]], 0, 2, 0], "expected": 500 },
+      { "args": [4, [[0, 1, 1], [1, 2, 1], [2, 3, 1]], 0, 3, 1], "expected": -1 },
+      { "args": [4, [[0, 1, 1], [0, 2, 5], [1, 2, 1], [2, 3, 1]], 0, 3, 1], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "Run Bellman-Ford for exactly k + 1 rounds (since k intermediate stops allow k + 1 edges). Copy dist into a temp array each round so relaxations only read distances from the previous round and cannot chain extra flights in the same pass.",
+      "pitfalls": [
+        "Mutating dist in place lets one round chain multiple flights, exceeding k stops",
+        "Running k rounds instead of k + 1 rounds (0 stops still permits 1 direct flight)",
+        "Plain Dijkstra keyed only by node prunes a pricier path that uses fewer stops and later wins"
+      ],
+      "hint_ladder": [
+        "With at most k intermediate stops, what is the maximum number of flight edges you can take?",
+        "If you relax all flights once per round, why must you read from the previous round's array instead of updating dist in place?",
+        "Initialize dist[src] = 0 (others Infinity). Repeat k + 1 times: clone dist into next, relax every [u, v, w] reading dist[u] and writing next[v], then set dist = next. Return dist[dst] or -1."
+      ],
+      "optimal": "O(k · E) time, O(V) space with Bellman-Ford.",
+      "keyterms": ["Bellman-Ford", "k stops", "snapshot array", "edge relaxation", "shortest path"]
+    }
+  }
+]

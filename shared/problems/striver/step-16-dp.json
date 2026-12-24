@@ -1,0 +1,1348 @@
+[
+  {
+    "id": "frog-jump-dp",
+    "title": "Frog Jump",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 3,
+    "difficulty": "Easy",
+    "topic": "1D DP",
+    "subtopic": "1D DP",
+    "functionName": "frogJump",
+    "signature": "function frogJump(heights)",
+    "params": [
+      { "name": "heights", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum total energy to jump from stone 0 to the last stone taking 1 or 2 steps, where a jump costs |heights[j] - heights[i]|.",
+    "description": "A frog starts on stone `0` of a row described by `heights`, where `heights[i]` is the elevation of stone `i`. From stone `i`, the frog can leap to stone `i + 1` or stone `i + 2`, spending `|heights[j] - heights[i]|` energy on the leap.\n\nReturn the minimum total energy required to reach the last stone `heights.length - 1`.",
+    "examples": [
+      {
+        "input": "heights = [10,20,30,10]",
+        "output": "20",
+        "explanation": "Jump 0 → 1 → 3 for |20 - 10| + |10 - 20| = 20 energy."
+      },
+      {
+        "input": "heights = [30,10,60,10,60,50]",
+        "output": "40",
+        "explanation": "Jump 0 → 2 → 4 → 5 for |60 - 30| + |60 - 60| + |50 - 60| = 40 energy."
+      }
+    ],
+    "constraints": [
+      "1 ≤ heights.length ≤ 10⁵",
+      "0 ≤ heights[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 20, 30, 10]], "expected": 20 },
+      { "args": [[30, 10, 60, 10, 60, 50]], "expected": 40 },
+      { "args": [[10]], "expected": 0 },
+      { "args": [[10, 20]], "expected": 10 },
+      { "args": [[10, 50, 10, 50, 10]], "expected": 0 },
+      { "args": [[7, 4, 4, 2, 6, 6, 3, 4]], "expected": 7 },
+      { "args": [[100, 1, 100, 1]], "expected": 99 }
+    ],
+    "mentor": {
+      "insight": "To land on stone i, the frog came from i - 1 or i - 2. Therefore dp[i] = min(dp[i - 1] + |h[i] - h[i - 1]|, dp[i - 2] + |h[i] - h[i - 2]|). Because only the previous two states matter, keep two rolling variables.",
+      "pitfalls": [
+        "Picking the locally cheaper next hop greedily fails when a larger immediate jump bypasses expensive peaks",
+        "Forgetting to guard n === 1 where zero jumps are needed and dp[1] does not exist",
+        "Forgetting absolute value on downward jumps"
+      ],
+      "hint_ladder": [
+        "If you are standing on stone i, which earlier stones could you have jumped from?",
+        "Write the minimum cost to reach stone i using the minimum costs for stones i - 1 and i - 2.",
+        "Initialize prev2 = 0 and prev1 = |h[1] - h[0]|, then iterate i from 2 to n - 1 updating cur = min(prev1 + |h[i] - h[i - 1]|, prev2 + |h[i] - h[i - 2]|)."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["1D DP", "rolling variables", "transition", "absolute difference"]
+    }
+  },
+  {
+    "id": "ninjas-training-dp",
+    "title": "Ninja's Training",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "2D DP",
+    "subtopic": "2D / Grid DP",
+    "functionName": "ninjaTraining",
+    "signature": "function ninjaTraining(points)",
+    "params": [
+      { "name": "points", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Choose one of 3 activities each day from an n × 3 points matrix without repeating the previous day's activity, maximizing total points.",
+    "description": "You are given an `n × 3` matrix `points`, where `points[day][activity]` is the score earned by choosing activity `0`, `1`, or `2` on that day. You must pick exactly one activity per day, and you cannot pick the same activity on two consecutive days.\n\nReturn the maximum total score achievable across all `n` days.",
+    "examples": [
+      {
+        "input": "points = [[10,40,70],[20,50,80],[30,60,90]]",
+        "output": "210",
+        "explanation": "Pick activity 2 (70), activity 1 (50), then activity 2 (90) for 210."
+      },
+      {
+        "input": "points = [[1,2,5],[3,1,1],[3,3,3]]",
+        "output": "11",
+        "explanation": "Pick activity 2 (5), activity 0 (3), then activity 1 or 2 (3) for 11."
+      }
+    ],
+    "constraints": [
+      "1 ≤ points.length ≤ 10⁵",
+      "points[i].length == 3",
+      "0 ≤ points[i][j] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[10, 40, 70], [20, 50, 80], [30, 60, 90]]], "expected": 210 },
+      { "args": [[[1, 2, 5], [3, 1, 1], [3, 3, 3]]], "expected": 11 },
+      { "args": [[[18, 11, 19], [4, 13, 7], [1, 8, 13]]], "expected": 45 },
+      { "args": [[[10, 50, 1], [5, 100, 11]]], "expected": 110 },
+      { "args": [[[5, 12, 9]]], "expected": 12 },
+      { "args": [[[0, 0, 0], [0, 0, 0]]], "expected": 0 },
+      { "args": [[[10, 10, 10], [20, 20, 20], [30, 30, 30]]], "expected": 60 }
+    ],
+    "mentor": {
+      "insight": "A greedy choice of each day's highest score blocks that activity the next day, which can lose a huge future reward. Track three states per day—the best total ending with activity 0, 1, or 2—and update each day from the max of the other two activities on the previous day.",
+      "pitfalls": [
+        "Updating the 3-element state array in place corrupts the values read by the other activities on the same day",
+        "Taking the daily maximum greedily fails on cases like [[10, 50, 1], [5, 100, 11]]",
+        "Forgetting to return the maximum over all three activities on the final day"
+      ],
+      "hint_ladder": [
+        "What extra information besides the day index determines which choices are still legal tomorrow?",
+        "If dp[a] stores the best score ending on activity a yesterday, how do you compute today's best ending on activity 0?",
+        "Initialize prev = points[0]. For each subsequent day compute a fresh triple [p0 + max(prev[1], prev[2]), p1 + max(prev[0], prev[2]), p2 + max(prev[0], prev[1])] and return max(prev)."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["2D DP", "state compression", "no consecutive repeat", "rolling triple"]
+    }
+  },
+  {
+    "id": "unique-paths-ii",
+    "title": "Unique Paths II",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 9,
+    "difficulty": "Medium",
+    "topic": "Grid DP",
+    "subtopic": "2D / Grid DP",
+    "functionName": "uniquePathsWithObstacles",
+    "signature": "function uniquePathsWithObstacles(grid)",
+    "params": [
+      { "name": "grid", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count distinct right/down paths from top-left to bottom-right of a grid where 1 marks an impassable obstacle.",
+    "description": "You are given an `m × n` integer matrix `grid` where `0` represents an open cell and `1` represents an obstacle. Starting at `(0, 0)`, you can move only **right** or **down** in each step and cannot enter obstacle cells.\n\nReturn the number of unique paths to `(m - 1, n - 1)`.",
+    "examples": [
+      {
+        "input": "grid = [[0,0,0],[0,1,0],[0,0,0]]",
+        "output": "2",
+        "explanation": "One path goes right along the top edge then down; the other goes down the left edge then right."
+      },
+      {
+        "input": "grid = [[0,1],[0,0]]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 100",
+      "grid[r][c] is 0 or 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 0, 0], [0, 1, 0], [0, 0, 0]]], "expected": 2 },
+      { "args": [[[0, 1], [0, 0]]], "expected": 1 },
+      { "args": [[[1, 0]]], "expected": 0 },
+      { "args": [[[0, 0], [0, 1]]], "expected": 0 },
+      { "args": [[[0]]], "expected": 1 },
+      { "args": [[[0, 0, 0], [0, 0, 0], [0, 0, 0]]], "expected": 6 },
+      { "args": [[[0, 1, 0, 0], [0, 0, 0, 0], [1, 0, 1, 0], [0, 0, 0, 0]]], "expected": 2 },
+      { "args": [[[0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 0]]], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "The recurrence mirrors Unique Paths—ways(r, c) = ways(r - 1, c) + ways(r, c - 1)—except any obstacle cell resets its count to 0. A single 1D row array updated left to right works because dp[c] already holds the value from above before being updated.",
+      "pitfalls": [
+        "Forgetting to check whether the start cell (0, 0) or destination (m - 1, n - 1) is blocked",
+        "Setting the entire first row or first column to 1 even after hitting an obstacle",
+        "Skipping the reset dp[c] = 0 when rolling in 1D, which leaks counts straight through an obstacle"
+      ],
+      "hint_ladder": [
+        "When you stand on an open cell (r, c), which two neighbors feed paths into it, and what should its count be if it is an obstacle?",
+        "In the first row, once an obstacle appears at column k, how many paths reach columns beyond k?",
+        "Start with dp = array of n zeros and dp[0] = 1 (after returning 0 if start/end is 1). For each row and column left to right: if grid[r][c] === 1 set dp[c] = 0, else if c > 0 add dp[c - 1] to dp[c]."
+      ],
+      "optimal": "O(m · n) time, O(n) space.",
+      "keyterms": ["grid DP", "obstacles", "rolling array", "unique paths"]
+    }
+  },
+  {
+    "id": "minimum-path-sum",
+    "title": "Minimum Path Sum",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 10,
+    "difficulty": "Medium",
+    "topic": "Grid DP",
+    "subtopic": "2D / Grid DP",
+    "functionName": "minPathSum",
+    "signature": "function minPathSum(grid)",
+    "params": [
+      { "name": "grid", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Move only right or down from top-left to bottom-right in a non-negative grid and return the minimum possible sum of visited cells.",
+    "description": "Given an `m × n` grid filled with non-negative integers, find a path from `(0, 0)` to `(m - 1, n - 1)` that minimizes the sum of all numbers along the path.\n\nAt each step you may move only **right** or **down**.",
+    "examples": [
+      {
+        "input": "grid = [[1,3,1],[1,5,1],[4,2,1]]",
+        "output": "7",
+        "explanation": "The optimal path 1 → 3 → 1 → 1 → 1 totals 7."
+      },
+      {
+        "input": "grid = [[1,2,3],[4,5,6]]",
+        "output": "12"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 200",
+      "0 ≤ grid[r][c] ≤ 200"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 3, 1], [1, 5, 1], [4, 2, 1]]], "expected": 7 },
+      { "args": [[[1, 2, 3], [4, 5, 6]]], "expected": 12 },
+      { "args": [[[5]]], "expected": 5 },
+      { "args": [[[1, 2, 5], [3, 2, 1]]], "expected": 6 },
+      { "args": [[[0, 1, 0], [0, 0, 0]]], "expected": 0 },
+      { "args": [[[4, 1, 2, 3]]], "expected": 10 },
+      { "args": [[[4], [1], [2], [3]]], "expected": 10 }
+    ],
+    "mentor": {
+      "insight": "Because movement is strictly right or down, the grid is a DAG. Each cell's minimum sum is its own value plus min(top, left), with the top row and left column acting as prefix sums. You can roll this into a single array of length n without mutating the input.",
+      "pitfalls": [
+        "Using min(top, left) on the first row or column where one neighbor is out of bounds and defaulting it to 0",
+        "Choosing the smaller neighbor greedily instead of exploring both branches via DP",
+        "Mutating the caller's grid when a 1D dp array uses only O(n) extra space"
+      ],
+      "hint_ladder": [
+        "For cells in row 0 or column 0, how many ways exist to reach them?",
+        "For an interior cell (r, c), how does its optimal path sum depend on (r - 1, c) and (r, c - 1)?",
+        "Seed dp with prefix sums of row 0. For each subsequent row, set dp[0] += grid[r][0] and for c from 1 to n - 1 set dp[c] = min(dp[c], dp[c - 1]) + grid[r][c]."
+      ],
+      "optimal": "O(m · n) time, O(n) space.",
+      "keyterms": ["grid DP", "prefix sum", "rolling row", "minimum path"]
+    }
+  },
+  {
+    "id": "triangle-min-path-sum",
+    "title": "Triangle",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 11,
+    "difficulty": "Medium",
+    "topic": "Grid DP",
+    "subtopic": "2D / Grid DP",
+    "functionName": "minimumTotal",
+    "signature": "function minimumTotal(triangle)",
+    "params": [
+      { "name": "triangle", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum path sum from the apex to the base of a triangle, stepping from index c in row r to c or c + 1 in row r + 1.",
+    "description": "Given a triangular array of integers `triangle` where row `r` has `r + 1` elements, return the minimum path sum from top `(0, 0)` to any element in the bottom row.\n\nFrom `(r, c)`, you can move to `(r + 1, c)` or `(r + 1, c + 1)` in the next row. Values may be negative.",
+    "examples": [
+      {
+        "input": "triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]",
+        "output": "11",
+        "explanation": "2 → 3 → 5 → 1 sums to 11."
+      },
+      {
+        "input": "triangle = [[-1],[2,3],[1,-1,-3]]",
+        "output": "-1",
+        "explanation": "Taking 3 instead of 2 reaches -3 on the bottom row: -1 + 3 + (-3) = -1."
+      }
+    ],
+    "constraints": [
+      "1 ≤ triangle.length ≤ 200",
+      "triangle[r].length == r + 1",
+      "-10⁴ ≤ triangle[r][c] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[2], [3, 4], [6, 5, 7], [4, 1, 8, 3]]], "expected": 11 },
+      { "args": [[[-10]]], "expected": -10 },
+      { "args": [[[-1], [2, 3], [1, -1, -3]]], "expected": -1 },
+      { "args": [[[1], [2, 3]]], "expected": 3 },
+      { "args": [[[-1], [-2, -3], [5, 1, 10]]], "expected": -3 },
+      { "args": [[[5], [1, 9], [100, 100, 0]]], "expected": 14 }
+    ],
+    "mentor": {
+      "insight": "Working bottom up from the last row eliminates both boundary checks and the final scan over the bottom row. Initialize dp as a copy of the bottom row; moving upward from r = n - 2 to 0, update dp[c] = triangle[r][c] + min(dp[c], dp[c + 1]). The answer finishes at dp[0].",
+      "pitfalls": [
+        "Updating top down in 1D from left to right overwrites dp[c] before dp[c + 1] needs it",
+        "Picking the smaller child greedily misses deeper negative values like [[-1],[2,3],[1,-1,-3]]",
+        "Assuming all numbers are non-negative when initializing sentinel values"
+      ],
+      "hint_ladder": [
+        "What happens to boundary checks if you start from the bottom row and move upward toward the apex?",
+        "For cell (r, c) in the bottom-up direction, which two entries of the row below are always valid?",
+        "Copy the last row into dp. For r from n - 2 down to 0 and c from 0 to r, set dp[c] = triangle[r][c] + min(dp[c], dp[c + 1]), then return dp[0]."
+      ],
+      "optimal": "O(n²) time, O(n) space where n is the number of rows.",
+      "keyterms": ["bottom-up DP", "triangle", "space optimization", "negative weights"]
+    }
+  },
+  {
+    "id": "minimum-falling-path-sum",
+    "title": "Minimum Falling Path Sum",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 12,
+    "difficulty": "Medium",
+    "topic": "Grid DP",
+    "subtopic": "2D / Grid DP",
+    "functionName": "minFallingPathSum",
+    "signature": "function minFallingPathSum(matrix)",
+    "params": [
+      { "name": "matrix", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Start at any cell in row 0 of an n × n matrix and step down-left, down, or down-right to minimize the sum on reaching the last row.",
+    "description": "Given an `n × n` integer matrix `matrix`, return the minimum sum of any falling path through `matrix`.\n\nA falling path begins at any column in row `0`, and from `(r, c)` moves to `(r + 1, c - 1)`, `(r + 1, c)`, or `(r + 1, c + 1)` (staying inside column bounds).",
+    "examples": [
+      {
+        "input": "matrix = [[2,1,3],[6,5,4],[7,8,9]]",
+        "output": "13",
+        "explanation": "1 → 5 → 7 and 1 → 4 → 8 both sum to 13."
+      },
+      {
+        "input": "matrix = [[-19,57],[-40,-5]]",
+        "output": "-59",
+        "explanation": "-19 → -40 sums to -59."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 100",
+      "-100 ≤ matrix[r][c] ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[2, 1, 3], [6, 5, 4], [7, 8, 9]]], "expected": 13 },
+      { "args": [[[-19, 57], [-40, -5]]], "expected": -59 },
+      { "args": [[[-48]]], "expected": -48 },
+      { "args": [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]], "expected": 12 },
+      { "args": [[[100, -42, -46, -41], [31, 97, 10, -10], [-58, -51, 82, 89], [51, 81, 69, -51]]], "expected": -36 },
+      { "args": [[[5, -2], [-3, 4]]], "expected": -5 }
+    ],
+    "mentor": {
+      "insight": "Each row depends only on the row above it: dp[r][c] = matrix[r][c] + min(prev[c - 1], prev[c], prev[c + 1]) within column bounds. Because column c needs both prev[c - 1] and prev[c + 1], compute into a new cur row (or save prevLeft) before swapping.",
+      "pitfalls": [
+        "Overwriting prev[c] in place breaks prev[c + 1]'s lookup of its upper-left parent",
+        "Defaulting out-of-bounds columns to 0 instead of Infinity breaks negative-valued grids",
+        "Returning only prev[0] instead of the minimum across the entire final row"
+      ],
+      "hint_ladder": [
+        "To arrive at cell (r, c), which cells in row r - 1 could you have stepped from?",
+        "Why is a single rolling array overwritten left to right unsafe unless you keep a temporary variable?",
+        "Set prev = matrix[0]. For each row r from 1 to n - 1, build cur[c] = matrix[r][c] + min of valid neighbors among prev[c - 1], prev[c], prev[c + 1], assign prev = cur, and return min(...prev)."
+      ],
+      "optimal": "O(n²) time, O(n) space.",
+      "keyterms": ["grid DP", "falling path", "rolling row", "boundary check"]
+    }
+  },
+  {
+    "id": "subset-sum-equals-target",
+    "title": "Subset Sum Equals Target",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 13,
+    "difficulty": "Medium",
+    "topic": "Subsequences DP",
+    "subtopic": "Subsequences DP",
+    "functionName": "isSubsetSum",
+    "signature": "function isSubsetSum(nums, target)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Determine whether any subset of non-negative integers in nums sums exactly to target.",
+    "description": "Given an array `nums` of non-negative integers and a non-negative integer `target`, return `true` if there is a subset of `nums` whose elements add up to `target`, and `false` otherwise.\n\nEach element may be used at most once, and the empty subset has sum `0`.",
+    "examples": [
+      {
+        "input": "nums = [2,3,7,8,10], target = 11",
+        "output": "true",
+        "explanation": "The subset [3, 8] sums to 11."
+      },
+      {
+        "input": "nums = [2,5,1,6,7], target = 4",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 200",
+      "0 ≤ nums[i] ≤ 1000",
+      "0 ≤ target ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 3, 7, 8, 10], 11], "expected": true },
+      { "args": [[1, 2, 3, 4], 4], "expected": true },
+      { "args": [[4, 3, 2, 1], 5], "expected": true },
+      { "args": [[2, 5, 1, 6, 7], 4], "expected": false },
+      { "args": [[3, 34, 4, 12, 5, 2], 30], "expected": false },
+      { "args": [[1, 2, 3], 0], "expected": true },
+      { "args": [[0, 0], 0], "expected": true },
+      { "args": [[], 0], "expected": true },
+      { "args": [[], 1], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Maintain a boolean array dp where dp[s] indicates whether sum s is reachable using elements seen so far, starting with dp[0] = true. For each num, iterate s backward from target down to num so each element is used at most once (turning it into 0/1 knapsack reachability).",
+      "pitfalls": [
+        "Iterating s forward from num to target reuses the same element multiple times (unbounded knapsack bug)",
+        "Forgetting dp[0] = true when target is 0 or nums is empty",
+        "Using exponential backtracking without memoizing (index, sum)"
+      ],
+      "hint_ladder": [
+        "Instead of tracking all subsets, what single boolean fact per sum from 0 to target do you need after processing the first i elements?",
+        "Why must the inner loop over sum s run backward when updating a single 1D array?",
+        "Create dp[0..target] initialized to false with dp[0] = true. For each num in nums and s from target down to num, set dp[s] = dp[s] || dp[s - num]. Return dp[target]."
+      ],
+      "optimal": "O(n · target) time, O(target) space.",
+      "keyterms": ["0/1 knapsack", "subset sum", "backward loop", "reachability DP"]
+    }
+  },
+  {
+    "id": "count-subsets-with-sum-k",
+    "title": "Count Subsets with Sum K",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 15,
+    "difficulty": "Medium",
+    "topic": "Subsequences DP",
+    "subtopic": "Subsequences DP",
+    "functionName": "countSubsetsWithSum",
+    "signature": "function countSubsetsWithSum(nums, target)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count subsets of non-negative integers (including zeros) summing to target, modulo 10⁹ + 7.",
+    "description": "Given an array `nums` of non-negative integers (which may include `0`s) and a non-negative integer `target`, return the number of distinct-index subsets whose sum equals `target`.\n\nBecause the count can grow large, return the result modulo `10⁹ + 7`. The empty subset counts as a subset with sum `0`.",
+    "examples": [
+      {
+        "input": "nums = [1,2,2,3], target = 3",
+        "output": "3",
+        "explanation": "Index subsets summing to 3 are {0,1}, {0,2}, and {3}."
+      },
+      {
+        "input": "nums = [0,0,1], target = 1",
+        "output": "4",
+        "explanation": "Each zero can independently be included or excluded with the 1, yielding 4 subsets."
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 200",
+      "0 ≤ nums[i] ≤ 1000",
+      "0 ≤ target ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 2, 3], 3], "expected": 3 },
+      { "args": [[0, 0, 1], 1], "expected": 4 },
+      { "args": [[0, 0, 0], 0], "expected": 8 },
+      { "args": [[0, 1, 3], 0], "expected": 2 },
+      { "args": [[1, 1, 1, 1], 2], "expected": 6 },
+      { "args": [[2, 3, 5, 6, 8, 10], 10], "expected": 3 },
+      { "args": [[1, 2, 3], 10], "expected": 0 },
+      { "args": [[0, 0, 2, 2, 0, 4], 4], "expected": 16 },
+      { "args": [[1, 0, 2, 0, 3], 3], "expected": 8 },
+      {
+        "args": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0],
+        "expected": 359738130
+      }
+    ],
+    "mentor": {
+      "insight": "Let dp[s] be the number of subsets summing to s, initialized with dp[0] = 1. For each num, iterate s backward from target down to num and add dp[s - num] modulo 10⁹ + 7. Processing zeros naturally doubles dp[s] because s === s - 0 when the backward loop runs down to num = 0.",
+      "pitfalls": [
+        "Short-circuiting base case dp[i][0] = 1 in a 2D/top-down solution drops subsets that include zeros",
+        "Iterating s forward instead of backward turns the count into unbounded coin change",
+        "Forgetting to apply % 1000000007 on every addition overflows 32-bit integers and even safe JS integers with many zeros"
+      ],
+      "hint_ladder": [
+        "How does including a zero element affect the number of subsets that already achieve sum s?",
+        "Why does seeding dp[0] = 1 and running the inner loop down to s = num automatically handle zeros?",
+        "Maintain dp[0..target] with dp[0] = 1. For each num in nums and s from target down to num, set dp[s] = (dp[s] + dp[s - num]) % 1000000007. Return dp[target]."
+      ],
+      "optimal": "O(n · target) time, O(target) space.",
+      "keyterms": ["0/1 knapsack", "subset count", "zeros edge case", "modular arithmetic"]
+    }
+  },
+  {
+    "id": "zero-one-knapsack",
+    "title": "0/1 Knapsack",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 19,
+    "difficulty": "Medium",
+    "topic": "0/1 Knapsack",
+    "subtopic": "Subsequences DP",
+    "functionName": "knapsack01",
+    "signature": "function knapsack01(weights, values, capacity)",
+    "params": [
+      { "name": "weights", "type": "int[]" },
+      { "name": "values", "type": "int[]" },
+      { "name": "capacity", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Select a subset of items each at most once so total weight stays within capacity and total value is maximized.",
+    "description": "You are given two arrays `weights` and `values` of equal length `n`, and a knapsack `capacity`. Each item `i` can be either taken once or skipped.\n\nReturn the maximum total value achievable without the combined weight exceeding `capacity`.",
+    "examples": [
+      {
+        "input": "weights = [1,2,4,5], values = [5,4,8,6], capacity = 5",
+        "output": "13",
+        "explanation": "Take item 0 (weight 1, value 5) and item 2 (weight 4, value 8)."
+      },
+      {
+        "input": "weights = [5,4,6,3], values = [10,40,30,50], capacity = 10",
+        "output": "90",
+        "explanation": "Take items 1 and 3 for total weight 7 and value 90."
+      }
+    ],
+    "constraints": [
+      "0 ≤ weights.length == values.length ≤ 200",
+      "0 ≤ weights[i], values[i] ≤ 10⁴",
+      "0 ≤ capacity ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 4, 5], [5, 4, 8, 6], 5], "expected": 13 },
+      { "args": [[4, 5, 1], [1, 2, 3], 4], "expected": 3 },
+      { "args": [[5, 4, 6, 3], [10, 40, 30, 50], 10], "expected": 90 },
+      { "args": [[3, 2, 4], [10, 20, 30], 0], "expected": 0 },
+      { "args": [[10, 20], [100, 200], 5], "expected": 0 },
+      { "args": [[0, 2, 3], [5, 6, 7], 3], "expected": 12 },
+      { "args": [[], [], 10], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Unlike fractional knapsack, greedy by value-to-weight ratio fails when items cannot be split. Maintain dp[c] as the best value achievable with weight budget c, and for each item sweep c backward from capacity down to w so the item is considered at most once.",
+      "pitfalls": [
+        "Sorting by value/weight ratio greedily is only optimal for fractional knapsack, not 0/1",
+        "Sweeping capacity forward lets the same item be picked multiple times",
+        "Skipping items with weight 0 fails when a zero-weight item carries positive value"
+      ],
+      "hint_ladder": [
+        "At item i and remaining capacity c, what two options do you compare?",
+        "Why does updating a 1D dp array from right to left preserve the previous item's row?",
+        "Initialize dp[0..capacity] to 0. For each item (w, v), iterate c from capacity down to w and set dp[c] = max(dp[c], dp[c - w] + v). Return dp[capacity]."
+      ],
+      "optimal": "O(n · capacity) time, O(capacity) space.",
+      "keyterms": ["0/1 knapsack", "backward sweep", "take or skip", "space optimization"]
+    }
+  },
+  {
+    "id": "longest-common-substring",
+    "title": "Longest Common Substring",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 21,
+    "difficulty": "Medium",
+    "topic": "Strings DP",
+    "subtopic": "Strings DP",
+    "functionName": "longestCommonSubstring",
+    "signature": "function longestCommonSubstring(s1, s2)",
+    "params": [
+      { "name": "s1", "type": "string" },
+      { "name": "s2", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest contiguous substring that appears in both s1 and s2.",
+    "description": "Given two strings `s1` and `s2`, return the length of the longest **contiguous** substring shared by both strings.\n\nIf the strings share no characters, return `0`.",
+    "examples": [
+      {
+        "input": "s1 = \"abcjklp\", s2 = \"acjkp\"",
+        "output": "3",
+        "explanation": "The longest common contiguous substring is \"cjk\"."
+      },
+      {
+        "input": "s1 = \"ABCDGH\", s2 = \"ACDGHR\"",
+        "output": "4",
+        "explanation": "The longest common contiguous substring is \"CDGH\"."
+      }
+    ],
+    "constraints": [
+      "0 ≤ s1.length, s2.length ≤ 1000",
+      "Strings consist of ASCII letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["abcjklp", "acjkp"], "expected": 3 },
+      { "args": ["ABCDGH", "ACDGHR"], "expected": 4 },
+      { "args": ["wasdijkl", "wsdjkl"], "expected": 3 },
+      { "args": ["abc", "def"], "expected": 0 },
+      { "args": ["", "abc"], "expected": 0 },
+      { "args": ["aaaa", "aa"], "expected": 2 },
+      { "args": ["xyzabcp", "abcpqr"], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Unlike LCS, a mismatch breaks contiguity immediately. Let dp[i][j] be the length of the common suffix ending right at s1[i - 1] and s2[j - 1]: it is dp[i - 1][j - 1] + 1 on a match and 0 on a mismatch. Track the global max across all pairs.",
+      "pitfalls": [
+        "Taking max(dp[i - 1][j], dp[i][j - 1]) on mismatch computes Longest Common Subsequence instead of Substring",
+        "Returning dp[m][n] instead of the maximum observed cell value",
+        "In 1D DP, forgetting to sweep j backward or forgetting to reset dp[j] = 0 on mismatch"
+      ],
+      "hint_ladder": [
+        "How does the recurrence change from Longest Common Subsequence when characters must be contiguous?",
+        "If s1[i - 1] !== s2[j - 1], what is the longest common substring ending exactly at (i - 1, j - 1)?",
+        "Use a 1D array dp[0..n] of zeros. For i from 1 to m and j from n down to 1: if characters match set dp[j] = dp[j - 1] + 1 and update best; else set dp[j] = 0."
+      ],
+      "optimal": "O(m · n) time, O(n) space.",
+      "keyterms": ["strings DP", "common substring", "contiguity reset", "rolling array"]
+    }
+  },
+  {
+    "id": "longest-palindromic-subsequence",
+    "title": "Longest Palindromic Subsequence",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 22,
+    "difficulty": "Medium",
+    "topic": "Strings DP",
+    "subtopic": "Strings DP",
+    "functionName": "longestPalindromeSubseq",
+    "signature": "function longestPalindromeSubseq(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest subsequence of s that reads the same forwards and backwards.",
+    "description": "Given a string `s`, find the length of its longest palindromic **subsequence**. A subsequence deletes zero or more characters without changing the relative order of the remaining characters.",
+    "examples": [
+      {
+        "input": "s = \"bbbab\"",
+        "output": "4",
+        "explanation": "One longest palindromic subsequence is \"bbbb\"."
+      },
+      {
+        "input": "s = \"cbbd\"",
+        "output": "2",
+        "explanation": "One longest palindromic subsequence is \"bb\"."
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 1000",
+      "s consists of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["bbbab"], "expected": 4 },
+      { "args": ["cbbd"], "expected": 2 },
+      { "args": ["a"], "expected": 1 },
+      { "args": ["abcdef"], "expected": 1 },
+      { "args": ["agbdba"], "expected": 5 },
+      { "args": ["character"], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "You can reduce this directly to LCS(s, reverse(s)), or run interval DP over s[i..j]: if s[i] === s[j] then dp[i][j] = 2 + dp[i + 1][j - 1], otherwise max(dp[i + 1][j], dp[i][j - 1]). Rolling the interval DP into 1D takes O(n) space.",
+      "pitfalls": [
+        "Confusing subsequence (non-contiguous) with substring (contiguous)",
+        "Iterating i forward instead of backward leaves dp[i + 1][j] uncomputed",
+        "Clobbering the diagonal value dp[i + 1][j - 1] in 1D DP before reading it"
+      ],
+      "hint_ladder": [
+        "What relationship connects palindromic subsequences of s to the reverse of s?",
+        "Directly on substring s[i..j], what happens when the two endpoints s[i] and s[j] match versus differ?",
+        "Loop i from n - 1 down to 0, setting dp[i] = 1 and prevDiag = 0. For j from i + 1 to n - 1, save temp = dp[j], update dp[j] = s[i] === s[j] ? prevDiag + 2 : max(dp[j], dp[j - 1]), then prevDiag = temp."
+      ],
+      "optimal": "O(n²) time, O(n) space.",
+      "keyterms": ["LPS", "LCS reduction", "interval DP", "subsequence"]
+    }
+  },
+  {
+    "id": "shortest-common-supersequence-length",
+    "title": "Shortest Common Supersequence Length",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 23,
+    "difficulty": "Hard",
+    "topic": "Strings DP",
+    "subtopic": "Strings DP",
+    "functionName": "shortestCommonSupersequenceLength",
+    "signature": "function shortestCommonSupersequenceLength(s1, s2)",
+    "params": [
+      { "name": "s1", "type": "string" },
+      { "name": "s2", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum length of a string that contains both s1 and s2 as subsequences.",
+    "description": "Given two strings `s1` and `s2`, return the length of the shortest string that contains **both** `s1` and `s2` as subsequences.",
+    "examples": [
+      {
+        "input": "s1 = \"brute\", s2 = \"groot\"",
+        "output": "8",
+        "explanation": "Their LCS is \"rt\" (length 2), so merging them gives length 5 + 5 - 2 = 8 (e.g. \"bgruoote\")."
+      },
+      {
+        "input": "s1 = \"abac\", s2 = \"cab\"",
+        "output": "5",
+        "explanation": "\"cabac\" contains both strings as subsequences."
+      }
+    ],
+    "constraints": [
+      "0 ≤ s1.length, s2.length ≤ 1000",
+      "Strings consist of English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["brute", "groot"], "expected": 8 },
+      { "args": ["abac", "cab"], "expected": 5 },
+      { "args": ["bleed", "blue"], "expected": 6 },
+      { "args": ["abc", "def"], "expected": 6 },
+      { "args": ["abc", "abc"], "expected": 3 },
+      { "args": ["", "abcd"], "expected": 4 },
+      { "args": ["AGGTAB", "GXTXAYB"], "expected": 9 }
+    ],
+    "mentor": {
+      "insight": "Every character in the Longest Common Subsequence only needs to appear once in the supersequence, while every non-shared character from s1 and s2 must appear separately. Therefore the shortest length is always s1.length + s2.length - LCS(s1, s2).",
+      "pitfalls": [
+        "Adding lengths without subtracting LCS duplicates shared characters",
+        "Subtracting the longest common substring instead of subsequence misses interleaved matches",
+        "Trying to reconstruct the full string when only the length is requested"
+      ],
+      "hint_ladder": [
+        "If you simply concatenate s1 and s2, which characters were written twice unnecessarily?",
+        "To minimize total length, which shared structure between s1 and s2 should you maximize?",
+        "Compute L = LCS(s1, s2) using a 1D rolling DP array in O(m · n) time and O(n) space, then return m + n - L."
+      ],
+      "optimal": "O(m · n) time, O(n) space.",
+      "keyterms": ["SCS", "LCS reduction", "subsequence", "rolling array"]
+    }
+  },
+  {
+    "id": "wildcard-matching",
+    "title": "Wildcard Matching",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 29,
+    "difficulty": "Hard",
+    "topic": "Strings DP",
+    "subtopic": "Strings DP",
+    "functionName": "isWildcardMatch",
+    "signature": "function isWildcardMatch(s, p)",
+    "params": [
+      { "name": "s", "type": "string" },
+      { "name": "p", "type": "string" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Match string s entirely against pattern p where '?' matches any single character and '*' matches any sequence including empty.",
+    "description": "Given an input string `s` and a pattern `p`, implement wildcard matching covering the **entire** string `s`:\n\n- `?` matches any single character.\n- `*` matches any sequence of zero or more characters.\n\nReturn `true` if `p` matches all of `s`, and `false` otherwise.",
+    "examples": [
+      {
+        "input": "s = \"adceb\", p = \"*a*b\"",
+        "output": "true",
+        "explanation": "The first '*' matches empty, 'a' matches 'a', the second '*' matches \"dce\", and 'b' matches 'b'."
+      },
+      {
+        "input": "s = \"acdcb\", p = \"a*c?b\"",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length, p.length ≤ 2000",
+      "s contains lowercase English letters; p contains lowercase English letters, '?', or '*'"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["aa", "a"], "expected": false },
+      { "args": ["aa", "*"], "expected": true },
+      { "args": ["cb", "?a"], "expected": false },
+      { "args": ["adceb", "*a*b"], "expected": true },
+      { "args": ["acdcb", "a*c?b"], "expected": false },
+      { "args": ["", "***"], "expected": true },
+      { "args": ["", "?"], "expected": false },
+      { "args": ["", ""], "expected": true },
+      { "args": ["mississippi", "m??*ss*?i*pi"], "expected": false },
+      { "args": ["aaabababaaabaababbbaaaabbbbbbabbbbabbbabbaabbababab", "*ab***ba**b*b*aaab*b"], "expected": true },
+      { "args": ["aaabababaaabaababbbaaaabbbbbbabbbbabbbabbaabbababac", "*ab***ba**b*b*aaab*b"], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Let dp[i][j] tell whether prefix s[0..i-1] matches p[0..j-1]. A literal match or '?' inherits dp[i - 1][j - 1], while '*' either matches empty (dp[i][j - 1]) or consumes one more character of s (dp[i - 1][j]). Rolling two 1D rows prevents exponential backtracking on repeated stars.",
+      "pitfalls": [
+        "Confusing wildcard '*' (any sequence) with regex '*' (repeats previous char)",
+        "Forgetting base row initialization: empty s matches p[0..j-1] only when every character up to j is '*'",
+        "Plain recursive backtracking blows up exponentially on patterns with many '*' tokens"
+      ],
+      "hint_ladder": [
+        "When does the empty string match a non-empty prefix of pattern p?",
+        "If p[j - 1] is '*', what two subproblems cover matching zero characters versus consuming s[i - 1]?",
+        "Initialize prev[0] = 1 and propagate prev[j] = prev[j - 1] while p[j - 1] === '*'. For each character of s build cur: on '*' set cur[j] = prev[j] || cur[j - 1]; on '?' or exact match set cur[j] = prev[j - 1]."
+      ],
+      "optimal": "O(m · n) time, O(n) space (greedy two-pointer variant reaches O(1) space and O(m + n) average).",
+      "keyterms": ["wildcard matching", "strings DP", "star transition", "base row"]
+    }
+  },
+  {
+    "id": "best-time-stock-ii",
+    "title": "Best Time to Buy and Sell Stock II",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 30,
+    "difficulty": "Medium",
+    "topic": "Stocks DP",
+    "subtopic": "Stocks DP",
+    "functionName": "maxProfitII",
+    "signature": "function maxProfitII(prices)",
+    "params": [
+      { "name": "prices", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "With unlimited stock transactions and at most one share held at a time, return the maximum total profit from prices.",
+    "description": "You are given an integer array `prices` where `prices[i]` is the price of a stock on day `i`. You may complete as many buy/sell transactions as you like (even buying and selling on the same day), but you can hold at most **one** share at a time.\n\nReturn the maximum total profit you can earn.",
+    "examples": [
+      {
+        "input": "prices = [7,1,5,3,6,4]",
+        "output": "7",
+        "explanation": "Buy at 1 and sell at 5 (+4), then buy at 3 and sell at 6 (+3)."
+      },
+      {
+        "input": "prices = [1,2,3,4,5]",
+        "output": "4",
+        "explanation": "Buy at 1 and sell at 5 for profit 4."
+      }
+    ],
+    "constraints": [
+      "1 ≤ prices.length ≤ 3 × 10⁴",
+      "0 ≤ prices[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[7, 1, 5, 3, 6, 4]], "expected": 7 },
+      { "args": [[1, 2, 3, 4, 5]], "expected": 4 },
+      { "args": [[7, 6, 4, 3, 1]], "expected": 0 },
+      { "args": [[5]], "expected": 0 },
+      { "args": [[2, 2, 2, 2]], "expected": 0 },
+      { "args": [[3, 3, 5, 0, 0, 3, 1, 4]], "expected": 8 }
+    ],
+    "mentor": {
+      "insight": "Any rising slope from valley to peak telescopes into the sum of its daily positive steps. Thus summing max(0, prices[i] - prices[i - 1]) yields the same exact optimum as the two-state (hold/cash) stock DP.",
+      "pitfalls": [
+        "Trying to find explicit local minima and maxima with tricky boundary conditions when summing positive deltas is equivalent",
+        "Forgetting to check prices.length <= 1 where profit is 0"
+      ],
+      "hint_ladder": [
+        "For a strictly rising run [1, 2, 5], how does buying at 1 and selling at 5 compare to collecting each day-to-day gain?",
+        "Which daily price changes should you add, and which should you skip?",
+        "Start profit = 0 and loop i from 1 to prices.length - 1: if prices[i] > prices[i - 1], add prices[i] - prices[i - 1] (or run hold/cash state DP)."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["stocks DP", "telescoping sum", "greedy equivalence", "hold/cash states"]
+    }
+  },
+  {
+    "id": "best-time-stock-iii",
+    "title": "Best Time to Buy and Sell Stock III",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 31,
+    "difficulty": "Hard",
+    "topic": "Stocks DP",
+    "subtopic": "Stocks DP",
+    "functionName": "maxProfitIII",
+    "signature": "function maxProfitIII(prices)",
+    "params": [
+      { "name": "prices", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Maximize stock profit from prices while completing at most two non-overlapping buy-sell transactions.",
+    "description": "You are given an integer array `prices` where `prices[i]` is the stock price on day `i`. You may perform at most **two** transactions, and you must sell before buying again.\n\nReturn the maximum total profit achievable.",
+    "examples": [
+      {
+        "input": "prices = [3,3,5,0,0,3,1,4]",
+        "output": "6",
+        "explanation": "Buy at 0 and sell at 3 (+3), then buy at 1 and sell at 4 (+3)."
+      },
+      {
+        "input": "prices = [1,2,4,2,5,7,2,4,9,0]",
+        "output": "13",
+        "explanation": "Buy at 1 and sell at 7 (+6), then buy at 2 and sell at 9 (+7)."
+      }
+    ],
+    "constraints": [
+      "1 ≤ prices.length ≤ 10⁵",
+      "0 ≤ prices[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 3, 5, 0, 0, 3, 1, 4]], "expected": 6 },
+      { "args": [[1, 2, 3, 4, 5]], "expected": 4 },
+      { "args": [[7, 6, 4, 3, 1]], "expected": 0 },
+      { "args": [[1]], "expected": 0 },
+      { "args": [[1, 2, 4, 2, 5, 7, 2, 4, 9, 0]], "expected": 13 },
+      { "args": [[2, 1, 2, 0, 1]], "expected": 2 },
+      { "args": [[14, 9, 10, 12, 4, 8, 1, 16]], "expected": 19 }
+    ],
+    "mentor": {
+      "insight": "Model the lifecycle with four running states: buy1 (best balance holding first share), sell1 (after first sale), buy2 (holding second share funded by sell1), and sell2 (after second sale). Updating all four sequentially on each price handles merging adjacent upward runs automatically.",
+      "pitfalls": [
+        "Summing the two largest upward slopes fails on [1, 2, 4, 2, 5, 7, 2, 4, 9, 0] where merging 1→4 and 2→7 into 1→7 is better",
+        "Initializing buy1 or buy2 to 0 instead of -Infinity blocks valid purchases when prices are positive",
+        "Forgetting that using zero or one transaction is allowed (handled because sell1/sell2 start at 0)"
+      ],
+      "hint_ladder": [
+        "What are the four sequential milestones a trader passes through during at most two transactions?",
+        "How does the profit kept from the first sale feed into the effective cost of buying the second share?",
+        "Set buy1 = buy2 = -Infinity and sell1 = sell2 = 0. For each price: buy1 = max(buy1, -price), sell1 = max(sell1, buy1 + price), buy2 = max(buy2, sell1 - price), sell2 = max(sell2, buy2 + price). Return sell2."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["stocks DP", "state machine", "transaction cap", "buy/sell states"]
+    }
+  },
+  {
+    "id": "best-time-stock-with-fee",
+    "title": "Best Time to Buy and Sell Stock with Transaction Fee",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 33,
+    "difficulty": "Medium",
+    "topic": "Stocks DP",
+    "subtopic": "Stocks DP",
+    "functionName": "maxProfitWithFee",
+    "signature": "function maxProfitWithFee(prices, fee)",
+    "params": [
+      { "name": "prices", "type": "int[]" },
+      { "name": "fee", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Maximize profit with unlimited stock transactions where each completed buy-sell transaction incurs a fixed fee.",
+    "description": "You are given an integer array `prices` and a non-negative integer `fee`. You may complete as many transactions as you want while holding at most **one** share at a time, but you must pay `fee` once for each completed buy-sell transaction.\n\nReturn the maximum total profit achievable.",
+    "examples": [
+      {
+        "input": "prices = [1,3,2,8,4,9], fee = 2",
+        "output": "8",
+        "explanation": "Buy at 1 and sell at 8 (profit 5), then buy at 4 and sell at 9 (profit 3)."
+      },
+      {
+        "input": "prices = [1,3,7,5,10,3], fee = 3",
+        "output": "6",
+        "explanation": "Buy at 1 and sell at 10 (profit 9 - 3 = 6)."
+      }
+    ],
+    "constraints": [
+      "1 ≤ prices.length ≤ 5 × 10⁴",
+      "1 ≤ prices[i] < 5 × 10⁴",
+      "0 ≤ fee < 5 × 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 3, 2, 8, 4, 9], 2], "expected": 8 },
+      { "args": [[1, 3, 7, 5, 10, 3], 3], "expected": 6 },
+      { "args": [[1, 4, 2, 5], 3], "expected": 1 },
+      { "args": [[5, 4, 3, 2, 1], 1], "expected": 0 },
+      { "args": [[1, 5], 10], "expected": 0 },
+      { "args": [[2], 0], "expected": 0 },
+      { "args": [[1, 3, 2, 8, 4, 9], 0], "expected": 13 }
+    ],
+    "mentor": {
+      "insight": "Maintain two states per day: hold (best cash balance while owning a share) and cash (best balance owning nothing). Deduct the transaction fee once—on either sell (hold + price - fee) or buy (cash - price - fee)—never on both.",
+      "pitfalls": [
+        "Charging fee on both buy and sell doubles the transaction penalty",
+        "Summing daily gains greater than fee fails when small dips inside a larger climb should be ridden through",
+        "Updating hold using the newly overwritten cash without saving old cash (though same-day buy-sell with non-negative fee cannot help)"
+      ],
+      "hint_ladder": [
+        "At the end of any day, what are the only two ownership states you can be in?",
+        "How does the flat fee modify the transition from holding a share to holding cash?",
+        "Initialize hold = -prices[0] and cash = 0. For each subsequent price compute nextCash = max(cash, hold + price - fee) and nextHold = max(hold, cash - price), then assign both and return cash."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["stocks DP", "hold/cash", "transaction fee", "state transition"]
+    }
+  },
+  {
+    "id": "number-of-longest-increasing-subsequence",
+    "title": "Number of Longest Increasing Subsequence",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 35,
+    "difficulty": "Medium",
+    "topic": "LIS DP",
+    "subtopic": "LIS DP",
+    "functionName": "findNumberOfLIS",
+    "signature": "function findNumberOfLIS(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return how many strictly increasing subsequences of nums achieve the maximum possible length.",
+    "description": "Given an integer array `nums`, return the count of **strictly** increasing subsequences that have the longest possible length.\n\nSubsequences formed by distinct sets of indices are counted separately even if they share the same values.",
+    "examples": [
+      {
+        "input": "nums = [1,3,5,4,7]",
+        "output": "2",
+        "explanation": "Both [1,3,4,7] and [1,3,5,7] have maximum length 4."
+      },
+      {
+        "input": "nums = [2,2,2,2,2]",
+        "output": "5",
+        "explanation": "Every single element forms a distinct increasing subsequence of length 1."
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 2000",
+      "-10⁶ ≤ nums[i] ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 3, 5, 4, 7]], "expected": 2 },
+      { "args": [[2, 2, 2, 2, 2]], "expected": 5 },
+      { "args": [[1, 2, 4, 3, 5, 4, 7, 2]], "expected": 3 },
+      { "args": [[1, 3, 2, 4, 3, 5]], "expected": 3 },
+      { "args": [[10]], "expected": 1 },
+      { "args": [[5, 4, 3, 2, 1]], "expected": 5 },
+      { "args": [[1, 5, 4, 3, 2, 6, 7, 10, 8, 9]], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Extend standard O(n²) LIS DP with a parallel array cnt[i] storing how many LIS of length len[i] end at index i. When nums[j] < nums[i]: if len[j] + 1 beats len[i], replace len[i] and copy cnt[i] = cnt[j]; if it ties len[i], add cnt[j] to cnt[i]. Sum cnt[i] for all indices reaching maxLen.",
+      "pitfalls": [
+        "Setting cnt[i] += 1 instead of cnt[i] += cnt[j] misses multiplicative path combinations",
+        "Returning only the count at the last index instead of summing counts over all indices with len[i] === maxLen",
+        "Using <= instead of < allows non-strictly increasing duplicates"
+      ],
+      "hint_ladder": [
+        "Besides the best LIS length ending at index i, what second value must you store for each index?",
+        "When another predecessor j achieves the exact same length len[j] + 1 === len[i], how does cnt[i] change?",
+        "Initialize len and cnt arrays to 1. For each i and j < i with nums[j] < nums[i], update (len[i], cnt[i]) when strictly longer or add cnt[j] on a tie. Finally sum cnt[i] where len[i] === max(len)."
+      ],
+      "optimal": "O(n²) time, O(n) space.",
+      "keyterms": ["LIS", "subsequence counting", "tie accumulation", "parallel DP"]
+    }
+  },
+  {
+    "id": "longest-string-chain",
+    "title": "Longest String Chain",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 36,
+    "difficulty": "Medium",
+    "topic": "LIS DP",
+    "subtopic": "LIS DP",
+    "functionName": "longestStrChain",
+    "signature": "function longestStrChain(words)",
+    "params": [
+      { "name": "words", "type": "string[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the longest chain of words where each word is formed by inserting exactly one letter anywhere into the previous word.",
+    "description": "Given an array of strings `words`, word `a` is a **predecessor** of word `b` if you can insert exactly one character anywhere in `a` (keeping the order of existing characters) to produce `b`.\n\nReturn the length of the longest possible word chain chosen from `words`.",
+    "examples": [
+      {
+        "input": "words = [\"a\",\"b\",\"ba\",\"bca\",\"bda\",\"bdca\"]",
+        "output": "4",
+        "explanation": "One longest chain is \"a\" → \"ba\" → \"bda\" → \"bdca\"."
+      },
+      {
+        "input": "words = [\"xbc\",\"pcxbcf\",\"xb\",\"cxbc\",\"pcxbc\"]",
+        "output": "5"
+      }
+    ],
+    "constraints": [
+      "1 ≤ words.length ≤ 1000",
+      "1 ≤ words[i].length ≤ 16",
+      "words[i] consists of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [["a", "b", "ba", "bca", "bda", "bdca"]], "expected": 4 },
+      { "args": [["xbc", "pcxbcf", "xb", "cxbc", "pcxbc"]], "expected": 5 },
+      { "args": [["abcd", "dbqca"]], "expected": 1 },
+      { "args": [["a", "ab", "ac", "bd", "abc", "abd", "abdd"]], "expected": 4 },
+      { "args": [["z"]], "expected": 1 },
+      { "args": [["a", "b", "ab", "abc", "abcd", "cd", "cde"]], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Sorting words by ascending length guarantees every valid predecessor is solved first. Because each word has length at most 16, deleting each single character to look up predecessors in a hash map takes O(L²) per word—much faster than comparing all O(n²) pairs.",
+      "pitfalls": [
+        "Forgetting to sort words by length before filling the DP map",
+        "Comparing all pairs with length difference 1 works for small n, but deleting one character + hash lookup scales far better",
+        "Handling duplicate words carelessly without preserving max(dp[word], ...)"
+      ],
+      "hint_ladder": [
+        "In what order should you process words so shorter predecessors already have their final chain length?",
+        "How can you generate every possible predecessor of a word of length L without scanning all earlier words?",
+        "Sort words by length, maintain a Map word -> bestChainLen. For each word, delete index i for each 0 ≤ i < word.length, check dp.get(pred) + 1, store the max (at least 1), and track the global maximum."
+      ],
+      "optimal": "O(n log n + n · L²) time, O(n · L) space where L is max word length.",
+      "keyterms": ["LIS variant", "hash map DP", "sort by length", "predecessor deletion"]
+    }
+  },
+  {
+    "id": "matrix-chain-multiplication",
+    "title": "Matrix Chain Multiplication",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 38,
+    "difficulty": "Hard",
+    "topic": "Interval DP",
+    "subtopic": "MCM / Partition DP",
+    "functionName": "matrixChainMultiplication",
+    "signature": "function matrixChainMultiplication(dims)",
+    "params": [
+      { "name": "dims", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given matrix dimensions dims where matrix i has shape dims[i] × dims[i+1], return the minimum scalar multiplications to multiply the chain.",
+    "description": "An array `dims` of length `n + 1` describes a chain of `n` matrices, where matrix `i` (`0 ≤ i < n`) has dimensions `dims[i] × dims[i + 1]`. Matrix multiplication is associative, so parenthesization changes the number of scalar multiplications needed without altering the result.\n\nReturn the minimum total scalar multiplications required to multiply the entire chain.",
+    "examples": [
+      {
+        "input": "dims = [40,20,30,10,30]",
+        "output": "26000",
+        "explanation": "Parenthesizing (A(BC))D costs 20×30×10 + 40×20×10 + 40×10×30 = 26000."
+      },
+      {
+        "input": "dims = [10,20,30]",
+        "output": "6000"
+      }
+    ],
+    "constraints": [
+      "2 ≤ dims.length ≤ 100",
+      "1 ≤ dims[i] ≤ 500"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 20, 30]], "expected": 6000 },
+      { "args": [[10, 20]], "expected": 0 },
+      { "args": [[40, 20, 30, 10, 30]], "expected": 26000 },
+      { "args": [[10, 20, 30, 40, 30]], "expected": 30000 },
+      { "args": [[10, 30, 5, 60]], "expected": 4500 },
+      { "args": [[2, 1, 3, 4]], "expected": 20 },
+      { "args": [[5, 10, 3, 12, 5, 50, 6]], "expected": 2010 }
+    ],
+    "mentor": {
+      "insight": "Let dp[i][j] be the minimum cost to multiply matrices i through j inclusive. Try every split point k (i ≤ k < j): combine left cost dp[i][k], right cost dp[k + 1][j], and the final product cost dims[i] * dims[k + 1] * dims[j + 1]. Fill tables in increasing order of chain length.",
+      "pitfalls": [
+        "Off-by-one indexing between matrix indices (0..n-1) and dimension indices (0..n)",
+        "Filling dp rows top to bottom instead of by increasing interval length reads uncomputed subchains",
+        "Returning something other than 0 when only one matrix is given (dims.length === 2)"
+      ],
+      "hint_ladder": [
+        "If the final multiplication combines subchain [i..k] with [k + 1..j], what are the dimensions of the two intermediate matrices?",
+        "Why must shorter intervals be computed before longer intervals in bottom-up partition DP?",
+        "For chainLen from 2 to n and each start i, set j = i + chainLen - 1 and dp[i][j] = min over k in [i, j - 1] of dp[i][k] + dp[k + 1][j] + dims[i] * dims[k + 1] * dims[j + 1]. Return dp[0][n - 1]."
+      ],
+      "optimal": "O(n³) time, O(n²) space where n = dims.length - 1.",
+      "keyterms": ["matrix chain multiplication", "partition DP", "interval DP", "split point"]
+    }
+  },
+  {
+    "id": "minimum-cost-to-cut-a-stick",
+    "title": "Minimum Cost to Cut a Stick",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 40,
+    "difficulty": "Hard",
+    "topic": "Interval DP",
+    "subtopic": "MCM / Partition DP",
+    "functionName": "minCostCutStick",
+    "signature": "function minCostCutStick(n, cuts)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "cuts", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Reorder the given cuts on a stick of length n to minimize total cost, where each cut costs the length of the segment being cut.",
+    "description": "You have a wooden stick of length `n` spanning positions `0` to `n` and an array `cuts` of distinct cut positions strictly between `0` and `n`. You may perform the cuts in any order.\n\nEach cut costs the length of the current stick piece containing that position. Return the minimum total cost to complete all cuts (or `0` if `cuts` is empty).",
+    "examples": [
+      {
+        "input": "n = 7, cuts = [1,3,4,5]",
+        "output": "16",
+        "explanation": "Cutting in order 3, 5, 1, 4 yields lengths 7 + 4 + 3 + 2 = 16."
+      },
+      {
+        "input": "n = 9, cuts = [5,6,1,4,2]",
+        "output": "22"
+      }
+    ],
+    "constraints": [
+      "2 ≤ n ≤ 10⁶",
+      "0 ≤ cuts.length ≤ 100",
+      "1 ≤ cuts[i] ≤ n - 1, all cuts[i] distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [7, [1, 3, 4, 5]], "expected": 16 },
+      { "args": [9, [5, 6, 1, 4, 2]], "expected": 22 },
+      { "args": [10, [5]], "expected": 10 },
+      { "args": [10, []], "expected": 0 },
+      { "args": [20, [1, 14, 18, 6, 17, 8, 10, 4, 13, 16, 7]], "expected": 71 },
+      { "args": [30, [13, 25, 16, 20, 26, 5, 27, 8, 23, 11, 29, 4, 3, 17, 2]], "expected": 118 }
+    ],
+    "mentor": {
+      "insight": "The key trick is indexing DP by the cut points rather than n (which can be 10⁶). Sort cuts and pad with endpoints 0 and n to form pts. Let dp[i][j] be the minimum cost to make all cuts strictly between pts[i] and pts[j]: try each internal cut k, paying (pts[j] - pts[i]) + dp[i][k] + dp[k][j].",
+      "pitfalls": [
+        "Allocating an O(n²) table indexed by stick length blows up when n reaches 10⁶",
+        "Forgetting to sort cuts or pad both sentinels 0 and n makes left and right subproblems dependent",
+        "Mutating the caller's cuts array instead of copying before sorting"
+      ],
+      "hint_ladder": [
+        "Since n can be up to 10⁶ while cuts.length ≤ 100, what should the DP state indices represent?",
+        "After sorting cuts and adding 0 and n, if you choose k as the FIRST cut inside (pts[i], pts[j]), what is the cost of that cut and what two independent sub-sticks remain?",
+        "Build pts = [0, ...sortedCuts, n] of length m. For span from 2 to m - 1 and i from 0 to m - 1 - span, set j = i + span and dp[i][j] = (pts[j] - pts[i]) + min_{i < k < j} (dp[i][k] + dp[k][j]). Return dp[0][m - 1]."
+      ],
+      "optimal": "O(c³) time, O(c²) space where c = cuts.length.",
+      "keyterms": ["partition DP", "interval DP", "coordinate compression", "sentinel endpoints"]
+    }
+  },
+  {
+    "id": "palindrome-partitioning-ii",
+    "title": "Palindrome Partitioning II",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 41,
+    "difficulty": "Hard",
+    "topic": "Partition DP",
+    "subtopic": "MCM / Partition DP",
+    "functionName": "minCutPalindrome",
+    "signature": "function minCutPalindrome(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of cuts needed to partition string s so every resulting substring is a palindrome.",
+    "description": "Given a string `s`, partition it into non-empty substrings such that every substring is a palindrome.\n\nReturn the **minimum number of cuts** required for such a partition.",
+    "examples": [
+      {
+        "input": "s = \"aab\"",
+        "output": "1",
+        "explanation": "Cut once into \"aa\" | \"b\"."
+      },
+      {
+        "input": "s = \"abccbc\"",
+        "output": "2",
+        "explanation": "Cut twice into \"a\" | \"bccb\" | \"c\"."
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 2000",
+      "s consists of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["aab"], "expected": 1 },
+      { "args": ["a"], "expected": 0 },
+      { "args": ["ab"], "expected": 1 },
+      { "args": ["aba"], "expected": 0 },
+      { "args": ["abccbc"], "expected": 2 },
+      { "args": ["bababcbadcede"], "expected": 4 },
+      { "args": ["coder"], "expected": 4 },
+      { "args": ["aaabaa"], "expected": 1 },
+      {
+        "args": ["fifgbeajcacehiicccfecbfhhgfiiecdcjjffbghdidbhbdbfbfjccgbbdcjheccfbhafehieabbdfeigbiaggchaeghaijfbjhi"],
+        "expected": 75
+      }
+    ],
+    "mentor": {
+      "insight": "Combine a 1D prefix cut DP with an O(n²) palindrome lookup table (computed on the fly or beforehand). For each end index, check every start ≤ end where s[start..end] is a palindrome: if start === 0 then 0 cuts suffice, else try cuts[start - 1] + 1.",
+      "pitfalls": [
+        "Checking palindrome slices inside the DP loop raises runtime from O(n²) to O(n³)",
+        "Counting partitions instead of cuts (off by 1: 1 palindromic string needs 0 cuts)",
+        "Checking greedy longest palindromic prefix fails on strings like \"aaabaa\" where \"a\" | \"aabaa\" needs 1 cut, not \"aaa\" | \"b\" | \"aa\" (2 cuts)"
+      ],
+      "hint_ladder": [
+        "Why does taking the longest palindromic prefix greedily fail on \"aaabaa\"?",
+        "How can you check whether s[start..end] is a palindrome in O(1) time while sweeping end from 0 to n - 1?",
+        "Maintain isPal[start][end] (true when s[start] === s[end] and either end - start ≤ 2 or isPal[start + 1][end - 1]) and cuts[end] = min over valid starts of (start === 0 ? 0 : cuts[start - 1] + 1)."
+      ],
+      "optimal": "O(n²) time, O(n²) space (or O(n) space via expand-around-center updates).",
+      "keyterms": ["partition DP", "palindrome table", "prefix DP", "min cuts"]
+    }
+  },
+  {
+    "id": "maximal-square",
+    "title": "Maximal Square",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 42,
+    "difficulty": "Medium",
+    "topic": "Grid DP",
+    "subtopic": "Grid DP",
+    "functionName": "maximalSquare",
+    "signature": "function maximalSquare(matrix)",
+    "params": [
+      { "name": "matrix", "type": "char[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the largest all-'1' square in a binary matrix of '0'/'1' characters and return its area.",
+    "description": "Given an `m × n` matrix filled with the characters `'0'` and `'1'`, find the largest axis-aligned **square** containing only `'1'`s and return its **area** (side length squared).",
+    "examples": [
+      {
+        "input": "matrix = [[\"1\",\"0\",\"1\",\"0\",\"0\"],[\"1\",\"0\",\"1\",\"1\",\"1\"],[\"1\",\"1\",\"1\",\"1\",\"1\"],[\"1\",\"0\",\"0\",\"1\",\"0\"]]",
+        "output": "4",
+        "explanation": "The largest all-'1' square has side length 2, so its area is 4."
+      },
+      {
+        "input": "matrix = [[\"0\",\"1\"],[\"1\",\"0\"]]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 300",
+      "matrix[r][c] is '0' or '1'"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[["1", "0", "1", "0", "0"], ["1", "0", "1", "1", "1"], ["1", "1", "1", "1", "1"], ["1", "0", "0", "1", "0"]]],
+        "expected": 4
+      },
+      { "args": [[["0", "1"], ["1", "0"]]], "expected": 1 },
+      { "args": [[["0"]]], "expected": 0 },
+      { "args": [[["1"]]], "expected": 1 },
+      { "args": [[["1", "1", "1"], ["1", "1", "1"], ["1", "1", "1"]]], "expected": 9 },
+      {
+        "args": [[["1", "1", "1", "1"], ["1", "1", "1", "0"], ["1", "1", "1", "0"], ["0", "0", "0", "0"]]],
+        "expected": 9
+      },
+      { "args": [[["0", "0"], ["0", "0"]]], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Let dp[r][c] be the side length of the largest all-'1' square whose bottom-right corner is (r, c). Whenever matrix[r][c] === '1', it can extend the smallest of the three neighboring squares—top, left, and top-left—by 1. Track maxSide and return maxSide * maxSide.",
+      "pitfalls": [
+        "Returning maxSide instead of the area maxSide * maxSide",
+        "Comparing numeric 1 instead of string character '1'",
+        "Forgetting to reset dp[c] = 0 on '0' cells or overwriting prevDiag before reading it in 1D DP"
+      ],
+      "hint_ladder": [
+        "What property should dp[r][c] store so a square at (r, c) extends easily from neighbors?",
+        "If top, left, and top-left corners support squares of sides a, b, and d, why is the limiting factor min(a, b, d)?",
+        "Use dp[0..n] of zeros and a prevDiag variable. For each cell: save temp = dp[c]; if '1' set dp[c] = min(dp[c], dp[c - 1], prevDiag) + 1 and update maxSide; else set dp[c] = 0; set prevDiag = temp. Return maxSide * maxSide."
+      ],
+      "optimal": "O(m · n) time, O(n) space.",
+      "keyterms": ["grid DP", "maximal square", "bottom-right corner", "area"]
+    }
+  }
+]

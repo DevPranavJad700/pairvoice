@@ -1,0 +1,843 @@
+[
+  {
+    "id": "count-digits",
+    "title": "Count Digits",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Digit extraction",
+    "subtopic": "Basic Maths",
+    "functionName": "countDigits",
+    "signature": "function countDigits(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the number of base-10 digits in a non-negative integer n, treating 0 as having 1 digit.",
+    "description": "Given a non-negative integer `n`, return how many decimal digits appear in its base-10 representation.\n\nBy convention, `0` consists of `1` digit.",
+    "examples": [
+      {
+        "input": "n = 12345",
+        "output": "5",
+        "explanation": "12345 has digits 1, 2, 3, 4, and 5"
+      },
+      {
+        "input": "n = 0",
+        "output": "1"
+      },
+      {
+        "input": "n = 1000",
+        "output": "4"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 1 },
+      { "args": [7], "expected": 1 },
+      { "args": [10], "expected": 2 },
+      { "args": [1000], "expected": 4 },
+      { "args": [12345], "expected": 5 },
+      { "args": [999999999], "expected": 9 }
+    ],
+    "mentor": {
+      "insight": "Handle 0 as a 1-digit base case, then repeatedly divide n by 10 using integer division until n reaches 0, counting each step. Alternatively, floor(log10(n)) + 1 computes the digit count directly for positive n.",
+      "pitfalls": [
+        "Returning 0 instead of 1 when the input is 0",
+        "Using floating-point division without flooring, which loops until underflow instead of terminating",
+        "Calling Math.log10(0), which produces -Infinity"
+      ],
+      "hint_ladder": [
+        "How does integer division by 10 change the digits of a number like 1234?",
+        "If you drop one digit per iteration until nothing remains, which single input breaks a plain while (n > 0) loop?",
+        "Return 1 if n === 0; otherwise increment a counter while n > 0 and update n = Math.floor(n / 10)."
+      ],
+      "optimal": "O(log10 n) time and O(1) space via division loop, or O(1) time and O(1) space using Math.floor(Math.log10(n)) + 1 for n > 0.",
+      "keyterms": ["integer division", "base-10", "logarithm", "edge case"]
+    }
+  },
+  {
+    "id": "palindrome-number",
+    "title": "Palindrome Number",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 3,
+    "difficulty": "Easy",
+    "topic": "Digit reversal",
+    "subtopic": "Basic Maths",
+    "functionName": "isPalindrome",
+    "signature": "function isPalindrome(x)",
+    "params": [{ "name": "x", "type": "int" }],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if integer x reads the same forward and backward in base 10; negative numbers are never palindromes.",
+    "description": "Given a signed integer `x`, return `true` if its decimal representation is identical from left to right and from right to left, and `false` otherwise.\n\nNegative numbers include a leading minus sign and are always `false`.",
+    "examples": [
+      {
+        "input": "x = 121",
+        "output": "true"
+      },
+      {
+        "input": "x = -121",
+        "output": "false",
+        "explanation": "Reversed it reads 121-, which differs from -121"
+      },
+      {
+        "input": "x = 10",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "-2³¹ ≤ x ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [121], "expected": true },
+      { "args": [-121], "expected": false },
+      { "args": [10], "expected": false },
+      { "args": [0], "expected": true },
+      { "args": [1221], "expected": true },
+      { "args": [12321], "expected": true },
+      { "args": [123], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Reject negatives and non-zero multiples of 10 immediately. Then reverse only the second half of the digits into a separate accumulator until the remaining prefix is less than or equal to the reversed half, avoiding overflow and extra string allocation.",
+      "pitfalls": [
+        "Forgetting to reject non-zero numbers ending in 0 when reversing only half the digits",
+        "Converting to a string when the follow-up asks for O(1) extra space",
+        "Accidentally treating 0 as false because of the trailing-zero check"
+      ],
+      "hint_ladder": [
+        "Can a negative number or a positive number ending in 0 ever read the same backward?",
+        "Do you need to reverse every digit, or can you stop once you have processed half of them?",
+        "While x > rev, shift x % 10 onto rev and divide x by 10; return x === rev || x === Math.floor(rev / 10)."
+      ],
+      "optimal": "O(log10 x) time and O(1) space by reversing half the integer.",
+      "keyterms": ["palindrome", "modulo", "half reversal", "overflow"]
+    }
+  },
+  {
+    "id": "gcd-of-two-numbers",
+    "title": "GCD / HCF of Two Numbers",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 4,
+    "difficulty": "Easy",
+    "topic": "Euclidean algorithm",
+    "subtopic": "Basic Maths",
+    "functionName": "gcd",
+    "signature": "function gcd(a, b)",
+    "params": [
+      { "name": "a", "type": "int" },
+      { "name": "b", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the greatest common divisor (highest common factor) of non-negative integers a and b.",
+    "description": "Given two non-negative integers `a` and `b`, return their greatest common divisor (GCD), also known as the highest common factor (HCF)—the largest positive integer that divides both `a` and `b` with zero remainder.\n\nIf one value is `0`, return the other value. If both are `0`, return `0`.",
+    "examples": [
+      {
+        "input": "a = 12, b = 18",
+        "output": "6"
+      },
+      {
+        "input": "a = 17, b = 13",
+        "output": "1"
+      },
+      {
+        "input": "a = 0, b = 5",
+        "output": "5"
+      }
+    ],
+    "constraints": [
+      "0 ≤ a, b ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [12, 18], "expected": 6 },
+      { "args": [17, 13], "expected": 1 },
+      { "args": [0, 5], "expected": 5 },
+      { "args": [9, 0], "expected": 9 },
+      { "args": [48, 18], "expected": 6 },
+      { "args": [25, 25], "expected": 25 },
+      { "args": [0, 0], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "The Euclidean algorithm uses the identity gcd(a, b) = gcd(b, a % b). Repeatedly replacing the pair until the second number becomes 0 shrinks the inputs logarithmically.",
+      "pitfalls": [
+        "Scanning from 1 to min(a, b) takes O(min(a, b)) time and times out on large inputs",
+        "Using subtraction instead of modulo degrades to O(max(a, b)) when one input is much larger",
+        "Dividing by 0 when either input starts at 0"
+      ],
+      "hint_ladder": [
+        "If an integer d divides both a and b, must it also divide the remainder a % b?",
+        "How can you repeat that remainder reduction step until one number hits zero?",
+        "Loop while b !== 0: set [a, b] = [b, a % b]; when the loop ends, return a."
+      ],
+      "optimal": "O(log(min(a, b))) time and O(1) space with the iterative Euclidean algorithm.",
+      "keyterms": ["Euclidean algorithm", "modulo", "greatest common divisor", "coprime"]
+    }
+  },
+  {
+    "id": "armstrong-number",
+    "title": "Armstrong Number",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 5,
+    "difficulty": "Easy",
+    "topic": "Digit powers",
+    "subtopic": "Basic Maths",
+    "functionName": "isArmstrong",
+    "signature": "function isArmstrong(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if the sum of each digit of n raised to the total number of digits equals n.",
+    "description": "A non-negative integer `n` is an Armstrong (narcissistic) number if the sum of each of its decimal digits raised to the power `k`—where `k` is the total number of digits in `n`—equals `n` itself.\n\nReturn `true` if `n` is an Armstrong number and `false` otherwise.",
+    "examples": [
+      {
+        "input": "n = 153",
+        "output": "true",
+        "explanation": "1³ + 5³ + 3³ = 1 + 125 + 27 = 153"
+      },
+      {
+        "input": "n = 9474",
+        "output": "true",
+        "explanation": "9⁴ + 4⁴ + 7⁴ + 4⁴ = 6561 + 256 + 2401 + 256 = 9474"
+      },
+      {
+        "input": "n = 123",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": true },
+      { "args": [5], "expected": true },
+      { "args": [10], "expected": false },
+      { "args": [153], "expected": true },
+      { "args": [371], "expected": true },
+      { "args": [1634], "expected": true },
+      { "args": [9474], "expected": true },
+      { "args": [123], "expected": false }
+    ],
+    "mentor": {
+      "insight": "First determine k, the digit count of n (with 1 for n = 0). Then extract every digit using % 10 and / 10 on a copy of n, summing digit^k, and compare that sum with the original n.",
+      "pitfalls": [
+        "Hardcoding the exponent as 3 instead of computing the actual number of digits",
+        "Mutating n during digit extraction and then comparing sum === n at the end (when n is 0)",
+        "Assuming single-digit numbers including 0 are false—every 1-digit number satisfies d^1 = d"
+      ],
+      "hint_ladder": [
+        "Before summing powered digits, what single value depends on all digits of n?",
+        "Remember to preserve the original value of n while stripping digits off a copy.",
+        "Count digits k (1 if n === 0); copy x = n, accumulate Math.pow(x % 10, k) while x > 0, then return sum === n."
+      ],
+      "optimal": "O(log10 n) time and O(1) space using two digit passes.",
+      "keyterms": ["Armstrong number", "narcissistic number", "digit count", "exponentiation"]
+    }
+  },
+  {
+    "id": "print-all-divisors",
+    "title": "All Divisors of a Number",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 6,
+    "difficulty": "Easy",
+    "topic": "Square root enumeration",
+    "subtopic": "Basic Maths",
+    "functionName": "getDivisors",
+    "signature": "function getDivisors(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return all positive divisors of n sorted in ascending order.",
+    "description": "Given a positive integer `n`, return an array containing every positive integer that divides `n` evenly, sorted in strictly ascending order.",
+    "examples": [
+      {
+        "input": "n = 12",
+        "output": "[1,2,3,4,6,12]"
+      },
+      {
+        "input": "n = 36",
+        "output": "[1,2,3,4,6,9,12,18,36]"
+      },
+      {
+        "input": "n = 13",
+        "output": "[1,13]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁷"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [1], "expected": [1] },
+      { "args": [2], "expected": [1, 2] },
+      { "args": [12], "expected": [1, 2, 3, 4, 6, 12] },
+      { "args": [13], "expected": [1, 13] },
+      { "args": [28], "expected": [1, 2, 4, 7, 14, 28] },
+      { "args": [36], "expected": [1, 2, 3, 4, 6, 9, 12, 18, 36] }
+    ],
+    "mentor": {
+      "insight": "Divisors come in pairs (d, n / d), with at least one element of each pair at most sqrt(n). Collect the smaller divisors in order and the paired larger divisors separately, then reverse the larger list and concatenate for sorted output without even calling sort.",
+      "pitfalls": [
+        "Looping all the way to n takes O(n) time instead of O(sqrt(n))",
+        "Duplicating sqrt(n) when n is a perfect square like 36",
+        "Returning divisors unsorted (e.g., [1, 12, 2, 6, 3, 4])"
+      ],
+      "hint_ladder": [
+        "Whenever d divides n evenly, what other divisor do you discover for free?",
+        "How high must d go to capture every divisor pair without repeating pairs?",
+        "Iterate d from 1 while d * d <= n; push d to small and (if d !== n / d) push n / d to large; return small concatenated with reversed large."
+      ],
+      "optimal": "O(sqrt(n)) time and O(d(n)) output space, producing sorted order without sorting.",
+      "keyterms": ["divisor pairs", "square root", "perfect square", "sorted output"]
+    }
+  },
+  {
+    "id": "check-for-prime",
+    "title": "Check for Prime",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 7,
+    "difficulty": "Easy",
+    "topic": "Primality test",
+    "subtopic": "Basic Maths",
+    "functionName": "isPrime",
+    "signature": "function isPrime(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if integer n is prime (strictly greater than 1 with only 1 and n as positive divisors), else false.",
+    "description": "Given an integer `n`, return `true` if `n` is a prime number and `false` otherwise.\n\nA prime number is an integer greater than `1` whose only positive divisors are `1` and itself. Any value `n <= 1` is not prime.",
+    "examples": [
+      {
+        "input": "n = 2",
+        "output": "true"
+      },
+      {
+        "input": "n = 25",
+        "output": "false",
+        "explanation": "25 = 5 × 5"
+      },
+      {
+        "input": "n = 1",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "-10⁹ ≤ n ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [-7], "expected": false },
+      { "args": [0], "expected": false },
+      { "args": [1], "expected": false },
+      { "args": [2], "expected": true },
+      { "args": [3], "expected": true },
+      { "args": [4], "expected": false },
+      { "args": [25], "expected": false },
+      { "args": [29], "expected": true },
+      { "args": [91], "expected": false },
+      { "args": [97], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Numbers <= 1 are not prime. Handle 2 and 3 directly, eliminate multiples of 2 and 3, then test divisors of the form 6k ± 1 up to sqrt(n)—any composite number must have a factor no larger than its square root.",
+      "pitfalls": [
+        "Treating 1 (or 0 or negative numbers) as prime",
+        "Using strict inequality d * d < n instead of d * d <= n, which falsely marks prime squares like 25 as prime",
+        "Testing every integer up to n instead of stopping at sqrt(n)"
+      ],
+      "hint_ladder": [
+        "If n can be factored into a * b with both > 1, can both factors exceed sqrt(n)?",
+        "After checking divisibility by 2 and 3, which remainder classes modulo 6 can still hold a prime factor?",
+        "Return false if n <= 1; return true if n <= 3; reject multiples of 2 or 3; loop d = 5 while d * d <= n by +6 testing d and d + 2."
+      ],
+      "optimal": "O(sqrt(n)) time (with 3x smaller constant via 6k ± 1) and O(1) space.",
+      "keyterms": ["prime number", "trial division", "square root", "6k ± 1"]
+    }
+  },
+  {
+    "id": "print-1-to-n-numbers",
+    "title": "Numbers from 1 to N",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 8,
+    "difficulty": "Easy",
+    "topic": "Head recursion",
+    "subtopic": "Basic Recursion",
+    "functionName": "printOneToN",
+    "signature": "function printOneToN(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return an array containing the integers from 1 to n in ascending order, practicing recursive unwinding.",
+    "description": "Given a non-negative integer `n`, return an array containing the integers `[1, 2, ..., n]` in ascending order. If `n` is `0`, return an empty array `[]`.\n\nTry solving this with recursion by placing the append step after the recursive call.",
+    "examples": [
+      {
+        "input": "n = 5",
+        "output": "[1,2,3,4,5]"
+      },
+      {
+        "input": "n = 1",
+        "output": "[1]"
+      },
+      {
+        "input": "n = 0",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": [] },
+      { "args": [1], "expected": [1] },
+      { "args": [3], "expected": [1, 2, 3] },
+      { "args": [5], "expected": [1, 2, 3, 4, 5] },
+      { "args": [10], "expected": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] }
+    ],
+    "mentor": {
+      "insight": "In head recursion (backtracking order), recurse on k - 1 first and push k only after the recursive call returns. As the call stack unwinds from the base case k === 0, values are appended in ascending order 1 through n.",
+      "pitfalls": [
+        "Missing the base case k === 0, causing a stack overflow",
+        "Pushing k before the recursive call, which produces descending order [n..1] instead",
+        "Creating and copying new arrays at every recursive frame, turning O(n) into O(n squared)"
+      ],
+      "hint_ladder": [
+        "What should the recursive helper do when its argument drops to 0?",
+        "If you push the current number after recursing on k - 1, in what order do numbers enter the array?",
+        "Create one result array out = []; define helper(k): if (k === 0) return; helper(k - 1); out.push(k); call helper(n) and return out."
+      ],
+      "optimal": "O(n) time and O(n) recursion stack space (plus O(n) output).",
+      "keyterms": ["recursion", "base case", "call stack", "unwinding"]
+    }
+  },
+  {
+    "id": "print-n-to-1-numbers",
+    "title": "Numbers from N to 1",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 9,
+    "difficulty": "Easy",
+    "topic": "Tail recursion",
+    "subtopic": "Basic Recursion",
+    "functionName": "printNToOne",
+    "signature": "function printNToOne(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return an array containing the integers from n down to 1 in descending order, practicing tail-style recursion.",
+    "description": "Given a non-negative integer `n`, return an array containing the integers `[n, n - 1, ..., 1]` in descending order. If `n` is `0`, return an empty array `[]`.\n\nTry implementing this recursively by recording `k` before recursing on `k - 1`.",
+    "examples": [
+      {
+        "input": "n = 5",
+        "output": "[5,4,3,2,1]"
+      },
+      {
+        "input": "n = 1",
+        "output": "[1]"
+      },
+      {
+        "input": "n = 0",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": [] },
+      { "args": [1], "expected": [1] },
+      { "args": [3], "expected": [3, 2, 1] },
+      { "args": [5], "expected": [5, 4, 3, 2, 1] },
+      { "args": [8], "expected": [8, 7, 6, 5, 4, 3, 2, 1] }
+    ],
+    "mentor": {
+      "insight": "Unlike printing 1 to N, record the current value k before making the recursive call to k - 1. Because each frame does its work on the way down the call stack, elements land in descending order from n down to 1.",
+      "pitfalls": [
+        "Forgetting the base case k === 0 or checking k === 1 without guarding n === 0",
+        "Pushing k after the recursive call, which reverses the result to ascending order",
+        "Mutating or cloning the array inside every call instead of sharing one accumulator"
+      ],
+      "hint_ladder": [
+        "How does the order of pushing vs. recursing change the output order?",
+        "What input makes checking only k === 1 fail?",
+        "Define helper(k): if (k <= 0) return; out.push(k); helper(k - 1); invoke helper(n) and return out."
+      ],
+      "optimal": "O(n) time and O(n) call-stack space recursively (O(1) auxiliary space iteratively).",
+      "keyterms": ["tail recursion", "base case", "call stack", "pre-order work"]
+    }
+  },
+  {
+    "id": "sum-of-first-n-numbers",
+    "title": "Sum of First N Numbers",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 10,
+    "difficulty": "Easy",
+    "topic": "Recursion & formula",
+    "subtopic": "Basic Recursion",
+    "functionName": "sumFirstN",
+    "signature": "function sumFirstN(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the sum of the first n positive integers (1 + 2 + ... + n), with 0 for n = 0.",
+    "description": "Given a non-negative integer `n`, return the sum of all integers from `1` through `n` inclusive. When `n` is `0`, return `0`.\n\nTry expressing the solution recursively as `sum(n) = n + sum(n - 1)`, then consider how to simplify it to constant time.",
+    "examples": [
+      {
+        "input": "n = 5",
+        "output": "15",
+        "explanation": "1 + 2 + 3 + 4 + 5 = 15"
+      },
+      {
+        "input": "n = 1",
+        "output": "1"
+      },
+      {
+        "input": "n = 0",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 0 },
+      { "args": [1], "expected": 1 },
+      { "args": [5], "expected": 15 },
+      { "args": [10], "expected": 55 },
+      { "args": [100], "expected": 5050 }
+    ],
+    "mentor": {
+      "insight": "Recursively, sum(n) = n + sum(n - 1) with base case sum(0) = 0. Pairing terms from opposite ends reveals the closed-form Gauss formula n * (n + 1) / 2, eliminating both the loop and the call stack.",
+      "pitfalls": [
+        "Off-by-one base case returning 1 for n = 0",
+        "Risking stack overflow in recursive solutions when n grows very large",
+        "In 32-bit typed languages, multiplying n * (n + 1) before dividing can overflow for large n"
+      ],
+      "hint_ladder": [
+        "If you already know the sum of the first n - 1 numbers, how do you get the sum of the first n?",
+        "What do you get when you pair 1 + n, 2 + (n - 1), and so on?",
+        "Recursively return n === 0 ? 0 : n + sumFirstN(n - 1); optimally return (n * (n + 1)) / 2."
+      ],
+      "optimal": "O(1) time and O(1) space using n * (n + 1) / 2 (or O(n) time and space recursively).",
+      "keyterms": ["recursion", "recurrence", "arithmetic series", "Gauss formula"]
+    }
+  },
+  {
+    "id": "factorial-of-n",
+    "title": "Factorial of N",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 11,
+    "difficulty": "Easy",
+    "topic": "Recursion",
+    "subtopic": "Basic Recursion",
+    "functionName": "factorial",
+    "signature": "function factorial(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return n! (the product of integers 1 through n), with 0! defined as 1.",
+    "description": "Given a non-negative integer `n` (with `n <= 12` so the result fits in a signed 32-bit integer), return its factorial `n!`.\n\nBy definition, `0! = 1` and `n! = n × (n - 1)!` for `n >= 1`.",
+    "examples": [
+      {
+        "input": "n = 5",
+        "output": "120",
+        "explanation": "5 × 4 × 3 × 2 × 1 = 120"
+      },
+      {
+        "input": "n = 0",
+        "output": "1"
+      },
+      {
+        "input": "n = 1",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 12"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 1 },
+      { "args": [1], "expected": 1 },
+      { "args": [5], "expected": 120 },
+      { "args": [7], "expected": 5040 },
+      { "args": [10], "expected": 3628800 },
+      { "args": [12], "expected": 479001600 }
+    ],
+    "mentor": {
+      "insight": "Factorial satisfies the recurrence f(n) = n * f(n - 1) with base case f(0) = f(1) = 1. Both recursion and a simple multiplicative loop compute it cleanly, with the loop avoiding call-stack overhead.",
+      "pitfalls": [
+        "Returning 0 for 0!, which wipes out the entire product in recursion",
+        "Starting the accumulator at 0 instead of 1 in an iterative loop",
+        "Exceeding 32-bit signed integer limits beyond 12! in typed languages"
+      ],
+      "hint_ladder": [
+        "What is the identity element for multiplication—the value that 0! must equal so recursion multiplies cleanly?",
+        "How does n! relate directly to (n - 1)!?",
+        "Base case: if (n <= 1) return 1; recursively return n * factorial(n - 1), or multiply from 2 to n iteratively."
+      ],
+      "optimal": "O(n) time and O(1) space iteratively (O(n) stack space recursively).",
+      "keyterms": ["factorial", "recursion", "base case", "multiplicative identity"]
+    }
+  },
+  {
+    "id": "reverse-an-array",
+    "title": "Reverse an Array",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 12,
+    "difficulty": "Easy",
+    "topic": "Two pointers / recursion",
+    "subtopic": "Basic Recursion",
+    "functionName": "reverseArray",
+    "signature": "function reverseArray(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Reverse the elements of nums directly in place without allocating a second array.",
+    "description": "Given an integer array `nums`, reverse its elements directly in place so that the first element becomes the last, the second becomes the second-to-last, and so on.\n\nDo not return a new array—modify `nums` itself.",
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4,5]",
+        "output": "[5,4,3,2,1]"
+      },
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "[4,3,2,1]"
+      },
+      {
+        "input": "nums = [42]",
+        "output": "[42]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5]], "expected": [5, 4, 3, 2, 1] },
+      { "args": [[1, 2, 3, 4]], "expected": [4, 3, 2, 1] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[]], "expected": [] },
+      { "args": [[-1, 0, 5, -3]], "expected": [-3, 5, 0, -1] },
+      { "args": [[7, 7, 1, 2]], "expected": [2, 1, 7, 7] }
+    ],
+    "mentor": {
+      "insight": "Maintain left and right indices at the ends of the array, swap nums[left] and nums[right], and move both inward until left >= right. This same step works either iteratively in O(1) space or recursively on the subrange (left + 1, right - 1).",
+      "pitfalls": [
+        "Looping all the way across the array, which swaps every pair twice and leaves nums unchanged",
+        "Creating and returning a new reversed array instead of mutating nums in place",
+        "Forgetting to handle empty or single-element arrays cleanly"
+      ],
+      "hint_ladder": [
+        "Which two positions in the array trade places first?",
+        "Once you swap those outer elements, what smaller subproblem remains in the middle?",
+        "Set l = 0, r = nums.length - 1; while (l < r) swap nums[l] and nums[r], then increment l and decrement r."
+      ],
+      "optimal": "O(n) time and O(1) extra space with two pointers (O(n) stack space recursively).",
+      "keyterms": ["in-place", "two pointers", "swap", "recursion"]
+    }
+  },
+  {
+    "id": "fibonacci-number",
+    "title": "Fibonacci Number",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 14,
+    "difficulty": "Easy",
+    "topic": "Multiple recursion / DP",
+    "subtopic": "Basic Recursion",
+    "functionName": "fib",
+    "signature": "function fib(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the n-th Fibonacci number where F(0) = 0, F(1) = 1, and F(n) = F(n - 1) + F(n - 2).",
+    "description": "The Fibonacci sequence is defined by `F(0) = 0`, `F(1) = 1`, and `F(n) = F(n - 1) + F(n - 2)` for every integer `n >= 2`.\n\nGiven a non-negative integer `n`, return `F(n)`.",
+    "examples": [
+      {
+        "input": "n = 2",
+        "output": "1",
+        "explanation": "F(2) = F(1) + F(0) = 1 + 0 = 1"
+      },
+      {
+        "input": "n = 5",
+        "output": "5",
+        "explanation": "Sequence: 0, 1, 1, 2, 3, 5"
+      },
+      {
+        "input": "n = 10",
+        "output": "55"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 30"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 0 },
+      { "args": [1], "expected": 1 },
+      { "args": [2], "expected": 1 },
+      { "args": [5], "expected": 5 },
+      { "args": [10], "expected": 55 },
+      { "args": [20], "expected": 6765 },
+      { "args": [30], "expected": 832040 }
+    ],
+    "mentor": {
+      "insight": "Naive double recursion fib(n - 1) + fib(n - 2) recomputes the same subproblems exponentially many times. Because each state depends only on the previous two values, keep two rolling variables to compute F(n) in linear time and constant space.",
+      "pitfalls": [
+        "Using plain recursion without memoization, which takes O(2^n) time",
+        "Off-by-one loop count returning F(n - 1) or F(n + 1)",
+        "Forgetting that F(0) = 0 and F(1) = 1"
+      ],
+      "hint_ladder": [
+        "When you expand fib(5) into fib(4) + fib(3), notice which smaller calls repeat more than once.",
+        "How many earlier Fibonacci values do you actually need to compute the next one?",
+        "Return n if n <= 1; track prev = 0, curr = 1, and for i = 2..n update [prev, curr] = [curr, prev + curr]; return curr."
+      ],
+      "optimal": "O(n) time and O(1) space iteratively (or O(n) time and space with memoized recursion).",
+      "keyterms": ["Fibonacci", "overlapping subproblems", "memoization", "rolling variables"]
+    }
+  },
+  {
+    "id": "frequency-of-most-frequent-element",
+    "title": "Frequency of the Most Frequent Element",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 15,
+    "difficulty": "Medium",
+    "topic": "Sorting & sliding window",
+    "subtopic": "Basic Hashing",
+    "functionName": "maxFrequency",
+    "signature": "function maxFrequency(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "With at most k single-unit increments across nums, return the maximum possible frequency of any element.",
+    "description": "You are given an integer array `nums` and a budget `k`. In one operation you may pick any index `i` and increment `nums[i]` by `1` (you cannot decrement elements).\n\nReturn the maximum possible frequency of any single value after performing at most `k` operations.",
+    "examples": [
+      {
+        "input": "nums = [1,2,4], k = 5",
+        "output": "3",
+        "explanation": "Increment 1 three times and 2 twice to turn nums into [4,4,4]"
+      },
+      {
+        "input": "nums = [1,4,8,13], k = 5",
+        "output": "2"
+      },
+      {
+        "input": "nums = [3,9,6], k = 2",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "1 ≤ nums[i] ≤ 10⁵",
+      "0 ≤ k ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 4], 5], "expected": 3 },
+      { "args": [[1, 4, 8, 13], 5], "expected": 2 },
+      { "args": [[3, 9, 6], 2], "expected": 1 },
+      { "args": [[5], 10], "expected": 1 },
+      { "args": [[2, 2, 2, 2], 0], "expected": 4 },
+      { "args": [[1, 1, 1, 100], 3], "expected": 3 },
+      { "args": [[1, 2, 3, 4, 5], 6], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Because you can only increment, the cheapest elements to raise to a target value x are the ones immediately below x in sorted order. Sort nums and maintain a sliding window [l..r] where raising every element to nums[r] costs nums[r] * (r - l + 1) - windowSum <= k.",
+      "pitfalls": [
+        "Forgetting to pass a numeric comparator to JavaScript's Array.prototype.sort, which sorts lexicographically by default",
+        "Using a 32-bit int for windowSum or nums[r] * width in typed languages instead of 64-bit",
+        "Trying to decrement larger elements down to a smaller target (only increments are allowed)"
+      ],
+      "hint_ladder": [
+        "If you choose a target value nums[r] that already appears in the array, which other elements are cheapest to increment up to it?",
+        "After sorting nums, how many total operations are needed to make every element in window [l..r] equal to nums[r]?",
+        "Sort ascending; expand r while adding nums[r] to sum, shrink l while nums[r] * (r - l + 1) - sum > k, and track max window length r - l + 1."
+      ],
+      "optimal": "O(n log n) time (sorting dominates the O(n) sliding window) and O(1) extra space beyond sorting.",
+      "keyterms": ["sorting", "sliding window", "prefix sum", "frequency"]
+    }
+  },
+  {
+    "id": "highest-and-lowest-frequency",
+    "title": "Highest and Lowest Frequency Elements",
+    "section": "Learn the Basics",
+    "sectionOrder": 1,
+    "order": 16,
+    "difficulty": "Easy",
+    "topic": "Frequency map",
+    "subtopic": "Basic Hashing",
+    "functionName": "highestLowestFrequency",
+    "signature": "function highestLowestFrequency(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return [maxFreqVal, minFreqVal]: the elements with the highest and lowest frequencies, breaking ties by smaller value.",
+    "description": "Given a non-empty integer array `nums`, count how many times each distinct value appears and return a two-element array `[maxFreqVal, minFreqVal]`:\n\n- `maxFreqVal` is the value with the highest frequency.\n- `minFreqVal` is the value with the lowest frequency.\n\nIf multiple values tie for the highest or lowest frequency, choose the smallest numeric value in each case.",
+    "examples": [
+      {
+        "input": "nums = [10,5,10,15,10,5]",
+        "output": "[10,15]",
+        "explanation": "10 occurs 3 times, 5 occurs 2 times, and 15 occurs 1 time"
+      },
+      {
+        "input": "nums = [5,5,3,3,1,1]",
+        "output": "[1,1]",
+        "explanation": "All elements have frequency 2, so the smallest value 1 wins both ties"
+      },
+      {
+        "input": "nums = [42]",
+        "output": "[42,42]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 5, 10, 15, 10, 5]], "expected": [10, 15] },
+      { "args": [[2, 2, 3, 4, 4, 2]], "expected": [2, 3] },
+      { "args": [[5, 5, 3, 3, 1, 1]], "expected": [1, 1] },
+      { "args": [[42]], "expected": [42, 42] },
+      { "args": [[7, 7, 2, 2, 9, 5]], "expected": [2, 5] },
+      { "args": [[-1, -1, 0, 2, 2, 2, 0]], "expected": [2, -1] }
+    ],
+    "mentor": {
+      "insight": "Build a value-to-count hash map in one pass over nums, then scan the map entries once to track both the highest-frequency value and lowest-frequency value using explicit tie-breaking on smaller keys.",
+      "pitfalls": [
+        "Using a plain JS object whose stringified keys corrupt numeric comparisons (e.g., '-1' vs '2') instead of a Map",
+        "Using >= or <= without checking value < currentBest, breaking the smaller-value tie-break rule",
+        "Using an array indexed by element value when values can be negative or up to 10⁹"
+      ],
+      "hint_ladder": [
+        "Which structure counts occurrences of arbitrary integers (including negatives) in O(1) average time?",
+        "After populating the frequency map, how do you handle two different keys that share the exact same count?",
+        "Loop over [val, count] in freq: update max if count > maxFreq or (count === maxFreq && val < maxVal); update min similarly for minFreq."
+      ],
+      "optimal": "O(n) time and O(n) space using a hash map.",
+      "keyterms": ["hash map", "frequency count", "tie-breaking", "Map"]
+    }
+  }
+]

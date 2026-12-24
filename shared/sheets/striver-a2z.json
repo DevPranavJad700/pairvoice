@@ -1,0 +1,302 @@
+{
+  "id": "striver-a2z",
+  "name": "Striver A2Z DSA Sheet",
+  "description": "Complete 18-step DSA roadmap with 495 verified problems covering fundamentals through advanced strings and DP, reusing overlapping NeetCode 150 and Love Babbar 450 problems so progress syncs across sheets.",
+  "steps": [
+    {
+      "stepOrder": 1,
+      "section": "Learn the Basics",
+      "problems": [
+        { "id": "reverse-integer", "order": 2, "subtopic": "Basic Maths" },
+        { "id": "valid-palindrome", "order": 13, "subtopic": "Basic Recursion" }
+      ]
+    },
+    {
+      "stepOrder": 2,
+      "section": "Sorting Techniques",
+      "problems": []
+    },
+    {
+      "stepOrder": 3,
+      "section": "Arrays",
+      "problems": [
+        { "id": "missing-number", "order": 10, "subtopic": "Easy" },
+        { "id": "single-number", "order": 12, "subtopic": "Easy" },
+        { "id": "two-sum", "order": 15, "subtopic": "Medium" },
+        { "id": "maximum-subarray", "order": 18, "subtopic": "Medium" },
+        { "id": "best-time-stock", "order": 20, "subtopic": "Medium" },
+        { "id": "longest-consecutive-sequence", "order": 24, "subtopic": "Medium" },
+        { "id": "set-matrix-zeroes", "order": 25, "subtopic": "Medium" },
+        { "id": "rotate-image", "order": 26, "subtopic": "Medium" },
+        { "id": "spiral-matrix", "order": 27, "subtopic": "Medium" },
+        { "id": "3sum", "order": 31, "subtopic": "Hard" },
+        { "id": "merge-intervals", "order": 35, "subtopic": "Hard" },
+        { "id": "find-the-duplicate-number", "order": 37, "subtopic": "Hard" },
+        { "id": "maximum-product-subarray", "order": 40, "subtopic": "Hard" },
+        { "id": "subarray-with-zero-sum", "order": 42, "subtopic": "Medium" },
+        { "id": "count-zero-sum-subarrays", "order": 43, "subtopic": "Medium" },
+        { "id": "elements-more-than-n-by-k", "order": 44, "subtopic": "Hard" },
+        { "id": "product-except-self", "order": 45, "subtopic": "Medium" }
+      ]
+    },
+    {
+      "stepOrder": 4,
+      "section": "Binary Search",
+      "problems": [
+        { "id": "binary-search", "order": 1, "subtopic": "1D Arrays" },
+        { "id": "search-in-rotated-sorted-array", "order": 8, "subtopic": "1D Arrays" },
+        { "id": "find-minimum-in-rotated-sorted-array", "order": 10, "subtopic": "1D Arrays" },
+        { "id": "koko-eating-bananas", "order": 16, "subtopic": "BS on Answers" },
+        { "id": "median-of-two-sorted-arrays", "order": 26, "subtopic": "BS on Answers" },
+        { "id": "search-a-2d-matrix", "order": 29, "subtopic": "BS on 2D Arrays" },
+        { "id": "kth-smallest-element-in-sorted-matrix", "order": 33, "subtopic": "BS on 2D Arrays" },
+        { "id": "eko-wood-cutting", "order": 34, "subtopic": "BS on Answers" }
+      ]
+    },
+    {
+      "stepOrder": 5,
+      "section": "Strings (Basic & Medium)",
+      "problems": [
+        { "id": "valid-anagram", "order": 5, "subtopic": "Basic" },
+        { "id": "longest-palindromic-substring", "order": 12, "subtopic": "Medium" },
+        { "id": "remove-consecutive-duplicates", "order": 16, "subtopic": "Basic" },
+        { "id": "count-bracket-reversals", "order": 17, "subtopic": "Medium" },
+        { "id": "group-anagrams", "order": 18, "subtopic": "Medium" }
+      ]
+    },
+    {
+      "stepOrder": 6,
+      "section": "Linked List",
+      "problems": [
+        { "id": "reverse-linked-list", "order": 12, "subtopic": "Medium Single LL" },
+        { "id": "linked-list-cycle", "order": 14, "subtopic": "Medium Single LL" },
+        { "id": "remove-nth-node-from-end-of-list", "order": 19, "subtopic": "Medium Single LL" },
+        { "id": "merge-two-sorted-lists", "order": 24, "subtopic": "Medium Single LL" },
+        { "id": "add-two-numbers", "order": 25, "subtopic": "Medium Single LL" },
+        { "id": "reverse-nodes-in-k-group", "order": 29, "subtopic": "Hard LL" },
+        { "id": "copy-list-with-random-pointer", "order": 32, "subtopic": "Hard LL" },
+        { "id": "intersection-point-y-ll", "order": 37, "subtopic": "Medium Single LL" },
+        { "id": "remove-loop-in-linked-list", "order": 38, "subtopic": "Medium Single LL" },
+        { "id": "remove-duplicates-from-sorted-ll", "order": 39, "subtopic": "Medium Single LL" },
+        { "id": "remove-duplicates-from-unsorted-ll", "order": 40, "subtopic": "Medium Single LL" },
+        { "id": "segregate-even-and-odd-ll", "order": 41, "subtopic": "Medium Single LL" },
+        { "id": "flatten-multilevel-sorted-lists", "order": 42, "subtopic": "Hard LL" }
+      ]
+    },
+    {
+      "stepOrder": 7,
+      "section": "Recursion & Backtracking",
+      "problems": [
+        { "id": "powx-n", "order": 2, "subtopic": "Strong Hold" },
+        { "id": "generate-parentheses", "order": 7, "subtopic": "Subsequences" },
+        { "id": "subsets", "order": 8, "subtopic": "Subsequences" },
+        { "id": "combination-sum", "order": 13, "subtopic": "Subsequences" },
+        { "id": "combination-sum-ii", "order": 14, "subtopic": "Subsequences" },
+        { "id": "subsets-ii", "order": 16, "subtopic": "Subsequences" },
+        { "id": "permutations", "order": 17, "subtopic": "Subsequences" },
+        { "id": "letter-combinations-of-a-phone-number", "order": 19, "subtopic": "Subsequences" },
+        { "id": "palindrome-partitioning", "order": 20, "subtopic": "Hard Combos" },
+        { "id": "word-search", "order": 21, "subtopic": "Hard Combos" },
+        { "id": "n-queens", "order": 22, "subtopic": "Hard Combos" },
+        { "id": "word-break", "order": 25, "subtopic": "Hard Combos" }
+      ]
+    },
+    {
+      "stepOrder": 8,
+      "section": "Bit Manipulation",
+      "problems": [
+        { "id": "number-of-1-bits", "order": 5, "subtopic": "Learn Bit Manipulation" },
+        { "id": "reverse-bits", "order": 9, "subtopic": "Interview Problems" },
+        { "id": "counting-bits", "order": 10, "subtopic": "Interview Problems" },
+        { "id": "sum-of-two-integers", "order": 14, "subtopic": "Interview Problems" },
+        { "id": "count-total-set-bits", "order": 22, "subtopic": "Interview Problems" },
+        { "id": "position-of-only-set-bit", "order": 23, "subtopic": "Learn Bit Manipulation" }
+      ]
+    },
+    {
+      "stepOrder": 9,
+      "section": "Stack & Queues",
+      "problems": [
+        { "id": "valid-parentheses", "order": 5, "subtopic": "Basics" },
+        { "id": "min-stack", "order": 6, "subtopic": "Basics" },
+        { "id": "evaluate-reverse-polish-notation", "order": 10, "subtopic": "Expressions" },
+        { "id": "daily-temperatures", "order": 15, "subtopic": "Monotonic Stack" },
+        { "id": "trapping-rain-water", "order": 17, "subtopic": "Monotonic Stack" },
+        { "id": "largest-rectangle-histogram", "order": 22, "subtopic": "Monotonic Stack" },
+        { "id": "sliding-window-maximum", "order": 24, "subtopic": "Implementation" },
+        { "id": "lru-cache", "order": 27, "subtopic": "Implementation" },
+        { "id": "design-circular-queue", "order": 29, "subtopic": "Basics" },
+        { "id": "first-negative-in-every-window-k", "order": 30, "subtopic": "Implementation" },
+        { "id": "first-non-repeating-in-stream", "order": 31, "subtopic": "Implementation" },
+        { "id": "longest-valid-parentheses-substring", "order": 32, "subtopic": "Monotonic Stack" },
+        { "id": "has-redundant-brackets", "order": 33, "subtopic": "Expressions" },
+        { "id": "evaluate-infix-expression", "order": 34, "subtopic": "Expressions" }
+      ]
+    },
+    {
+      "stepOrder": 10,
+      "section": "Sliding Window & Two Pointer",
+      "problems": [
+        { "id": "longest-substring", "order": 1, "subtopic": "Medium" },
+        { "id": "longest-repeating-character-replacement", "order": 4, "subtopic": "Medium" },
+        { "id": "permutation-in-string", "order": 9, "subtopic": "Medium" },
+        { "id": "container-with-most-water", "order": 10, "subtopic": "Two Pointer" },
+        { "id": "two-sum-ii", "order": 11, "subtopic": "Two Pointer" },
+        { "id": "minimum-window-substring", "order": 14, "subtopic": "Hard" }
+      ]
+    },
+    {
+      "stepOrder": 11,
+      "section": "Heaps / Priority Queues",
+      "problems": [
+        { "id": "last-stone-weight", "order": 3, "subtopic": "Easy" },
+        { "id": "kth-largest-element-in-an-array", "order": 4, "subtopic": "Medium" },
+        { "id": "merge-k-sorted-lists", "order": 7, "subtopic": "Medium" },
+        { "id": "task-scheduler", "order": 9, "subtopic": "Medium" },
+        { "id": "hand-of-straights", "order": 10, "subtopic": "Medium" },
+        { "id": "k-closest-points-to-origin", "order": 11, "subtopic": "Medium" },
+        { "id": "design-twitter", "order": 12, "subtopic": "Hard" },
+        { "id": "kth-largest-element-in-a-stream", "order": 14, "subtopic": "Hard" },
+        { "id": "find-median-from-data-stream", "order": 16, "subtopic": "Hard" },
+        { "id": "top-k-frequent-elements", "order": 17, "subtopic": "Hard" },
+        { "id": "heap-sort", "order": 21, "subtopic": "Learning" },
+        { "id": "merge-k-sorted-arrays", "order": 22, "subtopic": "Medium" },
+        { "id": "k-largest-elements", "order": 23, "subtopic": "Easy" },
+        { "id": "smallest-range-k-lists", "order": 24, "subtopic": "Hard" }
+      ]
+    },
+    {
+      "stepOrder": 12,
+      "section": "Greedy Algorithms",
+      "problems": [
+        { "id": "valid-parenthesis-string", "order": 5, "subtopic": "Easy" },
+        { "id": "jump-game", "order": 7, "subtopic": "Medium / Hard" },
+        { "id": "jump-game-ii", "order": 8, "subtopic": "Medium / Hard" },
+        { "id": "gas-station", "order": 12, "subtopic": "Medium / Hard" },
+        { "id": "partition-labels", "order": 13, "subtopic": "Medium / Hard" },
+        { "id": "insert-interval", "order": 14, "subtopic": "Intervals" },
+        { "id": "non-overlapping-intervals", "order": 15, "subtopic": "Intervals" },
+        { "id": "meeting-rooms", "order": 16, "subtopic": "Intervals" },
+        { "id": "meeting-rooms-ii", "order": 17, "subtopic": "Intervals" }
+      ]
+    },
+    {
+      "stepOrder": 13,
+      "section": "Binary Trees",
+      "problems": [
+        { "id": "binary-tree-level-order-traversal", "order": 4, "subtopic": "Traversals" },
+        { "id": "maximum-depth-of-binary-tree", "order": 7, "subtopic": "Medium" },
+        { "id": "balanced-binary-tree", "order": 8, "subtopic": "Medium" },
+        { "id": "diameter-of-binary-tree", "order": 9, "subtopic": "Medium" },
+        { "id": "binary-tree-maximum-path-sum", "order": 10, "subtopic": "Medium" },
+        { "id": "same-tree", "order": 11, "subtopic": "Medium" },
+        { "id": "subtree-of-another-tree", "order": 12, "subtopic": "Medium" },
+        { "id": "binary-tree-right-side-view", "order": 16, "subtopic": "Medium" },
+        { "id": "count-good-nodes-in-binary-tree", "order": 18, "subtopic": "Medium" },
+        { "id": "invert-binary-tree", "order": 19, "subtopic": "Medium" },
+        { "id": "construct-binary-tree-from-preorder-and-inorder-traversal", "order": 27, "subtopic": "Hard" },
+        { "id": "serialize-and-deserialize-binary-tree", "order": 29, "subtopic": "Hard" },
+        { "id": "left-view-of-binary-tree", "order": 34, "subtopic": "Medium" },
+        { "id": "reverse-level-order-traversal", "order": 35, "subtopic": "Traversals" },
+        { "id": "transform-to-sum-tree", "order": 36, "subtopic": "Medium" },
+        { "id": "binary-tree-to-dll", "order": 37, "subtopic": "Hard" },
+        { "id": "min-distance-between-two-nodes", "order": 38, "subtopic": "Hard" }
+      ]
+    },
+    {
+      "stepOrder": 14,
+      "section": "Binary Search Trees",
+      "problems": [
+        { "id": "kth-smallest-element-in-a-bst", "order": 8, "subtopic": "Practice" },
+        { "id": "validate-binary-search-tree", "order": 9, "subtopic": "Practice" },
+        { "id": "lowest-common-ancestor-of-a-binary-search-tree", "order": 10, "subtopic": "Practice" },
+        { "id": "inorder-predecessor-and-successor-bst", "order": 17, "subtopic": "Practice" },
+        { "id": "merge-two-bsts", "order": 18, "subtopic": "Practice" },
+        { "id": "kth-largest-in-bst", "order": 19, "subtopic": "Practice" },
+        { "id": "balance-a-bst", "order": 20, "subtopic": "Practice" },
+        { "id": "flatten-bst-to-sorted-list", "order": 21, "subtopic": "Practice" }
+      ]
+    },
+    {
+      "stepOrder": 15,
+      "section": "Graphs",
+      "problems": [
+        { "id": "number-of-connected-components-in-an-undirected-graph", "order": 3, "subtopic": "BFS / DFS" },
+        { "id": "number-of-islands", "order": 4, "subtopic": "BFS / DFS" },
+        { "id": "max-area-of-island", "order": 5, "subtopic": "BFS / DFS" },
+        { "id": "rotting-oranges", "order": 6, "subtopic": "BFS / DFS" },
+        { "id": "surrounded-regions", "order": 10, "subtopic": "BFS / DFS" },
+        { "id": "walls-and-gates", "order": 11, "subtopic": "BFS / DFS" },
+        { "id": "pacific-atlantic-water-flow", "order": 12, "subtopic": "BFS / DFS" },
+        { "id": "clone-graph", "order": 13, "subtopic": "BFS / DFS" },
+        { "id": "word-ladder", "order": 14, "subtopic": "BFS / DFS" },
+        { "id": "course-schedule", "order": 19, "subtopic": "Topo Sort" },
+        { "id": "course-schedule-ii", "order": 20, "subtopic": "Topo Sort" },
+        { "id": "alien-dictionary", "order": 22, "subtopic": "Topo Sort" },
+        { "id": "network-delay-time", "order": 27, "subtopic": "Shortest Path" },
+        { "id": "cheapest-flights-within-k-stops", "order": 28, "subtopic": "Shortest Path" },
+        { "id": "min-cost-to-connect-all-points", "order": 32, "subtopic": "MST / DSU" },
+        { "id": "swim-in-rising-water", "order": 34, "subtopic": "MST / DSU" },
+        { "id": "redundant-connection", "order": 35, "subtopic": "MST / DSU" },
+        { "id": "graph-valid-tree", "order": 36, "subtopic": "MST / DSU" },
+        { "id": "reconstruct-itinerary", "order": 38, "subtopic": "Other" },
+        { "id": "prims-mst-weight", "order": 50, "subtopic": "MST / DSU" },
+        { "id": "topological-sort-order", "order": 51, "subtopic": "Topo Sort" },
+        { "id": "has-negative-weight-cycle", "order": 52, "subtopic": "Shortest Path" },
+        { "id": "longest-path-in-dag", "order": 53, "subtopic": "Topo Sort" },
+        { "id": "snakes-and-ladders", "order": 54, "subtopic": "BFS / DFS" }
+      ]
+    },
+    {
+      "stepOrder": 16,
+      "section": "Dynamic Programming",
+      "problems": [
+        { "id": "climbing-stairs", "order": 1, "subtopic": "1D DP" },
+        { "id": "min-cost-climbing-stairs", "order": 2, "subtopic": "1D DP" },
+        { "id": "house-robber", "order": 4, "subtopic": "1D DP" },
+        { "id": "house-robber-ii", "order": 5, "subtopic": "1D DP" },
+        { "id": "decode-ways", "order": 6, "subtopic": "1D DP" },
+        { "id": "unique-paths", "order": 8, "subtopic": "2D / Grid DP" },
+        { "id": "partition-equal-subset-sum", "order": 14, "subtopic": "Subsequences DP" },
+        { "id": "coin-change", "order": 16, "subtopic": "Subsequences DP" },
+        { "id": "target-sum", "order": 17, "subtopic": "Subsequences DP" },
+        { "id": "coin-change-ii", "order": 18, "subtopic": "Subsequences DP" },
+        { "id": "longest-common-subsequence", "order": 20, "subtopic": "Strings DP" },
+        { "id": "palindromic-substrings", "order": 24, "subtopic": "Strings DP" },
+        { "id": "distinct-subsequences", "order": 25, "subtopic": "Strings DP" },
+        { "id": "edit-distance", "order": 26, "subtopic": "Strings DP" },
+        { "id": "regular-expression-matching", "order": 27, "subtopic": "Strings DP" },
+        { "id": "interleaving-string", "order": 28, "subtopic": "Strings DP" },
+        { "id": "best-time-to-buy-and-sell-stock-with-cooldown", "order": 32, "subtopic": "Stocks DP" },
+        { "id": "longest-increasing-subsequence", "order": 34, "subtopic": "LIS DP" },
+        { "id": "longest-increasing-path-in-a-matrix", "order": 37, "subtopic": "Grid DP" },
+        { "id": "burst-balloons", "order": 39, "subtopic": "MCM / Partition DP" },
+        { "id": "unbounded-knapsack", "order": 54, "subtopic": "Subsequences DP" },
+        { "id": "best-time-stock-k-transactions", "order": 55, "subtopic": "Stocks DP" },
+        { "id": "boolean-parenthesization", "order": 56, "subtopic": "MCM / Partition DP" },
+        { "id": "egg-dropping-puzzle", "order": 57, "subtopic": "MCM / Partition DP" },
+        { "id": "max-sum-increasing-subsequence", "order": 58, "subtopic": "LIS DP" },
+        { "id": "weighted-job-scheduling", "order": 59, "subtopic": "MCM / Partition DP" }
+      ]
+    },
+    {
+      "stepOrder": 17,
+      "section": "Tries",
+      "problems": [
+        { "id": "implement-trie-prefix-tree", "order": 1, "subtopic": "Theory & Problems" },
+        { "id": "design-add-and-search-words-data-structure", "order": 2, "subtopic": "Theory & Problems" },
+        { "id": "word-search-ii", "order": 3, "subtopic": "Theory & Problems" },
+        { "id": "shortest-unique-prefix", "order": 9, "subtopic": "Theory & Problems" },
+        { "id": "unique-rows-boolean-matrix", "order": 10, "subtopic": "Theory & Problems" }
+      ]
+    },
+    {
+      "stepOrder": 18,
+      "section": "Strings (Hard)",
+      "problems": [
+        { "id": "count-palindromic-subsequences", "order": 9, "subtopic": "Strings (Hard)" },
+        { "id": "min-swaps-for-bracket-balancing", "order": 10, "subtopic": "Strings (Hard)" }
+      ]
+    }
+  ]
+}

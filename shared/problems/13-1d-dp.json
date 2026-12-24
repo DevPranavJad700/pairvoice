@@ -1,0 +1,635 @@
+[
+  {
+    "id": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "section": "1-D Dynamic Programming",
+    "sectionOrder": 13,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Dynamic programming",
+    "functionName": "climbStairs",
+    "signature": "function climbStairs(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count distinct ways to climb n steps taking 1 or 2 steps at a time.",
+    "description": "You are climbing a staircase with `n` steps. Each time you can climb `1` or `2` steps.\n\nIn how many distinct ways can you reach the top?",
+    "examples": [
+      { "input": "n = 2", "output": "2", "explanation": "1+1 or 2" },
+      { "input": "n = 3", "output": "3", "explanation": "1+1+1, 1+2, 2+1" }
+    ],
+    "constraints": ["1 ≤ n ≤ 45"],
+    "compare": "exact",
+    "tests": [
+      { "args": [1], "expected": 1 },
+      { "args": [2], "expected": 2 },
+      { "args": [3], "expected": 3 },
+      { "args": [5], "expected": 8 },
+      { "args": [45], "expected": 1836311903 }
+    ],
+    "mentor": {
+      "insight": "To stand on step n your last move came from step n minus 1 or n minus 2, so ways(n) = ways(n-1) + ways(n-2). That is Fibonacci; keep two variables.",
+      "pitfalls": [
+        "Plain recursion without memo is exponential and times out at n = 45",
+        "Off-by-one base cases: ways(1) = 1, ways(2) = 2"
+      ],
+      "hint_ladder": [
+        "Think about your very last move onto step n. Where could you have been standing just before?",
+        "So how does the answer for n relate to the answers for smaller steps?",
+        "Build it bottom up from the base cases, keeping only the previous two answers."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["dynamic programming", "Fibonacci", "memoization", "base case"]
+    }
+  },
+  {
+    "id": "min-cost-climbing-stairs",
+    "title": "Min Cost Climbing Stairs",
+    "section": "1-D Dynamic Programming",
+    "sectionOrder": 13,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Dynamic programming",
+    "functionName": "minCostClimbingStairs",
+    "signature": "function minCostClimbingStairs(cost)",
+    "params": [
+      { "name": "cost", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Pay cost[i] to step from stair i by 1 or 2 stairs; return the minimum total cost to reach just past the last stair.",
+    "description": "Given an integer array `cost` where `cost[i]` is the fee to climb from step `i`, you may advance `1` or `2` steps after paying.\n\nYou can begin at index `0` or index `1`. Return the minimum total cost needed to step past the end of the array.",
+    "examples": [
+      {
+        "input": "cost = [10,15,20]",
+        "output": "15",
+        "explanation": "Start at index 1 and take two steps to the top"
+      },
+      {
+        "input": "cost = [1,100,1,1,1,100,1,1,100,1]",
+        "output": "6",
+        "explanation": "Pay the 1s at indices 0, 2, 4, 6, 7, and 9"
+      }
+    ],
+    "constraints": ["2 ≤ cost.length ≤ 1000", "0 ≤ cost[i] ≤ 999"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 15, 20]], "expected": 15 },
+      { "args": [[1, 100, 1, 1, 1, 100, 1, 1, 100, 1]], "expected": 6 },
+      { "args": [[0, 0, 0, 1]], "expected": 0 },
+      { "args": [[10, 15]], "expected": 10 },
+      { "args": [[5, 2, 8, 1, 3]], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "The minimum cost to reach step i is min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2]), starting with dp[0] = 0 and dp[1] = 0. The answer is dp[n], just beyond the last stair, so only two rolling variables are needed.",
+      "pitfalls": [
+        "Returning cost[n - 1] instead of the cost to step past the last stair (index n)",
+        "Forgetting that starting at index 0 or index 1 costs 0 before paying to leave it",
+        "Taking the greedy cheaper adjacent step instead of checking global lookahead"
+      ],
+      "hint_ladder": [
+        "If you arrive at step i (including just past the last element), which two steps could you have jumped from?",
+        "Notice the cost paid is the fee of the step you leave, not the one you land on. How do you express dp[i] using dp[i-1] and dp[i-2]?",
+        "Track prev2 = 0 and prev1 = 0 for indices 0 and 1, then iterate i from 2 to cost.length updating next = min(prev1 + cost[i-1], prev2 + cost[i-2])."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["min cost", "climbing stairs", "rolling variables", "recurrence"]
+    }
+  },
+  {
+    "id": "house-robber",
+    "title": "House Robber",
+    "section": "1-D Dynamic Programming",
+    "sectionOrder": 13,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Dynamic programming",
+    "functionName": "rob",
+    "signature": "function rob(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Pick non-adjacent elements from nums to maximize their sum.",
+    "description": "An integer array `nums` holds the cash stored in a row of houses. Taking money from two adjacent houses triggers an alarm.\n\nReturn the maximum total cash you can collect without picking neighboring indices.",
+    "examples": [
+      {
+        "input": "nums = [1,2,3,1]",
+        "output": "4",
+        "explanation": "Pick indices 0 and 2 (1 + 3)"
+      },
+      {
+        "input": "nums = [2,7,9,3,1]",
+        "output": "12",
+        "explanation": "Pick indices 0, 2, and 4 (2 + 9 + 1)"
+      }
+    ],
+    "constraints": ["1 ≤ nums.length ≤ 100", "0 ≤ nums[i] ≤ 400"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 1]], "expected": 4 },
+      { "args": [[2, 7, 9, 3, 1]], "expected": 12 },
+      { "args": [[2, 1, 1, 2]], "expected": 4 },
+      { "args": [[5]], "expected": 5 },
+      { "args": [[0, 0, 0]], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "At each house you either skip it (keep the best from i-1) or take it (add nums[i] to the best from i-2). So dp[i] = max(dp[i-1], dp[i-2] + nums[i]), compressible to two variables.",
+      "pitfalls": [
+        "Summing only even indices vs odd indices misses skipping two houses in a row like [2, 1, 1, 2]",
+        "Using plain recursion without memoization yields exponential time",
+        "Overwriting prev1 before saving its old value into prev2"
+      ],
+      "hint_ladder": [
+        "When deciding on house i, does taking it forbid house i-1 only, or more?",
+        "Why doesn't alternating even/odd sums work on [2, 1, 1, 2]?",
+        "Keep prev2 (best up to i-2) and prev1 (best up to i-1); for each n compute next = max(prev1, prev2 + n) and shift both variables forward."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["house robber", "non-adjacent", "take or skip", "rolling DP"]
+    }
+  },
+  {
+    "id": "house-robber-ii",
+    "title": "House Robber II",
+    "section": "1-D Dynamic Programming",
+    "sectionOrder": 13,
+    "order": 4,
+    "difficulty": "Medium",
+    "topic": "Dynamic programming",
+    "functionName": "rob",
+    "signature": "function rob(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Houses sit in a circle so the first and last are adjacent; return the max sum of non-adjacent elements.",
+    "description": "The houses in `nums` are arranged in a ring, meaning index `0` and index `nums.length - 1` are neighbors and cannot both be chosen.\n\nReturn the maximum amount you can collect without selecting any two adjacent houses.",
+    "examples": [
+      {
+        "input": "nums = [2,3,2]",
+        "output": "3",
+        "explanation": "Index 0 and index 2 are adjacent in the ring"
+      },
+      {
+        "input": "nums = [1,2,3,1]",
+        "output": "4",
+        "explanation": "Pick indices 0 and 2 (1 + 3)"
+      }
+    ],
+    "constraints": ["1 ≤ nums.length ≤ 100", "0 ≤ nums[i] ≤ 1000"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 3, 2]], "expected": 3 },
+      { "args": [[1, 2, 3, 1]], "expected": 4 },
+      { "args": [[1, 2, 3]], "expected": 3 },
+      { "args": [[5]], "expected": 5 },
+      { "args": [[1, 3, 1, 3, 100]], "expected": 103 }
+    ],
+    "mentor": {
+      "insight": "Since the first and last house cannot both be picked, any valid answer lies completely inside [0, n-2] or completely inside [1, n-1]. Run linear House Robber on both ranges and return the max (handling length 1 separately).",
+      "pitfalls": [
+        "Forgetting the single-element case where excluding either end yields an empty range",
+        "Trying to track whether index 0 was taken in a fragile ad-hoc pass instead of splitting into two linear subproblems",
+        "Slicing unnecessarily instead of passing start/end indices to a helper"
+      ],
+      "hint_ladder": [
+        "What single constraint distinguishes this problem from the linear House Robber?",
+        "If index 0 and index n-1 can never both be chosen, how can you break the circle into two straight lines?",
+        "Write a helper robRange(lo, hi) using two rolling variables, handle length 1 up front, and return max(robRange(0, n-2), robRange(1, n-1))."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["circular array", "robRange", "problem reduction", "non-adjacent"]
+    }
+  },
+  {
+    "id": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "section": "1-D Dynamic Programming",
+    "sectionOrder": 13,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Expand around center",
+    "functionName": "longestPalindrome",
+    "signature": "function longestPalindrome(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Return the longest contiguous substring of s that reads the same forwards and backwards.",
+    "description": "Given a string `s`, return the longest palindromic substring within `s`.\n\nIf multiple substrings tie for the maximum length, returning any one of them is accepted.",
+    "examples": [
+      {
+        "input": "s = \"babad\"",
+        "output": "\"bab\"",
+        "explanation": "\"aba\" is also a valid answer"
+      },
+      { "input": "s = \"cbbd\"", "output": "\"bb\"" }
+    ],
+    "constraints": ["1 ≤ s.length ≤ 1000", "s consists of digits and English letters"],
+    "compare": "anyOf",
+    "tests": [
+      { "args": ["babad"], "expected": ["bab", "aba"] },
+      { "args": ["cbbd"], "expected": ["bb"] },
+      { "args": ["a"], "expected": ["a"] },
+      { "args": ["racecar"], "expected": ["racecar"] },
+      { "args": ["ac"], "expected": ["a", "c"] }
+    ],
+    "mentor": {
+      "insight": "Every palindrome grows symmetrically from a center: either a single character (odd length) or a pair of adjacent characters (even length). Expand outward from all 2n - 1 centers while matching characters, tracking the best start and length.",
+      "pitfalls": [
+        "Forgetting even-length palindromes centered between i and i + 1",
+        "Checking all O(n squared) substrings with an O(n) check gives O(n cubed)",
+        "Off-by-one slice bounds after the while loop exits (left + 1 to right - 1 inclusive)"
+      ],
+      "hint_ladder": [
+        "Instead of testing every substring from the outside in, what happens if you grow a palindrome from its middle outward?",
+        "How many possible centers does a string of length n have if palindromes can be odd or even length?",
+        "For each index i, run expand(i, i) and expand(i, i + 1); while in bounds and s[l] === s[r], widen the window and update the longest start and length."
+      ],
+      "optimal": "O(n²) time, O(1) extra space with expand-around-center (O(n) with Manacher's algorithm).",
+      "keyterms": ["palindrome", "expand around center", "odd and even centers", "substring"]
+    }
+  },
+  {
+    "id": "palindromic-substrings",
+    "title": "Palindromic Substrings",
+    "section": "1-D Dynamic Programming",
+    "sectionOrder": 13,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Expand around center",
+    "functionName": "countSubstrings",
+    "signature": "function countSubstrings(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count how many contiguous substrings of s are palindromes.",
+    "description": "Given a string `s`, return the total number of palindromic substrings in `s`.\n\nSubstrings with identical text at different start or end indices are counted separately.",
+    "examples": [
+      {
+        "input": "s = \"abc\"",
+        "output": "3",
+        "explanation": "\"a\", \"b\", \"c\""
+      },
+      {
+        "input": "s = \"aaa\"",
+        "output": "6",
+        "explanation": "\"a\", \"a\", \"a\", \"aa\", \"aa\", \"aaa\""
+      }
+    ],
+    "constraints": ["1 ≤ s.length ≤ 1000", "s consists of lowercase English letters"],
+    "compare": "exact",
+    "tests": [
+      { "args": ["abc"], "expected": 3 },
+      { "args": ["aaa"], "expected": 6 },
+      { "args": ["abba"], "expected": 6 },
+      { "args": ["a"], "expected": 1 },
+      { "args": ["ababa"], "expected": 9 }
+    ],
+    "mentor": {
+      "insight": "Use the same expand-around-center sweep as Longest Palindromic Substring, except increment a counter every time s[l] === s[r] during an odd (i, i) or even (i, i + 1) expansion.",
+      "pitfalls": [
+        "Using a Set and accidentally deduplicating identical palindromes at different positions",
+        "Forgetting even-length centers (i, i + 1)",
+        "Brute-forcing every substring in O(n cubed)"
+      ],
+      "hint_ladder": [
+        "How does counting every palindrome relate to finding the longest one by expanding around centers?",
+        "Each time your two pointers match while expanding from a center, what did you just discover?",
+        "Loop i from 0 to s.length - 1; add countExpand(i, i) + countExpand(i, i + 1) where each matching pair increments the count."
+      ],
+      "optimal": "O(n²) time, O(1) extra space.",
+      "keyterms": ["palindrome count", "expand around center", "odd center", "even center"]
+    }
+  },
+  {
+    "id": "decode-ways",
+    "title": "Decode Ways",
+    "section": "1-D Dynamic Programming",
+    "sectionOrder": 13,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "Dynamic programming",
+    "functionName": "numDecodings",
+    "signature": "function numDecodings(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count ways to decode a digit string where '1'-'26' map to 'A'-'Z'. Leading zeros invalidate a grouping.",
+    "description": "A message of uppercase letters is encoded using `A = 1`, `B = 2`, ..., `Z = 26`.\n\nGiven a string `s` containing only digits, return the number of distinct ways to decode it. Groupings like `\"06\"` are invalid because leading zeros are not allowed.",
+    "examples": [
+      {
+        "input": "s = \"12\"",
+        "output": "2",
+        "explanation": "\"1 2\" (AB) or \"12\" (L)"
+      },
+      {
+        "input": "s = \"226\"",
+        "output": "3",
+        "explanation": "\"2 2 6\", \"22 6\", or \"2 26\""
+      },
+      {
+        "input": "s = \"06\"",
+        "output": "0",
+        "explanation": "\"06\" cannot map to a letter"
+      }
+    ],
+    "constraints": ["1 ≤ s.length ≤ 100", "s contains only digits '0'-'9'"],
+    "compare": "exact",
+    "tests": [
+      { "args": ["12"], "expected": 2 },
+      { "args": ["226"], "expected": 3 },
+      { "args": ["06"], "expected": 0 },
+      { "args": ["10"], "expected": 1 },
+      { "args": ["2101"], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Like Climbing Stairs with validity guards: ways(i) adds ways(i-1) if the single digit s[i-1] is '1'..'9', and adds ways(i-2) if the two-digit slice s[i-2..i-1] is between 10 and 26 inclusive.",
+      "pitfalls": [
+        "Treating '0' as a valid single digit or '06' as a valid two-digit code",
+        "Forgetting that '00' or '30' yields 0 decodings",
+        "Off-by-one between empty prefix base case dp[0] = 1 and string indices"
+      ],
+      "hint_ladder": [
+        "At position i in the string, what are the only two possible lengths for the last decoded letter?",
+        "When is a 1-digit step valid, and when is a 2-digit step valid?",
+        "Set dp[0] = 1 and dp[1] = s[0] === '0' ? 0 : 1; for i = 2..n, add dp[i-1] if single digit is nonzero and dp[i-2] if the two-digit number is in [10, 26]."
+      ],
+      "optimal": "O(n) time, O(1) space with two rolling variables.",
+      "keyterms": ["decode ways", "leading zero", "two-digit check", "dynamic programming"]
+    }
+  },
+  {
+    "id": "coin-change",
+    "title": "Coin Change",
+    "section": "1-D Dynamic Programming",
+    "sectionOrder": 13,
+    "order": 8,
+    "difficulty": "Medium",
+    "topic": "Dynamic programming",
+    "functionName": "coinChange",
+    "signature": "function coinChange(coins, amount)",
+    "params": [
+      { "name": "coins", "type": "int[]" },
+      { "name": "amount", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the fewest number of coins needed to make up amount, or -1 if impossible. Unlimited supply of each coin.",
+    "description": "You are given an integer array `coins` representing coin denominations and an integer `amount`.\n\nReturn the fewest number of coins needed to make up that amount. If no combination makes `amount`, return `-1`. You have an infinite number of each coin.",
+    "examples": [
+      {
+        "input": "coins = [1,2,5], amount = 11",
+        "output": "3",
+        "explanation": "11 = 5 + 5 + 1"
+      },
+      { "input": "coins = [2], amount = 3", "output": "-1" },
+      { "input": "coins = [1], amount = 0", "output": "0" }
+    ],
+    "constraints": ["1 ≤ coins.length ≤ 12", "0 ≤ amount ≤ 10⁴"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 5], 11], "expected": 3 },
+      { "args": [[2], 3], "expected": -1 },
+      { "args": [[1], 0], "expected": 0 },
+      { "args": [[1, 3, 4], 6], "expected": 2 },
+      { "args": [[186, 419, 83, 408], 6249], "expected": 20 }
+    ],
+    "mentor": {
+      "insight": "Greedy fails (for coins [1,3,4] and amount 6, greedy picks 4+1+1=3 coins instead of 3+3=2). Use bottom-up DP: dp[a] = minimum coins to form amount a, seeded with dp[0] = 0 and Infinity elsewhere.",
+      "pitfalls": [
+        "Always taking the largest coin fails on [1,3,4] with amount 6",
+        "Plain recursion without memoization times out on amount = 6249",
+        "Returning Infinity instead of -1 when unreachable"
+      ],
+      "hint_ladder": [
+        "Does always grabbing the biggest coin work for coins [1, 3, 4] and amount 6?",
+        "If you already knew the minimum coins for every smaller amount, how would you compute the answer for amount a?",
+        "Create a dp array of size amount + 1 filled with Infinity, set dp[0] = 0, then for each amount try every coin where coin <= a."
+      ],
+      "optimal": "O(amount * coins.length) time, O(amount) space.",
+      "keyterms": ["coin change", "dynamic programming", "greedy trap", "dp array"]
+    }
+  },
+  {
+    "id": "maximum-product-subarray",
+    "title": "Maximum Product Subarray",
+    "section": "1-D Dynamic Programming",
+    "sectionOrder": 13,
+    "order": 9,
+    "difficulty": "Medium",
+    "topic": "Dynamic programming",
+    "functionName": "maxProduct",
+    "signature": "function maxProduct(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the contiguous non-empty subarray of nums with the largest product and return that product.",
+    "description": "Given an integer array `nums`, find a contiguous non-empty subarray whose product is as large as possible, and return that product.",
+    "examples": [
+      {
+        "input": "nums = [2,3,-2,4]",
+        "output": "6",
+        "explanation": "Subarray [2,3] gives product 6"
+      },
+      {
+        "input": "nums = [-2,0,-1]",
+        "output": "0",
+        "explanation": "[-2,-1] is not contiguous"
+      }
+    ],
+    "constraints": ["1 ≤ nums.length ≤ 2 × 10⁴", "-10 ≤ nums[i] ≤ 10"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 3, -2, 4]], "expected": 6 },
+      { "args": [[-2, 0, -1]], "expected": 0 },
+      { "args": [[-2, 3, -4]], "expected": 24 },
+      { "args": [[-3]], "expected": -3 },
+      { "args": [[0, 2, -5, -2, -4, 3]], "expected": 24 }
+    ],
+    "mentor": {
+      "insight": "A negative number flips the worst (most negative) product into the best one, so track both curMax and curMin ending at each index. When nums[i] is negative, swap curMax and curMin (or compute both from the previous values) before updating with nums[i].",
+      "pitfalls": [
+        "Tracking only curMax loses big negative products like -12 that turn into +24 on the next negative",
+        "Overwriting curMax before using its old value to compute curMin",
+        "Initializing best to 0 instead of nums[0], breaking single-negative arrays like [-3]"
+      ],
+      "hint_ladder": [
+        "Why does standard Kadane's algorithm break as soon as negative numbers appear in a product?",
+        "If the next element is negative, which previous subarray product becomes the largest after multiplying?",
+        "Maintain curMax, curMin, and best initialized to nums[0]; for each subsequent x, save candidates (x, x * curMax, x * curMin), set curMax and curMin to their max and min, and update best."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["curMax", "curMin", "sign flip", "maximum product"]
+    }
+  },
+  {
+    "id": "word-break",
+    "title": "Word Break",
+    "section": "1-D Dynamic Programming",
+    "sectionOrder": 13,
+    "order": 10,
+    "difficulty": "Medium",
+    "topic": "Dynamic programming",
+    "functionName": "wordBreak",
+    "signature": "function wordBreak(s, wordDict)",
+    "params": [
+      { "name": "s", "type": "string" },
+      { "name": "wordDict", "type": "string[]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if string s can be segmented into a sequence of dictionary words (reusable).",
+    "description": "Given a string `s` and an array of dictionary words `wordDict`, return `true` if `s` can be split into one or more words from `wordDict` with no leftover characters.\n\nWords in `wordDict` may be reused any number of times.",
+    "examples": [
+      {
+        "input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
+        "output": "true",
+        "explanation": "\"leet\" + \"code\""
+      },
+      {
+        "input": "s = \"catsandog\", wordDict = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]",
+        "output": "false"
+      }
+    ],
+    "constraints": ["1 ≤ s.length ≤ 300", "1 ≤ wordDict.length ≤ 1000", "All strings are lowercase English letters"],
+    "compare": "exact",
+    "tests": [
+      { "args": ["leetcode", ["leet", "code"]], "expected": true },
+      { "args": ["applepenapple", ["apple", "pen"]], "expected": true },
+      { "args": ["catsandog", ["cats", "dog", "sand", "and", "cat"]], "expected": false },
+      { "args": ["aaaaaaa", ["aaaa", "aaa"]], "expected": true },
+      { "args": ["cars", ["car", "ca", "rs"]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Define dp[i] as whether prefix s[0..i-1] can be segmented. Seed dp[0] = true; then dp[i] is true if there exists some word w such that i >= w.length, dp[i - w.length] is true, and s.slice(i - w.length, i) === w.",
+      "pitfalls": [
+        "Greedy left-to-right matching fails on s = 'cars' with ['car', 'ca', 'rs']",
+        "Unmemoized DFS blows up on strings like 'aaaaaaa...' with overlapping prefixes",
+        "Forgetting to break out of the inner loop once dp[i] becomes true"
+      ],
+      "hint_ladder": [
+        "Try greedy matching on 'cars' with ['car', 'ca', 'rs']. Why does taking the first match fail?",
+        "What boolean state for each prefix length i lets you combine smaller valid prefixes?",
+        "Build dp of size s.length + 1 with dp[0] = true; for each i from 1 to n, check each split/word ending at i where the earlier prefix is true."
+      ],
+      "optimal": "O(n * m * k) checking each word (or O(n² + m) with a Set/maxLen bound), O(n) DP space.",
+      "keyterms": ["word break", "prefix DP", "segmentation", "Set"]
+    }
+  },
+  {
+    "id": "longest-increasing-subsequence",
+    "title": "Longest Increasing Subsequence",
+    "section": "1-D Dynamic Programming",
+    "sectionOrder": 13,
+    "order": 11,
+    "difficulty": "Medium",
+    "topic": "Dynamic programming",
+    "functionName": "lengthOfLIS",
+    "signature": "function lengthOfLIS(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest strictly increasing subsequence of nums.",
+    "description": "Given an integer array `nums`, return the length of the longest strictly increasing subsequence.\n\nA subsequence keeps the original relative order of elements without needing them to be contiguous.",
+    "examples": [
+      {
+        "input": "nums = [10,9,2,5,3,7,101,18]",
+        "output": "4",
+        "explanation": "[2,3,7,101] has length 4"
+      },
+      {
+        "input": "nums = [7,7,7,7,7,7,7]",
+        "output": "1"
+      }
+    ],
+    "constraints": ["1 ≤ nums.length ≤ 2500", "-10⁴ ≤ nums[i] ≤ 10⁴"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 9, 2, 5, 3, 7, 101, 18]], "expected": 4 },
+      { "args": [[0, 1, 0, 3, 2, 3]], "expected": 4 },
+      { "args": [[7, 7, 7, 7, 7, 7, 7]], "expected": 1 },
+      { "args": [[1, 3, 6, 7, 9, 4, 10, 5, 6]], "expected": 6 },
+      { "args": [[42]], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "DP takes O(n²): dp[i] = 1 + max(dp[j]) for j < i with nums[j] < nums[i]. Optimal patience sorting takes O(n log n): maintain tails[k] as the smallest ending value of any strictly increasing subsequence of length k + 1, binary searching the first tail >= num to replace.",
+      "pitfalls": [
+        "Using <= instead of < allows equal elements (must be strictly increasing)",
+        "Assuming the tails array itself is a valid subsequence (only its length is guaranteed)",
+        "Returning dp[n - 1] instead of max(...dp) in the O(n²) solution"
+      ],
+      "hint_ladder": [
+        "For the DP solution, if you know the longest increasing subsequence ending at every earlier index j, how do you extend to index i?",
+        "To push past O(n²), if two increasing subsequences have the same length, which ending value is better to keep?",
+        "Maintain a sorted array tails; for each x, binary search for the first index with tails[idx] >= x and overwrite it (or push x if larger than all tails)."
+      ],
+      "optimal": "O(n log n) time, O(n) space with patience sorting + binary search (O(n²) classic DP).",
+      "keyterms": ["LIS", "patience sorting", "tails array", "binary search", "lower bound"]
+    }
+  },
+  {
+    "id": "partition-equal-subset-sum",
+    "title": "Partition Equal Subset Sum",
+    "section": "1-D Dynamic Programming",
+    "sectionOrder": 13,
+    "order": 12,
+    "difficulty": "Medium",
+    "topic": "0/1 knapsack",
+    "functionName": "canPartition",
+    "signature": "function canPartition(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if nums can be split into two subsets with equal sum.",
+    "description": "Given an array of positive integers `nums`, return `true` if it can be partitioned into two subsets whose elements add up to the same total, or `false` otherwise.",
+    "examples": [
+      {
+        "input": "nums = [1,5,11,5]",
+        "output": "true",
+        "explanation": "[1,5,5] and [11] both sum to 11"
+      },
+      { "input": "nums = [1,2,3,5]", "output": "false" }
+    ],
+    "constraints": ["1 ≤ nums.length ≤ 200", "1 ≤ nums[i] ≤ 100"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 5, 11, 5]], "expected": true },
+      { "args": [[1, 2, 3, 5]], "expected": false },
+      { "args": [[1, 2, 5]], "expected": false },
+      { "args": [[2, 2, 1, 1]], "expected": true },
+      { "args": [[100]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "If the total sum is odd, return false immediately. Otherwise this reduces to 0/1 subset sum with target = sum / 2: maintain a 1-D boolean array dp[s] and iterate s backwards from target down to num so each element is used at most once.",
+      "pitfalls": [
+        "Iterating the sum loop forward reuses the same element multiple times (turning 0/1 knapsack into unbounded knapsack)",
+        "Forgetting to check total % 2 !== 0 before dividing by 2",
+        "Trying to enumerate all 2^n subsets"
+      ],
+      "hint_ladder": [
+        "If two subsets must share the same sum, what value must each subset add up to? When is that immediately impossible?",
+        "Now ignore the second subset—you only need to ask whether any subset hits target = sum / 2. Which DP pattern solves that?",
+        "Create boolean dp of size target + 1 with dp[0] = true; for each num, iterate s backwards from target down to num setting dp[s] = dp[s] || dp[s - num]."
+      ],
+      "optimal": "O(n * target) time, O(target) space with 1-D boolean DP.",
+      "keyterms": ["0/1 knapsack", "subset sum", "backward loop", "equal partition"]
+    }
+  }
+]

@@ -1,0 +1,407 @@
+[
+  {
+    "id": "selection-sort",
+    "title": "Selection Sort",
+    "section": "Sorting Techniques",
+    "sectionOrder": 2,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Selection sort",
+    "subtopic": "Sorting I",
+    "functionName": "selectionSort",
+    "signature": "function selectionSort(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Sort the integer array nums in non-decreasing order in place using selection sort.",
+    "description": "Given an integer array `nums`, sort its elements in ascending (non-decreasing) order **in place** using the **selection sort** algorithm.\n\nOn each pass `i` from left to right, find the index of the smallest element in the unsorted suffix `nums[i..n-1]` and swap it into position `i`.",
+    "examples": [
+      {
+        "input": "nums = [64,25,12,22,11]",
+        "output": "[11,12,22,25,64]",
+        "explanation": "Repeatedly select the minimum from the remaining unsorted portion and swap it to the front of that portion"
+      },
+      {
+        "input": "nums = [5,1,4,2,8]",
+        "output": "[1,2,4,5,8]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 5 × 10³",
+      "-10⁵ ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[64, 25, 12, 22, 11]], "expected": [11, 12, 22, 25, 64] },
+      { "args": [[5, 1, 4, 2, 8]], "expected": [1, 2, 4, 5, 8] },
+      { "args": [[]], "expected": [] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[1, 2, 3, 4, 5]], "expected": [1, 2, 3, 4, 5] },
+      { "args": [[5, 4, 3, 2, 1]], "expected": [1, 2, 3, 4, 5] },
+      { "args": [[3, 1, 2, 3, 1, 2]], "expected": [1, 1, 2, 2, 3, 3] },
+      { "args": [[-10, 0, 7, -3, -10, 4]], "expected": [-10, -10, -3, 0, 4, 7] }
+    ],
+    "mentor": {
+      "insight": "Maintain a sorted prefix on the left. At each index i, scan the unsorted tail from i plus 1 to the end to record the index of the minimum value, then perform a single swap between index i and that minimum index.",
+      "pitfalls": [
+        "Swapping on every smaller element found instead of tracking the minimum index first wastes writes",
+        "Starting the inner scan at 0 instead of i plus 1 corrupts the already-sorted prefix",
+        "Forgetting that selection sort is not stable by default because long-distance swaps can reorder equal values"
+      ],
+      "hint_ladder": [
+        "If positions 0 through i minus 1 are already finalized, which value belongs at index i?",
+        "Store the index of the smallest element seen while scanning from i plus 1 to n minus 1, rather than swapping immediately.",
+        "After the inner loop finishes, swap nums[i] with nums[minIdx] only if minIdx differs from i."
+      ],
+      "optimal": "O(n squared) time in best, average, and worst cases; O(1) extra space; at most n minus 1 swaps.",
+      "keyterms": ["selection sort", "in-place", "minimum index", "sorted prefix", "unstable sort"]
+    }
+  },
+  {
+    "id": "bubble-sort",
+    "title": "Bubble Sort",
+    "section": "Sorting Techniques",
+    "sectionOrder": 2,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Bubble sort",
+    "subtopic": "Sorting I",
+    "functionName": "bubbleSort",
+    "signature": "function bubbleSort(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Sort the integer array nums in non-decreasing order in place using bubble sort.",
+    "description": "Given an integer array `nums`, sort its elements in ascending (non-decreasing) order **in place** using the **bubble sort** algorithm.\n\nRepeatedly sweep through the unsorted prefix, swapping adjacent elements that are out of order so the largest remaining value settles at the end of each pass. Stop early if a full pass performs no swaps.",
+    "examples": [
+      {
+        "input": "nums = [5,1,4,2,8]",
+        "output": "[1,2,4,5,8]",
+        "explanation": "Pass 1 pushes 8 to the end, pass 2 places 5, and subsequent passes finish sorting the prefix"
+      },
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "[1,2,3,4]",
+        "explanation": "No swaps occur on the first pass, so the algorithm exits early"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 5 × 10³",
+      "-10⁵ ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 1, 4, 2, 8]], "expected": [1, 2, 4, 5, 8] },
+      { "args": [[]], "expected": [] },
+      { "args": [[7]], "expected": [7] },
+      { "args": [[1, 2, 3, 4, 5]], "expected": [1, 2, 3, 4, 5] },
+      { "args": [[9, 7, 5, 3, 1]], "expected": [1, 3, 5, 7, 9] },
+      { "args": [[4, 2, 4, 1, 2, 1]], "expected": [1, 1, 2, 2, 4, 4] },
+      { "args": [[-5, 3, -1, 0, -5, 2]], "expected": [-5, -5, -1, 0, 2, 3] },
+      { "args": [[2, 1]], "expected": [1, 2] }
+    ],
+    "mentor": {
+      "insight": "Each adjacent-comparison sweep pushes the maximum unsorted value into its final slot at the right end, so the inner loop shrinks by one each pass. Tracking a swapped flag lets you terminate in O(n) time when the array is already sorted.",
+      "pitfalls": [
+        "Looping j up to n minus 1 and accessing nums[j plus 1] reads past the end of the array",
+        "Using >= instead of > in the comparison swaps equal elements and breaks stability",
+        "Omitting the early-exit swapped flag keeps best-case time at O(n squared) instead of O(n)"
+      ],
+      "hint_ladder": [
+        "After one full pass comparing adjacent pairs left to right, which element is guaranteed to be in its final position?",
+        "Shrink the inner loop boundary to n minus 1 minus i so you never recheck elements already settled at the end.",
+        "Track a boolean swapped flag per outer pass; if no adjacent pair needed swapping, break out immediately."
+      ],
+      "optimal": "O(n squared) worst and average time, O(n) best case with early-exit flag; O(1) extra space; stable.",
+      "keyterms": ["bubble sort", "adjacent swap", "early exit", "in-place", "stable sort"]
+    }
+  },
+  {
+    "id": "insertion-sort",
+    "title": "Insertion Sort",
+    "section": "Sorting Techniques",
+    "sectionOrder": 2,
+    "order": 3,
+    "difficulty": "Easy",
+    "topic": "Insertion sort",
+    "subtopic": "Sorting I",
+    "functionName": "insertionSort",
+    "signature": "function insertionSort(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Sort the integer array nums in non-decreasing order in place using insertion sort.",
+    "description": "Given an integer array `nums`, sort its elements in ascending (non-decreasing) order **in place** using the **insertion sort** algorithm.\n\nTreat the first element as a sorted prefix of length 1. For each subsequent element `key = nums[i]`, shift any larger elements in the sorted prefix one slot to the right, then insert `key` into the opened slot.",
+    "examples": [
+      {
+        "input": "nums = [12,11,13,5,6]",
+        "output": "[5,6,11,12,13]",
+        "explanation": "Each element is shifted left into its proper spot inside the already-sorted prefix"
+      },
+      {
+        "input": "nums = [4,3,2,1]",
+        "output": "[1,2,3,4]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 5 × 10³",
+      "-10⁵ ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[12, 11, 13, 5, 6]], "expected": [5, 6, 11, 12, 13] },
+      { "args": [[]], "expected": [] },
+      { "args": [[-9]], "expected": [-9] },
+      { "args": [[1, 2, 3, 4, 5, 6]], "expected": [1, 2, 3, 4, 5, 6] },
+      { "args": [[4, 3, 2, 1]], "expected": [1, 2, 3, 4] },
+      { "args": [[5, 2, 5, 1, 2, 5]], "expected": [1, 2, 2, 5, 5, 5] },
+      { "args": [[0, -4, 8, -1, 3, -4]], "expected": [-4, -4, -1, 0, 3, 8] }
+    ],
+    "mentor": {
+      "insight": "Grow a sorted prefix one element at a time like sorting playing cards in hand. Save nums[i] as key, shift every preceding element strictly greater than key one position right, and drop key into index j plus 1.",
+      "pitfalls": [
+        "Overwriting nums[i] while shifting without saving it in a key variable first",
+        "Using >= instead of > while shifting breaks stability by moving equal elements past one another",
+        "Forgetting to check j >= 0 before accessing nums[j] causes an out-of-bounds read"
+      ],
+      "hint_ladder": [
+        "Suppose nums[0..i-1] is already sorted. How do you make room for nums[i] without allocating another array?",
+        "Store key = nums[i] and walk j backward while j >= 0 and nums[j] > key, shifting nums[j] to nums[j plus 1].",
+        "Once the while loop stops, place key at nums[j plus 1]."
+      ],
+      "optimal": "O(n squared) worst and average time, O(n) best case on already-sorted input; O(1) extra space; stable.",
+      "keyterms": ["insertion sort", "shift", "sorted prefix", "in-place", "stable sort"]
+    }
+  },
+  {
+    "id": "merge-sort",
+    "title": "Merge Sort",
+    "section": "Sorting Techniques",
+    "sectionOrder": 2,
+    "order": 4,
+    "difficulty": "Medium",
+    "topic": "Divide and conquer",
+    "subtopic": "Sorting II",
+    "functionName": "mergeSort",
+    "signature": "function mergeSort(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Sort the integer array nums in non-decreasing order using merge sort, writing the sorted result back into nums.",
+    "description": "Given an integer array `nums`, sort its elements in ascending (non-decreasing) order using the **merge sort** algorithm and write the sorted values back into `nums`.\n\nRecursively split the index range `[low, high]` in half until each subarray holds at most one element, then merge the two sorted halves into a single sorted range using temporary `O(n)` buffer space.",
+    "examples": [
+      {
+        "input": "nums = [38,27,43,3,9,82,10]",
+        "output": "[3,9,10,27,38,43,82]"
+      },
+      {
+        "input": "nums = [5,2,3,1]",
+        "output": "[1,2,3,5]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 5 × 10⁴",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[38, 27, 43, 3, 9, 82, 10]], "expected": [3, 9, 10, 27, 38, 43, 82] },
+      { "args": [[5, 2, 3, 1]], "expected": [1, 2, 3, 5] },
+      { "args": [[]], "expected": [] },
+      { "args": [[100]], "expected": [100] },
+      { "args": [[-5, -2, 0, 3, 9]], "expected": [-5, -2, 0, 3, 9] },
+      { "args": [[10, 8, 6, 4, 2, 0]], "expected": [0, 2, 4, 6, 8, 10] },
+      { "args": [[4, 1, 4, 2, 1, 3, 2, 4]], "expected": [1, 1, 2, 2, 3, 4, 4, 4] },
+      { "args": [[-100, 50, -1, 0, 50, -100, 7]], "expected": [-100, -100, -1, 0, 7, 50, 50] }
+    ],
+    "mentor": {
+      "insight": "Split the array recursively into halves of length 1 or less, which are trivially sorted, then merge adjacent sorted halves with two pointers into a temporary buffer and copy back into nums. Reusing one O(n) buffer avoids repeated allocations.",
+      "pitfalls": [
+        "Forgetting to copy the remaining elements from whichever half did not finish first",
+        "Using < instead of <= when picking from the left half breaks stability on duplicate keys",
+        "Computing (low plus high) / 2 without flooring gives a fractional index in JavaScript (or risks integer overflow in typed languages)"
+      ],
+      "hint_ladder": [
+        "What is the simplest subarray size that is already guaranteed to be sorted?",
+        "Given two sorted ranges [low, mid] and [mid plus 1, high], how can two pointers combine them in linear time?",
+        "Write a merge helper using a temporary buffer: advance whichever pointer holds the smaller value (preferring left on ties), append leftovers, and copy back into nums[low..high]."
+      ],
+      "optimal": "O(n log n) time in best, average, and worst cases; O(n) auxiliary space; stable.",
+      "keyterms": ["merge sort", "divide and conquer", "two pointers", "merge step", "stable sort"]
+    }
+  },
+  {
+    "id": "recursive-bubble-sort",
+    "title": "Recursive Bubble Sort",
+    "section": "Sorting Techniques",
+    "sectionOrder": 2,
+    "order": 5,
+    "difficulty": "Easy",
+    "topic": "Recursion",
+    "subtopic": "Sorting II",
+    "functionName": "recursiveBubbleSort",
+    "signature": "function recursiveBubbleSort(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Sort the integer array nums in non-decreasing order in place using recursive bubble sort.",
+    "description": "Given an integer array `nums`, sort its elements in ascending (non-decreasing) order **in place** using a **recursive** implementation of bubble sort.\n\nEach recursive call operates on a prefix length `len`: it performs one adjacent-swap pass over `nums[0..len-1]` to place the largest element at index `len - 1`, then recurses on `len - 1`. Return early when `len <= 1` or when no swaps occurred.",
+    "examples": [
+      {
+        "input": "nums = [6,3,0,5]",
+        "output": "[0,3,5,6]",
+        "explanation": "One pass bubbles 6 to index 3, then recursion sorts the remaining prefix of length 3"
+      },
+      {
+        "input": "nums = [2,1,2]",
+        "output": "[1,2,2]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10³",
+      "-10⁵ ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[6, 3, 0, 5]], "expected": [0, 3, 5, 6] },
+      { "args": [[2, 1, 2]], "expected": [1, 2, 2] },
+      { "args": [[]], "expected": [] },
+      { "args": [[15]], "expected": [15] },
+      { "args": [[-3, -1, 0, 2, 5]], "expected": [-3, -1, 0, 2, 5] },
+      { "args": [[8, 6, 4, 2, 0, -2]], "expected": [-2, 0, 2, 4, 6, 8] },
+      { "args": [[3, 3, 1, 2, 1, 3]], "expected": [1, 1, 2, 3, 3, 3] },
+      { "args": [[-7, 4, -7, 0, 9, -2]], "expected": [-7, -7, -2, 0, 4, 9] }
+    ],
+    "mentor": {
+      "insight": "Replace the outer loop of bubble sort with a recursive call on a shrinking prefix length len. One loop bubbles the maximum of nums[0..len-1] to index len minus 1; if no swaps happen, return early, otherwise recurse on len minus 1.",
+      "pitfalls": [
+        "Missing the base case len <= 1 causes infinite recursion and a stack overflow",
+        "Passing the same length instead of len minus 1 never shrinks the subproblem",
+        "Forgetting that recursion adds O(n) call-stack space compared to iterative bubble sort's O(1)"
+      ],
+      "hint_ladder": [
+        "Which loop of iterative bubble sort naturally maps to shrinking a problem size from n to n minus 1?",
+        "Define a helper taking the active length len; stop right away when len <= 1.",
+        "Run one adjacent-swap loop for i from 0 to len minus 2; if no swap happened return, else call helper(len minus 1)."
+      ],
+      "optimal": "O(n squared) worst and average time, O(n) best case with early exit; O(n) recursion stack space; stable.",
+      "keyterms": ["recursive bubble sort", "base case", "call stack", "early exit", "stable sort"]
+    }
+  },
+  {
+    "id": "recursive-insertion-sort",
+    "title": "Recursive Insertion Sort",
+    "section": "Sorting Techniques",
+    "sectionOrder": 2,
+    "order": 6,
+    "difficulty": "Easy",
+    "topic": "Recursion",
+    "subtopic": "Sorting II",
+    "functionName": "recursiveInsertionSort",
+    "signature": "function recursiveInsertionSort(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Sort the integer array nums in non-decreasing order in place using recursive insertion sort.",
+    "description": "Given an integer array `nums`, sort its elements in ascending (non-decreasing) order **in place** using a **recursive** implementation of insertion sort.\n\nTo sort a prefix of length `len`, first return if `len <= 1`; otherwise recursively sort the prefix of length `len - 1`, then shift larger elements right to insert `nums[len - 1]` into its sorted position.",
+    "examples": [
+      {
+        "input": "nums = [12,11,13,5,6]",
+        "output": "[5,6,11,12,13]",
+        "explanation": "Recursively sort the first n - 1 items, then insert the last item into that sorted prefix"
+      },
+      {
+        "input": "nums = [3,1,2]",
+        "output": "[1,2,3]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10³",
+      "-10⁵ ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[12, 11, 13, 5, 6]], "expected": [5, 6, 11, 12, 13] },
+      { "args": [[3, 1, 2]], "expected": [1, 2, 3] },
+      { "args": [[]], "expected": [] },
+      { "args": [[0]], "expected": [0] },
+      { "args": [[1, 2, 3, 4, 5]], "expected": [1, 2, 3, 4, 5] },
+      { "args": [[5, 4, 3, 2, 1]], "expected": [1, 2, 3, 4, 5] },
+      { "args": [[2, 5, 2, 1, 5, 1]], "expected": [1, 1, 2, 2, 5, 5] },
+      { "args": [[-8, 3, 0, -2, -8, 1]], "expected": [-8, -8, -2, 0, 1, 3] }
+    ],
+    "mentor": {
+      "insight": "Use recursion to establish the invariant that the first len minus 1 elements are sorted, then on unwind insert key = nums[len minus 1] into that sorted prefix by shifting larger values one step to the right.",
+      "pitfalls": [
+        "Inserting nums[len minus 1] before the recursive call rather than after it breaks the sorted-prefix invariant",
+        "Missing the base case len <= 1 causes infinite recursion on empty or single-element arrays",
+        "Overwriting nums[len minus 1] during the shift loop without storing it in key first"
+      ],
+      "hint_ladder": [
+        "If someone hands you nums[0..len-2] already sorted, what single step finishes sorting nums[0..len-1]?",
+        "Recurse on len minus 1 first (stopping when len <= 1), so the work happens as the recursion unwinds.",
+        "Save key = nums[len minus 1], shift elements greater than key right while j >= 0, then write nums[j plus 1] = key."
+      ],
+      "optimal": "O(n squared) worst and average time, O(n) best case on already-sorted input; O(n) recursion stack space; stable.",
+      "keyterms": ["recursive insertion sort", "base case", "loop invariant", "call stack", "shift"]
+    }
+  },
+  {
+    "id": "quick-sort",
+    "title": "Quick Sort",
+    "section": "Sorting Techniques",
+    "sectionOrder": 2,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "Divide and conquer",
+    "subtopic": "Sorting II",
+    "functionName": "quickSort",
+    "signature": "function quickSort(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Sort the integer array nums in non-decreasing order in place using quick sort.",
+    "description": "Given an integer array `nums`, sort its elements in ascending (non-decreasing) order **in place** using the **quick sort** algorithm.\n\nChoose a pivot for the range `[low, high]`, partition the elements around the pivot so values on the left are less than or equal to the pivot and values on the right are greater than or equal to the pivot, then recursively sort both sides.",
+    "examples": [
+      {
+        "input": "nums = [10,7,8,9,1,5]",
+        "output": "[1,5,7,8,9,10]",
+        "explanation": "Partitioning puts smaller values left of the pivot and larger values right of it, then recursion sorts each side"
+      },
+      {
+        "input": "nums = [4,2,6,2,1]",
+        "output": "[1,2,2,4,6]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 5 × 10⁴",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 7, 8, 9, 1, 5]], "expected": [1, 5, 7, 8, 9, 10] },
+      { "args": [[4, 2, 6, 2, 1]], "expected": [1, 2, 2, 4, 6] },
+      { "args": [[]], "expected": [] },
+      { "args": [[99]], "expected": [99] },
+      { "args": [[-4, -2, 0, 1, 6, 12]], "expected": [-4, -2, 0, 1, 6, 12] },
+      { "args": [[9, 7, 5, 3, 1, -1, -3]], "expected": [-3, -1, 1, 3, 5, 7, 9] },
+      { "args": [[5, 5, 5, 5, 5]], "expected": [5, 5, 5, 5, 5] },
+      { "args": [[-10, 3, 0, 3, -10, 7, -1, 2, 0]], "expected": [-10, -10, -1, 0, 0, 2, 3, 3, 7] }
+    ],
+    "mentor": {
+      "insight": "Pick a pivot (middle element or random index avoids quadratic splits on already-sorted inputs), partition the subarray in place around that pivot, and recurse on the two halves. Hoare partitioning also handles duplicate-heavy arrays with balanced splits.",
+      "pitfalls": [
+        "Always picking the first or last element degrades to O(n squared) on already-sorted or reverse-sorted arrays",
+        "With Hoare partition, recursing on [low, p minus 1] instead of [low, p] can skip index p because the pivot is not fixed at p",
+        "Using <= or >= inside Hoare inner loops can move pointers past the array bounds or trap duplicates on one side"
+      ],
+      "hint_ladder": [
+        "Once you choose a pivot value, how can two pointers moving inward place smaller elements on the left and larger ones on the right?",
+        "Picking the middle element as pivot prevents worst-case behavior on sorted and reverse-sorted arrays.",
+        "With Hoare partition, advance i while nums[i] < pivot and retreat j while nums[j] > pivot; swap when i < j, else return j and recurse on [low, j] and [j plus 1, high]."
+      ],
+      "optimal": "O(n log n) average time, O(n squared) worst case; O(log n) average recursion stack space; in-place, unstable.",
+      "keyterms": ["quick sort", "partition", "pivot", "Hoare partition", "divide and conquer"]
+    }
+  }
+]

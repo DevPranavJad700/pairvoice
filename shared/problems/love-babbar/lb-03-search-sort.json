@@ -1,0 +1,1045 @@
+[
+  {
+    "id": "middle-of-three",
+    "title": "Middle of Three",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 39,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Comparisons",
+    "functionName": "middleOfThree",
+    "signature": "function middleOfThree(a, b, c)",
+    "params": [
+      { "name": "a", "type": "int" },
+      { "name": "b", "type": "int" },
+      { "name": "c", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the middle (median) value among three integers a, b, and c using minimal comparisons without sorting.",
+    "description": "Given three integers `a`, `b`, and `c`, return the value that sits in the **middle** position if the three numbers were arranged in non-decreasing order.\n\nTry to find the answer with as few comparisons as possible and without allocating a sorted array.",
+    "examples": [
+      {
+        "input": "a = 978, b = 518, c = 300",
+        "output": "518",
+        "explanation": "Sorted order is [300, 518, 978], so the middle value is 518."
+      },
+      {
+        "input": "a = 162, b = 934, c = 200",
+        "output": "200"
+      },
+      {
+        "input": "a = 7, b = 7, c = 3",
+        "output": "7",
+        "explanation": "Sorted order is [3, 7, 7], whose middle element is 7."
+      }
+    ],
+    "constraints": [
+      "-10⁹ ≤ a, b, c ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [978, 518, 300], "expected": 518 },
+      { "args": [162, 934, 200], "expected": 200 },
+      { "args": [10, 20, 30], "expected": 20 },
+      { "args": [10, 30, 20], "expected": 20 },
+      { "args": [20, 10, 30], "expected": 20 },
+      { "args": [20, 30, 10], "expected": 20 },
+      { "args": [30, 10, 20], "expected": 20 },
+      { "args": [30, 20, 10], "expected": 20 },
+      { "args": [-5, -1, -10], "expected": -5 },
+      { "args": [7, 7, 3], "expected": 7 },
+      { "args": [5, 5, 5], "expected": 5 },
+      { "args": [1000000000, -1000000000, 0], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "A value is the middle element when it lies inclusively between the other two. Checking a against (b, c) and b against (a, c) identifies the median directly; otherwise c must be in the middle. You can also test signs of (a - b) * (b - c) when inputs cannot overflow, though direct comparisons avoid overflow completely.",
+      "pitfalls": [
+        "Using strict inequalities (< and >) breaks when two inputs are equal",
+        "Computing (a - b) * (b - c) risks signed integer overflow in fixed-width languages",
+        "Returning a + b + c - min - max can also overflow when values approach 10⁹"
+      ],
+      "hint_ladder": [
+        "What inequality characterizes when a sits between b and c regardless of whether b <= c or c <= b?",
+        "If a is not the middle value and b is not the middle value, what must be true about c?",
+        "Return a if (a >= b && a <= c) || (a <= b && a >= c); else return b if (b >= a && b <= c) || (b <= a && b >= c); else return c."
+      ],
+      "optimal": "O(1) time (at most 4 comparisons, or 3 with a decision tree), O(1) space.",
+      "keyterms": ["median of three", "decision tree", "overflow safety", "duplicates"]
+    }
+  },
+  {
+    "id": "optimum-point-on-line",
+    "title": "Optimum Point on a Line",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 40,
+    "difficulty": "Hard",
+    "subtopic": "LB 450",
+    "topic": "Ternary search",
+    "functionName": "minTotalDistanceToLine",
+    "signature": "function minTotalDistanceToLine(a, b, c, points)",
+    "params": [
+      { "name": "a", "type": "int" },
+      { "name": "b", "type": "int" },
+      { "name": "c", "type": "int" },
+      { "name": "points", "type": "int[][]" }
+    ],
+    "returnType": "double",
+    "harness": "function",
+    "statement": "Find the minimum possible sum of Euclidean distances from a set of 2D points to a single point lying on the line ax + by + c = 0.",
+    "description": "Given integers `a`, `b`, and `c` defining the line `ax + by + c = 0` (where at least one of `a` or `b` is nonzero) and a list of 2D integer points `points[i] = [xᵢ, yᵢ]`, choose a real-valued point `P` on the line that **minimizes** the total Euclidean distance `∑ ||points[i] - P||₂`.\n\nReturn that minimum total distance. Answers within `10⁻⁴` of the exact value are accepted.",
+    "examples": [
+      {
+        "input": "a = 1, b = -1, c = -3, points = [[-3,-2],[-1,0],[-1,2],[1,2],[3,4]]",
+        "output": "20.765235",
+        "explanation": "The optimal point lies near (2.06, -0.94) on x - y - 3 = 0."
+      },
+      {
+        "input": "a = 3, b = 4, c = -5, points = [[2,6]]",
+        "output": "5",
+        "explanation": "For a single point, the shortest distance is the perpendicular distance |3·2 + 4·6 - 5| / 5 = 5."
+      },
+      {
+        "input": "a = 1, b = -1, c = 0, points = [[0,2],[2,0]]",
+        "output": "2.828427",
+        "explanation": "Picking (1, 1) on x - y = 0 gives distance √2 + √2 = 2√2."
+      }
+    ],
+    "constraints": [
+      "1 ≤ points.length ≤ 10⁴",
+      "-10⁴ ≤ a, b, c ≤ 10⁴",
+      "a ≠ 0 or b ≠ 0",
+      "-10⁴ ≤ xᵢ, yᵢ ≤ 10⁴"
+    ],
+    "compare": "float",
+    "floatTolerance": 0.0001,
+    "tests": [
+      { "args": [1, -1, -3, [[-3, -2], [-1, 0], [-1, 2], [1, 2], [3, 4]]], "expected": 20.765235 },
+      { "args": [1, 0, -2, [[0, 0], [4, 4], [2, 10]]], "expected": 12.461851 },
+      { "args": [0, 1, 3, [[0, 0], [3, -3], [6, -6]]], "expected": 8.485281 },
+      { "args": [2, -1, 0, [[0, 0], [1, 2], [3, 6]]], "expected": 6.708204 },
+      { "args": [3, 4, -5, [[2, 6]]], "expected": 5 },
+      { "args": [2, -3, 5, [[-4, 1], [0, 5], [3, -2], [7, 4], [1, 0]]], "expected": 21.227828 },
+      { "args": [1, -1, 0, [[0, 2], [2, 0]]], "expected": 2.828427 },
+      { "args": [-3, -4, 12, [[-5, -5], [0, 0], [5, 5], [1, 8]]], "expected": 22.470047 }
+    ],
+    "mentor": {
+      "insight": "Parameterize the line by arc length t from an anchor point perpendicular to the origin. Each point contributes hypot(t - s_i, d_i), where s_i is its signed projection along the unit tangent (-b, a)/hypot(a, b) and d_i = |a*x_i + b*y_i + c|/hypot(a, b) is its perpendicular distance. This sum is convex and unimodal in t, so ternary search over [min(s_i), max(s_i)] finds the global minimum even for vertical lines.",
+      "pitfalls": [
+        "Solving for y = -(ax + c)/b crashes or loses precision on vertical lines where b = 0",
+        "Using a hard-coded search interval like [-1e6, 1e6] can waste iterations or miss distant projections",
+        "Stopping ternary search too early (or using too few iterations) leaves error above 1e-4"
+      ],
+      "hint_ladder": [
+        "If you measure position along the line using a scalar parameter t, how does the distance from each point vary with t?",
+        "Why is a sum of Euclidean distances along a straight line guaranteed to have a single valley (convex / unimodal)?",
+        "Project each point to s_i = (-b*x + a*y) / L and d_i = |a*x + b*y + c| / L where L = hypot(a, b), then run ~120 iterations of ternary search on [min(s_i), max(s_i)] minimizing sum(hypot(t - s_i, d_i))."
+      ],
+      "optimal": "O(n log(span / eps)) time, O(n) space (or O(1) extra space recomputing projections).",
+      "keyterms": ["ternary search", "convexity", "unimodal function", "orthogonal projection"]
+    }
+  },
+  {
+    "id": "search-adjacent-diff-at-most-k",
+    "title": "Search in a Step Array",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 41,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Step jumping search",
+    "functionName": "searchStepArray",
+    "signature": "function searchStepArray(arr, k, x)",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "k", "type": "int" },
+      { "name": "x", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the first index of target x in an array where adjacent elements differ by at most k, or return -1 if absent.",
+    "description": "Given an integer array `arr` in which every pair of adjacent elements satisfies `|arr[i] - arr[i - 1]| ≤ k`, a non-negative integer `k`, and a target value `x`, return the index of the **first occurrence** of `x` in `arr`.\n\nIf `x` does not appear in `arr`, return `-1`.",
+    "examples": [
+      {
+        "input": "arr = [4,5,6,7,6], k = 1, x = 6",
+        "output": "2",
+        "explanation": "6 first occurs at index 2."
+      },
+      {
+        "input": "arr = [20,40,50,70,70,60], k = 20, x = 60",
+        "output": "5"
+      },
+      {
+        "input": "arr = [10,12,11,9], k = 2, x = 5",
+        "output": "-1"
+      }
+    ],
+    "constraints": [
+      "0 ≤ arr.length ≤ 10⁵",
+      "0 ≤ k ≤ 10⁶",
+      "-10⁹ ≤ arr[i], x ≤ 10⁹",
+      "|arr[i] - arr[i - 1]| ≤ k for all 1 ≤ i < arr.length"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 5, 6, 7, 6], 1, 6], "expected": 2 },
+      { "args": [[20, 40, 50, 70, 70, 60], 20, 60], "expected": 5 },
+      { "args": [[10, 12, 11, 9], 2, 5], "expected": -1 },
+      { "args": [[], 3, 1], "expected": -1 },
+      { "args": [[7, 7, 7, 7], 0, 7], "expected": 0 },
+      { "args": [[7, 7, 7, 7], 0, 5], "expected": -1 },
+      { "args": [[-10, -7, -4, -1, 2], 3, -1], "expected": 3 },
+      { "args": [[1, 3, 5, 7, 5, 7], 2, 7], "expected": 3 },
+      { "args": [[42], 5, 42], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Because adjacent values can change by at most k, reaching x from arr[i] requires at least ceil(|arr[i] - x| / k) steps. Jumping forward by max(1, floor(|arr[i] - x| / k)) (or ceil) skips indices guaranteed not to hold x while never leaping past the first occurrence.",
+      "pitfalls": [
+        "Dividing by k when k === 0 causes NaN or an infinite loop",
+        "Forgetting Math.max(1, ...) stalls forever when |arr[i] - x| < k",
+        "Using binary search assumes monotonicity, which does not hold here"
+      ],
+      "hint_ladder": [
+        "If the current value arr[i] is far from x and each step changes the value by at most k, what is the earliest index that could possibly equal x?",
+        "What happens to the step calculation when |arr[i] - x| < k, or when k = 0?",
+        "Start at i = 0. If arr[i] === x return i; if k === 0 return -1 (every element equals arr[0]); otherwise advance i += Math.max(1, Math.floor(Math.abs(arr[i] - x) / k))."
+      ],
+      "optimal": "O(n) worst-case time (faster in practice when values are far from x), O(1) space.",
+      "keyterms": ["step array", "bounded difference", "jump search", "zero guard"]
+    }
+  },
+  {
+    "id": "count-triplets-sum-smaller-than-x",
+    "title": "Count Triplets With Sum Smaller Than X",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 42,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Sorting & two pointers",
+    "functionName": "countTripletsSmaller",
+    "signature": "function countTripletsSmaller(arr, x)",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "x", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count index triplets (i, j, k) with i < j < k whose sum arr[i] + arr[j] + arr[k] is strictly less than x.",
+    "description": "Given an integer array `arr` and an integer threshold `x`, return the number of index triplets `(i, j, k)` satisfying `0 ≤ i < j < k < arr.length` and `arr[i] + arr[j] + arr[k] < x`.\n\nDuplicate values at different indices form **distinct** triplets.",
+    "examples": [
+      {
+        "input": "arr = [-2,0,1,3], x = 2",
+        "output": "2",
+        "explanation": "Valid triplets are (-2, 0, 1) and (-2, 0, 3)."
+      },
+      {
+        "input": "arr = [5,1,3,4,7], x = 12",
+        "output": "4",
+        "explanation": "Valid triplets are (1, 3, 4), (1, 3, 5), (1, 3, 7), and (1, 4, 5)."
+      }
+    ],
+    "constraints": [
+      "0 ≤ arr.length ≤ 10³",
+      "-10⁶ ≤ arr[i] ≤ 10⁶",
+      "-3 × 10⁶ ≤ x ≤ 3 × 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[-2, 0, 1, 3], 2], "expected": 2 },
+      { "args": [[5, 1, 3, 4, 7], 12], "expected": 4 },
+      { "args": [[1, 1, 1, 1], 4], "expected": 4 },
+      { "args": [[1, 1, 1, 1], 3], "expected": 0 },
+      { "args": [[1, 2], 10], "expected": 0 },
+      { "args": [[], 5], "expected": 0 },
+      { "args": [[-5, -3, -1, 0, 2, 4], -2], "expected": 8 },
+      { "args": [[30, 8, 23, 6, 10, 9, 31, 7, 19, 20, 1, 33, 21, 27, 28, 3, 25, 26], 86], "expected": 796 }
+    ],
+    "mentor": {
+      "insight": "Reordering elements does not change the count of index triplets. Sort the array, fix the first element at i, and sweep two pointers l = i + 1 and r = n - 1. Whenever a[i] + a[l] + a[r] < x, every choice of the third index in [l + 1 .. r] also stays below x, so add r - l in O(1) and advance l; otherwise decrement r.",
+      "pitfalls": [
+        "Adding 1 instead of r - l when the sum is smaller than x misses all intermediate right pointers",
+        "Skipping duplicate values (as in unique 3Sum) undercounts distinct index triplets",
+        "Forgetting to check strict inequality (< x) instead of <= x"
+      ],
+      "hint_ladder": [
+        "If the array is sorted and a[i] + a[l] + a[r] < x, what do you know about pairs (l, k) for all l < k <= r?",
+        "Why is advancing l right (and decrementing r when the sum is >= x) guaranteed to visit every valid triplet exactly once?",
+        "Sort a copy ascending. For i from 0 to n - 3, set l = i + 1, r = n - 1; while l < r, if a[i] + a[l] + a[r] < x add r - l and do l++, else r--."
+      ],
+      "optimal": "O(n²) time, O(n) space (or O(1) auxiliary space if sorting in place).",
+      "keyterms": ["sorting", "two pointers", "batch counting", "triplet sum"]
+    }
+  },
+  {
+    "id": "count-zero-sum-subarrays",
+    "title": "Zero Sum Subarrays",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 43,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Prefix sum & hash map",
+    "functionName": "countZeroSumSubarrays",
+    "signature": "function countZeroSumSubarrays(arr)",
+    "params": [
+      { "name": "arr", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the total number of non-empty contiguous subarrays whose elements sum to 0.",
+    "description": "Given an integer array `arr`, count all **non-empty** contiguous subarrays whose elements sum to exactly `0`.",
+    "examples": [
+      {
+        "input": "arr = [0,0,5,5,0,0]",
+        "output": "6",
+        "explanation": "The zero-sum subarrays are the four single 0s and the two [0, 0] pairs."
+      },
+      {
+        "input": "arr = [6,-1,-3,4,-2,2,4,6,-12,-7]",
+        "output": "4",
+        "explanation": "Subarrays with sum 0: [2, 4, 6, -12], [-1, -3, 4], [-2, 2], and [-1, -3, 4, -2, 2]."
+      },
+      {
+        "input": "arr = [1,2,3]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ arr.length ≤ 5 × 10⁴",
+      "-10⁵ ≤ arr[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[0, 0, 5, 5, 0, 0]], "expected": 6 },
+      { "args": [[6, -1, -3, 4, -2, 2, 4, 6, -12, -7]], "expected": 4 },
+      { "args": [[1, 2, 3]], "expected": 0 },
+      { "args": [[0]], "expected": 1 },
+      { "args": [[0, 0, 0, 0]], "expected": 10 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[-3, 1, 2, -3, 4, -4]], "expected": 4 },
+      { "args": [[1, -1, 1, -1, 1, -1]], "expected": 9 }
+    ],
+    "mentor": {
+      "insight": "A subarray (i..j] sums to 0 if and only if prefix[j] === prefix[i]. Track a running prefix sum and a frequency map seeded with {0: 1} for the empty prefix; each time the running sum repeats a value seen c times before, it closes c new zero-sum subarrays ending at the current index.",
+      "pitfalls": [
+        "Forgetting to seed the frequency map with prefix sum 0 having count 1 misses subarrays starting at index 0",
+        "Storing a boolean set instead of a frequency count misses multiple earlier matches with the same prefix sum",
+        "Updating the map before adding its previous count to the answer erroneously counts the empty subarray"
+      ],
+      "hint_ladder": [
+        "How does the sum of subarray arr[l..r] relate to prefix sums at indices r and l - 1?",
+        "If prefix sum S has already appeared c times before index r, how many zero-sum subarrays end at r?",
+        "Initialize freq = new Map([[0, 1]]), sum = 0, count = 0. For each value x: sum += x; prev = freq.get(sum) || 0; count += prev; freq.set(sum, prev + 1)."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["prefix sum", "frequency map", "zero-sum subarray", "running total"]
+    }
+  },
+  {
+    "id": "bishu-and-soldiers",
+    "title": "Bishu and Soldiers",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 44,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Binary search & prefix sum",
+    "functionName": "bishuQueries",
+    "signature": "function bishuQueries(soldiers, powers)",
+    "params": [
+      { "name": "soldiers", "type": "int[]" },
+      { "name": "powers", "type": "int[]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "For each query power p, return [count, sum] of all soldiers whose strength is less than or equal to p.",
+    "description": "Given an array `soldiers` of enemy strengths and an array `powers` representing independent battle rounds, in round `i` Bishu has strength `powers[i]` and defeats every soldier with strength **less than or equal to** `powers[i]`.\n\nReturn an array where the `i`-th entry is `[defeatedCount, sumOfDefeatedStrengths]`.",
+    "examples": [
+      {
+        "input": "soldiers = [1,2,3,4,5,6,7], powers = [3,10,2]",
+        "output": "[[3,6],[7,28],[2,3]]",
+        "explanation": "Power 3 defeats [1,2,3] (sum 6); power 10 defeats all 7 (sum 28); power 2 defeats [1,2] (sum 3)."
+      },
+      {
+        "input": "soldiers = [5,2,2,8], powers = [1,2,6]",
+        "output": "[[0,0],[2,4],[3,9]]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ soldiers.length ≤ 10⁵",
+      "0 ≤ soldiers[i] ≤ 10⁴",
+      "0 ≤ powers.length ≤ 10⁵",
+      "0 ≤ powers[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, 6, 7], [3, 10, 2]], "expected": [[3, 6], [7, 28], [2, 3]] },
+      { "args": [[5, 2, 2, 8], [1, 2, 6]], "expected": [[0, 0], [2, 4], [3, 9]] },
+      { "args": [[], [5, 0]], "expected": [[0, 0], [0, 0]] },
+      { "args": [[4, 1, 3], []], "expected": [] },
+      { "args": [[10, 10, 10], [9, 10, 11]], "expected": [[0, 0], [3, 30], [3, 30]] },
+      { "args": [[0, 0, 5, 10], [0, 4, 5]], "expected": [[2, 0], [2, 0], [3, 5]] }
+    ],
+    "mentor": {
+      "insight": "Sort the soldier strengths once and build a prefix-sum array of length n + 1. Each query power p becomes an upper-bound binary search returning the count k of elements <= p, and the sum of defeated soldiers is prefix[k] in O(1).",
+      "pitfalls": [
+        "Using lower bound (< p) instead of upper bound (<= p) excludes soldiers tied with Bishu's power",
+        "Rescanning the array per query degrades to O(n * q)",
+        "Assuming soldiers is already sorted"
+      ],
+      "hint_ladder": [
+        "Since queries are independent, how can sorting soldiers once make every query answerable by a single index?",
+        "Once you know the first index k where sorted[k] > p, how do you get both the defeated count and their total strength in O(1)?",
+        "Sort a copy ascending and compute prefix[i + 1] = prefix[i] + sorted[i]. For each power p, binary search upperBound(sorted, p) -> k and push [k, prefix[k]]."
+      ],
+      "optimal": "O((n + q) log n) time, O(n) space.",
+      "keyterms": ["upper bound", "binary search", "prefix sum", "offline queries"]
+    }
+  },
+  {
+    "id": "max-common-square-submatrix",
+    "title": "Largest Common Square Submatrix",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 45,
+    "difficulty": "Hard",
+    "subtopic": "LB 450",
+    "topic": "Binary search & 2D rolling hash",
+    "functionName": "maxCommonSquare",
+    "signature": "function maxCommonSquare(a, b)",
+    "params": [
+      { "name": "a", "type": "int[][]" },
+      { "name": "b", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the side length of the largest contiguous square submatrix appearing identically in both integer matrices a and b.",
+    "description": "Given two 2D integer matrices `a` (size `n₁ × m₁`) and `b` (size `n₂ × m₂`), find the maximum side length `k` such that there exists a contiguous `k × k` square submatrix in `a` that is **element-for-element identical** (same values in the same positions, no rotation or reflection) to a contiguous `k × k` square submatrix in `b`.\n\nIf the two matrices share no common element, return `0`.",
+    "examples": [
+      {
+        "input": "a = [[1,2,3],[4,5,6],[7,8,9]], b = [[5,6,0],[8,9,1],[2,3,4]]",
+        "output": "2",
+        "explanation": "The 2×2 block [[5,6],[8,9]] appears at (1,1) in a and (0,0) in b."
+      },
+      {
+        "input": "a = [[1,2],[3,4]], b = [[5,6],[7,8]]",
+        "output": "0"
+      },
+      {
+        "input": "a = [[1,0,1],[0,1,0],[1,0,1]], b = [[0,1,0],[1,0,1]]",
+        "output": "2"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n₁, m₁, n₂, m₂ ≤ 200",
+      "-10⁶ ≤ a[i][j], b[i][j] ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          [[5, 6, 0], [8, 9, 1], [2, 3, 4]]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [[1, 2], [3, 4]],
+          [[5, 6], [7, 8]]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [[1, 0, 1], [0, 1, 0], [1, 0, 1]],
+          [[0, 1, 0], [1, 0, 1]]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [[1, 2, 3], [4, 5, 6]],
+          [[1, 2, 3], [4, 5, 6]]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+          [[9, 8, 7], [6, 5, 4], [3, 2, 1]]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [[-3, -2, -1], [-6, -5, -4], [-9, -8, -7]],
+          [[0, -2, -1], [0, -5, -4], [0, -8, -7]]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [[7, 7, 7], [7, 7, 7], [7, 7, 7]],
+          [[7, 7], [7, 7]]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [[1, 2, 1, 2], [2, 1, 2, 1], [1, 2, 3, 4], [5, 6, 7, 8]],
+          [[9, 1, 2, 3], [9, 5, 6, 7], [0, 2, 1, 2], [0, 2, 3, 4]]
+        ],
+        "expected": 2
+      }
+    ],
+    "mentor": {
+      "insight": "The feasibility predicate 'does a common k×k square exist?' is monotonic: if a common k×k square exists, any smaller square inside it also matches. Binary search on k in [0, min(n1, m1, n2, m2)], and check each k in O(n1·m1 + n2·m2) using a 2D rolling polynomial hash (horizontal pass then vertical pass), verifying exact cell equality on hash hits to eliminate false positives.",
+      "pitfalls": [
+        "Using naive O(n1·m1·n2·m2·k²) comparison instead of hashing times out on larger matrices",
+        "Forgetting to map negative integers cleanly before hashing causes negative remainders",
+        "Relying on a single 32-bit hash without collision verification can produce false positives"
+      ],
+      "hint_ladder": [
+        "If two matrices share a k×k square, must they also share a (k-1)×(k-1) square?",
+        "How can you compute the hash of every k×k square in a matrix in O(rows × cols) using two 1D rolling hashes?",
+        "Binary search k in [0, min(n1, m1, n2, m2)]. For each k, roll a row-window hash of width k using base C, then roll a column-window hash of height k over those row hashes using base R. Store candidate (r, c) pairs from a in a map and verify exact block equality for hits from b."
+      ],
+      "optimal": "O((n₁m₁ + n₂m₂) log min(n₁, m₁, n₂, m₂)) expected time, O(n₁m₁ + n₂m₂) space.",
+      "keyterms": ["binary search on answer", "2D rolling hash", "Rabin-Karp", "collision verification"]
+    }
+  },
+  {
+    "id": "kth-smallest-in-merged-intervals",
+    "title": "Kth Smallest Number Again",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 46,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Merge intervals & binary search",
+    "functionName": "kthInIntervals",
+    "signature": "function kthInIntervals(ranges, queries)",
+    "params": [
+      { "name": "ranges", "type": "int[][]" },
+      { "name": "queries", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Merge inclusive integer intervals [l, r] into unique sorted coverage and answer each 1-indexed k-th smallest integer query, or -1 if out of bounds.",
+    "description": "Given an array of inclusive integer intervals `ranges` where each entry is `[l, r]` (`l ≤ r`), consider the sorted set of all **distinct** integers covered by at least one interval.\n\nFor each query `k` in `queries`, return the `k`-th smallest integer (**1-indexed**) in that union, or `-1` if `k < 1` or `k` exceeds the total count of distinct integers.",
+    "examples": [
+      {
+        "input": "ranges = [[1,3],[6,8]], queries = [2,5,6,7]",
+        "output": "[2,7,8,-1]",
+        "explanation": "The covered integers are [1, 2, 3, 6, 7, 8], so the 2nd is 2, 5th is 7, 6th is 8, and 7th does not exist."
+      },
+      {
+        "input": "ranges = [[1,5],[2,7],[10,12]], queries = [1,7,8,11]",
+        "output": "[1,7,10,-1]",
+        "explanation": "Overlapping intervals merge to [1,7] and [10,12] (10 distinct values)."
+      }
+    ],
+    "constraints": [
+      "0 ≤ ranges.length ≤ 10⁴",
+      "-10⁸ ≤ l ≤ r ≤ 10⁸",
+      "0 ≤ queries.length ≤ 10⁴",
+      "0 ≤ queries[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 3], [6, 8]], [2, 5, 6, 7]], "expected": [2, 7, 8, -1] },
+      { "args": [[[1, 5], [2, 7], [10, 12]], [1, 7, 8, 11]], "expected": [1, 7, 10, -1] },
+      { "args": [[[1, 2], [3, 4]], [1, 3, 4, 5]], "expected": [1, 3, 4, -1] },
+      { "args": [[[-5, -2], [-3, 1]], [1, 4, 7, 8]], "expected": [-5, -2, 1, -1] },
+      { "args": [[[4, 6], [4, 6]], [1, 2, 3, 4]], "expected": [4, 5, 6, -1] },
+      { "args": [[[10, 10], [5, 5]], [0, 1, 2, 3]], "expected": [-1, 5, 10, -1] },
+      { "args": [[], [1, 2]], "expected": [-1, -1] },
+      { "args": [[[1, 100000000]], [1, 50000000, 100000000, 100000001]], "expected": [1, 50000000, 100000000, -1] }
+    ],
+    "mentor": {
+      "insight": "Sort the intervals by start coordinate and merge overlapping or adjacent intervals so every integer appears in exactly one disjoint block. Build a prefix array of cumulative block lengths (r - l + 1). For each query k, binary search the first block whose prefix sum is >= k and compute l + (k - prevPrefix - 1).",
+      "pitfalls": [
+        "Expanding intervals into an explicit array blows up memory when coordinates span 10⁸",
+        "Counting overlaps twice by forgetting to merge intervals first",
+        "Off-by-one errors between 1-indexed k and inclusive length r - l + 1"
+      ],
+      "hint_ladder": [
+        "Why must you merge overlapping intervals before summing interval lengths?",
+        "Given disjoint sorted intervals and cumulative counts prefix[i], how do you locate the interval holding the k-th integer?",
+        "Sort by start, merge when l <= prevR + 1, build prefix[i] = prev + (r - l + 1). For each k in [1, total], binary search the first i with prefix[i] >= k and return l_i + (k - prevPrefix - 1)."
+      ],
+      "optimal": "O((n + q) log n) time, O(n) space.",
+      "keyterms": ["merge intervals", "prefix sum", "binary search", "coordinate compression"]
+    }
+  },
+  {
+    "id": "eko-wood-cutting",
+    "title": "EKO Wood Cutting",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 47,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Binary search on answer",
+    "functionName": "maxSawHeight",
+    "signature": "function maxSawHeight(trees, needed)",
+    "params": [
+      { "name": "trees", "type": "int[]" },
+      { "name": "needed", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the highest integer sawblade height h such that cutting all trees taller than h yields at least `needed` units of wood.",
+    "description": "You are given an array `trees` of non-negative tree heights and an integer `needed` representing the minimum wood required. Setting a sawblade at integer height `h` cuts off the portion above `h` from every taller tree, yielding `∑ max(0, trees[i] - h)` units of wood.\n\nReturn the **maximum** integer height `h ≥ 0` that produces at least `needed` units of wood.",
+    "examples": [
+      {
+        "input": "trees = [20,15,10,17], needed = 7",
+        "output": "15",
+        "explanation": "Cutting at height 15 collects 5 + 0 + 0 + 2 = 7 units of wood."
+      },
+      {
+        "input": "trees = [4,42,40,26,46], needed = 20",
+        "output": "36",
+        "explanation": "Cutting at height 36 collects 0 + 6 + 4 + 0 + 10 = 20 units of wood."
+      }
+    ],
+    "constraints": [
+      "1 ≤ trees.length ≤ 10⁵",
+      "0 ≤ trees[i] ≤ 10⁹",
+      "0 ≤ needed ≤ ∑ trees[i]"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[20, 15, 10, 17], 7], "expected": 15 },
+      { "args": [[4, 42, 40, 26, 46], 20], "expected": 36 },
+      { "args": [[20, 15, 10, 17], 0], "expected": 20 },
+      { "args": [[10, 10, 10], 30], "expected": 0 },
+      { "args": [[10, 10, 10], 1], "expected": 9 },
+      { "args": [[12], 5], "expected": 7 },
+      { "args": [[1000000000, 999999999], 1], "expected": 999999999 },
+      { "args": [[5, 8, 13, 21, 34], 18], "expected": 18 }
+    ],
+    "mentor": {
+      "insight": "The wood collected at saw height h is monotonically non-increasing as h rises. Binary search h over [0, max(trees)]: if cutting at mid yields at least needed wood, save mid and push lo = mid + 1 to try a higher cut; otherwise lower hi = mid - 1.",
+      "pitfalls": [
+        "Using 32-bit integers for the wood sum can overflow in Java/C++ when tree heights approach 10⁹",
+        "Off-by-one loop bias using mid = floor((lo + hi) / 2) with lo = mid causes an infinite loop",
+        "Setting hi = min(trees) instead of max(trees) misses valid high cuts"
+      ],
+      "hint_ladder": [
+        "If you raise the sawblade height by 1, what happens to the total wood harvested?",
+        "What are the smallest and largest possible values for the sawblade height?",
+        "Binary search [0, max(trees)] with mid = lo + Math.floor((hi - lo) / 2). If sum(max(0, t - mid)) >= needed, record ans = mid and set lo = mid + 1; else set hi = mid - 1."
+      ],
+      "optimal": "O(n log maxHeight) time, O(1) extra space.",
+      "keyterms": ["binary search on answer", "monotonic predicate", "upper boundary", "overflow safety"]
+    }
+  },
+  {
+    "id": "weighted-job-scheduling",
+    "title": "Maximum Profit in Job Scheduling",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 48,
+    "difficulty": "Hard",
+    "subtopic": "LB 450",
+    "topic": "DP & binary search",
+    "functionName": "maxProfitJobs",
+    "signature": "function maxProfitJobs(startTime, endTime, profit)",
+    "params": [
+      { "name": "startTime", "type": "int[]" },
+      { "name": "endTime", "type": "int[]" },
+      { "name": "profit", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Select a subset of non-overlapping jobs to maximize total profit, where a job ending at t may immediately precede one starting at t.",
+    "description": "You are given `n` jobs described by parallel arrays `startTime`, `endTime`, and `profit`. Job `i` occupies the half-open time range `[startTime[i], endTime[i])` and pays `profit[i]`.\n\nReturn the **maximum total profit** achievable by choosing a subset of non-overlapping jobs. If a job ends at time `t`, another job may start at time `t`.",
+    "examples": [
+      {
+        "input": "startTime = [1,2,3,3], endTime = [3,4,5,6], profit = [50,10,40,70]",
+        "output": "120",
+        "explanation": "Choose jobs [1,3) (profit 50) and [3,6) (profit 70) for total profit 120."
+      },
+      {
+        "input": "startTime = [1,2,3,4,6], endTime = [3,5,10,6,9], profit = [20,20,100,70,60]",
+        "output": "150",
+        "explanation": "Choose jobs [1,3), [4,6), and [6,9) for 20 + 70 + 60 = 150."
+      },
+      {
+        "input": "startTime = [1,1,1], endTime = [2,3,4], profit = [5,6,4]",
+        "output": "6"
+      }
+    ],
+    "constraints": [
+      "1 ≤ startTime.length == endTime.length == profit.length ≤ 5 × 10⁴",
+      "1 ≤ startTime[i] < endTime[i] ≤ 10⁹",
+      "1 ≤ profit[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 3], [3, 4, 5, 6], [50, 10, 40, 70]], "expected": 120 },
+      { "args": [[1, 2, 3, 4, 6], [3, 5, 10, 6, 9], [20, 20, 100, 70, 60]], "expected": 150 },
+      { "args": [[1, 1, 1], [2, 3, 4], [5, 6, 4]], "expected": 6 },
+      { "args": [[1, 2, 3], [2, 3, 4], [5, 5, 5]], "expected": 15 },
+      { "args": [[6, 1, 3, 2], [9, 3, 5, 6], [40, 30, 50, 20]], "expected": 120 },
+      { "args": [[5], [10], [42]], "expected": 42 },
+      { "args": [[1, 2, 3], [10, 10, 10], [3, 9, 5]], "expected": 9 },
+      { "args": [[1, 3, 2, 5, 4], [4, 5, 6, 8, 7], [25, 30, 50, 40, 35]], "expected": 70 }
+    ],
+    "mentor": {
+      "insight": "Sort the jobs by end time. Define dp[i] as the best profit achievable using a subset of the first i jobs. When considering job i (0-indexed), either skip it (dp[i]) or take it alongside the best prefix whose jobs all finish at or before startTime[i], found via upper-bound binary search on the sorted end times.",
+      "pitfalls": [
+        "Sorting by start time without adjusting the DP transition complicates finding compatible previous jobs",
+        "Using strict < instead of <= when checking endTime <= startTime forbids back-to-back touching jobs",
+        "Linearly scanning backward for the previous compatible job turns O(n log n) into O(n²)"
+      ],
+      "hint_ladder": [
+        "If jobs are sorted by end time, which earlier jobs remain compatible when you pick job i?",
+        "How do you locate the last compatible job in O(log n) time?",
+        "Sort [start, end, profit] by end. Maintain ends[] and dp[0] = 0; for i = 0..n-1, find k = count of end times <= jobs[i][0] via binary search and set dp[i + 1] = Math.max(dp[i], dp[k] + jobs[i][2])."
+      ],
+      "optimal": "O(n log n) time, O(n) space.",
+      "keyterms": ["dynamic programming", "binary search", "weighted interval scheduling", "upper bound"]
+    }
+  },
+  {
+    "id": "is-in-arithmetic-progression",
+    "title": "Arithmetic Number",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 49,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Math",
+    "functionName": "inSequenceAP",
+    "signature": "function inSequenceAP(a, b, c)",
+    "params": [
+      { "name": "a", "type": "int" },
+      { "name": "b", "type": "int" },
+      { "name": "c", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Determine whether b appears in the arithmetic progression starting at a with common difference c.",
+    "description": "Given three integers `a` (first term), `b` (target term), and `c` (common difference), return `true` if `b` belongs to the infinite arithmetic progression `a, a + c, a + 2c, …`, meaning there exists a non-negative integer `n ≥ 0` such that `a + n · c = b`.\n\nOtherwise, return `false`.",
+    "examples": [
+      {
+        "input": "a = 1, b = 3, c = 2",
+        "output": "true",
+        "explanation": "The sequence is 1, 3, 5, … and 3 appears at n = 1."
+      },
+      {
+        "input": "a = 1, b = 2, c = 3",
+        "output": "false",
+        "explanation": "No integer n >= 0 satisfies 1 + 3n = 2."
+      },
+      {
+        "input": "a = 10, b = 1, c = -3",
+        "output": "true",
+        "explanation": "10 + 3 · (-3) = 1."
+      }
+    ],
+    "constraints": [
+      "-10⁹ ≤ a, b, c ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [1, 3, 2], "expected": true },
+      { "args": [1, 2, 3], "expected": false },
+      { "args": [1, 2, 0], "expected": false },
+      { "args": [4, 4, 0], "expected": true },
+      { "args": [10, 1, -3], "expected": true },
+      { "args": [10, 13, -3], "expected": false },
+      { "args": [10, 2, -3], "expected": false },
+      { "args": [5, 5, -2], "expected": true },
+      { "args": [1, -2, 3], "expected": false },
+      { "args": [-10, -4, 3], "expected": true },
+      { "args": [-1000000000, 1000000000, 1000000000], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Solving a + n·c = b requires handling c === 0 separately (valid iff a === b). When c !== 0, b must move away from a in the same direction as c (b >= a for c > 0, b <= a for c < 0) and (b - a) must be evenly divisible by c.",
+      "pitfalls": [
+        "Taking (b - a) % c when c === 0 triggers division by zero / NaN",
+        "Checking only (b - a) % c === 0 without enforcing n >= 0 wrongly accepts terms behind a",
+        "Assuming c is always positive misses decreasing sequences with negative c"
+      ],
+      "hint_ladder": [
+        "What does the sequence look like when c is 0?",
+        "For nonzero c, what two conditions on (b - a) and c guarantee n = (b - a) / c is an integer >= 0?",
+        "If c === 0 return a === b; if c > 0 return b >= a && (b - a) % c === 0; else return b <= a && (a - b) % (-c) === 0."
+      ],
+      "optimal": "O(1) time, O(1) space.",
+      "keyterms": ["arithmetic progression", "divisibility", "sign check", "zero difference"]
+    }
+  },
+  {
+    "id": "smallest-factorial-trailing-zeroes",
+    "title": "Smallest Factorial Number",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 50,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Binary search & Legendre formula",
+    "functionName": "smallestNumWithTrailingZeroes",
+    "signature": "function smallestNumWithTrailingZeroes(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the smallest non-negative integer x whose factorial x! has at least n trailing zeroes.",
+    "description": "Given a non-negative integer `n`, return the smallest non-negative integer `x` such that `x!` ends with **at least** `n` trailing zeroes.",
+    "examples": [
+      {
+        "input": "n = 1",
+        "output": "5",
+        "explanation": "5! = 120 has 1 trailing zero, while 4! = 24 has 0."
+      },
+      {
+        "input": "n = 6",
+        "output": "25",
+        "explanation": "25! has 5 + 1 = 6 trailing zeroes, while 24! has only 4."
+      },
+      {
+        "input": "n = 5",
+        "output": "25",
+        "explanation": "No factorial has exactly 5 trailing zeroes; 25 is the smallest integer with at least 5."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 0 },
+      { "args": [1], "expected": 5 },
+      { "args": [2], "expected": 10 },
+      { "args": [4], "expected": 20 },
+      { "args": [5], "expected": 25 },
+      { "args": [6], "expected": 25 },
+      { "args": [10], "expected": 45 },
+      { "args": [11], "expected": 50 },
+      { "args": [12], "expected": 50 },
+      { "args": [100], "expected": 405 },
+      { "args": [1000], "expected": 4005 },
+      { "args": [10000], "expected": 40010 }
+    ],
+    "mentor": {
+      "insight": "Trailing zeroes in x! equal the exponent of 5 in x!, given by Legendre's formula sum_{k>=1} floor(x / 5^k) (factors of 2 are always more abundant). Because this count is monotonically non-decreasing in x and (5n)! has at least n zeroes, binary search [0, 5n] for the lowest x achieving at least n zeroes.",
+      "pitfalls": [
+        "Returning 5 * n directly forgets extra factors of 5 contributed by 25, 125, 625, ...",
+        "Requiring exact equality (count === n) fails on skipped counts like n = 5",
+        "Returning 5 for n = 0 instead of 0 (since 0! = 1 already has 0 trailing zeroes)"
+      ],
+      "hint_ladder": [
+        "Which prime factors combine to produce each trailing zero in x!?",
+        "How do you count factors of 5 in x! without computing x! itself?",
+        "Write trailingZeroes(x) by repeatedly dividing x by 5 and summing quotients. Binary search lo = 0, hi = 5 * n for the smallest mid with trailingZeroes(mid) >= n."
+      ],
+      "optimal": "O(log² n) time (two log_2 and log_5 factors), O(1) space.",
+      "keyterms": ["Legendre formula", "binary search on answer", "trailing zeroes", "factors of 5"]
+    }
+  },
+  {
+    "id": "roti-prata-spoj",
+    "title": "Roti Prata",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 51,
+    "difficulty": "Hard",
+    "subtopic": "LB 450",
+    "topic": "Binary search on answer",
+    "functionName": "minTimeForPratas",
+    "signature": "function minTimeForPratas(ranks, pratas)",
+    "params": [
+      { "name": "ranks", "type": "int[]" },
+      { "name": "pratas", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum minutes needed for cooks working in parallel to make at least `pratas` parathas, where a rank-r cook spends k·r minutes on their k-th paratha.",
+    "description": "A kitchen has cooks whose skill ranks are given in `ranks`. All cooks work simultaneously. A cook with rank `r` needs `r` minutes to cook their 1st paratha, `2r` minutes for their 2nd, `3r` for their 3rd, and in general `k · r` minutes for their `k`-th paratha.\n\nReturn the **minimum integer number of minutes** required for the cooks together to finish at least `pratas` parathas.",
+    "examples": [
+      {
+        "input": "ranks = [1,2,3,4], pratas = 10",
+        "output": "12",
+        "explanation": "In 12 minutes, ranks 1, 2, 3, and 4 cook 4, 3, 2, and 1 parathas respectively (total 10)."
+      },
+      {
+        "input": "ranks = [1], pratas = 8",
+        "output": "36",
+        "explanation": "1 + 2 + ... + 8 = 36 minutes."
+      },
+      {
+        "input": "ranks = [1,1,1,1,1,1,1,1], pratas = 8",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ ranks.length ≤ 50",
+      "1 ≤ ranks[i] ≤ 8",
+      "0 ≤ pratas ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4], 10], "expected": 12 },
+      { "args": [[1], 8], "expected": 36 },
+      { "args": [[1, 1, 1, 1, 1, 1, 1, 1], 8], "expected": 1 },
+      { "args": [[4, 2, 3, 1], 10], "expected": 12 },
+      { "args": [[2, 3, 5], 0], "expected": 0 },
+      { "args": [[8], 1], "expected": 8 },
+      { "args": [[2, 3, 5], 7], "expected": 15 },
+      { "args": [[1, 2, 3], 6], "expected": 6 },
+      { "args": [[3, 5, 7], 5], "expected": 15 }
+    ],
+    "mentor": {
+      "insight": "The total parathas completed in T minutes is monotonically non-decreasing in T. Binary search T over [0, min(ranks) * p * (p + 1) / 2]. For each cook of rank r, the maximum parathas k finished within T minutes satisfies r * k * (k + 1) / 2 <= T, which can be computed in O(1) via the quadratic formula (with integer guard adjustments) or by a simple loop.",
+      "pitfalls": [
+        "Using a tight upper bound without noticing the fastest cook alone finishes in minRank * p * (p + 1) / 2 (or forgetting p = 0 returns 0)",
+        "Trusting floating-point Math.sqrt without verifying k and k + 1 with exact integer arithmetic",
+        "Accumulating k * r instead of k * (k + 1) / 2 * r for total elapsed time"
+      ],
+      "hint_ladder": [
+        "Given a fixed deadline T minutes, how do the cooks' contributions combine?",
+        "How many parathas k can a single cook of rank r finish in T minutes?",
+        "Binary search T in [0, minRank * pratas * (pratas + 1) / 2]. For each rank r, find the largest k with r * k * (k + 1) / 2 <= T; if the sum across cooks >= pratas, lower hi = mid, else raise lo = mid + 1."
+      ],
+      "optimal": "O(c log(minRank · p²)) time with quadratic inversion (or O(c · √p · log(minRank · p²)) with loop), O(1) space.",
+      "keyterms": ["binary search on answer", "triangular numbers", "quadratic inversion", "parallel scheduling"]
+    }
+  },
+  {
+    "id": "double-helix-spoj",
+    "title": "The Double Helix",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 52,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Two pointers",
+    "functionName": "maxDoubleHelixSum",
+    "signature": "function maxDoubleHelixSum(a, b)",
+    "params": [
+      { "name": "a", "type": "int[]" },
+      { "name": "b", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Walk left-to-right across two strictly increasing arrays, optionally switching arrays at shared values, and return the maximum achievable path sum.",
+    "description": "Given two **strictly increasing** integer arrays `a` and `b`, start at the beginning of either array and walk left to right all the way to the end of whichever array you finish on.\n\nWhenever you reach a value present in **both** arrays (an intersection), you may either continue on your current array or switch to the other array at that value. Each shared value is added to the sum **once**. Return the maximum possible total sum.",
+    "examples": [
+      {
+        "input": "a = [3,5,7,9,20,25,30,40,55,56,57,60,62], b = [1,4,7,11,14,25,44,47,55,57,100]",
+        "output": "450",
+        "explanation": "Take a up to 25 (3+5+7+9+20+25), switch to b for 44+47+55, switch to a for 56+57+60+62 -> 450."
+      },
+      {
+        "input": "a = [-5,100,1000,1005], b = [-12,1000,1001]",
+        "output": "2100",
+        "explanation": "Take [-5, 100, 1000, 1005] directly for sum 2100."
+      }
+    ],
+    "constraints": [
+      "0 ≤ a.length, b.length ≤ 10⁴",
+      "-10⁴ ≤ a[i], b[j] ≤ 10⁴",
+      "Both a and b are strictly increasing"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          [3, 5, 7, 9, 20, 25, 30, 40, 55, 56, 57, 60, 62],
+          [1, 4, 7, 11, 14, 25, 44, 47, 55, 57, 100]
+        ],
+        "expected": 450
+      },
+      { "args": [[-5, 100, 1000, 1005], [-12, 1000, 1001]], "expected": 2100 },
+      { "args": [[1, 2, 3], [4, 5, 6]], "expected": 15 },
+      { "args": [[-10, -5, -1], [-8, -5, -2]], "expected": -14 },
+      { "args": [[1, 3, 5], [1, 3, 5]], "expected": 9 },
+      { "args": [[], [1, 2, 3]], "expected": 6 },
+      { "args": [[], []], "expected": 0 },
+      { "args": [[-5, 0, 5], [-3, 0, 2]], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Intersections split both arrays into independent segments. Use two pointers i and j like merge sort, accumulating segment sums sumA and sumB. Whenever a[i] === b[j], add max(sumA, sumB) + a[i] to the total, reset both segment sums to 0, and advance both pointers. After the loops drain the remaining tails, add the final max(sumA, sumB).",
+      "pitfalls": [
+        "Adding the intersection value twice (once in sumA and once in sumB)",
+        "Forgetting to drain the remaining tail elements and add max(sumA, sumB) after the main loop",
+        "Initializing best to 0 instead of letting max(sumA, sumB) pick the less-negative segment when values are negative"
+      ],
+      "hint_ladder": [
+        "Between two consecutive shared elements, are your choices in different segments independent?",
+        "How does the two-pointer merge scan find every intersection in O(n + m) without extra memory?",
+        "Walk i and j together: add smaller element to sumA or sumB; on equality add max(sumA, sumB) + a[i], reset sumA = sumB = 0, increment both. After draining remaining elements, return total + max(sumA, sumB)."
+      ],
+      "optimal": "O(n + m) time, O(1) extra space.",
+      "keyterms": ["two pointers", "merge scan", "segment maximum", "strictly increasing"]
+    }
+  },
+  {
+    "id": "in-place-merge-sort",
+    "title": "In-Place Merge Sort",
+    "section": "Searching & Sorting",
+    "sectionOrder": 4,
+    "order": 53,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Gap method & merge sort",
+    "functionName": "inPlaceMergeSort",
+    "signature": "function inPlaceMergeSort(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Sort the integer array nums in non-decreasing order in place using merge sort with O(1) auxiliary array space.",
+    "description": "Given an integer array `nums`, sort it in ascending (non-decreasing) order **in place** using a constant-extra-space **merge sort** (such as the Shell/gap-method merge step, either bottom-up for `O(1)` total space or top-down with `O(log n)` stack space).\n\nDo not allocate temporary merge arrays of size proportional to `nums.length`.",
+    "examples": [
+      {
+        "input": "nums = [5,2,3,1]",
+        "output": "[1,2,3,5]"
+      },
+      {
+        "input": "nums = [12,11,13,5,6,7]",
+        "output": "[5,6,7,11,12,13]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁴",
+      "-10⁵ ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 2, 3, 1]], "expected": [1, 2, 3, 5] },
+      { "args": [[12, 11, 13, 5, 6, 7]], "expected": [5, 6, 7, 11, 12, 13] },
+      { "args": [[]], "expected": [] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[2, 1]], "expected": [1, 2] },
+      { "args": [[1, 2, 3, 4, 5]], "expected": [1, 2, 3, 4, 5] },
+      { "args": [[9, 7, 5, 3, 1, -1, -3]], "expected": [-3, -1, 1, 3, 5, 7, 9] },
+      { "args": [[3, 1, 2, 3, 1, 2, 0, -5, 3]], "expected": [-5, 0, 1, 1, 2, 2, 3, 3, 3] }
+    ],
+    "mentor": {
+      "insight": "Combine merge sort's divide-and-conquer structure with the Shell gap method to merge two adjacent sorted halves [lo..mid] and [mid+1..hi] using O(1) extra space. Start with gap = ceil(len / 2), compare-and-swap every pair (i, i + gap) within [lo..hi], and halve gap via ceil(gap / 2) until gap === 1 finishes. Skip the merge whenever nums[mid] <= nums[mid + 1].",
+      "pitfalls": [
+        "Allocating left/right temporary arrays defeats the O(1) auxiliary space requirement",
+        "Using floor(gap / 2) instead of ceil(gap / 2) skips required comparisons and leaves the range unsorted",
+        "Forgetting to stop after gap === 1 loops forever because ceil(1 / 2) is 1"
+      ],
+      "hint_ladder": [
+        "How can you merge two adjacent sorted subarrays in place without copying either half out?",
+        "Starting from gap = ceil((hi - lo + 1) / 2), why must gap shrink with ceil(gap / 2) and stop right after gap === 1?",
+        "Bottom-up loop size = 1, 2, 4, ... merging pairs [lo..mid] and [mid+1..hi] (skip if nums[mid] <= nums[mid+1]). Inside each merge, sweep i from lo to hi - gap swapping out-of-order pairs for gap = ceil(len/2), ..., 1."
+      ],
+      "optimal": "O(n log² n) time, O(1) extra space (bottom-up; O(log n) stack space if recursive).",
+      "keyterms": ["in-place merge sort", "gap method", "bottom-up merge", "constant auxiliary space"]
+    }
+  }
+]

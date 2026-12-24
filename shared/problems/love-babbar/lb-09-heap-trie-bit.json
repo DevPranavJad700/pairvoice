@@ -1,0 +1,977 @@
+[
+  {
+    "id": "heap-sort",
+    "title": "Heap Sort",
+    "section": "Heap",
+    "sectionOrder": 11,
+    "order": 15,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Heap sort / Max-heap",
+    "functionName": "heapSort",
+    "signature": "function heapSort(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Sort an integer array in ascending order in place using heap sort.",
+    "description": "Given an integer array `nums`, sort it **in place** in non-decreasing (ascending) order using **Heap Sort**.\n\nFirst build a binary max-heap over `nums` in linear time using bottom-up heapify. Then repeatedly swap the maximum element at index `0` with the last index of the unsorted prefix, shrink the heap boundary by `1`, and sift the new root down to restore the max-heap property.",
+    "examples": [
+      {
+        "input": "nums = [4,10,3,5,1]",
+        "output": "[1,3,4,5,10]",
+        "explanation": "Building a max-heap places 10 at index 0; each extraction moves the largest remaining value to the back."
+      },
+      {
+        "input": "nums = [12,11,13,5,6,7]",
+        "output": "[5,6,7,11,12,13]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 10, 3, 5, 1]], "expected": [1, 3, 4, 5, 10] },
+      { "args": [[12, 11, 13, 5, 6, 7]], "expected": [5, 6, 7, 11, 12, 13] },
+      { "args": [[]], "expected": [] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[2, 1]], "expected": [1, 2] },
+      { "args": [[1, 2, 3, 4, 5]], "expected": [1, 2, 3, 4, 5] },
+      { "args": [[5, 4, 3, 2, 1]], "expected": [1, 2, 3, 4, 5] },
+      { "args": [[3, 1, 2, 3, 1, 2, 0]], "expected": [0, 1, 1, 2, 2, 3, 3] },
+      { "args": [[7, 7, 7, 7]], "expected": [7, 7, 7, 7] },
+      { "args": [[-5, 12, -100, 0, 12, -5, 3]], "expected": [-100, -5, -5, 0, 3, 12, 12] }
+    ],
+    "mentor": {
+      "insight": "Use a max-heap so the largest element always sits at index 0. Swapping index 0 with the end of the shrinking heap places each maximum straight into its final sorted slot from right to left, keeping memory usage O(1).",
+      "pitfalls": [
+        "Using the full array length instead of the shrinking heap size during sift-down overwrites already sorted suffix elements",
+        "Building a min-heap for ascending in-place sort forces elements to the wrong end or needs extra space",
+        "Returning a new sorted array instead of mutating nums in place"
+      ],
+      "hint_ladder": [
+        "If you want the sorted array in ascending order from left to right without extra space, should you build a min-heap or a max-heap?",
+        "After swapping nums[0] with nums[end], which portion of the array still needs to satisfy the heap property?",
+        "Build a max-heap by sifting down i from floor(n/2) - 1 to 0. Then loop end from n - 1 down to 1: swap nums[0] and nums[end], and sift index 0 down within heap size end."
+      ],
+      "optimal": "O(n log n) worst-case time and O(1) extra space with iterative sift-down.",
+      "keyterms": ["heap sort", "max-heap", "Floyd build-heap", "sift down", "in-place"]
+    }
+  },
+  {
+    "id": "k-largest-elements",
+    "title": "K Largest Elements",
+    "section": "Heap",
+    "sectionOrder": 11,
+    "order": 16,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Min-heap / Top-K",
+    "functionName": "kLargest",
+    "signature": "function kLargest(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return the k largest elements of an integer array in descending order, counting duplicates.",
+    "description": "Given an integer array `nums` and an integer `k`, return an array containing the `k` largest elements of `nums` sorted in **non-increasing (descending)** order.\n\nDuplicates are counted as separate elements. If `k == 0`, return `[]`.",
+    "examples": [
+      {
+        "input": "nums = [12,5,787,1,23], k = 2",
+        "output": "[787,23]"
+      },
+      {
+        "input": "nums = [1,23,12,9,30,2,50], k = 3",
+        "output": "[50,30,23]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ k ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[12, 5, 787, 1, 23], 2], "expected": [787, 23] },
+      { "args": [[1, 23, 12, 9, 30, 2, 50], 3], "expected": [50, 30, 23] },
+      { "args": [[5], 1], "expected": [5] },
+      { "args": [[1, 2, 3], 0], "expected": [] },
+      { "args": [[3, 1, 2], 3], "expected": [3, 2, 1] },
+      { "args": [[4, 4, 4, 2, 2], 3], "expected": [4, 4, 4] },
+      { "args": [[-10, -3, -20, -1, -5], 3], "expected": [-1, -3, -5] },
+      { "args": [[5, -2, 0, 5, 1, -2], 4], "expected": [5, 5, 1, 0] },
+      { "args": [[10, 20, 30, 40], 1], "expected": [40] }
+    ],
+    "mentor": {
+      "insight": "Keep a min-heap capped at size k holding the k largest values seen so far. Its root is the smallest member of that top-k group, so any larger incoming number evicts the root in O(log k); draining and reversing yields descending order.",
+      "pitfalls": [
+        "Using a max-heap of size k evicts the largest values instead of the smallest of the top k",
+        "Forgetting to handle k = 0 before peeking or pushing into the heap",
+        "Returning the heap's internal order or ascending order instead of descending order"
+      ],
+      "hint_ladder": [
+        "If you track the k largest elements seen so far, which one should be evicted when a larger element arrives?",
+        "After scanning the whole array with a size-k min-heap, in what order do repeated pops emit those k values?",
+        "Return [] if k === 0. For each x in nums, push x if heap.size < k, else if x > heap.peek() pop and push x. Pop all k elements into an array and reverse it."
+      ],
+      "optimal": "O(n log k) time and O(k) extra space using a bounded min-heap (or O(n) average via Quickselect plus O(k log k) to sort the top k).",
+      "keyterms": ["min-heap", "top-k", "bounded heap", "descending order"]
+    }
+  },
+  {
+    "id": "merge-k-sorted-arrays",
+    "title": "Merge K Sorted Arrays",
+    "section": "Heap",
+    "sectionOrder": 11,
+    "order": 17,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Min-heap / K-way merge",
+    "functionName": "mergeKSortedArrays",
+    "signature": "function mergeKSortedArrays(arrays)",
+    "params": [{ "name": "arrays", "type": "int[][]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Merge k sorted integer arrays into a single sorted array in ascending order.",
+    "description": "Given an array `arrays` containing `k` integer arrays—each individually sorted in non-decreasing order—return a single array holding all elements from all arrays sorted in non-decreasing order.\n\nInput arrays may have different lengths and some or all may be empty.",
+    "examples": [
+      {
+        "input": "arrays = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "[1,2,3,4,5,6,7,8,9]"
+      },
+      {
+        "input": "arrays = [[1,4,7],[2,5],[],[0,3,6]]",
+        "output": "[0,1,2,3,4,5,6,7]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ arrays.length ≤ 10³",
+      "0 ≤ arrays[i].length ≤ 10³",
+      "-10⁹ ≤ arrays[i][j] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]], "expected": [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+      { "args": [[[1, 4, 7], [2, 5], [], [0, 3, 6]]], "expected": [0, 1, 2, 3, 4, 5, 6, 7] },
+      { "args": [[]], "expected": [] },
+      { "args": [[[]]], "expected": [] },
+      { "args": [[[], [], []]], "expected": [] },
+      { "args": [[[5, 10, 15]]], "expected": [5, 10, 15] },
+      { "args": [[[-5, -1, 3], [-10, -1, 2, 4], [-3, 0]]], "expected": [-10, -5, -3, -1, -1, 0, 2, 3, 4] },
+      { "args": [[[2, 2, 2], [2, 2], [1, 2, 3]]], "expected": [1, 2, 2, 2, 2, 2, 2, 3] },
+      { "args": [[[10], [1], [5], [3], [8]]], "expected": [1, 3, 5, 8, 10] }
+    ],
+    "mentor": {
+      "insight": "Maintain a min-heap holding at most one frontier entry [value, arrayIdx, elemIdx] from each non-empty array. Popping the smallest entry appends it to the output and advances only that array's pointer, merging all N elements in O(N log k).",
+      "pitfalls": [
+        "Pushing empty arrays into the initial heap inserts undefined values",
+        "Concatenating and sorting everything takes O(N log N) instead of O(N log k)",
+        "Dropping duplicate values when comparing across arrays"
+      ],
+      "hint_ladder": [
+        "At any point during the merge, which elements across the k sorted arrays can possibly be the next global minimum?",
+        "What metadata should each heap entry carry so you know which array to pull the replacement from?",
+        "Seed a min-heap with [arrays[i][0], i, 0] for every non-empty array. Repeatedly pop [val, i, j], push val to the result, and if j + 1 < arrays[i].length push [arrays[i][j + 1], i, j + 1]."
+      ],
+      "optimal": "O(N log k) time and O(k) heap space (plus O(N) output), where N is the total number of elements and k is the number of arrays.",
+      "keyterms": ["k-way merge", "min-heap", "frontier pointer", "divide and conquer"]
+    }
+  },
+  {
+    "id": "merge-two-binary-max-heaps",
+    "title": "Merge Two Binary Max Heaps",
+    "section": "Heap",
+    "sectionOrder": 11,
+    "order": 18,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Bottom-up heapify",
+    "functionName": "mergeMaxHeaps",
+    "signature": "function mergeMaxHeaps(a, b)",
+    "params": [
+      { "name": "a", "type": "int[]" },
+      { "name": "b", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Concatenate two max-heap arrays and convert the result into a single max-heap via bottom-up Floyd heapify.",
+    "description": "Given two 0-indexed binary max-heap arrays `a` and `b`, return a single binary max-heap containing all elements from `a` and `b`.\n\nTo make the output deterministic, concatenate `a` followed by `b` (`merged = a + b`) and apply **standard bottom-up Floyd max-heapify** iterating `i` from `floor(n / 2) - 1` down to `0`. At each sift-down step, initialize `largest = i`, compare left child `2i + 1` with strictly greater (`>`), then compare right child `2i + 2` with strictly greater (`>`). If `largest !== i`, swap `merged[i]` and `merged[largest]` and continue sifting from `largest`.",
+    "examples": [
+      {
+        "input": "a = [10,5,6,2], b = [12,7,9]",
+        "output": "[12,10,9,2,5,7,6]",
+        "explanation": "Concatenating gives [10,5,6,2,12,7,9]; Floyd max-heapify from i=2 down to 0 yields [12,10,9,2,5,7,6]."
+      },
+      {
+        "input": "a = [1], b = [2]",
+        "output": "[2,1]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ a.length, b.length ≤ 10⁵",
+      "-10⁹ ≤ a[i], b[i] ≤ 10⁹",
+      "Both a and b are valid 0-indexed max-heaps"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 5, 6, 2], [12, 7, 9]], "expected": [12, 10, 9, 2, 5, 7, 6] },
+      { "args": [[], []], "expected": [] },
+      { "args": [[5, 3, 2], []], "expected": [5, 3, 2] },
+      { "args": [[], [8, 4, 6]], "expected": [8, 4, 6] },
+      { "args": [[1], [2]], "expected": [2, 1] },
+      { "args": [[5, 5, 5], [5, 5]], "expected": [5, 5, 5, 5, 5] },
+      { "args": [[-1, -5, -3], [0, -2, -4]], "expected": [0, -1, -3, -5, -2, -4] },
+      { "args": [[4, 2, 3], [7, 7, 6, 1]], "expected": [7, 7, 6, 2, 4, 3, 1] },
+      { "args": [[10, 8, 9, 3, 4], [15, 12, 11]], "expected": [15, 11, 12, 8, 4, 9, 10, 3] },
+      { "args": [[1, 0], [2, 2, 2]], "expected": [2, 2, 2, 0, 1] }
+    ],
+    "mentor": {
+      "insight": "Inserting every element of b into a takes O(m log(n + m)), whereas concatenating both arrays and running Floyd's bottom-up max-heapify builds the merged heap in strictly linear O(n + m) time.",
+      "pitfalls": [
+        "Inserting elements one by one with sift-up produces a different layout and takes O((n + m) log(n + m)) in the worst case",
+        "Using >= instead of > when comparing children changes equal-child tie-breaking order",
+        "Iterating top-down from 0 instead of bottom-up from floor(n / 2) - 1 leaves subtree violations unfixed"
+      ],
+      "hint_ladder": [
+        "How fast can you turn any arbitrary array of length n + m into a valid max-heap?",
+        "Why is it safe to skip indices from floor((n + m) / 2) onward during bottom-up heapify?",
+        "Build merged = [...a, ...b]. For i from Math.floor(merged.length / 2) - 1 down to 0, sift down swapping with the strictly larger child (check left then right using >)."
+      ],
+      "optimal": "O(n + m) time and O(n + m) space for the merged array.",
+      "keyterms": ["Floyd heapify", "merge heaps", "bottom-up build-heap", "max-heap"]
+    }
+  },
+  {
+    "id": "kth-largest-sum-subarray",
+    "title": "Kth Largest Sum Contiguous Subarray",
+    "section": "Heap",
+    "sectionOrder": 11,
+    "order": 19,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Min-heap / Prefix sums",
+    "functionName": "kthLargestSubarraySum",
+    "signature": "function kthLargestSubarraySum(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the 1-indexed kth largest sum among all non-empty contiguous subarrays, counting duplicate sums.",
+    "description": "Given an integer array `nums` of length `n` and a 1-indexed integer `k`, consider all `n(n + 1) / 2` non-empty contiguous subarrays `nums[i..j]` (`0 ≤ i ≤ j < n`) and their sums.\n\nReturn the `k`-th largest subarray sum when all subarray sums are sorted in descending order (equal sums count separately).",
+    "examples": [
+      {
+        "input": "nums = [20,-5,-1], k = 3",
+        "output": "14",
+        "explanation": "Subarray sums in descending order are [20, 15, 14, -1, -5, -6]; the 3rd largest is 14."
+      },
+      {
+        "input": "nums = [3,2,1], k = 2",
+        "output": "5",
+        "explanation": "All sums descending are [6, 5, 3, 3, 2, 1]; the 2nd largest is 5."
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10³",
+      "1 ≤ k ≤ nums.length × (nums.length + 1) / 2",
+      "-10⁴ ≤ nums[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[20, -5, -1], 3], "expected": 14 },
+      { "args": [[3, 2, 1], 2], "expected": 5 },
+      { "args": [[10, -10, 20, -40], 6], "expected": -10 },
+      { "args": [[5], 1], "expected": 5 },
+      { "args": [[-3, -2, -5], 1], "expected": -2 },
+      { "args": [[-3, -2, -5], 6], "expected": -10 },
+      { "args": [[0, 0, 0], 4], "expected": 0 },
+      { "args": [[1, 2, -1, 3, -2], 5], "expected": 3 },
+      { "args": [[4, -1, 2, 1, -5, 4], 3], "expected": 5 },
+      { "args": [[2, 2, 2, 2], 7], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Enumerate every subarray sum incrementally using a running sum (or prefix differences) while maintaining a min-heap of size k. That avoids storing all O(n²) sums in memory, keeping extra space at O(k) and leaving the kth largest sum at the root.",
+      "pitfalls": [
+        "Deduplicating subarray sums changes ranks when ties occur",
+        "Assuming all numbers are positive and trying to prune early breaks on negative inputs",
+        "Using a max-heap of size k instead of a min-heap of size k"
+      ],
+      "hint_ladder": [
+        "How do you track only the top k sums while generating all n(n + 1) / 2 contiguous subarray sums?",
+        "Why must the heap be a min-heap when keeping the k largest sums seen so far?",
+        "Loop i from 0 to n - 1 with sum = 0; loop j from i to n - 1 adding nums[j] to sum. Push sum into the min-heap if size < k, else if sum > heap.peek() pop and push sum. Return heap.peek()."
+      ],
+      "optimal": "O(n² log k) time and O(k) extra space (or O(n² log n) time and O(n²) space if sorting all sums).",
+      "keyterms": ["min-heap", "subarray sum", "prefix sum", "top-k", "1-indexed"]
+    }
+  },
+  {
+    "id": "reorganize-string",
+    "title": "Reorganize String",
+    "section": "Heap",
+    "sectionOrder": 11,
+    "order": 20,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Max-heap / Greedy",
+    "functionName": "reorganizeString",
+    "signature": "function reorganizeString(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Rearrange the characters of s so no two adjacent characters match, or return empty string if impossible.",
+    "description": "Given a lowercase English string `s`, rearrange its characters so that no two adjacent characters are the same.\n\nReturn **any** valid rearrangement, or `\"\"` if no valid rearrangement exists.",
+    "examples": [
+      {
+        "input": "s = \"aab\"",
+        "output": "\"aba\""
+      },
+      {
+        "input": "s = \"aaab\"",
+        "output": "\"\"",
+        "explanation": "'a' appears 3 times in a string of length 4, exceeding ceil(4 / 2) = 2."
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 500",
+      "s consists of lowercase English letters"
+    ],
+    "compare": "anyOf",
+    "tests": [
+      { "args": ["aab"], "expected": ["aba"] },
+      { "args": ["aaab"], "expected": [""] },
+      { "args": [""], "expected": [""] },
+      { "args": ["a"], "expected": ["a"] },
+      { "args": ["aa"], "expected": [""] },
+      { "args": ["ab"], "expected": ["ab", "ba"] },
+      { "args": ["aabb"], "expected": ["abab", "baba"] },
+      { "args": ["aabc"], "expected": ["abac", "abca", "acab", "acba", "baca", "caba"] },
+      { "args": ["aaabb"], "expected": ["ababa"] },
+      { "args": ["aaabc"], "expected": ["abaca", "acaba"] },
+      { "args": ["abc"], "expected": ["abc", "acb", "bac", "bca", "cab", "cba"] },
+      { "args": ["aabbb"], "expected": ["babab"] },
+      { "args": ["aaaab"], "expected": [""] },
+      { "args": ["aabbc"], "expected": ["ababc", "abacb", "abcab", "abcba", "acbab", "babac", "babca", "bacab", "bacba", "bcaba", "cabab", "cbaba"] },
+      { "args": ["abbcc"], "expected": ["abcbc", "acbcb", "bacbc", "bcabc", "bcacb", "bcbac", "bcbca", "cabcb", "cbabc", "cbacb", "cbcab", "cbcba"] }
+    ],
+    "mentor": {
+      "insight": "A valid arrangement exists if and only if the maximum character frequency is at most ceil(n / 2). Greedily placing the most frequent available character while holding the previously placed character on a one-step cooldown via a max-heap prevents adjacent duplicates.",
+      "pitfalls": [
+        "Forgetting to check maxFreq > Math.ceil(n / 2) and emitting adjacent duplicates at the tail",
+        "Pushing the decremented character straight back into the heap instead of holding it for one turn",
+        "Using a fixed tie-breaker without updating counts can stall with two copies of the last character left"
+      ],
+      "hint_ladder": [
+        "When is it mathematically impossible to keep the most frequent character from touching itself?",
+        "At each position, why should you greedily choose the remaining character with the highest count other than the one you just placed?",
+        "Check maxFreq > Math.ceil(s.length / 2) -> return \"\". Push [count, ch] into a max-heap. Keep prev = null; each step pop top, append ch, push prev back if prev still has count > 0, and set prev = [count - 1, ch] (or null if 0)."
+      ],
+      "optimal": "O(n log Σ) time and O(Σ) extra space (Σ ≤ 26 for lowercase letters), or O(n) via even/odd slot filling.",
+      "keyterms": ["max-heap", "greedy cooldown", "pigeonhole principle", "character frequency"]
+    }
+  },
+  {
+    "id": "smallest-range-k-lists",
+    "title": "Smallest Range Covering Elements from K Lists",
+    "section": "Heap",
+    "sectionOrder": 11,
+    "order": 21,
+    "difficulty": "Hard",
+    "subtopic": "LB 450",
+    "topic": "Min-heap / Sliding window",
+    "functionName": "smallestRangeKLists",
+    "signature": "function smallestRangeKLists(lists)",
+    "params": [{ "name": "lists", "type": "int[][]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Find the smallest closed interval [a, b] containing at least one number from each of k sorted lists, breaking ties by smaller a.",
+    "description": "Given `k` non-empty integer arrays `lists`, each sorted in non-decreasing order, find the smallest closed interval `[a, b]` such that every list contains at least one element `x` with `a ≤ x ≤ b`.\n\nInterval `[a, b]` is smaller than `[c, d]` if `b - a < d - c`, or if `b - a == d - c` and `a < c`.",
+    "examples": [
+      {
+        "input": "lists = [[4,10,15,24,26],[0,9,12,20],[5,18,22,30]]",
+        "output": "[20,24]",
+        "explanation": "List 1 supplies 24, list 2 supplies 20, and list 3 supplies 22, spanning width 4."
+      },
+      {
+        "input": "lists = [[1,2,3],[1,2,3],[1,2,3]]",
+        "output": "[1,1]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ lists.length ≤ 3500",
+      "1 ≤ lists[i].length ≤ 50",
+      "-10⁵ ≤ lists[i][j] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[4, 10, 15, 24, 26], [0, 9, 12, 20], [5, 18, 22, 30]]], "expected": [20, 24] },
+      { "args": [[[1, 2, 3], [1, 2, 3], [1, 2, 3]]], "expected": [1, 1] },
+      { "args": [[[5, 10, 15]]], "expected": [5, 5] },
+      { "args": [[[10], [2], [7]]], "expected": [2, 10] },
+      { "args": [[[-5, -4, -3], [-2, 0, 5], [-1, 3, 4]]], "expected": [-3, -1] },
+      { "args": [[[1, 5, 9], [3, 7, 11]]], "expected": [1, 3] },
+      { "args": [[[1, 10, 20], [2, 11, 21], [3, 12, 22]]], "expected": [1, 3] },
+      { "args": [[[0, 100], [50, 51], [49, 52]]], "expected": [51, 100] },
+      { "args": [[[-100, 0, 100], [-50, 1, 50], [-25, 2, 25]]], "expected": [0, 2] },
+      { "args": [[[1, 3, 5, 7], [2, 4, 6, 8], [0, 9, 10]]], "expected": [0, 2] }
+    ],
+    "mentor": {
+      "insight": "Hold exactly one current element from each of the k lists in a min-heap while tracking curMax across those k elements. The only move that can possibly shrink [curMin, curMax] is advancing the list that owns curMin; stop the moment that list runs out of elements.",
+      "pitfalls": [
+        "Updating the best range with <= instead of strict < violates the tie-break favoring smaller a",
+        "Initializing curMax to 0 fails when all list values are negative",
+        "Continuing to pop after one list finishes produces intervals missing that list"
+      ],
+      "hint_ladder": [
+        "If your current selection has one value per list spanning [minVal, maxVal], advancing any list other than the one holding minVal can only keep or raise maxVal while minVal stays stuck. Which pointer must move?",
+        "How can you avoid rescanning all k pointers to maintain maxVal after every advance?",
+        "Push [lists[i][0], i, 0] into a min-heap and track curMax = max over initial heads. Each step pop [curMin, i, j]; if curMax - curMin < bestR - bestL (strict <), update [bestL, bestR]. If j + 1 === lists[i].length, break; otherwise push next element and update curMax = Math.max(curMax, nextVal)."
+      ],
+      "optimal": "O(N log k) time and O(k) extra space, where N is the total number of elements across all k lists.",
+      "keyterms": ["min-heap", "k-way frontier", "tracked maximum", "range minimization"]
+    }
+  },
+  {
+    "id": "is-binary-tree-heap",
+    "title": "Is Binary Tree a Heap",
+    "section": "Heap",
+    "sectionOrder": 11,
+    "order": 22,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Complete binary tree / Max-heap",
+    "functionName": "isBinaryTreeHeap",
+    "signature": "function isBinaryTreeHeap(root)",
+    "params": [{ "name": "root", "type": "TreeNode" }],
+    "returnType": "bool",
+    "harness": "treeNode",
+    "statement": "Determine whether a binary tree is both complete and satisfies the max-heap property.",
+    "description": "Given the `root` of a binary tree, return `true` if it is a valid **binary max-heap**, and `false` otherwise.\n\nA binary tree is a valid max-heap when both conditions hold:\n1. It is a **complete binary tree** (every level except possibly the last is full, and all nodes on the last level are as far left as possible).\n2. Every node's value is **greater than or equal to** the values of each of its existing children.\n\nAn empty tree is considered a valid max-heap.",
+    "examples": [
+      {
+        "input": "root = [10,9,8,7,6,5,4]",
+        "output": "true"
+      },
+      {
+        "input": "root = [10,9,8,null,6]",
+        "output": "false",
+        "explanation": "Node 9 is missing its left child while having a right child 6, violating completeness."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁹ ≤ Node.val ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 9, 8, 7, 6, 5, 4]], "expected": true },
+      { "args": [[10, 9, 8, null, 6]], "expected": false },
+      { "args": [[]], "expected": true },
+      { "args": [[42]], "expected": true },
+      { "args": [[10, 12, 8]], "expected": false },
+      { "args": [[10, 9, 15]], "expected": false },
+      { "args": [[10, 10, 10, 10, 10]], "expected": true },
+      { "args": [[5, 3]], "expected": true },
+      { "args": [[5, null, 3]], "expected": false },
+      { "args": [[10, 9, 8, 7, 6, null, 4]], "expected": false },
+      { "args": [[20, 15, 18, 12, 10, 14, 17, 13]], "expected": false },
+      { "args": [[-1, -5, -2, -10, -6, -3]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "A single BFS level-order scan verifies both properties simultaneously: once you encounter your first null child pointer, no subsequent non-null node may appear (completeness), and every non-null child must satisfy child.val <= parent.val (max-heap order).",
+      "pitfalls": [
+        "Checking only parent >= child without checking tree completeness misses right-child-only or gapped trees",
+        "Rejecting equal parent and child values by checking > instead of >=",
+        "Allowing a non-null child on a later node in the same level after an earlier node was missing a child"
+      ],
+      "hint_ladder": [
+        "In a level-order traversal of a complete binary tree, what happens if you see a null child slot before seeing another real node?",
+        "Can you check both completeness and parent >= child inside the same BFS loop?",
+        "Queue root and maintain seenNull = false. For each node popped, inspect node.left and node.right in order: if null set seenNull = true; else if seenNull or child.val > node.val return false, and push child to the queue."
+      ],
+      "optimal": "O(n) time and O(w) extra space (w = max width of tree, up to O(n)) via BFS (or O(n) time and O(h) space using node count + index < count DFS).",
+      "keyterms": ["complete binary tree", "max-heap property", "BFS", "null gap"]
+    }
+  },
+  {
+    "id": "convert-bst-to-min-heap",
+    "title": "Convert BST to Min Heap",
+    "section": "Heap",
+    "sectionOrder": 11,
+    "order": 23,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "BST / Inorder + Preorder",
+    "functionName": "bstToMinHeap",
+    "signature": "function bstToMinHeap(root)",
+    "params": [{ "name": "root", "type": "TreeNode" }],
+    "returnType": "TreeNode",
+    "harness": "treeNode",
+    "statement": "Convert a BST into a min-heap preserving the exact tree structure by writing sorted inorder values in preorder.",
+    "description": "Given the `root` of a Binary Search Tree (BST) with distinct values, convert it into a **min-heap** that keeps the **exact same tree shape** and satisfies the additional constraint that every value in a node's left subtree is strictly smaller than every value in its right subtree.\n\nThis uniquely corresponds to collecting the tree's sorted **inorder** traversal values and assigning them back into the existing nodes in **preorder** (`node`, `left`, `right`). Return the resulting `root`.",
+    "examples": [
+      {
+        "input": "root = [4,2,6,1,3,5,7]",
+        "output": "[1,2,5,3,4,6,7]",
+        "explanation": "Sorted inorder values [1,2,3,4,5,6,7] written in preorder fill root=1, left subtree=[2,3,4], right subtree=[5,6,7]."
+      },
+      {
+        "input": "root = [20,10,30,5,15,null,40]",
+        "output": "[5,10,30,15,20,null,40]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁹ ≤ Node.val ≤ 10⁹",
+      "Input is a valid BST with distinct values"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 2, 6, 1, 3, 5, 7]], "expected": [1, 2, 5, 3, 4, 6, 7] },
+      { "args": [[]], "expected": [] },
+      { "args": [[10]], "expected": [10] },
+      { "args": [[20, 10, 30, 5, 15, null, 40]], "expected": [5, 10, 30, 15, 20, null, 40] },
+      { "args": [[4, 3, null, 2, null, 1]], "expected": [1, 2, null, 3, null, 4] },
+      { "args": [[1, null, 2, null, 3, null, 4]], "expected": [1, null, 2, null, 3, null, 4] },
+      { "args": [[0, -10, 10, -20, -5, 5, 20]], "expected": [-20, -10, 5, -5, 0, 10, 20] },
+      { "args": [[8, 4, 12, 2, 6, 10, 14, 1, 3]], "expected": [1, 2, 10, 3, 8, 12, 14, 4, 6] },
+      { "args": [[5, 2, 8, null, 3, 6, null]], "expected": [2, 3, 6, null, 5, 8] }
+    ],
+    "mentor": {
+      "insight": "Because inorder traversal of a BST yields values already sorted in ascending order, assigning those values back in preorder automatically ensures parent < left subtree < right subtree while leaving every pointer and node position untouched.",
+      "pitfalls": [
+        "Filling level-order or postorder breaks either the min-heap property or the left-subtree < right-subtree requirement",
+        "Rebuilding a new complete tree changes the original tree shape",
+        "Forgetting to guard null root or failing to advance the shared index cleanly during recursion"
+      ],
+      "hint_ladder": [
+        "Which traversal extracts all node values of a BST in ascending order without sorting?",
+        "Which traversal visits a parent before its left subtree and all of its left subtree before its right subtree?",
+        "Run inorder(root) to push node values into vals[]. Then reset idx = 0 and run preorder(root), assigning node.val = vals[idx++] before recursing left then right. Return root."
+      ],
+      "optimal": "O(n) time and O(n) space for the inorder value array and recursion stack.",
+      "keyterms": ["BST", "min-heap", "inorder traversal", "preorder fill", "structure preserving"]
+    }
+  },
+  {
+    "id": "min-sum-from-digits",
+    "title": "Minimum Sum of Two Numbers from Digits",
+    "section": "Heap",
+    "sectionOrder": 11,
+    "order": 24,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Greedy / Counting sort / Big integer",
+    "functionName": "minSumTwoNumbers",
+    "signature": "function minSumTwoNumbers(digits)",
+    "params": [{ "name": "digits", "type": "int[]" }],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Partition an array of decimal digits into two numbers to minimize their sum and return it as a decimal string without leading zeros.",
+    "description": "Given an integer array `digits` where each element is a single digit from `0` to `9`, form two non-negative integers using every digit exactly once (an empty group counts as `0`) such that their sum is minimized.\n\nReturn the minimum possible sum as a decimal string with **no leading zeros** (return `\"0\"` if the array is empty or all digits are `0`). Because `digits` can be long, avoid fixed-width integer overflow.",
+    "examples": [
+      {
+        "input": "digits = [6,8,4,5,2,3]",
+        "output": "\"604\"",
+        "explanation": "Sorted digits [2,3,4,5,6,8] split alternately into 246 and 358, summing to 604."
+      },
+      {
+        "input": "digits = [5,3,0,7,4]",
+        "output": "\"82\"",
+        "explanation": "Form 035 (35) and 47; their sum is 82."
+      }
+    ],
+    "constraints": [
+      "0 ≤ digits.length ≤ 10⁵",
+      "0 ≤ digits[i] ≤ 9"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[6, 8, 4, 5, 2, 3]], "expected": "604" },
+      { "args": [[5, 3, 0, 7, 4]], "expected": "82" },
+      { "args": [[0, 0, 0]], "expected": "0" },
+      { "args": [[]], "expected": "0" },
+      { "args": [[5]], "expected": "5" },
+      { "args": [[0, 9]], "expected": "9" },
+      { "args": [[1, 2, 3, 4]], "expected": "37" },
+      { "args": [[9, 9, 9, 9, 9]], "expected": "1098" },
+      { "args": [[0, 0, 1, 2, 0, 3]], "expected": "15" },
+      { "args": [[9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]], "expected": "1777777777999999998" },
+      { "args": [[9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 9, 7, 5, 3, 1]], "expected": "2245679113456798" }
+    ],
+    "mentor": {
+      "insight": "Place the smallest digits in the most significant positions of both numbers by distributing digits in ascending order alternately between the two numbers (which can be done in O(n) using digit frequency buckets 0..9 or a min-heap). Then add the two digit strings from right to left to avoid integer overflow.",
+      "pitfalls": [
+        "Converting long digit strings with Number() or parseInt() loses precision past 2^53 - 1",
+        "Returning leading zeros when the smallest digits are zeros, or returning \"\" instead of \"0\" for all-zero inputs",
+        "Putting all smallest digits in one number instead of balancing both numbers' lengths"
+      ],
+      "hint_ladder": [
+        "If two numbers are formed from sorted digits, which digits should sit at the leftmost (highest place-value) positions?",
+        "Why does alternating sorted digits between the two numbers minimize the sum, and how do you avoid 53-bit float overflow?",
+        "Count frequencies of digits 0..9 (or pop from a min-heap) and alternate appending digits to string a and string b. Add a and b digit-by-digit from the back with carry, reverse, and strip leading zeros (keeping \"0\" if empty)."
+      ],
+      "optimal": "O(n) time and O(n) space using counting buckets 0..9 and string addition (or O(n log n) with sorting/min-heap).",
+      "keyterms": ["greedy", "counting sort", "big-integer addition", "leading zeros"]
+    }
+  },
+  {
+    "id": "shortest-unique-prefix",
+    "title": "Shortest Unique Prefix for Every Word",
+    "section": "Trie",
+    "sectionOrder": 13,
+    "order": 8,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Trie / Frequency count",
+    "functionName": "shortestUniquePrefixes",
+    "signature": "function shortestUniquePrefixes(words)",
+    "params": [{ "name": "words", "type": "string[]" }],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Find the shortest unique prefix identifying each word in an array where no word is a prefix of another.",
+    "description": "Given an array `words` of distinct lowercase English strings where no word is a prefix of another, return an array of strings in the **same input order** where the `i`-th entry is the shortest prefix of `words[i]` that does not serve as a prefix of any other word in `words`.",
+    "examples": [
+      {
+        "input": "words = [\"zebra\",\"dog\",\"duck\",\"dove\"]",
+        "output": "[\"z\",\"dog\",\"du\",\"dov\"]",
+        "explanation": "'z' uniquely identifies \"zebra\", \"du\" uniquely identifies \"duck\", while \"dog\" and \"dove\" diverge at the 3rd character."
+      },
+      {
+        "input": "words = [\"geeksgeeks\",\"geeksquiz\",\"geeksforgeeks\"]",
+        "output": "[\"geeksg\",\"geeksq\",\"geeksf\"]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ words.length ≤ 10⁴",
+      "1 ≤ words[i].length ≤ 100",
+      "No word in words is a prefix of another word"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [["zebra", "dog", "duck", "dove"]], "expected": ["z", "dog", "du", "dov"] },
+      { "args": [["geeksgeeks", "geeksquiz", "geeksforgeeks"]], "expected": ["geeksg", "geeksq", "geeksf"] },
+      { "args": [[]], "expected": [] },
+      { "args": [["apple"]], "expected": ["a"] },
+      { "args": [["a", "b", "c"]], "expected": ["a", "b", "c"] },
+      { "args": [["abcd", "abce", "abcf", "ac"]], "expected": ["abcd", "abce", "abcf", "ac"] },
+      { "args": [["cats", "cars", "cart", "dogs"]], "expected": ["cat", "cars", "cart", "d"] },
+      { "args": [["alpha", "alps", "alpine"]], "expected": ["alph", "alps", "alpi"] },
+      { "args": [["prefix", "preform", "prepare", "present"]], "expected": ["prefi", "prefo", "prep", "pres"] },
+      { "args": [["zz", "za", "zb"]], "expected": ["zz", "za", "zb"] }
+    ],
+    "mentor": {
+      "insight": "Insert all words into a trie storing a visit count on every child node. During lookup, walk each word from the root and stop at the very first node whose count equals 1—that prefix belongs exclusively to that word.",
+      "pitfalls": [
+        "Returning prefixes in trie DFS alphabetical order instead of matching the input array's order",
+        "Stopping one character too early or too late around the first node with count === 1",
+        "Sorting words naively without mapping answers back to their original indices"
+      ],
+      "hint_ladder": [
+        "If every trie node tracks how many words pass through it, what does count === 1 mean?",
+        "Why does walking each original word separately through the completed trie preserve input order effortlessly?",
+        "Build a trie incrementing node.count along every character path of each word. Then for each word in words, walk from the root appending characters until node.count === 1 and emit that prefix."
+      ],
+      "optimal": "O(total characters across words) time and space.",
+      "keyterms": ["trie", "visit count", "unique prefix", "input order"]
+    }
+  },
+  {
+    "id": "phone-directory-suggestions",
+    "title": "Phone Directory Suggestions",
+    "section": "Trie",
+    "sectionOrder": 13,
+    "order": 9,
+    "difficulty": "Hard",
+    "subtopic": "LB 450",
+    "topic": "Trie / Lexicographic DFS",
+    "functionName": "phoneDirectory",
+    "signature": "function phoneDirectory(contacts, query)",
+    "params": [
+      { "name": "contacts", "type": "string[]" },
+      { "name": "query", "type": "string" }
+    ],
+    "returnType": "string[][]",
+    "harness": "function",
+    "statement": "For each prefix of query, return all distinct matching contacts in lexicographic order, or [\"0\"] when none match.",
+    "description": "Given an array of lowercase English strings `contacts` (which may contain duplicates) and a query string `query`, simulate phone directory autocomplete.\n\nFor each non-empty prefix `query[0..i]` (`0 ≤ i < query.length`), collect all **distinct** strings in `contacts` that begin with that prefix sorted in **lexicographically ascending** order. If no contact matches a prefix, put `[\"0\"]` in that slot.",
+    "examples": [
+      {
+        "input": "contacts = [\"geeikistest\",\"geeksforgeeks\",\"geeksfortest\"], query = \"geeips\"",
+        "output": "[[\"geeikistest\",\"geeksforgeeks\",\"geeksfortest\"],[\"geeikistest\",\"geeksforgeeks\",\"geeksfortest\"],[\"geeikistest\",\"geeksforgeeks\",\"geeksfortest\"],[\"geeikistest\"],[\"0\"],[\"0\"]]"
+      },
+      {
+        "input": "contacts = [\"cat\",\"car\",\"cart\",\"dog\"], query = \"ca\"",
+        "output": "[[\"car\",\"cart\",\"cat\"],[\"car\",\"cart\",\"cat\"]]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ contacts.length ≤ 10³",
+      "1 ≤ contacts[i].length, query.length ≤ 100",
+      "contacts[i] and query contain only lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [["geeikistest", "geeksforgeeks", "geeksfortest"], "geeips"],
+        "expected": [
+          ["geeikistest", "geeksforgeeks", "geeksfortest"],
+          ["geeikistest", "geeksforgeeks", "geeksfortest"],
+          ["geeikistest", "geeksforgeeks", "geeksfortest"],
+          ["geeikistest"],
+          ["0"],
+          ["0"]
+        ]
+      },
+      {
+        "args": [["ab", "abc", "abcd", "ab"], "abce"],
+        "expected": [
+          ["ab", "abc", "abcd"],
+          ["ab", "abc", "abcd"],
+          ["abc", "abcd"],
+          ["0"]
+        ]
+      },
+      {
+        "args": [["cat", "car", "cart", "dog"], "ca"],
+        "expected": [
+          ["car", "cart", "cat"],
+          ["car", "cart", "cat"]
+        ]
+      },
+      {
+        "args": [["cat", "dog"], "z"],
+        "expected": [["0"]]
+      },
+      {
+        "args": [[], "abc"],
+        "expected": [["0"], ["0"], ["0"]]
+      },
+      {
+        "args": [["apple", "app", "apricot", "banana"], "appx"],
+        "expected": [
+          ["app", "apple", "apricot"],
+          ["app", "apple", "apricot"],
+          ["app", "apple"],
+          ["0"]
+        ]
+      },
+      {
+        "args": [["sam", "sam", "samantha", "samuel"], "samu"],
+        "expected": [
+          ["sam", "samantha", "samuel"],
+          ["sam", "samantha", "samuel"],
+          ["sam", "samantha", "samuel"],
+          ["samuel"]
+        ]
+      },
+      {
+        "args": [["a", "ab", "ba"], "a"],
+        "expected": [["a", "ab"]]
+      }
+    ],
+    "mentor": {
+      "insight": "Insert contacts into a trie once (storing a boolean isEnd automatically deduplicates duplicate contacts). As you walk the query one character at a time, DFS children from 'a' to 'z' from the current trie node to list matches already in sorted order; once a character edge is missing, every remaining prefix returns [\"0\"].",
+      "pitfalls": [
+        "Forgetting to deduplicate contacts appearing multiple times in the input",
+        "Returning [] instead of [\"0\"] for non-matching prefixes",
+        "Resetting to the root instead of advancing node and breaking out cleanly to emit [\"0\"] for all remaining query characters"
+      ],
+      "hint_ladder": [
+        "How does using a boolean isEnd flag in a trie handle duplicate contacts automatically?",
+        "After walking down prefix query[0..i], how do you guarantee collected words come out in lexicographic order without calling sort?",
+        "Insert all contacts into a 26-branch trie. Walk node along query: if child is missing, fill remaining slots with [\"0\"] and stop; otherwise run DFS from node iterating child index 0..25 to collect words."
+      ],
+      "optimal": "O(C + Q × M) worst-case time where C is total contact characters, Q is query length, and M is total characters emitted across all matching prefixes; O(C) trie space.",
+      "keyterms": ["trie", "autocomplete", "lexicographic DFS", "deduplication"]
+    }
+  },
+  {
+    "id": "unique-rows-boolean-matrix",
+    "title": "Unique Rows in Boolean Matrix",
+    "section": "Trie",
+    "sectionOrder": 13,
+    "order": 10,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Binary trie",
+    "functionName": "uniqueBooleanRows",
+    "signature": "function uniqueBooleanRows(mat)",
+    "params": [{ "name": "mat", "type": "int[][]" }],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return all unique rows of a binary matrix while preserving first-seen row order.",
+    "description": "Given a rectangular matrix `mat` containing only `0`s and `1`s, return a new matrix containing all **unique** rows in the exact order of their **first appearance** in `mat`.",
+    "examples": [
+      {
+        "input": "mat = [[1,1,0,1],[1,0,0,1],[1,1,0,1]]",
+        "output": "[[1,1,0,1],[1,0,0,1]]"
+      },
+      {
+        "input": "mat = [[0,0,0],[0,0,0]]",
+        "output": "[[0,0,0]]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ mat.length ≤ 10³",
+      "1 ≤ mat[i].length ≤ 10³",
+      "mat[i][j] is 0 or 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 1, 0, 1], [1, 0, 0, 1], [1, 1, 0, 1]]], "expected": [[1, 1, 0, 1], [1, 0, 0, 1]] },
+      { "args": [[[0, 0, 0], [0, 0, 0]]], "expected": [[0, 0, 0]] },
+      { "args": [[]], "expected": [] },
+      { "args": [[[1, 0, 1]]], "expected": [[1, 0, 1]] },
+      { "args": [[[0, 1], [1, 0], [1, 1], [0, 0]]], "expected": [[0, 1], [1, 0], [1, 1], [0, 0]] },
+      { "args": [[[1, 0], [0, 1], [1, 0], [1, 1], [0, 1]]], "expected": [[1, 0], [0, 1], [1, 1]] },
+      { "args": [[[1], [0], [1], [0]]], "expected": [[1], [0]] },
+      { "args": [[[0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0]]], "expected": [[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]] }
+    ],
+    "mentor": {
+      "insight": "Treat each row as a binary string and insert it into a binary trie whose nodes hold only two child slots [0, 1] and an isEnd flag. When inserting a row finishes on a node whose isEnd is false, mark it true and append the row—guaranteeing O(R × C) time and exact first-seen order without bitmask overflow.",
+      "pitfalls": [
+        "Packing rows into a 32-bit integer bitmask overflows when column count exceeds 31",
+        "Sorting rows to remove duplicates destroys first-seen order",
+        "Checking node creation instead of node.isEnd works for equal-width rows, but isEnd also stays safe for ragged rows"
+      ],
+      "hint_ladder": [
+        "Why does packing each row into an integer fail if the matrix has more than 31 or 53 columns?",
+        "How does inserting rows into a 2-branch trie detect duplicates while keeping the order you saw them?",
+        "Create a binary trie root with [null, null] children and isEnd = false. For each row in mat, walk bit by bit creating missing nodes; if !node.isEnd, set node.isEnd = true and push row.slice() to the result."
+      ],
+      "optimal": "O(R × C) time and O(R × C) worst-case space using a binary trie.",
+      "keyterms": ["binary trie", "boolean matrix", "deduplication", "first-seen order"]
+    }
+  },
+  {
+    "id": "position-of-only-set-bit",
+    "title": "Position of Only Set Bit",
+    "section": "Bit Manipulation",
+    "sectionOrder": 15,
+    "order": 23,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Bit manipulation / Power of two",
+    "functionName": "onlySetBitPos",
+    "signature": "function onlySetBitPos(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the 1-indexed position (from LSB) of the only set bit in n, or -1 if n ≤ 0 or is not a power of two.",
+    "description": "Given a signed 32-bit integer `n`, return the **1-indexed** position of its sole set bit (`1`) counted from the least significant bit (LSB is position `1`).\n\nIf `n <= 0` or `n` has more than one set bit (i.e., `n` is not a positive power of `2`), return `-1`.",
+    "examples": [
+      {
+        "input": "n = 16",
+        "output": "5",
+        "explanation": "16 in binary is 10000, whose single set bit is at 1-indexed position 5."
+      },
+      {
+        "input": "n = 5",
+        "output": "-1",
+        "explanation": "5 in binary is 101, which has two set bits."
+      }
+    ],
+    "constraints": [
+      "-2³¹ ≤ n ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [16], "expected": 5 },
+      { "args": [5], "expected": -1 },
+      { "args": [0], "expected": -1 },
+      { "args": [-1], "expected": -1 },
+      { "args": [-4], "expected": -1 },
+      { "args": [-2147483648], "expected": -1 },
+      { "args": [1], "expected": 1 },
+      { "args": [2], "expected": 2 },
+      { "args": [4], "expected": 3 },
+      { "args": [1024], "expected": 11 },
+      { "args": [1073741824], "expected": 31 },
+      { "args": [1073741825], "expected": -1 }
+    ],
+    "mentor": {
+      "insight": "A signed 32-bit integer has exactly one set bit (as a positive power of 2) if and only if n > 0 and (n & (n - 1)) === 0. Once verified, shift right counting steps until n reaches 0—or compute Math.log2(n) + 1 / Math.clz32.",
+      "pitfalls": [
+        "Forgetting to guard n <= 0 lets 0 pass (n & (n - 1)) === 0 and lets -2147483648 pass (n & (n - 1)) === 0",
+        "Returning 0-indexed bit positions (0 for n = 1) instead of 1-indexed (1 for n = 1)",
+        "Using signed arithmetic right shift on negative values without rejecting n <= 0 causes infinite loops"
+      ],
+      "hint_ladder": [
+        "Which bitwise expression clears the lowest set bit of n and yields 0 only when n has at most one set bit?",
+        "Why must you explicitly reject n <= 0 before trusting (n & (n - 1)) === 0?",
+        "If n <= 0 || (n & (n - 1)) !== 0 return -1. Otherwise initialize pos = 0 and loop while (n > 0) { n >>= 1; pos++; } and return pos."
+      ],
+      "optimal": "O(1) time (at most 31 shifts, or direct 32 - Math.clz32(n)) and O(1) space.",
+      "keyterms": ["power of two", "LSB", "Brian Kernighan trick", "clz32"]
+    }
+  },
+  {
+    "id": "square-without-mul-div",
+    "title": "Square a Number Without *, /, or pow",
+    "section": "Bit Manipulation",
+    "sectionOrder": 15,
+    "order": 24,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Bit manipulation / Shift and add",
+    "functionName": "squareBitwise",
+    "signature": "function squareBitwise(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Compute n squared for any integer n (including negatives) using only bitwise shifts and addition.",
+    "description": "Given a signed integer `n`, compute and return `n²` **without** using multiplication (`*`), division (`/`), modulo (`%`), or exponentiation (`**` / `Math.pow`).\n\nHandle negative integers, zero, and positive integers. Use bitwise shifts and addition (or the recursive identity `n² = (2x)² = 4x²` for even `n = 2x` and `(2x + 1)² = 4x² + 4x + 1` for odd `n = 2x + 1`).",
+    "examples": [
+      {
+        "input": "n = 5",
+        "output": "25",
+        "explanation": "5 = 4 + 1, so 5² = (5 << 2) + (5 << 0) = 20 + 5 = 25."
+      },
+      {
+        "input": "n = -7",
+        "output": "49"
+      }
+    ],
+    "constraints": [
+      "-46340 ≤ n ≤ 46340"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 0 },
+      { "args": [1], "expected": 1 },
+      { "args": [-1], "expected": 1 },
+      { "args": [2], "expected": 4 },
+      { "args": [-2], "expected": 4 },
+      { "args": [3], "expected": 9 },
+      { "args": [-3], "expected": 9 },
+      { "args": [5], "expected": 25 },
+      { "args": [-7], "expected": 49 },
+      { "args": [12], "expected": 144 },
+      { "args": [-15], "expected": 225 },
+      { "args": [100], "expected": 10000 },
+      { "args": [-123], "expected": 15129 },
+      { "args": [1000], "expected": 1000000 },
+      { "args": [-46340], "expected": 2147395600 },
+      { "args": [46340], "expected": 2147395600 }
+    ],
+    "mentor": {
+      "insight": "Since (-n)² == n², normalize n to its non-negative magnitude m first. Then decompose m in binary: whenever bit i of m is set, add (m << i) to the running total (equivalently shifting shifted left by 1 each iteration)—computing n² in O(log |n|) steps instead of O(|n|) repeated additions.",
+      "pitfalls": [
+        "Forgetting to take the absolute value of negative n causes infinite loops or wrong signs",
+        "Using repeated addition loops n times (O(|n|)) instead of binary shift-and-add (O(log |n|))",
+        "Shifting inside the recursive odd/even formula with wrong precedence: + binds tighter than << in JavaScript"
+      ],
+      "hint_ladder": [
+        "Why can you safely replace a negative input n with -n before computing n²?",
+        "How does writing m = sum of 2^i let you express m × m using left shifts and additions?",
+        "Set m = n < 0 ? -n : n, shifted = m, rem = m, res = 0. While (rem > 0): if (rem & 1) res += shifted; shifted <<= 1; rem >>= 1. Return res."
+      ],
+      "optimal": "O(log |n|) time and O(1) extra space with iterative binary shift-and-add.",
+      "keyterms": ["shift and add", "Russian peasant multiplication", "bitwise shift", "negative input"]
+    }
+  }
+]

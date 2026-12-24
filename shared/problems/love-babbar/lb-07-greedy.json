@@ -1,0 +1,1383 @@
+[
+  {
+    "id": "huffman-encoding",
+    "title": "Huffman Encoding",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 20,
+    "difficulty": "Medium",
+    "topic": "Greedy & heap",
+    "subtopic": "LB 450",
+    "functionName": "huffmanCodes",
+    "signature": "function huffmanCodes(chars, freqs)",
+    "params": [
+      { "name": "chars", "type": "string[]" },
+      { "name": "freqs", "type": "int[]" }
+    ],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Build a Huffman tree from characters and frequencies, merging the two smallest nodes a (left '0') and b (right '1'), and return all leaf codes in preorder.",
+    "description": "Given `n` distinct characters `chars` and their corresponding positive frequencies `freqs`, build a **Huffman tree** and return the binary codes of all leaf nodes visited in **preorder** traversal.\n\nRepeatedly extract the two nodes with the smallest frequencies from a min-heap: make the **first** popped node `a` the left child (edge label `'0'`) and the **second** popped node `b` the right child (edge label `'1'`), then push a new internal node with frequency `a.freq + b.freq`.\n\nTo keep tie-breaking deterministic, break equal frequencies by creation order (input leaves `0..n-1` first, then each newly merged node in creation order). For a single character (`n = 1`), return `[\"0\"]`; for an empty input, return `[]`.",
+    "examples": [
+      {
+        "input": "chars = [\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"], freqs = [5,9,12,13,16,45]",
+        "output": "[\"0\",\"100\",\"101\",\"1100\",\"1101\",\"111\"]",
+        "explanation": "Merges produce internal weights 14, 25, 30, 55, and 100. Traversing left ('0') before right ('1') visits f, c, d, a, b, e in that order."
+      },
+      {
+        "input": "chars = [\"a\"], freqs = [10]",
+        "output": "[\"0\"]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ chars.length == freqs.length ≤ 26",
+      "1 ≤ freqs[i] ≤ 10⁴",
+      "All frequencies in the provided tests yield distinct merge weights"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [["a", "b", "c", "d", "e", "f"], [5, 9, 12, 13, 16, 45]], "expected": ["0", "100", "101", "1100", "1101", "111"] },
+      { "args": [["a"], [10]], "expected": ["0"] },
+      { "args": [[], []], "expected": [] },
+      { "args": [["a", "b"], [3, 7]], "expected": ["0", "1"] },
+      { "args": [["a", "b", "c"], [1, 2, 4]], "expected": ["00", "01", "1"] },
+      { "args": [["a", "b", "c", "d"], [1, 2, 5, 10]], "expected": ["000", "001", "01", "1"] },
+      { "args": [["a", "b", "c", "d", "e"], [10, 1, 4, 2, 20]], "expected": ["0000", "0001", "001", "01", "1"] },
+      { "args": [["a", "b", "c", "d", "e"], [11, 13, 17, 23, 29]], "expected": ["00", "01", "100", "101", "11"] },
+      { "args": [["x", "y", "z", "w"], [100, 15, 31, 42]], "expected": ["00", "010", "011", "1"] }
+    ],
+    "mentor": {
+      "insight": "Always merging the two lowest-frequency trees pushes the rarest symbols deepest and minimizes expected code length. Use a min-heap keyed by `(freq, seq)` and collect codes via preorder DFS (`'0'` left, `'1'` right).",
+      "pitfalls": [
+        "Returning codes in the original `chars` order instead of preorder tree traversal order",
+        "Returning `[\"\"]` instead of `[\"0\"]` when there is only one symbol",
+        "Swapping left (`a`, `'0'`) and right (`b`, `'1'`) or sorting only once instead of re-inserting merged sums into a min-heap"
+      ],
+      "hint_ladder": [
+        "Which two nodes should receive the longest shared prefix when building an optimal prefix-free binary tree?",
+        "Why isn't sorting `freqs` once enough after two nodes are combined?",
+        "Push `{freq, seq, left, right}` into a min-heap; repeatedly pop `a` then `b` and push `a.freq + b.freq` with `left = a`, `right = b`, then run preorder DFS appending `'0'` and `'1'`."
+      ],
+      "optimal": "O(n log n) time for heap merges and O(n) DFS output, O(n) space.",
+      "keyterms": ["Huffman coding", "prefix-free code", "min-heap", "preorder traversal"]
+    }
+  },
+  {
+    "id": "water-connection-problem",
+    "title": "Water Connection Problem",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 21,
+    "difficulty": "Medium",
+    "topic": "Greedy & directed chains",
+    "subtopic": "LB 450",
+    "functionName": "waterConnections",
+    "signature": "function waterConnections(n, pipes)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "pipes", "type": "int[][]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Given directed water pipes [u, v, diameter] among houses 1..n (in-degree and out-degree at most 1), return [tank, tap, minDiameter] for every chain sorted by tank.",
+    "description": "There are `n` houses labeled `1` through `n`, connected by directed pipes `pipes[i] = [u, v, diameter]` going from house `u` to house `v`.\n\nEach house has **at most one incoming** pipe and **at most one outgoing** pipe, and there are no cycles. A house with only an outgoing pipe receives a **tank**, and a house with only an incoming pipe receives a **tap**. Isolated houses receive neither.\n\nReturn an array of `[tank, tap, minDiameter]` triples sorted in ascending order of `tank`, where `minDiameter` is the smallest pipe diameter along that chain.",
+    "examples": [
+      {
+        "input": "n = 9, pipes = [[7,4,98],[5,9,72],[4,6,10],[2,8,22],[9,7,17],[3,1,66]]",
+        "output": "[[2,8,22],[3,1,66],[5,6,10]]",
+        "explanation": "Three chains exist: 2->8 (min 22), 3->1 (min 66), and 5->9->7->4->6 (min 10)."
+      },
+      {
+        "input": "n = 4, pipes = [[1,2,20],[2,3,15],[3,4,30]]",
+        "output": "[[1,4,15]]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁴",
+      "0 ≤ pipes.length < n",
+      "1 ≤ u, v ≤ n, u ≠ v",
+      "1 ≤ diameter ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [9, [[7, 4, 98], [5, 9, 72], [4, 6, 10], [2, 8, 22], [9, 7, 17], [3, 1, 66]]], "expected": [[2, 8, 22], [3, 1, 66], [5, 6, 10]] },
+      { "args": [4, [[1, 2, 20], [2, 3, 15], [3, 4, 30]]], "expected": [[1, 4, 15]] },
+      { "args": [5, []], "expected": [] },
+      { "args": [2, [[2, 1, 40]]], "expected": [[2, 1, 40]] },
+      { "args": [6, [[6, 5, 12], [5, 4, 50], [3, 2, 99], [2, 1, 7]]], "expected": [[3, 1, 7], [6, 4, 12]] },
+      { "args": [5, [[1, 2, 5], [2, 3, 50], [3, 4, 80]]], "expected": [[1, 4, 5]] },
+      { "args": [5, [[1, 2, 80], [2, 3, 50], [3, 4, 5]]], "expected": [[1, 4, 5]] },
+      { "args": [3, [[1, 2, 100]]], "expected": [[1, 2, 100]] }
+    ],
+    "mentor": {
+      "insight": "Because every house has in-degree and out-degree at most 1, the graph decomposes into disjoint directed chains. Store `next[u]`, `diam[u]`, and `hasIn[v]`; iterating `i = 1..n` and starting whenever `next[i] !== 0 && !hasIn[i]` naturally emits chains sorted by tank.",
+      "pitfalls": [
+        "Including isolated houses (`hasIn[i] === false` and `next[i] === 0`) as tank-tap pairs",
+        "Using `0` as a diameter sentinel or forgetting to initialize `minDiam = Infinity` before walking a chain",
+        "Forgetting to sort output by `tank` (iterating `1..n` avoids an extra sort)"
+      ],
+      "hint_ladder": [
+        "Which degree condition uniquely identifies a tank house versus an intermediate or isolated house?",
+        "Since each node has at most one outgoing edge, do you even need a visited set or full adjacency list?",
+        "Record `next[u] = v`, `diam[u] = d`, `hasIn[v] = true`. For `i = 1..n`, if `next[i] !== 0 && !hasIn[i]`, walk `cur = next[cur]` tracking the minimum diameter and push `[i, cur, minD]`."
+      ],
+      "optimal": "O(n + m) time and O(n) space.",
+      "keyterms": ["in-degree and out-degree", "disjoint chains", "bottleneck edge"]
+    }
+  },
+  {
+    "id": "max-trains-stoppage",
+    "title": "Maximum Trains for Which Stoppage Can Be Provided",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 22,
+    "difficulty": "Medium",
+    "topic": "Activity selection",
+    "subtopic": "LB 450",
+    "functionName": "maxTrainsStoppage",
+    "signature": "function maxTrainsStoppage(platforms, trains)",
+    "params": [
+      { "name": "platforms", "type": "int" },
+      { "name": "trains", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Each train [arrival, departure, platformId] can stop only at its assigned platform. Return the maximum number of trains that can stop if nextArr >= prevDep is allowed.",
+    "description": "A station has `platforms` platforms numbered `1` to `platforms`, and a list of trains where `trains[i] = [arrival, departure, platformId]` (`arrival <= departure`).\n\nEach train may only use its assigned platform `platformId`. Two trains on the same platform can both stop if the later train arrives at or after the earlier train departs (`nextArrival >= prevDeparture`).\n\nReturn the maximum total number of trains that can be accommodated.",
+    "examples": [
+      {
+        "input": "platforms = 3, trains = [[1000,1030,1],[1010,1030,1],[1000,1020,2],[1030,1230,2],[1200,1230,3],[900,1005,1]]",
+        "output": "5",
+        "explanation": "Platform 1 fits 2 trains ([900,1005] and [1010,1030]), platform 2 fits 2 trains ([1000,1020] and [1030,1230]), and platform 3 fits 1 train."
+      },
+      {
+        "input": "platforms = 2, trains = [[100,200,1],[200,300,1],[300,400,1]]",
+        "output": "3",
+        "explanation": "Equality arrival == departure is allowed on the same platform."
+      }
+    ],
+    "constraints": [
+      "0 ≤ platforms ≤ 10⁴",
+      "0 ≤ trains.length ≤ 10⁵",
+      "0 ≤ arrival ≤ departure ≤ 2400",
+      "1 ≤ platformId ≤ platforms"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [3, [[1000, 1030, 1], [1010, 1030, 1], [1000, 1020, 2], [1030, 1230, 2], [1200, 1230, 3], [900, 1005, 1]]], "expected": 5 },
+      { "args": [2, [[100, 200, 1], [200, 300, 1], [300, 400, 1]]], "expected": 3 },
+      { "args": [3, []], "expected": 0 },
+      { "args": [0, []], "expected": 0 },
+      { "args": [1, [[100, 500, 1], [150, 200, 1], [200, 300, 1], [300, 350, 1]]], "expected": 3 },
+      { "args": [1, [[200, 500, 1], [500, 500, 1], [400, 600, 1]]], "expected": 2 },
+      { "args": [2, [[100, 400, 1], [100, 400, 2], [200, 300, 1], [200, 300, 2]]], "expected": 2 },
+      { "args": [4, [[900, 930, 4], [915, 945, 4], [930, 1000, 4], [1000, 1030, 4], [900, 1200, 2]]], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Platforms do not interact, so this splits into `platforms` independent activity-selection problems. On each platform, sort trains by ascending departure time (tie-break ascending arrival) and greedily accept every train with `arrival >= lastDep`.",
+      "pitfalls": [
+        "Using strict `>` instead of `>=` when checking `nextArrival >= prevDeparture`",
+        "Sorting by arrival time or duration instead of earliest departure time",
+        "Not breaking departure ties by ascending arrival time, which can lose a zero-length train like `[500, 500]` after `[200, 500]`"
+      ],
+      "hint_ladder": [
+        "Does a scheduling decision on platform `p` restrict trains assigned to platform `q != p`?",
+        "For a single platform, which train leaves the most remaining timeline free?",
+        "Group `[arrival, departure]` by `platformId`, sort each group by `dep asc, arr asc`, and count intervals with `arr >= lastDep`."
+      ],
+      "optimal": "O(n log n) time (sum of platform sorts) and O(n + platforms) space.",
+      "keyterms": ["activity selection", "earliest finish time", "independent subproblems"]
+    }
+  },
+  {
+    "id": "buy-max-stocks",
+    "title": "Buy Maximum Stocks if i Stocks Can Be Bought on i-th Day",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 23,
+    "difficulty": "Easy",
+    "topic": "Greedy & sorting",
+    "subtopic": "LB 450",
+    "functionName": "buyMaxStocks",
+    "signature": "function buyMaxStocks(prices, budget)",
+    "params": [
+      { "name": "prices", "type": "int[]" },
+      { "name": "budget", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "On 0-indexed day i you may buy up to i + 1 shares at price prices[i]. Return the maximum total shares you can buy within budget.",
+    "description": "You are given an array `prices` where `prices[i]` is the price of one share on day `i + 1` (using 1-based day numbering). On day `i + 1`, you can purchase **at most `i + 1` shares** at that day's price.\n\nGiven a total `budget`, return the maximum number of shares you can buy across all days.",
+    "examples": [
+      {
+        "input": "prices = [10,7,19], budget = 45",
+        "output": "4",
+        "explanation": "Buy 2 shares at price 7 (cost 14), 1 share at price 10 (cost 10), and 1 share at price 19 (cost 19), totaling 4 shares for 43."
+      },
+      {
+        "input": "prices = [7,10,4], budget = 100",
+        "output": "6",
+        "explanation": "Budget covers all 1 + 2 + 3 = 6 available shares."
+      }
+    ],
+    "constraints": [
+      "0 ≤ prices.length ≤ 10⁵",
+      "1 ≤ prices[i] ≤ 10⁴",
+      "0 ≤ budget ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 7, 19], 45], "expected": 4 },
+      { "args": [[7, 10, 4], 100], "expected": 6 },
+      { "args": [[10, 20, 30], 0], "expected": 0 },
+      { "args": [[], 50], "expected": 0 },
+      { "args": [[10, 20, 30], 5], "expected": 0 },
+      { "args": [[5, 5, 5], 25], "expected": 5 },
+      { "args": [[100, 10, 1, 20], 15], "expected": 4 },
+      { "args": [[3, 2, 1, 4], 10], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "Every share counts equally toward the goal, so always spend budget on the cheapest available shares first. Pair each price with its daily cap `i + 1`, sort by price ascending, and buy `min(cap, floor(remaining / price))`.",
+      "pitfalls": [
+        "Using `i` instead of `i + 1` as the daily purchase cap (off-by-one bug)",
+        "Losing track of each day's original cap after sorting `prices`",
+        "Checking only `cap * price <= remaining` instead of buying a partial count with `Math.floor(remaining / price)`"
+      ],
+      "hint_ladder": [
+        "If two shares cost different amounts and add the same `+1` to your total count, which should you buy first?",
+        "What extra value must stay paired with each `prices[i]` when you sort?",
+        "Create `[prices[i], i + 1]`, sort by price ascending, and greedily take `Math.min(limit, Math.floor(rem / price))` until budget runs out."
+      ],
+      "optimal": "O(n log n) time to sort pairs, O(n) space.",
+      "keyterms": ["greedy sorting", "partial purchase", "unit cost"]
+    }
+  },
+  {
+    "id": "candy-store-min-max",
+    "title": "Find the Minimum and Maximum Amount to Buy All N Candies",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 24,
+    "difficulty": "Easy",
+    "topic": "Greedy & sorting",
+    "subtopic": "LB 450",
+    "functionName": "candyStoreCost",
+    "signature": "function candyStoreCost(prices, k)",
+    "params": [
+      { "name": "prices", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Buying 1 candy lets you take up to k other candies for free. Return [minCost, maxCost] to acquire every candy in prices.",
+    "description": "A candy store offers `n` candies with costs in `prices`. Whenever you buy one candy, the store gives you **up to `k` other remaining candies for free**.\n\nReturn a two-element array `[minCost, maxCost]` giving the minimum and maximum total money you can spend to obtain **all** `n` candies.",
+    "examples": [
+      {
+        "input": "prices = [3,2,1,4], k = 2",
+        "output": "[3,7]",
+        "explanation": "You need ceil(4 / 3) = 2 purchases. Buying 1 and 2 costs 3 (free: 4, 3); buying 4 and 3 costs 7 (free: 1, 2)."
+      },
+      {
+        "input": "prices = [3,2,1,4,5], k = 4",
+        "output": "[1,5]",
+        "explanation": "Buying 1 candy lets you take the other 4 for free."
+      }
+    ],
+    "constraints": [
+      "0 ≤ prices.length ≤ 10⁵",
+      "0 ≤ prices[i] ≤ 10⁴",
+      "0 ≤ k ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 2, 1, 4], 2], "expected": [3, 7] },
+      { "args": [[3, 2, 1, 4, 5], 4], "expected": [1, 5] },
+      { "args": [[], 2], "expected": [0, 0] },
+      { "args": [[5, 1, 3], 0], "expected": [9, 9] },
+      { "args": [[10, 20, 30], 10], "expected": [10, 30] },
+      { "args": [[1, 2, 3, 4, 5, 6], 1], "expected": [6, 15] },
+      { "args": [[2, 2, 2, 2], 1], "expected": [4, 4] },
+      { "args": [[9, 1, 7, 3, 5], 2], "expected": [4, 16] }
+    ],
+    "mentor": {
+      "insight": "Each paid candy covers `k + 1` candies total, so you always pay for exactly `ceil(n / (k + 1))` candies. After sorting ascending, sum the smallest `need` for minimum cost and the largest `need` for maximum cost.",
+      "pitfalls": [
+        "Using `Math.floor(n / (k + 1))` instead of `Math.ceil(n / (k + 1))`, losing the last partial batch",
+        "Dividing by `k` instead of `k + 1` (forgetting the purchased candy itself)",
+        "Assuming `k < n` or forgetting to return `[0, 0]` for an empty array"
+      ],
+      "hint_ladder": [
+        "How many candies are removed from the shelf each time you make one purchase?",
+        "Does the exact number of purchases you must make change between the minimum-cost and maximum-cost strategies?",
+        "Sort `prices` ascending and compute `need = Math.ceil(n / (k + 1))`; sum the first `need` elements for `minCost` and the last `need` for `maxCost`."
+      ],
+      "optimal": "O(n log n) time to sort, O(n) space for the sorted copy.",
+      "keyterms": ["greedy sorting", "ceiling division", "two pointers"]
+    }
+  },
+  {
+    "id": "minimize-cash-flow",
+    "title": "Minimize Cash Flow Among Friends",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 25,
+    "difficulty": "Hard",
+    "topic": "Greedy & net balance",
+    "subtopic": "LB 450",
+    "functionName": "minCashFlowAmount",
+    "signature": "function minCashFlowAmount(debts)",
+    "params": [
+      { "name": "debts", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given an n x n debt matrix where debts[i][j] is what person i owes person j, return the minimum total currency transferred to settle all debts.",
+    "description": "You are given an `n × n` matrix `debts` where `debts[i][j]` is the amount of money person `i` owes person `j`.\n\nYou may replace the original IOUs with any set of direct payments that leaves every person with the exact same final **net balance** (total owed to them minus total they owe). Return the **minimum total currency transferred** (sum of all settlement payment amounts).",
+    "examples": [
+      {
+        "input": "debts = [[0,1000,2000],[0,0,5000],[0,0,0]]",
+        "output": "7000",
+        "explanation": "Net balances are [-3000, -4000, +7000], so debtors pay a total of 7000 to person 2."
+      },
+      {
+        "input": "debts = [[0,100,0],[0,0,100],[100,0,0]]",
+        "output": "0",
+        "explanation": "The debt cycle cancels completely; every net balance is 0."
+      }
+    ],
+    "constraints": [
+      "0 ≤ debts.length ≤ 50",
+      "debts[i].length == debts.length",
+      "0 ≤ debts[i][j] ≤ 10⁵",
+      "debts[i][i] == 0"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 1000, 2000], [0, 0, 5000], [0, 0, 0]]], "expected": 7000 },
+      { "args": [[[0, 100, 0], [0, 0, 100], [100, 0, 0]]], "expected": 0 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[[0]]], "expected": 0 },
+      { "args": [[[0, 200], [150, 0]]], "expected": 50 },
+      { "args": [[[0, 100, 0], [0, 0, 100], [50, 0, 0]]], "expected": 50 },
+      { "args": [[[0, 30, 0, 10], [0, 0, 50, 0], [0, 0, 0, 20], [40, 0, 0, 0]]], "expected": 30 },
+      { "args": [[[0, 50, 10, 0], [20, 0, 0, 40], [0, 30, 0, 15], [5, 0, 25, 0]]], "expected": 45 }
+    ],
+    "mentor": {
+      "insight": "Compute each person's net balance `net[i] = incoming - outgoing`. Every positive net creditor must receive at least `net[i]` net inflow, and greedily pairing creditors with debtors achieves exact equality—so the minimum total cash flow is simply the sum of all positive net balances.",
+      "pitfalls": [
+        "Summing raw edges or forgetting to cancel circular debts and bidirectional pairs `i <-> j`",
+        "Flipping the sign convention inconsistently (though summing positive `net[i]` equals summing `-net[i]` for negative `net[i]` since total sum is 0)",
+        "Confusing minimum *total currency transferred* with minimum *number of transactions* (which is NP-hard)"
+      ],
+      "hint_ladder": [
+        "Does settling person `A -> B -> C` ever need money to pass through `B` if `B`'s net change is 0?",
+        "After computing each person's `net[i] = sum(col i) - sum(row i)`, what is the unavoidable lower bound on total money moved?",
+        "Sum `net[i]` for all `net[i] > 0`. Pairing any creditor and debtor with `Math.min(creditor, debtor)` always settles everyone using exactly that total."
+      ],
+      "optimal": "O(n²) time to read the debt matrix, O(n) space for net balances.",
+      "keyterms": ["net balance", "cash flow minimization", "cycle cancellation"]
+    }
+  },
+  {
+    "id": "min-cost-cut-board-squares",
+    "title": "Minimum Cost to Cut a Board into Squares",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 26,
+    "difficulty": "Medium",
+    "topic": "Greedy & exchange argument",
+    "subtopic": "LB 450",
+    "functionName": "minCutBoardCost",
+    "signature": "function minCutBoardCost(xCosts, yCosts)",
+    "params": [
+      { "name": "xCosts", "type": "int[]" },
+      { "name": "yCosts", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given vertical cut costs xCosts and horizontal cut costs yCosts for a grid board, return the minimum total cost to cut it into 1x1 squares.",
+    "description": "You have a rectangular board of size `(xCosts.length + 1) × (yCosts.length + 1)` that you must break into `1 × 1` squares using full-length straight cuts.\n\n- `xCosts[i]` is the unit cost of vertical cut `i` (multiplied by the current number of **horizontal** strips `hPieces` it crosses).\n- `yCosts[j]` is the unit cost of horizontal cut `j` (multiplied by the current number of **vertical** strips `vPieces` it crosses).\n\nEach vertical cut increases `vPieces` by 1, and each horizontal cut increases `hPieces` by 1. Initially `vPieces = 1` and `hPieces = 1`. Return the minimum total cost to complete all cuts.",
+    "examples": [
+      {
+        "input": "xCosts = [2,1,3,1,4], yCosts = [4,1,2]",
+        "output": "42",
+        "explanation": "Cutting in descending cost order (4, 4, 3, 2, 2, 1, 1, 1) yields total cost 42."
+      },
+      {
+        "input": "xCosts = [1,1,1], yCosts = [1,1,1]",
+        "output": "15"
+      }
+    ],
+    "constraints": [
+      "0 ≤ xCosts.length, yCosts.length ≤ 200",
+      "1 ≤ xCosts[i], yCosts[j] ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 1, 3, 1, 4], [4, 1, 2]], "expected": 42 },
+      { "args": [[1, 1, 1], [1, 1, 1]], "expected": 15 },
+      { "args": [[], []], "expected": 0 },
+      { "args": [[5, 3, 2], []], "expected": 10 },
+      { "args": [[], [7, 4]], "expected": 11 },
+      { "args": [[10], [10]], "expected": 30 },
+      { "args": [[1, 2], [5]], "expected": 11 },
+      { "args": [[4, 2, 1], [3, 6]], "expected": 29 }
+    ],
+    "mentor": {
+      "insight": "Piece multipliers only grow as you cut, so the most expensive cuts must happen earliest when the board has the fewest strips. Sort both `xCosts` and `yCosts` descending and merge like two-pointer merge sort.",
+      "pitfalls": [
+        "Multiplying a vertical cut (`xCosts`) by `vPieces` instead of `hPieces` (and vice versa)",
+        "Sorting ascending instead of descending",
+        "Forgetting to drain leftover cuts from the non-exhausted array after the main `while` loop"
+      ],
+      "hint_ladder": [
+        "Compare doing adjacent cuts `x` then `y` versus `y` then `x`—how does the cost difference depend on `x` and `y`?",
+        "Notice `(x*h + y*(v+1)) - (y*v + x*(h+1)) = y - x`. Which cut belongs first?",
+        "Sort `xCosts` and `yCosts` descending. While cuts remain, pick the larger cost, add `x * hPieces` (incrementing `vPieces`) or `y * vPieces` (incrementing `hPieces`)."
+      ],
+      "optimal": "O(m log m + n log n) time, O(m + n) space for sorted copies.",
+      "keyterms": ["CHOCOLA", "exchange argument", "descending merge", "greedy"]
+    }
+  },
+  {
+    "id": "survive-on-island",
+    "title": "Check if It Is Possible to Survive on Island",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 27,
+    "difficulty": "Easy",
+    "topic": "Greedy & math",
+    "subtopic": "LB 450",
+    "functionName": "minDaysToSurvive",
+    "signature": "function minDaysToSurvive(days, dailyNeed, dailyBuy)",
+    "params": [
+      { "name": "days", "type": "int" },
+      { "name": "dailyNeed", "type": "int" },
+      { "name": "dailyBuy", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Survive `days` days needing `dailyNeed` food per day when you can buy at most `dailyBuy` per day except Sundays (every 7th day). Return minimum buying days, or -1.",
+    "description": "You are stranded on an island for `days` days starting on **Monday** (day 1). You must eat `dailyNeed` units of food every day.\n\nThe only shop opens Monday through Saturday (closed every Sunday: days 7, 14, 21, …) and sells **at most `dailyBuy`** units of food per day. Return the **minimum number of days** you must visit the shop to survive all `days` days, or `-1` if survival is impossible.",
+    "examples": [
+      {
+        "input": "days = 10, dailyNeed = 2, dailyBuy = 16",
+        "output": "2",
+        "explanation": "Total food needed is 20. Buying 16 on day 1 and 4 on day 2 takes 2 shopping days."
+      },
+      {
+        "input": "days = 10, dailyNeed = 20, dailyBuy = 20",
+        "output": "-1",
+        "explanation": "In the first week you can buy at most 6 × 20 = 120 units, which is less than the 7 × 20 = 140 units needed to survive through Sunday."
+      }
+    ],
+    "constraints": [
+      "0 ≤ days ≤ 10⁶",
+      "0 ≤ dailyNeed ≤ 10³",
+      "0 ≤ dailyBuy ≤ 10³"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [10, 2, 16], "expected": 2 },
+      { "args": [10, 20, 20], "expected": -1 },
+      { "args": [6, 1, 1], "expected": 6 },
+      { "args": [7, 1, 1], "expected": -1 },
+      { "args": [0, 5, 5], "expected": 0 },
+      { "args": [10, 0, 5], "expected": 0 },
+      { "args": [10, 5, 4], "expected": -1 },
+      { "args": [7, 6, 7], "expected": 6 },
+      { "args": [14, 6, 7], "expected": 12 },
+      { "args": [10, 1, 10], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Buying the maximum allowed on each open day gives the best possible stock prefix. You can survive iff `dailyNeed <= dailyBuy` and (when `days >= 7`) `6 * dailyBuy >= 7 * dailyNeed`; when possible, the minimum shopping days is `ceil((days * dailyNeed) / dailyBuy)`.",
+      "pitfalls": [
+        "Rejecting `days < 7` using `6 * dailyBuy < 7 * dailyNeed` even though there is no Sunday yet (e.g., `days = 6, need = 1, buy = 1` succeeds!)",
+        "Forgetting to check `dailyNeed > dailyBuy` for day 1",
+        "Returning `0` vs `-1` carelessly when `days === 0` or `dailyNeed === 0`"
+      ],
+      "hint_ladder": [
+        "If `days < 7`, is the shop ever closed during your stay?",
+        "Once `days >= 7`, what inequality guarantees you can survive every full 7-day week?",
+        "Return `0` if `days === 0 || dailyNeed === 0`; return `-1` if `dailyNeed > dailyBuy` or `(days >= 7 && 6 * dailyBuy < 7 * dailyNeed)`; else return `Math.ceil((days * dailyNeed) / dailyBuy)`."
+      ],
+      "optimal": "O(1) time and O(1) space.",
+      "keyterms": ["closed-form greedy", "ceiling division", "boundary condition"]
+    }
+  },
+  {
+    "id": "max-product-subset",
+    "title": "Maximum Product Subset of an Array",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 28,
+    "difficulty": "Medium",
+    "topic": "Greedy & case analysis",
+    "subtopic": "LB 450",
+    "functionName": "maxProductSubset",
+    "signature": "function maxProductSubset(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the maximum possible product of any non-empty subset of nums.",
+    "description": "Given a non-empty integer array `nums` (which may contain negative numbers, zeros, and positive numbers), return the **maximum product** achievable by choosing a **non-empty subset** of elements.",
+    "examples": [
+      {
+        "input": "nums = [-1,-1,-2,4,3]",
+        "output": "24",
+        "explanation": "Pick [-1, -2, 4, 3] for product 24."
+      },
+      {
+        "input": "nums = [-2,0]",
+        "output": "0",
+        "explanation": "The subset must be non-empty; picking [0] beats [-2]."
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 12",
+      "-5 ≤ nums[i] ≤ 5"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[-1, -1, -2, 4, 3]], "expected": 24 },
+      { "args": [[-2, 0]], "expected": 0 },
+      { "args": [[-3]], "expected": -3 },
+      { "args": [[0]], "expected": 0 },
+      { "args": [[0, 0, 0]], "expected": 0 },
+      { "args": [[-2, 3, 4]], "expected": 12 },
+      { "args": [[-2, -3, -1]], "expected": 6 },
+      { "args": [[-2, -3, 0]], "expected": 6 },
+      { "args": [[-5, 0, 0, -1]], "expected": 5 },
+      { "args": [[-4, -2, 3, -5, 2, 0]], "expected": 120 }
+    ],
+    "mentor": {
+      "insight": "Multiply all non-zero elements. If the count of negatives is odd, divide out the negative closest to zero (`maxNeg`)—except when dropping it would leave no elements at all (one negative plus only zeros returns `0`, and a single-element array returns `nums[0]`).",
+      "pitfalls": [
+        "Returning `0` instead of `nums[0]` for a single negative element like `[-3]`",
+        "Returning `1` (empty product) instead of `0` for `[-2, 0]` or `[0, 0]`",
+        "Dividing out the most negative number (`-5`) instead of the negative closest to zero (`-1`)"
+      ],
+      "hint_ladder": [
+        "Should you ever include a `0` if a strictly positive product is achievable?",
+        "When you have an odd number of negatives, which single negative should you drop to maximize the remaining product?",
+        "Handle `n === 1` directly. Track `zeroCount`, `negCount`, `maxNeg`, and `prod` of non-zeros. If all zero, or `negCount === 1 && negCount + zeroCount === n`, return `0`; if `negCount` is odd, return `prod / maxNeg`; else return `prod`."
+      ],
+      "optimal": "O(n) time and O(1) extra space.",
+      "keyterms": ["parity", "negative closest to zero", "edge cases"]
+    }
+  },
+  {
+    "id": "maximize-sum-after-k-negations",
+    "title": "Maximize Sum of Array After K Negations",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 29,
+    "difficulty": "Easy",
+    "topic": "Greedy & sorting",
+    "subtopic": "LB 450",
+    "functionName": "largestSumAfterKNegations",
+    "signature": "function largestSumAfterKNegations(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Choose an index and negate nums[i] exactly k times (repeats allowed) to maximize the final array sum.",
+    "description": "Given an integer array `nums` and a non-negative integer `k`, modify the array exactly `k` times. In each step, pick any index `i` (you may pick the same index multiple times) and replace `nums[i]` with `-nums[i]`.\n\nReturn the **maximum possible sum** of the array after all `k` negations.",
+    "examples": [
+      {
+        "input": "nums = [4,2,3], k = 1",
+        "output": "5",
+        "explanation": "Negate 2 to -2 to get sum 4 + (-2) + 3 = 5."
+      },
+      {
+        "input": "nums = [2,-3,-1,5,-4], k = 2",
+        "output": "13",
+        "explanation": "Negate -4 and -3 to get [2, 3, -1, 5, 4] with sum 13."
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁴",
+      "-100 ≤ nums[i] ≤ 100",
+      "0 ≤ k ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 2, 3], 1], "expected": 5 },
+      { "args": [[2, -3, -1, 5, -4], 2], "expected": 13 },
+      { "args": [[3, -1, 0, 2], 3], "expected": 6 },
+      { "args": [[-2, 9, 9, 8, 4], 5], "expected": 32 },
+      { "args": [[-5], 1], "expected": 5 },
+      { "args": [[-5], 2], "expected": -5 },
+      { "args": [[1, 2, 3], 0], "expected": 6 },
+      { "args": [[-4, -2, -1], 5], "expected": 7 }
+    ],
+    "mentor": {
+      "insight": "Flip the most negative numbers first while `k > 0`. If an odd number of flips remain afterward, spend one final flip on the element with the smallest absolute value (which loses `2 * minVal`).",
+      "pitfalls": [
+        "Flipping the originally smallest positive element even when a flipped negative (like `-1 -> 1`) is now smaller",
+        "Subtracting `minVal` instead of `2 * minVal` when applying the leftover odd negation",
+        "Failing to absorb leftover flips on `0` when the array contains zero"
+      ],
+      "hint_ladder": [
+        "Negating a number `x` changes the total sum by `-2x`. Which numbers give the largest gain first?",
+        "If `k` flips remain after every negative number has been flipped, when does the remaining count matter?",
+        "Sort ascending, flip negatives while `k > 0`, compute `sum` and `minVal` of the updated array, and subtract `2 * minVal` if `k % 2 === 1`."
+      ],
+      "optimal": "O(n log n) time to sort, O(n) space for the copy.",
+      "keyterms": ["greedy negation", "parity", "minimum absolute value"]
+    }
+  },
+  {
+    "id": "maximize-arr-i-times-i",
+    "title": "Maximize Sum of arr[i] * i",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 30,
+    "difficulty": "Easy",
+    "topic": "Greedy & rearrangement",
+    "subtopic": "LB 450",
+    "functionName": "maxIndexProductSum",
+    "signature": "function maxIndexProductSum(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Rearrange non-negative array nums to maximize sum(nums[i] * i) modulo 1000000007.",
+    "description": "Given an array `nums` of non-negative integers, you may rearrange its elements in any order. Return the maximum possible value of `Σ (nums[i] * i)` for `0 <= i < nums.length`, modulo `1000000007` (`10⁹ + 7`).",
+    "examples": [
+      {
+        "input": "nums = [5,3,2,4,1]",
+        "output": "40",
+        "explanation": "Sorted [1,2,3,4,5]: 1*0 + 2*1 + 3*2 + 4*3 + 5*4 = 40."
+      },
+      {
+        "input": "nums = [1,2,3]",
+        "output": "8"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "0 ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 3, 2, 4, 1]], "expected": 40 },
+      { "args": [[1, 2, 3]], "expected": 8 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[5]], "expected": 0 },
+      { "args": [[0, 0, 0]], "expected": 0 },
+      { "args": [[10, 1, 10, 1]], "expected": 51 },
+      { "args": [[1000000000, 1000000000, 1000000000]], "expected": 999999986 },
+      { "args": [[100000000, 200000000, 300000000, 400000000, 500000000]], "expected": 999999979 }
+    ],
+    "mentor": {
+      "insight": "By the rearrangement inequality, pairing larger indices with larger values maximizes the dot product. Sort `nums` ascending and accumulate `(arr[i] % MOD) * i` modulo `10⁹ + 7`.",
+      "pitfalls": [
+        "Sorting in descending order or forgetting numeric comparator `(a, b) => a - b` in JS",
+        "Taking `% MOD` only at the end (can overflow 32-bit ints in typed languages)",
+        "Using 1-based index `i + 1` instead of 0-based `i`"
+      ],
+      "hint_ladder": [
+        "If `a < b` and `i < j`, which pairing gives a bigger sum: `a*i + b*j` or `a*j + b*i`?",
+        "Does modulo change which permutation produces the maximum raw sum?",
+        "Sort ascending first (never sort modulo values!), then accumulate `(total + (arr[i] % MOD) * i) % MOD`."
+      ],
+      "optimal": "O(n log n) time, O(n) space for the sorted copy.",
+      "keyterms": ["rearrangement inequality", "modulo arithmetic", "greedy sorting"]
+    }
+  },
+  {
+    "id": "max-sum-absolute-diff",
+    "title": "Maximum Sum of Absolute Differences in a Circular Arrangement",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 31,
+    "difficulty": "Easy",
+    "topic": "Greedy & sorting",
+    "subtopic": "LB 450",
+    "functionName": "maxAbsoluteDiffSum",
+    "signature": "function maxAbsoluteDiffSum(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Permute nums into a circular array to maximize the sum of |a[i] - a[(i + 1) % n]| around the circle.",
+    "description": "Given an integer array `nums`, you may rearrange its elements into any circular order `a[0], a[1], …, a[n-1]`. Return the maximum possible value of:\n\n`Σ |a[i] - a[(i + 1) % n]|` for `0 <= i < n`.",
+    "examples": [
+      {
+        "input": "nums = [1,2,4,8]",
+        "output": "18",
+        "explanation": "Arrange as [1,8,2,4]: |1-8| + |8-2| + |2-4| + |4-1| = 7 + 6 + 2 + 3 = 18."
+      },
+      {
+        "input": "nums = [10,12,15]",
+        "output": "10",
+        "explanation": "Arrange as [10,15,12]: |10-15| + |15-12| + |12-10| = 5 + 3 + 2 = 10."
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁴ ≤ nums[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 4, 8]], "expected": 18 },
+      { "args": [[10, 12, 15]], "expected": 10 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[7]], "expected": 0 },
+      { "args": [[3, 9]], "expected": 12 },
+      { "args": [[4, 4, 4, 4]], "expected": 0 },
+      { "args": [[1, 2, 4, 8, 10]], "expected": 30 },
+      { "args": [[-5, -1, 3, 7]], "expected": 32 }
+    ],
+    "mentor": {
+      "insight": "Interleave the smallest elements with the largest elements around the circle. Every element in the lower half contributes `-2 * x`, every element in the upper half contributes `+2 * x`, and for odd `n` the median cancels (`+m - m = 0`).",
+      "pitfalls": [
+        "Forgetting the wrap-around term `|a[n - 1] - a[0]|`",
+        "Returning `nums[1] - nums[0]` instead of `2 * (nums[1] - nums[0])` when `n === 2`",
+        "Double-counting or mis-handling the middle element when `n` is odd"
+      ],
+      "hint_ladder": [
+        "Expanding each `|a - b|` as `max - min`, each element appears in two adjacent differences—how many `+` and `-` signs can exist overall?",
+        "What arrangement gives the largest `floor(n/2)` elements two `+` signs and the smallest `floor(n/2)` elements two `-` signs?",
+        "Sort `nums` ascending and return `2 * sum(arr[n - 1 - i] - arr[i])` for `i = 0 .. Math.floor(n / 2) - 1` (and `0` for `n <= 1`)."
+      ],
+      "optimal": "O(n log n) time to sort, O(n) space for the sorted copy.",
+      "keyterms": ["circular arrangement", "alternating extremes", "greedy sorting"]
+    }
+  },
+  {
+    "id": "min-sum-abs-diff-pairs",
+    "title": "Minimum Sum of Absolute Differences of Pairs of Two Arrays",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 32,
+    "difficulty": "Easy",
+    "topic": "Greedy & sorting",
+    "subtopic": "LB 450",
+    "functionName": "minAbsDiffPairs",
+    "signature": "function minAbsDiffPairs(a, b)",
+    "params": [
+      { "name": "a", "type": "int[]" },
+      { "name": "b", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Pair every element of a with a unique element of b to minimize sum |a[i] - b[pi(i)]|.",
+    "description": "Given two integer arrays `a` and `b` of equal length `n`, pair each element of `a` with a distinct element of `b` to form `n` pairs. Return the **minimum possible sum** of absolute differences `|a_i - b_j|` across all `n` pairs.",
+    "examples": [
+      {
+        "input": "a = [4,1,8,7], b = [2,3,6,5]",
+        "output": "6",
+        "explanation": "Sorted pairs (1,2), (4,3), (7,5), (8,6) give 1 + 1 + 2 + 2 = 6."
+      },
+      {
+        "input": "a = [3,2,1], b = [2,1,3]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ a.length == b.length ≤ 10⁵",
+      "-10⁴ ≤ a[i], b[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 1, 8, 7], [2, 3, 6, 5]], "expected": 6 },
+      { "args": [[3, 2, 1], [2, 1, 3]], "expected": 0 },
+      { "args": [[], []], "expected": 0 },
+      { "args": [[5], [-2]], "expected": 7 },
+      { "args": [[1, 5, 9], [9, 5, 1]], "expected": 0 },
+      { "args": [[-5, -1, 4], [-3, 2, 0]], "expected": 5 },
+      { "args": [[2, 2, 2], [5, 1, 2]], "expected": 4 },
+      { "args": [[10, 20, 30, 40], [1, 2, 3, 4]], "expected": 90 }
+    ],
+    "mentor": {
+      "insight": "Sort both arrays ascending and match elements at identical positions `i`. Uncrossing any two inverted pairs on the number line never increases total distance.",
+      "pitfalls": [
+        "Mutating caller arrays when sorting in place",
+        "Sorting in JavaScript without `(x, y) => x - y` (fails on negative numbers and multi-digit values)",
+        "Using greedy nearest-neighbor matching per element instead of sorting both arrays first"
+      ],
+      "hint_ladder": [
+        "Draw two points from `a` and two from `b` on a number line—when two matching segments cross, what happens if you uncross them?",
+        "Does uncrossing ever increase the sum of the two segment lengths?",
+        "Sort copies of `a` and `b` ascending, then sum `Math.abs(sa[i] - sb[i])` for `0 <= i < n`."
+      ],
+      "optimal": "O(n log n) time, O(n) space for sorted copies.",
+      "keyterms": ["exchange argument", "uncrossing segments", "greedy sorting"]
+    }
+  },
+  {
+    "id": "smallest-subset-greater-sum",
+    "title": "Smallest Subset with Sum Greater Than All Other Elements",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 33,
+    "difficulty": "Easy",
+    "topic": "Greedy & sorting",
+    "subtopic": "LB 450",
+    "functionName": "smallestSubsetMajority",
+    "signature": "function smallestSubsetMajority(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of elements from positive array nums whose sum is strictly greater than the sum of the remaining elements.",
+    "description": "Given a non-empty array `nums` of positive integers, find the **minimum number of elements** you must pick so that their sum is **strictly greater** than the sum of all unpicked elements.",
+    "examples": [
+      {
+        "input": "nums = [2,1,2]",
+        "output": "2",
+        "explanation": "Pick [2, 2] (sum 4 > remaining 1). Any single element has sum <= 2, which is not > 3."
+      },
+      {
+        "input": "nums = [3,1,7,1]",
+        "output": "1",
+        "explanation": "Pick [7] (sum 7 > remaining 5)."
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "1 ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 1, 2]], "expected": 2 },
+      { "args": [[3, 1, 7, 1]], "expected": 1 },
+      { "args": [[5]], "expected": 1 },
+      { "args": [[5, 5]], "expected": 2 },
+      { "args": [[1, 1, 1, 1, 1]], "expected": 3 },
+      { "args": [[1, 2, 3, 4, 10]], "expected": 2 },
+      { "args": [[1, 2, 3, 4, 11]], "expected": 1 },
+      { "args": [[10, 20, 30, 40]], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "To exceed half the total sum with the fewest elements, always pick the largest remaining elements first. Sort descending and stop at the first index where `picked > total - picked`.",
+      "pitfalls": [
+        "Using `>=` instead of strict `>` (e.g., `[5, 5]` requires both elements, not 1)",
+        "Using `picked > Math.ceil(total / 2)` instead of `picked > total - picked` (breaks on even `total`!)",
+        "Running a subset-sum DP instead of simply taking largest values greedily"
+      ],
+      "hint_ladder": [
+        "If you can pick `k` elements, which `k` elements give the highest possible sum?",
+        "How do you test `picked > remaining` without floating-point rounding bugs?",
+        "Sort `nums` descending, compute `total`, and accumulate `picked`; return `i + 1` as soon as `picked > total - picked`."
+      ],
+      "optimal": "O(n log n) time to sort, O(n) space for the copy.",
+      "keyterms": ["strict majority", "descending sort", "greedy"]
+    }
+  },
+  {
+    "id": "defkin-defense-of-kingdom",
+    "title": "Defense of a Kingdom (DEFKIN)",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 34,
+    "difficulty": "Medium",
+    "topic": "Greedy & gaps",
+    "subtopic": "LB 450",
+    "functionName": "maxUndefendedRect",
+    "signature": "function maxUndefendedRect(width, height, towers)",
+    "params": [
+      { "name": "width", "type": "int" },
+      { "name": "height", "type": "int" },
+      { "name": "towers", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Each 1-indexed tower [x, y] defends its entire column x and row y on a width x height grid. Return the area of the largest undefended rectangle.",
+    "description": "A kingdom occupies a grid with `width` columns (`1..width`) and `height` rows (`1..height`). Each crossbow tower at 1-indexed position `[x, y]` defends every cell in column `x` and every cell in row `y`.\n\nReturn the area (number of cells) of the **largest axis-aligned rectangle** containing no defended cells.",
+    "examples": [
+      {
+        "input": "width = 15, height = 8, towers = [[3,8],[11,2],[8,6]]",
+        "output": "12",
+        "explanation": "Widest undefended column gap is 4 (columns 4..7 and 12..15); tallest undefended row gap is 3 (rows 3..5). Area = 4 × 3 = 12."
+      },
+      {
+        "input": "width = 4, height = 5, towers = []",
+        "output": "20"
+      }
+    ],
+    "constraints": [
+      "1 ≤ width, height ≤ 40000",
+      "0 ≤ towers.length ≤ 10⁴",
+      "1 ≤ x ≤ width, 1 ≤ y ≤ height"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [15, 8, [[3, 8], [11, 2], [8, 6]]], "expected": 12 },
+      { "args": [4, 5, []], "expected": 20 },
+      { "args": [1, 1, []], "expected": 1 },
+      { "args": [1, 1, [[1, 1]]], "expected": 0 },
+      { "args": [5, 5, [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5]]], "expected": 0 },
+      { "args": [6, 6, [[3, 3], [3, 5]]], "expected": 6 },
+      { "args": [10, 4, [[1, 4], [10, 1]]], "expected": 16 },
+      { "args": [8, 7, [[4, 2]]], "expected": 20 }
+    ],
+    "mentor": {
+      "insight": "Because every tower wipes out an entire row and column, the largest undefended rectangle is completely separable: `maxColumnGap * maxRowGap`. Add boundary sentinels `0` and `width + 1` (and `0`, `height + 1`), sort, and take the maximum consecutive gap minus 1.",
+      "pitfalls": [
+        "Computing `xs[i] - xs[i - 1]` instead of `xs[i] - xs[i - 1] - 1` (counting the tower's own row/column)",
+        "Forgetting boundary sentinels `0` and `width + 1` / `height + 1` (misses gaps at the board edges)",
+        "Forgetting to clamp gap to `0` when two towers share the same `x` or `y` (giving gap `-1`)"
+      ],
+      "hint_ladder": [
+        "If column `c` is completely undefended and row `r` is completely undefended, is cell `(c, r)` guaranteed undefended?",
+        "How do sentinels `0` and `width + 1` unify edge gaps with interior gaps between towers?",
+        "Sort `xs = [0, ...towerXs, width + 1]` and `ys = [0, ...towerYs, height + 1]`, find `maxDx = max(0, xs[i] - xs[i-1] - 1)` and `maxDy`, and return `maxDx * maxDy`."
+      ],
+      "optimal": "O(t log t) time for sorting `t` tower coordinates, O(t) space.",
+      "keyterms": ["DEFKIN", "axis separability", "boundary sentinels", "max gap"]
+    }
+  },
+  {
+    "id": "diehard-spoj",
+    "title": "DIEHARD — Survival Time",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 35,
+    "difficulty": "Medium",
+    "topic": "Greedy simulation",
+    "subtopic": "LB 450",
+    "functionName": "diehardMaxSurvival",
+    "signature": "function diehardMaxSurvival(health, armor)",
+    "params": [
+      { "name": "health", "type": "int" },
+      { "name": "armor", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Each step move to Air (+3,+2), Water (-5,-10), or Fire (-20,+5), never repeating the previous location. Stop when health <= 0 or armor <= 0. Return max survived steps.",
+    "description": "Starting with `(health, armor)`, each step you must move to one of three environments, and you may **never stay in the same environment two consecutive steps**:\n\n- **Air:** `health += 3, armor += 2`\n- **Water:** `health -= 5, armor -= 10`\n- **Fire:** `health -= 20, armor += 5`\n\nYou die immediately if `health <= 0` or `armor <= 0` after moving. Return the maximum number of steps you can survive (or `0` if starting `health <= 0` or `armor <= 0`).",
+    "examples": [
+      {
+        "input": "health = 2, armor = 10",
+        "output": "1",
+        "explanation": "Move to Air -> (5, 12). From there Water gives (0, 2) and Fire gives (-15, 17), both fatal."
+      },
+      {
+        "input": "health = 20, armor = 8",
+        "output": "5",
+        "explanation": "Air (23,10) -> Fire (3,15) -> Air (6,17) -> Water (1,7) -> Air (4,9) survives 5 steps."
+      }
+    ],
+    "constraints": [
+      "0 ≤ health, armor ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [2, 10], "expected": 1 },
+      { "args": [4, 4], "expected": 1 },
+      { "args": [20, 8], "expected": 5 },
+      { "args": [0, 10], "expected": 0 },
+      { "args": [10, 0], "expected": 0 },
+      { "args": [20, 11], "expected": 5 },
+      { "args": [23, 11], "expected": 7 },
+      { "args": [50, 50], "expected": 19 },
+      { "args": [100, 100], "expected": 39 },
+      { "args": [30, 1], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "Air strictly increases both stats, so every optimal schedule starts in Air and returns to Air every odd step. On even steps, prefer Water (`h > 5 && a > 10`) over Fire (`h > 20`) to conserve health—each Water/Fire + Air pair adds 2 steps.",
+      "pitfalls": [
+        "Using `>=` instead of strict `>` when checking `h > 5 && a > 10` or `h > 20` (zero kills you)",
+        "Counting the fatal move or forgetting the initial step into Air",
+        "Missing the initial guard when starting `health <= 0` or `armor <= 0`"
+      ],
+      "hint_ladder": [
+        "Can skipping Air on every second step ever beat visiting Air, given Air adds `(+3, +2)`?",
+        "Between Water + Air `(-2, -8)` and Fire + Air `(-17, +7)`, when is Water strictly safer?",
+        "Start by taking Air (`h += 3, a += 2, steps = 1`). Loop: if `h > 5 && a > 10` take Water + Air (`h -= 2, a -= 8, steps += 2`), else if `h > 20` take Fire + Air (`h -= 17, a += 7, steps += 2`), else stop."
+      ],
+      "optimal": "O(health + armor) time and O(1) space (versus O(h·a) memoized DP).",
+      "keyterms": ["DIEHARD", "state alternation", "greedy dominance"]
+    }
+  },
+  {
+    "id": "gergovia-wine-trading",
+    "title": "Wine Trading in Gergovia (GERGOVIA)",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 36,
+    "difficulty": "Medium",
+    "topic": "Greedy & prefix sum",
+    "subtopic": "LB 450",
+    "functionName": "gergoviaWork",
+    "signature": "function gergoviaWork(demands)",
+    "params": [
+      { "name": "demands", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Houses in a row buy (demands[i] > 0) or sell (demands[i] < 0) wine with total sum 0. Moving 1 bottle 1 house costs 1 work. Return the minimum total work.",
+    "description": "Houses `0..n-1` stand in a single row along a street. `demands[i]` indicates that house `i` wants to **buy** `demands[i]` bottles of wine if positive, or **sell** `-demands[i]` bottles if negative. The sum of all demands is guaranteed to be `0`.\n\nTransporting `1` bottle between adjacent houses `i` and `i + 1` costs `1` unit of work. Return the minimum total work needed to satisfy every buyer and seller.",
+    "examples": [
+      {
+        "input": "demands = [5,-4,1,-3,1]",
+        "output": "9",
+        "explanation": "Cumulative prefix sums are [5, 1, 2, -1, 0]; total |prefix| = 5 + 1 + 2 + 1 + 0 = 9."
+      },
+      {
+        "input": "demands = [-1000,-1000,-1000,1000,1000,1000]",
+        "output": "9000"
+      }
+    ],
+    "constraints": [
+      "0 ≤ demands.length ≤ 1000",
+      "-1000 ≤ demands[i] ≤ 1000",
+      "sum(demands) == 0"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, -4, 1, -3, 1]], "expected": 9 },
+      { "args": [[-1000, -1000, -1000, 1000, 1000, 1000]], "expected": 9000 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[0, 0, 0]], "expected": 0 },
+      { "args": [[10, -10]], "expected": 10 },
+      { "args": [[1, -1, 1, -1]], "expected": 2 },
+      { "args": [[3, 2, -4, -1]], "expected": 9 },
+      { "args": [[-2, 5, -1, -3, 1]], "expected": 8 }
+    ],
+    "mentor": {
+      "insight": "Consider the gap between house `i` and house `i + 1`. The net imbalance on the left side is `prefix = sum(demands[0..i])`, so at least `|prefix|` bottles must cross that gap—and matching buyers to sellers left-to-right achieves exact equality.",
+      "pitfalls": [
+        "Adding `prefix` instead of `Math.abs(prefix)` when the prefix goes negative",
+        "Using an O(n²) nested loop matching each buyer to each seller",
+        "Forgetting that work counts bottle-steps (distance × bottles moved), not just number of deliveries"
+      ],
+      "hint_ladder": [
+        "Across the boundary between house `i` and house `i + 1`, what is the minimum number of bottles that must cross?",
+        "Does moving wine left-to-right cancel any opposite-direction trips across the same edge?",
+        "Maintain `prefix += demands[i]` and add `Math.abs(prefix)` to `work` at every index."
+      ],
+      "optimal": "O(n) time and O(1) extra space.",
+      "keyterms": ["GERGOVIA", "prefix sum", "cut lower bound", "flow"]
+    }
+  },
+  {
+    "id": "picking-up-chicks",
+    "title": "Picking Up Chicks",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 37,
+    "difficulty": "Medium",
+    "topic": "Greedy & counting",
+    "subtopic": "LB 450",
+    "functionName": "minSwapsChicks",
+    "signature": "function minSwapsChicks(positions, speeds, needed, barn, time)",
+    "params": [
+      { "name": "positions", "type": "int[]" },
+      { "name": "speeds", "type": "int[]" },
+      { "name": "needed", "type": "int" },
+      { "name": "barn", "type": "int" },
+      { "name": "time", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Chicks walk toward `barn` in `time` seconds. Return the minimum swaps needed for at least `needed` chicks to reach `barn`, or -1 if impossible.",
+    "description": "Chicks start along a narrow track at positions `positions[i]` (`< barn`) walking toward a barn at coordinate `barn` at constant speeds `speeds[i]`. You have `time` seconds to get **at least `needed`** chicks to the barn (`positions[i] + speeds[i] * time >= barn`).\n\nChicks cannot overtake a chick that fails to reach the barn without swapping positions (`1` swap per chick passed). Chicks have zero width, so a faster chick that catches up to another chick that *also* reaches the barn can simply follow behind it with `0` swaps.\n\nReturn the minimum number of swaps required, or `-1` if fewer than `needed` chicks can reach the barn.",
+    "examples": [
+      {
+        "input": "positions = [0,2,5,6,7], speeds = [1,1,1,1,4], needed = 3, barn = 10, time = 2",
+        "output": "-1",
+        "explanation": "Only the chick at position 7 can reach 10 within 2 seconds (7 + 8 = 15 >= 10), which is fewer than needed = 3."
+      },
+      {
+        "input": "positions = [0,2,3,5,7], speeds = [2,1,1,1,4], needed = 3, barn = 10, time = 5",
+        "output": "2",
+        "explanation": "Chicks at positions 0, 5, and 7 can reach the barn; the chick at 0 must swap past the two slow chicks at 2 and 3."
+      }
+    ],
+    "constraints": [
+      "0 ≤ positions.length == speeds.length ≤ 10⁴",
+      "0 ≤ needed ≤ positions.length",
+      "0 ≤ positions[i] < barn ≤ 10⁶",
+      "0 ≤ speeds[i], time ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[0, 2, 5, 6, 7], [1, 1, 1, 1, 4], 3, 10, 2], "expected": -1 },
+      { "args": [[0, 2, 3, 5, 7], [2, 1, 1, 1, 4], 3, 10, 5], "expected": 2 },
+      { "args": [[0, 2, 5, 6, 7], [1, 1, 1, 1, 4], 1, 10, 2], "expected": 0 },
+      { "args": [[0, 2, 4, 6, 8], [10, 1, 1, 1, 1], 1, 10, 1], "expected": 4 },
+      { "args": [[0, 2, 4, 6, 8], [10, 10, 1, 1, 1], 2, 10, 1], "expected": 6 },
+      { "args": [[0, 2, 4, 6, 8], [10, 1, 10, 1, 10], 3, 10, 1], "expected": 3 },
+      { "args": [[0, 2, 4], [1, 1, 1], 0, 10, 1], "expected": 0 },
+      { "args": [[1, 3, 5, 7], [3, 0, 3, 0], 2, 10, 3], "expected": 3 },
+      { "args": [[7, 0, 5, 2], [0, 10, 0, 10], 2, 10, 1], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "A chick can finish iff `pos + speed * time >= barn`. Scan from closest to farthest from the barn, counting slow chicks seen so far; each fast chick you accept pays `slow` swaps to pass them, and taking the rightmost `needed` fast chicks minimizes total swaps.",
+      "pitfalls": [
+        "Counting swaps against other *fast* chicks instead of only slow chicks that cannot reach the barn",
+        "Using strict `>` instead of `>=` on `pos + speed * time >= barn`",
+        "Assuming `positions` is already sorted or forgetting to return `0` when `needed === 0`"
+      ],
+      "hint_ladder": [
+        "If two chicks can both finish within `time`, why does the faster one behind not need to swap past the slower one ahead?",
+        "Which subset of `needed` finishing chicks minimizes the number of non-finishing chicks ahead of them?",
+        "Sort `[pos, speed]` by `pos` ascending and walk right-to-left: increment `slow` for failing chicks, otherwise add `slow` to `swaps` and increment `reached` until `reached === needed`."
+      ],
+      "optimal": "O(n log n) time if sorting positions (O(n) when pre-sorted), O(n) space.",
+      "keyterms": ["right-to-left scan", "inversion counting", "GCJ"]
+    }
+  },
+  {
+    "id": "arranging-amplifiers",
+    "title": "Arranging Amplifiers (ARRANGE)",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 38,
+    "difficulty": "Medium",
+    "topic": "Greedy & power towers",
+    "subtopic": "LB 450",
+    "functionName": "arrangeAmplifiers",
+    "signature": "function arrangeAmplifiers(amps)",
+    "params": [
+      { "name": "amps", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Signal starts at 1 and each amplifier transforms x -> a^x. Order amps to maximize the final output (1s first, then descending, with 2 before 3 for [2, 3]).",
+    "description": "A signal starts with strength `1` and passes through a sequence of amplifiers `[a₀, a₁, …, aₙ₋₁]` in order. Amplifier `a` transforms incoming signal `x` into `aˣ`, so the final strength is `aₙ₋₁^(…^(a₁^(a₀^1)))`.\n\nReturn the permutation of `amps` that **maximizes** the final signal strength. (For `[2, 3]`, order `[2, 3]` yields `3² = 9 > 8 = 2³`; and `1`s must come first so they do not reset the signal to `1`.)",
+    "examples": [
+      {
+        "input": "amps = [5,6,4]",
+        "output": "[6,5,4]",
+        "explanation": "4^(5^6) is vastly larger than any other permutation."
+      },
+      {
+        "input": "amps = [2,3]",
+        "output": "[2,3]",
+        "explanation": "3^2 = 9 beats 2^3 = 8."
+      }
+    ],
+    "constraints": [
+      "0 ≤ amps.length ≤ 10⁵",
+      "1 ≤ amps[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 6, 4]], "expected": [6, 5, 4] },
+      { "args": [[2, 3]], "expected": [2, 3] },
+      { "args": [[3, 2, 1]], "expected": [1, 2, 3] },
+      { "args": [[1, 3, 1, 2]], "expected": [1, 1, 2, 3] },
+      { "args": [[1, 1, 1]], "expected": [1, 1, 1] },
+      { "args": [[7]], "expected": [7] },
+      { "args": [[]], "expected": [] },
+      { "args": [[4, 2, 3, 5]], "expected": [5, 4, 3, 2] },
+      { "args": [[2, 3, 3]], "expected": [3, 3, 2] },
+      { "args": [[1, 10, 5]], "expected": [1, 10, 5] }
+    ],
+    "mentor": {
+      "insight": "A `1` resets any incoming signal `x` to `1^x = 1`, so all `1`s go first. For values `>= 2`, placing larger numbers earlier puts them higher in the exponent tower—except when the remaining elements are only one `3` and one or more `2`s, where placing `2` before `3` gives `3² = 9 > 8 = 2³`.",
+      "pitfalls": [
+        "Putting `1`s at the end instead of the beginning (collapses the entire signal to `1`)",
+        "Forgetting the `[2, 3]` exception (`3^2 = 9 > 2^3 = 8`)",
+        "Attempting to compute the actual powers (overflows immediately)"
+      ],
+      "hint_ladder": [
+        "What happens to signal strength `x` when it enters an amplifier of value `1`?",
+        "For integers `x < y` with `x >= 2`, when does `y^x` beat `x^y`?",
+        "Emit all `1`s first, sort the remaining values descending, and if the sorted tail begins with `[3, 2]` (meaning one `3` and only `2`s), swap those first two to `[2, 3]`."
+      ],
+      "optimal": "O(n log n) time to sort, O(n) space.",
+      "keyterms": ["ARRANGE", "power tower", "special case 2 and 3", "greedy"]
+    }
+  },
+  {
+    "id": "k-centers-min-max-radius",
+    "title": "K-Centers Problem (Minimize Maximum Distance)",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 39,
+    "difficulty": "Hard",
+    "topic": "Exact subset search",
+    "subtopic": "LB 450",
+    "functionName": "minMaxCityDistance",
+    "signature": "function minMaxCityDistance(dist, k)",
+    "params": [
+      { "name": "dist", "type": "int[][]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Choose k distinct cities from an n x n symmetric distance matrix (n <= 10) to minimize the maximum distance from any city to its nearest chosen center.",
+    "description": "Given an `n × n` symmetric distance matrix `dist` (where `dist[i][i] = 0` and `dist[i][j]` is the distance between city `i` and city `j`) and an integer `k`, choose exactly `k` distinct cities as service centers.\n\nReturn the **minimum possible maximum distance** from any city to its closest chosen center (the exact optimal `k`-center radius). Because `n <= 10`, an exact search is feasible.",
+    "examples": [
+      {
+        "input": "dist = [[0,4,8,5],[4,0,10,7],[8,10,0,9],[5,7,9,0]], k = 2",
+        "output": "5",
+        "explanation": "Choosing centers {0, 2} covers city 0 (0), city 1 (4), city 2 (0), city 3 (5), giving max distance 5."
+      },
+      {
+        "input": "dist = [[0,10,20],[10,0,10],[20,10,0]], k = 1",
+        "output": "10",
+        "explanation": "Choosing city 1 gives max distance 10 to cities 0 and 2."
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ n ≤ 10",
+      "dist.length == n, dist[i].length == n",
+      "dist[i][i] == 0, dist[i][j] == dist[j][i]",
+      "0 ≤ dist[i][j] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 4, 8, 5], [4, 0, 10, 7], [8, 10, 0, 9], [5, 7, 9, 0]], 2], "expected": 5 },
+      { "args": [[[0, 10, 20], [10, 0, 10], [20, 10, 0]], 1], "expected": 10 },
+      { "args": [[[0, 5], [5, 0]], 2], "expected": 0 },
+      { "args": [[[0, 5], [5, 0]], 1], "expected": 5 },
+      { "args": [[[0, 10, 10, 10], [10, 0, 10, 10], [10, 10, 0, 10], [10, 10, 10, 0]], 2], "expected": 10 },
+      { "args": [[[0, 1, 5, 9, 12], [1, 0, 4, 8, 11], [5, 4, 0, 4, 7], [9, 8, 4, 0, 3], [12, 11, 7, 3, 0]], 2], "expected": 4 },
+      { "args": [[[0, 3, 100, 100, 100], [3, 0, 100, 100, 100], [100, 100, 0, 2, 4], [100, 100, 2, 0, 2], [100, 100, 4, 2, 0]], 2], "expected": 3 },
+      { "args": [[[0, 7, 15, 6, 12, 9], [7, 0, 8, 10, 5, 11], [15, 8, 0, 14, 6, 13], [6, 10, 14, 0, 9, 4], [12, 5, 6, 9, 0, 8], [9, 11, 13, 4, 8, 0]], 3], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "The metric k-center problem is NP-hard in general (where greedy farthest-first gives a 2-approximation). For `n <= 10`, enumerate all `C(n, k)` combinations with backtracking and prune any candidate subset as soon as a city's nearest-center distance reaches the best radius found so far.",
+      "pitfalls": [
+        "Using greedy farthest-first expecting the exact optimum (it can be up to 2× worse than optimal, e.g., choosing city 0 on `[0, 10, 20]` gives 20 instead of 10!)",
+        "Forgetting to return `0` when `k >= n`",
+        "Computing sum of distances (k-median) instead of maximum distance (k-center)"
+      ],
+      "hint_ladder": [
+        "Try greedy farthest-first starting at city 0 on the line `[0, 10, 20]` with `k = 1`—why does it fail to find radius 10?",
+        "With `n <= 10`, what is the maximum value of `C(n, k)`?",
+        "Backtrack through all `C(n, k)` center subsets, compute `max_city min_center dist[city][center]`, prune when `nearest >= best`, and return the minimum radius."
+      ],
+      "optimal": "O(C(n, k) · n · k) exact search (at most 252 subsets for `n = 10`), O(k) recursion stack.",
+      "keyterms": ["k-center problem", "minimax radius", "2-approximation", "backtracking"]
+    }
+  },
+  {
+    "id": "smallest-number-with-sum-digits",
+    "title": "Find Smallest Number with Given Sum and Digits",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 40,
+    "difficulty": "Easy",
+    "topic": "Greedy digits",
+    "subtopic": "LB 450",
+    "functionName": "smallestNumberWithSum",
+    "signature": "function smallestNumberWithSum(sum, digits)",
+    "params": [
+      { "name": "sum", "type": "int" },
+      { "name": "digits", "type": "int" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Return the smallest non-negative `digits`-digit number (no leading zeros when digits > 1) whose digits add up to `sum`, or \"-1\" if impossible.",
+    "description": "Given a target digit sum `sum` and an integer `digits`, return as a **string** the smallest integer having exactly `digits` digits (with **no leading zero** when `digits > 1`) whose digits add up to `sum`.\n\nIf `sum == 0` and `digits == 1`, return `\"0\"`. If no such number exists, return `\"-1\"`.",
+    "examples": [
+      {
+        "input": "sum = 9, digits = 2",
+        "output": "\"18\"",
+        "explanation": "18 is the smallest 2-digit number whose digits sum to 9."
+      },
+      {
+        "input": "sum = 20, digits = 3",
+        "output": "\"299\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ digits ≤ 1000",
+      "0 ≤ sum ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [9, 2], "expected": "18" },
+      { "args": [20, 3], "expected": "299" },
+      { "args": [0, 1], "expected": "0" },
+      { "args": [0, 2], "expected": "-1" },
+      { "args": [28, 3], "expected": "-1" },
+      { "args": [27, 3], "expected": "999" },
+      { "args": [1, 4], "expected": "1000" },
+      { "args": [9, 1], "expected": "9" },
+      { "args": [10, 1], "expected": "-1" }
+    ],
+    "mentor": {
+      "insight": "Reserve `1` for the most significant digit so there is no leading zero, then greedily pack `9`s from right to left to keep left digits as small as possible. Whatever remains goes on top of the reserved `1` in position `0`.",
+      "pitfalls": [
+        "Returning `\"09\"` instead of `\"18\"` by forgetting to reserve `1` for the first digit",
+        "Returning `\"-1\"` for `(0, 1)` or returning `\"00\"` for `(0, 2)`",
+        "Building a JS number instead of a string (overflows for large `digits`)"
+      ],
+      "hint_ladder": [
+        "To minimize a fixed-length number, should larger digits like `9` sit near the left or near the right?",
+        "Why does setting aside `1` for index `0` guarantee no leading zero without complicating the right-to-left loop?",
+        "Handle invalid bounds and `sum === 0`. Set `rem = sum - 1`, fill indices `digits - 1` down to `1` with `Math.min(9, rem)`, set `res[0] = 1 + rem`, and join."
+      ],
+      "optimal": "O(digits) time and O(digits) space.",
+      "keyterms": ["greedy digit placement", "leading zero guard", "string construction"]
+    }
+  },
+  {
+    "id": "max-equal-sum-three-stacks",
+    "title": "Find Maximum Possible Equal Sum of Three Stacks",
+    "section": "Greedy",
+    "sectionOrder": 8,
+    "order": 41,
+    "difficulty": "Easy",
+    "topic": "Greedy & pointers",
+    "subtopic": "LB 450",
+    "functionName": "maxEqualThreeStacks",
+    "signature": "function maxEqualThreeStacks(s1, s2, s3)",
+    "params": [
+      { "name": "s1", "type": "int[]" },
+      { "name": "s2", "type": "int[]" },
+      { "name": "s3", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Pop elements from the front (index 0) of three positive-integer stacks until all three have the same sum. Return that maximum equal sum.",
+    "description": "You are given three stacks of positive integers `s1`, `s2`, and `s3`, where **index `0` is the top** of each stack.\n\nIn one operation, you may pop (remove) the top element from any stack. Return the **maximum possible equal sum** all three stacks can share (returning `0` if they must all become empty to match).",
+    "examples": [
+      {
+        "input": "s1 = [3,2,1,1,1], s2 = [4,3,2], s3 = [1,1,4,1]",
+        "output": "5",
+        "explanation": "Pop 3 from s1 -> [2,1,1,1] (5), pop 4 from s2 -> [3,2] (5), pop 1 and 1 from s3 -> [4,1] (5)."
+      },
+      {
+        "input": "s1 = [1,1,1], s2 = [2,2], s3 = [5]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s1.length, s2.length, s3.length ≤ 10⁵",
+      "1 ≤ s1[i], s2[i], s3[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 2, 1, 1, 1], [4, 3, 2], [1, 1, 4, 1]], "expected": 5 },
+      { "args": [[1, 1, 1], [2, 2], [5]], "expected": 0 },
+      { "args": [[], [1, 2], [3]], "expected": 0 },
+      { "args": [[4, 2], [1, 5], [3, 3]], "expected": 6 },
+      { "args": [[10], [10], [10]], "expected": 10 },
+      { "args": [[5, 3], [2, 6], [4, 4]], "expected": 8 },
+      { "args": [[1, 2, 3, 4], [10, 5], [2, 1, 2]], "expected": 0 },
+      { "args": [[1, 1, 1, 2, 3], [2, 3, 4], [1, 4, 1, 1]], "expected": 7 }
+    ],
+    "mentor": {
+      "insight": "Since all elements are positive, popping only decreases a stack's sum. Therefore a stack whose sum is strictly larger than the minimum sum can never participate in the equal answer—always pop from a stack with the current maximum sum using index pointers.",
+      "pitfalls": [
+        "Calling `Array.shift()` inside the loop, degrading O(n) to O(n²)",
+        "Popping from the end of the array instead of index `0` (top)",
+        "Recomputing sums from scratch instead of maintaining running sums `sum1`, `sum2`, `sum3`"
+      ],
+      "hint_ladder": [
+        "Can a stack whose sum is currently the largest ever keep its top element in the final equal configuration?",
+        "How do you pop from index `0` in O(1) time without mutating the arrays?",
+        "Maintain running sums and front indices `i, j, k`. While all three indices remain in bounds, return `sum1` if all sums match; otherwise subtract and advance the pointer of a stack holding the maximum sum."
+      ],
+      "optimal": "O(n₁ + n₂ + n₃) time and O(1) extra space.",
+      "keyterms": ["three pointers", "running sum", "monotonic reduction"]
+    }
+  }
+]

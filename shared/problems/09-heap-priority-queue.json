@@ -1,0 +1,503 @@
+[
+  {
+    "id": "kth-largest-element-in-a-stream",
+    "title": "Kth Largest Element in a Stream",
+    "section": "Heap / Priority Queue",
+    "sectionOrder": 9,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Min-heap",
+    "functionName": "KthLargest",
+    "signature": "class KthLargest(k, nums) { add(val) }",
+    "params": [
+      { "name": "k", "type": "int" },
+      { "name": "nums", "type": "int[]" }
+    ],
+    "classMethods": [
+      {
+        "name": "add",
+        "params": [{ "name": "val", "type": "int" }],
+        "returnType": "int"
+      }
+    ],
+    "harness": "classDesign",
+    "statement": "Maintain a stream of scores and return the kth largest value after each add(val) call.",
+    "description": "Design a `KthLargest` class that tracks the `k`-th largest score in a growing stream of integers (counting duplicates):\n- `new KthLargest(k, nums)` initializes the tracker with `k` and starting scores `nums`.\n- `add(val)` appends `val` to the stream and returns the current `k`-th largest value.",
+    "examples": [
+      {
+        "input": "[\"KthLargest\",\"add\",\"add\",\"add\",\"add\",\"add\"] / [[3,[4,5,8,2]],[3],[5],[10],[9],[4]]",
+        "output": "[null,4,5,5,8,8]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ nums.length + 1",
+      "0 ≤ nums.length ≤ 10⁴",
+      "-10⁴ ≤ nums[i], val ≤ 10⁴",
+      "At most 10⁴ calls to add"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["KthLargest", "add", "add", "add", "add", "add"],
+          [[3, [4, 5, 8, 2]], [3], [5], [10], [9], [4]]
+        ],
+        "expected": [null, 4, 5, 5, 8, 8]
+      },
+      {
+        "args": [
+          ["KthLargest", "add", "add", "add", "add", "add"],
+          [[1, []], [-3], [-2], [-4], [0], [4]]
+        ],
+        "expected": [null, -3, -2, -2, 0, 4]
+      },
+      {
+        "args": [
+          ["KthLargest", "add", "add", "add", "add", "add"],
+          [[2, [0]], [-1], [1], [-2], [-4], [3]]
+        ],
+        "expected": [null, -1, 0, 0, 0, 1]
+      },
+      {
+        "args": [
+          ["KthLargest", "add", "add", "add", "add"],
+          [[4, [7, 7, 7, 7, 8, 3]], [2], [10], [9], [9]]
+        ],
+        "expected": [null, 7, 7, 7, 8]
+      }
+    ],
+    "mentor": {
+      "insight": "Keep only the k largest elements seen so far inside a min-heap of max size k. Its top (smallest among those k) is always the kth largest element in the stream.",
+      "pitfalls": [
+        "Using a max-heap makes finding the kth largest take k pops instead of O(1) peek",
+        "Re-sorting the entire array on every add call costs O(n log n) per update",
+        "Failing to handle initial nums.length < k (or empty nums)"
+      ],
+      "hint_ladder": [
+        "Do you need to remember scores smaller than the current k-th largest?",
+        "If you keep just the top k scores, which one of them is the k-th largest—the biggest or the smallest?",
+        "Maintain a min-heap capped at size k. On each add, push val if heap.size < k, or replace the min if val > heap.peek(); return heap.peek()."
+      ],
+      "optimal": "O(n log k) init, O(log k) per add, O(k) space with a min-heap.",
+      "keyterms": ["min-heap", "priority queue", "top k", "stream", "peek"]
+    }
+  },
+  {
+    "id": "last-stone-weight",
+    "title": "Last Stone Weight",
+    "section": "Heap / Priority Queue",
+    "sectionOrder": 9,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Max-heap",
+    "functionName": "lastStoneWeight",
+    "signature": "function lastStoneWeight(stones)",
+    "params": [
+      { "name": "stones", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Repeatedly smash the two heaviest stones together (keeping |y - x| if unequal) and return the last weight or 0.",
+    "description": "Given an integer array `stones` of stone weights, repeatedly pick the two heaviest stones `x ≤ y` and smash them together:\n- If `x == y`, both are destroyed.\n- If `x < y`, `x` is destroyed and the other stone becomes weight `y - x`.\n\nReturn the weight of the single remaining stone, or `0` if none remain.",
+    "examples": [
+      {
+        "input": "stones = [2,7,4,1,8,1]",
+        "output": "1",
+        "explanation": "8 and 7 -> 1; 4 and 2 -> 2; 2 and 1 -> 1; 1 and 1 -> 0; left with [1]."
+      },
+      {
+        "input": "stones = [1]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ stones.length ≤ 30",
+      "1 ≤ stones[i] ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 7, 4, 1, 8, 1]], "expected": 1 },
+      { "args": [[1]], "expected": 1 },
+      { "args": [[2, 2]], "expected": 0 },
+      { "args": [[10, 4, 2, 10]], "expected": 2 },
+      { "args": [[3, 7, 2]], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Put all weights into a max-heap so extracting the two heaviest stones and re-inserting their positive difference each take O(log n) time.",
+      "pitfalls": [
+        "Forgetting to return 0 when the last two stones cancel out and the heap is empty",
+        "Pushing 0 back into the heap when two stones are equal",
+        "Sorting on every loop iteration instead of using a heap (O(n² log n))"
+      ],
+      "hint_ladder": [
+        "Which data structure lets you repeatedly remove the maximum and insert a new value quickly?",
+        "When the two popped stones have equal weight, what should you push back?",
+        "Heapify into a max-heap. While size > 1, pop y then x; if y > x push y - x. Return the remaining top or 0."
+      ],
+      "optimal": "O(n log n) time, O(n) space with a max-heap.",
+      "keyterms": ["max-heap", "priority queue", "simulation", "extract max"]
+    }
+  },
+  {
+    "id": "k-closest-points-to-origin",
+    "title": "K Closest Points to Origin",
+    "section": "Heap / Priority Queue",
+    "sectionOrder": 9,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Heap / Quickselect",
+    "functionName": "kClosest",
+    "signature": "function kClosest(points, k)",
+    "params": [
+      { "name": "points", "type": "int[][]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return the k points closest to the origin (0, 0) by Euclidean distance in any order.",
+    "description": "Given an array `points` where `points[i] = [x, y]` represents a point on the 2D plane and an integer `k`, return the `k` points closest to the origin `(0, 0)`.\n\nDistance is Euclidean, and the answer may be returned in any order.",
+    "examples": [
+      {
+        "input": "points = [[1,3],[-2,2]], k = 1",
+        "output": "[[-2,2]]"
+      },
+      {
+        "input": "points = [[3,3],[5,-1],[-2,4]], k = 2",
+        "output": "[[3,3],[-2,4]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ points.length ≤ 10⁴",
+      "-10⁴ ≤ x, y ≤ 10⁴"
+    ],
+    "compare": "sortedRows",
+    "tests": [
+      { "args": [[[1, 3], [-2, 2]], 1], "expected": [[-2, 2]] },
+      { "args": [[[3, 3], [5, -1], [-2, 4]], 2], "expected": [[3, 3], [-2, 4]] },
+      { "args": [[[0, 1], [1, 0]], 2], "expected": [[0, 1], [1, 0]] },
+      { "args": [[[2, 2], [2, 3], [1, 1], [-1, -2], [4, 0]], 3], "expected": [[1, 1], [-1, -2], [2, 2]] },
+      { "args": [[[10, 10]], 1], "expected": [[10, 10]] }
+    ],
+    "mentor": {
+      "insight": "Compare squared distance x² + y² to avoid unnecessary square roots. Maintain a max-heap of size k to evict the farthest point in O(n log k), or use Quickselect for O(n) average time.",
+      "pitfalls": [
+        "Using a min-heap of size k evicts the closest points instead of the farthest",
+        "Using Math.sqrt unnecessarily adds floating-point overhead",
+        "Sorting the whole array takes O(n log n) when k is much smaller than n"
+      ],
+      "hint_ladder": [
+        "Does taking the square root ever change which of two distances is smaller?",
+        "If you keep a heap of only k candidates and want to discard the worst one, should it be a min-heap or a max-heap?",
+        "Use a max-heap keyed by x*x + y*y capped at size k, or partition by squared distance with Quickselect until k points sit on the left."
+      ],
+      "optimal": "O(n log k) time, O(k) space with a max-heap; O(n) average time with Quickselect.",
+      "keyterms": ["squared distance", "max-heap", "Quickselect", "top k"]
+    }
+  },
+  {
+    "id": "kth-largest-element-in-an-array",
+    "title": "Kth Largest Element in an Array",
+    "section": "Heap / Priority Queue",
+    "sectionOrder": 9,
+    "order": 4,
+    "difficulty": "Medium",
+    "topic": "Heap / Quickselect",
+    "functionName": "findKthLargest",
+    "signature": "function findKthLargest(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the kth largest element in an unsorted array without fully sorting it.",
+    "description": "Given an integer array `nums` and an integer `k`, return the `k`-th largest element in the array (counting duplicates in sorted order, not distinct values).\n\nAim to solve it better than full `O(n log n)` sorting.",
+    "examples": [
+      {
+        "input": "nums = [3,2,1,5,6,4], k = 2",
+        "output": "5"
+      },
+      {
+        "input": "nums = [3,2,3,1,2,4,5,5,6], k = 4",
+        "output": "4"
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ nums.length ≤ 10⁵",
+      "-10⁴ ≤ nums[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 2, 1, 5, 6, 4], 2], "expected": 5 },
+      { "args": [[3, 2, 3, 1, 2, 4, 5, 5, 6], 4], "expected": 4 },
+      { "args": [[1], 1], "expected": 1 },
+      { "args": [[-1, -5, -2, -3], 2], "expected": -2 },
+      { "args": [[7, 7, 7, 7], 3], "expected": 7 }
+    ],
+    "mentor": {
+      "insight": "A min-heap of size k guarantees O(n log k) worst-case time, while randomized Quickselect targeting index n - k achieves O(n) average time. Three-way partitioning keeps duplicates fast too.",
+      "pitfalls": [
+        "Returning the kth distinct value instead of counting duplicate elements",
+        "Off-by-one target index: kth largest is index nums.length - k in ascending order",
+        "Deterministic pivot choice in Quickselect degrades to O(n²) on sorted or all-equal arrays"
+      ],
+      "hint_ladder": [
+        "What index would the k-th largest element land at if the array were sorted ascending?",
+        "How can a partition step or a bounded heap avoid sorting elements you don't need?",
+        "Either maintain a min-heap of size k and return its top, or run randomized Quickselect (with 3-way partition for duplicates) targeting index n - k."
+      ],
+      "optimal": "O(n) average time with randomized Quickselect (O(n log k) worst case, O(k) space with a min-heap).",
+      "keyterms": ["Quickselect", "min-heap", "partition", "duplicates", "order statistic"]
+    }
+  },
+  {
+    "id": "task-scheduler",
+    "title": "Task Scheduler",
+    "section": "Heap / Priority Queue",
+    "sectionOrder": 9,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Heap / Greedy",
+    "functionName": "leastInterval",
+    "signature": "function leastInterval(tasks, n)",
+    "params": [
+      { "name": "tasks", "type": "char[]" },
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum CPU intervals needed to execute all tasks with cooldown n between identical task types.",
+    "description": "Given an array of CPU `tasks` labeled `'A'` to `'Z'` and a cooldown integer `n`, each interval executes one task or stays idle.\n\nIdentical tasks must be separated by at least `n` intervals. Return the minimum total intervals required to complete all tasks.",
+    "examples": [
+      {
+        "input": "tasks = [\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"], n = 2",
+        "output": "8",
+        "explanation": "One schedule is A -> B -> idle -> A -> B -> idle -> A -> B."
+      },
+      {
+        "input": "tasks = [\"A\",\"C\",\"A\",\"B\",\"D\",\"B\"], n = 1",
+        "output": "6"
+      },
+      {
+        "input": "tasks = [\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"], n = 3",
+        "output": "10"
+      }
+    ],
+    "constraints": [
+      "1 ≤ tasks.length ≤ 10⁴",
+      "tasks[i] is an uppercase English letter",
+      "0 ≤ n ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [["A", "A", "A", "B", "B", "B"], 2], "expected": 8 },
+      { "args": [["A", "C", "A", "B", "D", "B"], 1], "expected": 6 },
+      { "args": [["A", "A", "A", "B", "B", "B"], 3], "expected": 10 },
+      { "args": [["A", "A", "A", "A", "A", "A", "B", "C", "D", "E", "F", "G"], 2], "expected": 16 },
+      { "args": [["A", "A", "A", "B", "B", "B"], 0], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "Always schedule the available task with the highest remaining count using a max-heap plus a cooldown queue. In closed form, the frame built by the maxFreq tasks has length (maxFreq - 1) * (n + 1) + countOfMaxFreq, floored at tasks.length.",
+      "pitfalls": [
+        "Forgetting that multiple task types tied for maxFreq all occupy the final incomplete frame",
+        "Returning less than tasks.length when idle slots are completely filled by other tasks",
+        "Misreading cooldown n as frame size n instead of n + 1"
+      ],
+      "hint_ladder": [
+        "If task 'A' occurs the most times, which task should you greedily run as soon as it's off cooldown?",
+        "Picture placing the most frequent tasks spaced apart by n slots—how many frames exist before the last round?",
+        "Either simulate with a max-heap + [count, readyTime] queue, or return Math.max(tasks.length, (maxFreq - 1) * (n + 1) + maxCount)."
+      ],
+      "optimal": "O(t) time, O(1) space (26 letters) with the math formula or O(t log 26) with heap simulation.",
+      "keyterms": ["greedy", "max-heap", "cooldown queue", "max frequency", "idle slots"]
+    }
+  },
+  {
+    "id": "design-twitter",
+    "title": "Design Twitter",
+    "section": "Heap / Priority Queue",
+    "sectionOrder": 9,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Heap + design",
+    "functionName": "Twitter",
+    "signature": "class Twitter { postTweet(userId, tweetId); getNewsFeed(userId); follow(followerId, followeeId); unfollow(followerId, followeeId) }",
+    "params": [],
+    "classMethods": [
+      {
+        "name": "postTweet",
+        "params": [
+          { "name": "userId", "type": "int" },
+          { "name": "tweetId", "type": "int" }
+        ],
+        "returnType": "void"
+      },
+      {
+        "name": "getNewsFeed",
+        "params": [{ "name": "userId", "type": "int" }],
+        "returnType": "int[]"
+      },
+      {
+        "name": "follow",
+        "params": [
+          { "name": "followerId", "type": "int" },
+          { "name": "followeeId", "type": "int" }
+        ],
+        "returnType": "void"
+      },
+      {
+        "name": "unfollow",
+        "params": [
+          { "name": "followerId", "type": "int" },
+          { "name": "followeeId", "type": "int" }
+        ],
+        "returnType": "void"
+      }
+    ],
+    "harness": "classDesign",
+    "statement": "Design a simplified Twitter supporting posting tweets, following/unfollowing, and fetching the 10 newest feed tweets.",
+    "description": "Design a simplified `Twitter` service supporting four operations:\n- `postTweet(userId, tweetId)` records a new tweet with a unique `tweetId`.\n- `getNewsFeed(userId)` returns up to the `10` most recent tweet IDs posted by `userId` and users they follow, ordered newest to oldest.\n- `follow(followerId, followeeId)` makes `followerId` follow `followeeId`.\n- `unfollow(followerId, followeeId)` removes that follow relationship if present.",
+    "examples": [
+      {
+        "input": "[\"Twitter\",\"postTweet\",\"getNewsFeed\",\"follow\",\"postTweet\",\"getNewsFeed\",\"unfollow\",\"getNewsFeed\"] / [[],[1,5],[1],[1,2],[2,6],[1],[1,2],[1]]",
+        "output": "[null,null,[5],null,null,[6,5],null,[5]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ userId, followerId, followeeId ≤ 500",
+      "0 ≤ tweetId ≤ 10⁴ (all tweetIds are unique)",
+      "At most 3 × 10⁴ total calls"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["Twitter", "postTweet", "getNewsFeed", "follow", "postTweet", "getNewsFeed", "unfollow", "getNewsFeed"],
+          [[], [1, 5], [1], [1, 2], [2, 6], [1], [1, 2], [1]]
+        ],
+        "expected": [null, null, [5], null, null, [6, 5], null, [5]]
+      },
+      {
+        "args": [
+          ["Twitter", "postTweet", "follow", "getNewsFeed", "unfollow", "getNewsFeed", "unfollow", "getNewsFeed"],
+          [[], [1, 10], [1, 1], [1], [1, 1], [1], [1, 9], [1]]
+        ],
+        "expected": [null, null, null, [10], null, [10], null, [10]]
+      },
+      {
+        "args": [
+          ["Twitter", "postTweet", "postTweet", "postTweet", "postTweet", "postTweet", "postTweet", "postTweet", "postTweet", "postTweet", "postTweet", "postTweet", "getNewsFeed"],
+          [[], [1, 101], [1, 102], [1, 103], [1, 104], [1, 105], [1, 106], [1, 107], [1, 108], [1, 109], [1, 110], [1, 111], [1]]
+        ],
+        "expected": [null, null, null, null, null, null, null, null, null, null, null, null, [111, 110, 109, 108, 107, 106, 105, 104, 103, 102]]
+      },
+      {
+        "args": [
+          ["Twitter", "postTweet", "postTweet", "postTweet", "postTweet", "follow", "follow", "getNewsFeed", "unfollow", "getNewsFeed"],
+          [[], [1, 1], [2, 2], [3, 3], [2, 4], [1, 2], [1, 3], [1], [1, 2], [1]]
+        ],
+        "expected": [null, null, null, null, null, null, null, [4, 3, 2, 1], null, [3, 1]]
+      }
+    ],
+    "mentor": {
+      "insight": "Assign each tweet a monotonically increasing timestamp and store tweets per user. getNewsFeed is just 'merge k sorted lists' across userId and their followees—seed a max-heap with each user's newest tweet and pop up to 10 times.",
+      "pitfalls": [
+        "Allowing a user to follow themselves duplicates their own tweets in the feed; ignore self-follow or deduplicate the followee set",
+        "Assuming unfollow(u, u) hides a user's own tweets",
+        "Returning more than 10 tweets or ordering oldest to newest"
+      ],
+      "hint_ladder": [
+        "How do you compare the recency of tweets posted by different users?",
+        "Notice each user's tweet list is already sorted by time. What classic problem does merging k users' newest tweets match?",
+        "Keep a global timestamp counter, Map<userId, tweets[]>, and Map<userId, Set<followeeId>>. In getNewsFeed, seed a max-heap with the tail index of userId and each followee (avoiding duplicates), then pop up to 10 tweets and push each user's previous tweet."
+      ],
+      "optimal": "O(1) post/follow/unfollow; O(f log f + 10 log f) getNewsFeed where f is number of followees (plus self).",
+      "keyterms": ["merge k sorted lists", "max-heap", "timestamp", "hash map", "self-follow"]
+    }
+  },
+  {
+    "id": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "section": "Heap / Priority Queue",
+    "sectionOrder": 9,
+    "order": 7,
+    "difficulty": "Hard",
+    "topic": "Two heaps",
+    "functionName": "MedianFinder",
+    "signature": "class MedianFinder { addNum(num); findMedian() }",
+    "params": [],
+    "classMethods": [
+      {
+        "name": "addNum",
+        "params": [{ "name": "num", "type": "int" }],
+        "returnType": "void"
+      },
+      {
+        "name": "findMedian",
+        "params": [],
+        "returnType": "double"
+      }
+    ],
+    "harness": "classDesign",
+    "statement": "Maintain a stream of integers supporting addNum(num) and findMedian() in logarithmic and constant time.",
+    "description": "Design a `MedianFinder` class that tracks the median of a stream of integers:\n- `addNum(num)` inserts `num` into the data structure.\n- `findMedian()` returns the median of all numbers added so far (the average of the two middle values when the count is even). Answers within `10⁻⁵` of the exact value are accepted.",
+    "examples": [
+      {
+        "input": "[\"MedianFinder\",\"addNum\",\"addNum\",\"findMedian\",\"addNum\",\"findMedian\"] / [[],[1],[2],[],[3],[]]",
+        "output": "[null,null,null,1.5,null,2.0]"
+      }
+    ],
+    "constraints": [
+      "-10⁵ ≤ num ≤ 10⁵",
+      "At least one element is present before findMedian is called",
+      "At most 5 × 10⁴ total calls"
+    ],
+    "compare": "float",
+    "floatTolerance": 1e-5,
+    "tests": [
+      {
+        "args": [
+          ["MedianFinder", "addNum", "addNum", "findMedian", "addNum", "findMedian"],
+          [[], [1], [2], [], [3], []]
+        ],
+        "expected": [null, null, null, 1.5, null, 2.0]
+      },
+      {
+        "args": [
+          ["MedianFinder", "addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian"],
+          [[], [-1], [], [-2], [], [-3], [], [-4], [], [-5], []]
+        ],
+        "expected": [null, null, -1.0, null, -1.5, null, -2.0, null, -2.5, null, -3.0]
+      },
+      {
+        "args": [
+          ["MedianFinder", "addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian"],
+          [[], [6], [], [10], [], [2], [], [6], [], [5], [], [0], [], [6], []]
+        ],
+        "expected": [null, null, 6.0, null, 8.0, null, 6.0, null, 6.0, null, 6.0, null, 5.5, null, 6.0]
+      },
+      {
+        "args": [
+          ["MedianFinder", "addNum", "addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian"],
+          [[], [100000], [-100000], [], [50000], [], [0], []]
+        ],
+        "expected": [null, null, null, 0.0, null, 50000.0, null, 25000.0]
+      }
+    ],
+    "mentor": {
+      "insight": "Split the stream into two balanced halves: a max-heap (low) holds the smaller half and a min-heap (high) holds the larger half, with every value in low <= every value in high and |low.size - high.size| <= 1. The median sits right at the tops of those two heaps.",
+      "pitfalls": [
+        "Inserting into a heap without rebalancing lets sizes drift apart",
+        "Checking only sizes without enforcing low.peek() <= high.peek() breaks ordering",
+        "Re-sorting on every findMedian call takes O(n log n) instead of O(1)"
+      ],
+      "hint_ladder": [
+        "To find the median, do you need the whole stream sorted, or just the boundary between the smaller half and the larger half?",
+        "Which heap gives you fast access to the largest item in the lower half, and which gives the smallest in the upper half?",
+        "Push to max-heap low, move low.pop() to min-heap high (preserves ordering), then if high.size > low.size move high.pop() back to low. Median is low.peek() if odd, else average of both tops."
+      ],
+      "optimal": "O(log n) addNum, O(1) findMedian, O(n) space with two heaps.",
+      "keyterms": ["two heaps", "max-heap", "min-heap", "rebalancing", "streaming median"]
+    }
+  }
+]

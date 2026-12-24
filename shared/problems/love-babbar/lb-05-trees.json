@@ -1,0 +1,970 @@
+[
+  {
+    "id": "reverse-level-order-traversal",
+    "title": "Reverse Level Order Traversal",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 34,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Tree BFS",
+    "functionName": "reverseLevelOrder",
+    "signature": "function reverseLevelOrder(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Return node values level by level from the bottom level up to the root, ordered left to right within each level.",
+    "description": "Given the `root` of a binary tree, return a flat array containing its node values traversed **level by level from the deepest level up to the root**.\n\nWithin each level, nodes must still appear from **left to right**. Return `[]` if the tree is empty.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5]",
+        "output": "[4,5,2,3,1]",
+        "explanation": "Levels from bottom to top are [4,5], [2,3], and [1]."
+      },
+      {
+        "input": "root = [10,20,30,40,60]",
+        "output": "[40,60,20,30,10]"
+      },
+      {
+        "input": "root = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5]], "expected": [4, 5, 2, 3, 1] },
+      { "args": [[10, 20, 30, 40, 60]], "expected": [40, 60, 20, 30, 10] },
+      { "args": [[]], "expected": [] },
+      { "args": [[7]], "expected": [7] },
+      { "args": [[1, 2, null, 3]], "expected": [3, 2, 1] },
+      { "args": [[1, null, 2, null, 3]], "expected": [3, 2, 1] },
+      { "args": [[3, 9, 20, null, null, 15, 7]], "expected": [15, 7, 9, 20, 3] },
+      { "args": [[-1, -2, -3, 0, null, null, 4]], "expected": [0, 4, -2, -3, -1] }
+    ],
+    "mentor": {
+      "insight": "Enqueue the right child before the left child during BFS so the collected list is top-down, right-to-left; reversing that single array once produces bottom-up, left-to-right order in O(n).",
+      "pitfalls": [
+        "Enqueuing left before right and reversing flips each level into right-to-left order",
+        "Forgetting to guard against an empty root and pushing null into the queue",
+        "Using repeated unshift() operations turns an O(n) traversal into O(n²)"
+      ],
+      "hint_ladder": [
+        "What ordering do you get if you reverse a normal top-down, right-to-left BFS traversal?",
+        "Which child should be enqueued first so that reversing restores left-to-right order within every level?",
+        "Run BFS with a queue pushing node.right before node.left (skipping nulls), record each node.val, then call result.reverse() once."
+      ],
+      "optimal": "O(n) time with a head-index queue and one final reverse, O(n) space.",
+      "keyterms": ["BFS", "queue", "reverse level order", "right-before-left"]
+    }
+  },
+  {
+    "id": "construct-tree-from-brackets",
+    "title": "Construct Binary Tree from String",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 35,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Tree DFS / Parsing",
+    "functionName": "str2tree",
+    "signature": "function str2tree(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "TreeNode",
+    "harness": "treeNode",
+    "statement": "Parse a bracket-encoded binary tree string (e.g. '4(2(3)(1))(6(5))') containing optional negative multi-digit integers and return the tree root.",
+    "description": "Given a string `s` representing a binary tree using parentheses and integers, construct and return the corresponding binary tree.\n\nEach non-empty subtree is formatted as `val(left)(right)`, where `(left)` and `(right)` are omitted when absent. If only one parenthesized child follows a node, it is always the **left** child. Node values may be negative and multi-digit; an empty string `\"\"` represents `null`.",
+    "examples": [
+      {
+        "input": "s = \"4(2(3)(1))(6(5))\"",
+        "output": "[4,2,6,3,1,5]"
+      },
+      {
+        "input": "s = \"-4(2(-3)(1))(6(5)(7))\"",
+        "output": "[-4,2,6,-3,1,5,7]"
+      },
+      {
+        "input": "s = \"\"",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 3 × 10⁴",
+      "s contains only digits, '-', '(', and ')' and encodes a valid binary tree",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["4(2(3)(1))(6(5))"], "expected": [4, 2, 6, 3, 1, 5] },
+      { "args": ["-4(2(-3)(1))(6(5)(7))"], "expected": [-4, 2, 6, -3, 1, 5, 7] },
+      { "args": [""], "expected": [] },
+      { "args": ["42"], "expected": [42] },
+      { "args": ["-12"], "expected": [-12] },
+      { "args": ["1(2(3(4)))"], "expected": [1, 2, null, 3, null, 4] },
+      { "args": ["10(-5)(20(15)(30))"], "expected": [10, -5, 20, null, null, 15, 30] },
+      { "args": ["0(0)(0)"], "expected": [0, 0, 0] }
+    ],
+    "mentor": {
+      "insight": "A recursive descent parser with a single shared cursor index parses every subtree in one linear pass: read the signed integer, parse the left child if '(' follows, parse the right child if another '(' follows, and consume the closing ')' on return.",
+      "pitfalls": [
+        "Scanning for matching parentheses with a nested loop at every node degrades to O(n²)",
+        "Reading only a single character for the value breaks negative signs and multi-digit numbers",
+        "Checking node.val truthiness instead of s.length === 0 mishandles node value 0"
+      ],
+      "hint_ladder": [
+        "How does the grammar val(left)(right) map directly to a recursive function using one shared index i?",
+        "After parsing a node's signed integer, what character tells you whether a left subtree exists, and then whether a right subtree exists?",
+        "In parse(): read optional '-' and digits to build node; if s[i] === '(' consume it, set node.left = parse(), consume ')'; repeat once more for node.right; return node."
+      ],
+      "optimal": "O(n) time with a single-pass cursor (or explicit stack), O(h) recursion stack space.",
+      "keyterms": ["recursive descent", "shared cursor", "bracket parsing", "binary tree"]
+    }
+  },
+  {
+    "id": "binary-tree-to-dll",
+    "title": "Convert Binary Tree to Doubly Linked List",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 36,
+    "difficulty": "Hard",
+    "subtopic": "LB 450",
+    "topic": "Tree DFS / Linked List",
+    "functionName": "bTreeToDLL",
+    "signature": "function bTreeToDLL(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "DoublyListNode",
+    "harness": "treeNode",
+    "statement": "Convert a binary tree in inorder sequence into a doubly linked list and return the head DoublyListNode using { val, prev, next } pointers.",
+    "description": "Given the `root` of a binary tree, convert it into a **doubly linked list** whose node order matches the tree's **inorder** traversal (`left`, `root`, `right`).\n\nReturn the **head** of the resulting `DoublyListNode` chain where every node exposes `{ val, prev, next }` pointers (`head.prev` must be `null`, tail's `next` must be `null`, and every adjacent pair satisfies `cur.next.prev === cur`). Return `null` for an empty tree.",
+    "examples": [
+      {
+        "input": "root = [10,12,15,25,30,36]",
+        "output": "[25,12,30,10,36,15]",
+        "explanation": "Inorder order is 25 <-> 12 <-> 30 <-> 10 <-> 36 <-> 15."
+      },
+      {
+        "input": "root = [1,3,2]",
+        "output": "[3,1,2]"
+      },
+      {
+        "input": "root = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 12, 15, 25, 30, 36]], "expected": [25, 12, 30, 10, 36, 15] },
+      { "args": [[1, 3, 2]], "expected": [3, 1, 2] },
+      { "args": [[]], "expected": [] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[1, 2, null, 3, null, 4]], "expected": [4, 3, 2, 1] },
+      { "args": [[1, null, 2, null, 3, null, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[-5, 2, -3, 2, null, null, 7]], "expected": [2, 2, -5, -3, 7] }
+    ],
+    "mentor": {
+      "insight": "Maintain head and prev pointers during an inorder traversal. Each time a node is visited, link it after prev (or record it as head if prev is null), advance prev, and keep head.prev and tail.next as null. Morris inorder achieves O(1) auxiliary space.",
+      "pitfalls": [
+        "Leaving left/right fields instead of wiring prev and next pointers breaks DoublyListNode consumers",
+        "Forgetting to set head.prev = null and tail.next = null",
+        "Overwriting node.right before recursing into the right subtree when rewiring in place"
+      ],
+      "hint_ladder": [
+        "Which traversal order visits nodes in the exact order they should appear in the output doubly linked list?",
+        "As you visit the current node, which previously visited node do you need to link it with?",
+        "Track head = null and prev = null during inorder DFS. For each visited node, create (or rewire) dllNode with prev: prev, next: null; if prev exists set prev.next = dllNode else set head = dllNode; then set prev = dllNode."
+      ],
+      "optimal": "O(n) time, O(h) recursion stack space (or O(1) auxiliary space via Morris threading when relinking nodes in place).",
+      "keyterms": ["inorder traversal", "doubly linked list", "prev pointer", "head/tail linking"]
+    }
+  },
+  {
+    "id": "transform-to-sum-tree",
+    "title": "Transform to Sum Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 37,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Tree DFS",
+    "functionName": "toSumTree",
+    "signature": "function toSumTree(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "TreeNode",
+    "harness": "treeNode",
+    "statement": "Replace each node's value with the sum of all original values in its left and right subtrees (leaves become 0) and return the root.",
+    "description": "Given the `root` of a binary tree, transform it into a **Sum Tree** in place: replace every node's value with the sum of the **original** values of all nodes in its left and right subtrees.\n\nLeaf nodes have no descendants, so they become `0`. Return the transformed `root` (or `null` if the tree is empty).",
+    "examples": [
+      {
+        "input": "root = [10,-2,6,8,-4,7,5]",
+        "output": "[20,4,12,0,0,0,0]",
+        "explanation": "Leaf nodes become 0; node -2 becomes 8 + (-4) = 4; node 6 becomes 7 + 5 = 12; root 10 becomes (8 - 4 - 2) + (7 + 5 + 6) = 20."
+      },
+      {
+        "input": "root = [5]",
+        "output": "[0]"
+      },
+      {
+        "input": "root = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁴ ≤ Node.val ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, -2, 6, 8, -4, 7, 5]], "expected": [20, 4, 12, 0, 0, 0, 0] },
+      { "args": [[5]], "expected": [0] },
+      { "args": [[]], "expected": [] },
+      { "args": [[1, 2, 3]], "expected": [5, 0, 0] },
+      { "args": [[1, 2, null, 3, null, 4]], "expected": [9, 7, null, 4, null, 0] },
+      { "args": [[0, -1, -2, -3, -4]], "expected": [-10, -7, 0, 0, 0] },
+      { "args": [[4, -4, 2, 1, -1, 3, -3]], "expected": [-2, 0, 0, 0, 0, 0, 0] }
+    ],
+    "mentor": {
+      "insight": "A postorder DFS computes leftSum and rightSum first, saves node.val before overwriting it with leftSum + rightSum, and returns oldVal + node.val so the parent still sees the entire original subtree sum.",
+      "pitfalls": [
+        "Overwriting node.val before saving its original value loses that node's contribution to its parent",
+        "Returning node.val instead of oldVal + node.val drops the current node from ancestor sums",
+        "Computing subtree sums in preorder or re-traversing subtrees per node causes wrong values or O(n²) work"
+      ],
+      "hint_ladder": [
+        "After a node is rewritten to leftSum + rightSum, what information does its parent still need from it?",
+        "Why must you save node.val in a local variable before assigning node.val = leftSum + rightSum?",
+        "In postorder dfs(node): if !node return 0; left = dfs(node.left); right = dfs(node.right); old = node.val; node.val = left + right; return old + node.val."
+      ],
+      "optimal": "O(n) time, O(h) recursion stack space in a single postorder pass.",
+      "keyterms": ["postorder DFS", "sum tree", "original subtree sum", "in-place transform"]
+    }
+  },
+  {
+    "id": "min-swaps-binary-tree-to-bst",
+    "title": "Minimum Swaps to Convert Binary Tree to BST",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 38,
+    "difficulty": "Hard",
+    "subtopic": "LB 450",
+    "topic": "Inorder / Cycle Decomposition",
+    "functionName": "minSwapsTreeToBST",
+    "signature": "function minSwapsTreeToBST(levelOrder)",
+    "params": [
+      { "name": "levelOrder", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given the 0-indexed level-order array of a complete binary tree with unique values, return the minimum swaps needed to make it a BST.",
+    "description": "Given an integer array `levelOrder` representing a **complete binary tree** with unique values (where index `i` has left child `2*i + 1` and right child `2*i + 2`), return the **minimum number of swaps** between any two positions required to transform it into a valid **Binary Search Tree (BST)**.",
+    "examples": [
+      {
+        "input": "levelOrder = [5,6,7,8,9,10,11]",
+        "output": "3",
+        "explanation": "Inorder is [8,6,9,5,10,7,11]. Sorting it requires swapping (8,5) and cycling (9,10,7) -> 1 + 2 = 3 swaps."
+      },
+      {
+        "input": "levelOrder = [4,2,6,1,3,5,7]",
+        "output": "0",
+        "explanation": "Already a valid BST."
+      },
+      {
+        "input": "levelOrder = [1,2,3]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "0 ≤ levelOrder.length ≤ 10⁵",
+      "-10⁹ ≤ levelOrder[i] ≤ 10⁹",
+      "All values in levelOrder are unique"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 6, 7, 8, 9, 10, 11]], "expected": 3 },
+      { "args": [[4, 2, 6, 1, 3, 5, 7]], "expected": 0 },
+      { "args": [[1, 2, 3]], "expected": 1 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[42]], "expected": 0 },
+      { "args": [[4, 6, 2, 7, 5, 3, 1]], "expected": 3 },
+      { "args": [[10, 5, 15, 2, 7, 12]], "expected": 0 },
+      { "args": [[-1, 5, -3, 2, 0]], "expected": 3 },
+      { "args": [[1, 2]], "expected": 1 },
+      { "args": [[2, 1]], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "A binary tree with fixed shape is a BST iff its inorder sequence is strictly increasing. Extract the inorder array from the implicit heap indices, then count minimum swaps to sort it by summing (cycleLength - 1) across all permutation cycles.",
+      "pitfalls": [
+        "Sorting the level-order array directly instead of the inorder traversal",
+        "Swapping greedily with a sorting algorithm like selection sort can overcount if not careful—actually selection sort also hits minimum swaps for unique elements, though O(n²) instead of O(n log n) cycle counting",
+        "Stack overflow on huge arrays if recursive inorder is used without awareness, or forgetting 0-indexed child formulas 2*i+1 and 2*i+2"
+      ],
+      "hint_ladder": [
+        "What property must the inorder traversal of any valid BST satisfy?",
+        "Once you reduce the problem to finding the minimum swaps to sort an array of unique values, what does each cycle of length k in the index permutation cost?",
+        "Collect inorder values from index 0 with children 2*i+1 and 2*i+2. Pair each value with its original index, sort by value, and trace unvisited cycles summing (cycleLen - 1)."
+      ],
+      "optimal": "O(n log n) time, O(n) space via inorder extraction and permutation cycle decomposition.",
+      "keyterms": ["inorder traversal", "complete binary tree", "minimum swaps", "cycle decomposition"]
+    }
+  },
+  {
+    "id": "is-sum-tree",
+    "title": "Check if a Binary Tree is a Sum Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 39,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Tree DFS",
+    "functionName": "isSumTree",
+    "signature": "function isSumTree(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "bool",
+    "harness": "treeNode",
+    "statement": "Return true if every non-leaf node equals the sum of all nodes in its left and right subtrees (empty trees and leaves return true).",
+    "description": "Given the `root` of a binary tree, determine whether it is a **Sum Tree**.\n\nA binary tree is a Sum Tree if for every **non-leaf** node, its value equals the sum of **all** node values in its left and right subtrees. Empty trees and single-node leaf trees are considered Sum Trees.",
+    "examples": [
+      {
+        "input": "root = [26,10,3,4,6,null,3]",
+        "output": "true",
+        "explanation": "Node 10 = 4 + 6, node 3 = 3, and root 26 = (10 + 4 + 6) + (3 + 3)."
+      },
+      {
+        "input": "root = [10,20,30,10,10]",
+        "output": "false"
+      },
+      {
+        "input": "root = [5]",
+        "output": "true"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁴ ≤ Node.val ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[26, 10, 3, 4, 6, null, 3]], "expected": true },
+      { "args": [[10, 20, 30, 10, 10]], "expected": false },
+      { "args": [[5]], "expected": true },
+      { "args": [[]], "expected": true },
+      { "args": [[3, 3]], "expected": true },
+      { "args": [[0, -2, 2, 1, -3, 2, 0]], "expected": true },
+      { "args": [[10, 2, 3, 1, 2, 1, 1]], "expected": false },
+      { "args": [[10, 5, 0]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Distinguish this from the Children Sum Property: non-leaf nodes must equal the sum of ALL descendants, not just immediate children. Return a [isValid, subtreeSum] pair (or use a sentinel/flag) in a single postorder DFS so each node is visited once.",
+      "pitfalls": [
+        "Checking only immediate children instead of entire left and right subtree sums",
+        "Recomputing subtree sums from scratch at each node turns O(n) into O(n²)",
+        "Forgetting to exempt leaf nodes from the sum check, which would wrongly reject any non-zero leaf"
+      ],
+      "hint_ladder": [
+        "What base cases are trivially valid Sum Trees and what subtree sums do they return?",
+        "For a non-leaf node whose left and right subtrees are both Sum Trees, what two values do you need to validate it and report upward?",
+        "In postorder dfs(node), return [true, 0] for null and [true, node.val] for a leaf; otherwise combine [okL, sumL] and [okR, sumR], check okL && okR && node.val === sumL + sumR, and return [ok, node.val + sumL + sumR]."
+      ],
+      "optimal": "O(n) time, O(h) recursion stack space in a single postorder pass.",
+      "keyterms": ["sum tree", "postorder DFS", "subtree sum", "leaf base case"]
+    }
+  },
+  {
+    "id": "leaves-at-same-level",
+    "title": "Check if All Leaves Are at the Same Level",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 40,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Tree DFS / BFS",
+    "functionName": "leavesAtSameLevel",
+    "signature": "function leavesAtSameLevel(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "bool",
+    "harness": "treeNode",
+    "statement": "Return true if every leaf node in the binary tree lies at the exact same depth (empty trees and single-node trees return true).",
+    "description": "Given the `root` of a binary tree, return `true` if all **leaf nodes** are at the same depth (distance from the root), and `false` otherwise.\n\nAn empty tree or a tree with only one leaf returns `true`.",
+    "examples": [
+      {
+        "input": "root = [1,2,3]",
+        "output": "true"
+      },
+      {
+        "input": "root = [10,20,30,10,15]",
+        "output": "false",
+        "explanation": "Leaf 30 is at depth 1 while leaves 10 and 15 are at depth 2."
+      },
+      {
+        "input": "root = [1,2,null,3]",
+        "output": "true",
+        "explanation": "There is only one leaf (3), so all leaves share the same level."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3]], "expected": true },
+      { "args": [[10, 20, 30, 10, 15]], "expected": false },
+      { "args": [[1, 2, null, 3]], "expected": true },
+      { "args": [[]], "expected": true },
+      { "args": [[42]], "expected": true },
+      { "args": [[1, 2, 3, 4, null, null, 5]], "expected": true },
+      { "args": [[1, 2, 3, 4, null, null, null, 5]], "expected": false },
+      { "args": [[1, null, 2, 3, 4]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Record the depth of the first leaf encountered during DFS (or the first level containing a leaf during BFS) and verify every subsequent leaf matches that exact depth.",
+      "pitfalls": [
+        "Comparing null pointer depths instead of true leaf depths rejects valid one-child internal nodes",
+        "Forgetting to check both !node.left && !node.right to identify a leaf",
+        "Initializing leafLevel to 0 and checking if (!leafLevel) fails when the root itself is a leaf at depth 0"
+      ],
+      "hint_ladder": [
+        "How do you distinguish a leaf node from an internal node that simply has one missing child?",
+        "Once you see your very first leaf at depth d, what condition must every other leaf satisfy?",
+        "Track leafDepth = -1; in dfs(node, depth), whenever !node.left && !node.right either set leafDepth = depth (if -1) or return depth === leafDepth."
+      ],
+      "optimal": "O(n) time with early exit on the first mismatch; O(h) space for DFS or O(w) for BFS.",
+      "keyterms": ["leaf depth", "DFS", "BFS", "sentinel initialization"]
+    }
+  },
+  {
+    "id": "has-duplicate-subtree",
+    "title": "Check for Duplicate Subtree of Size 2 or More",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 41,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Tree Serialization / Hashing",
+    "functionName": "hasDuplicateSubtree",
+    "signature": "function hasDuplicateSubtree(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "bool",
+    "harness": "treeNode",
+    "statement": "Return true if the binary tree contains two distinct nodes whose rooted subtrees are identical and each have size 2 or more.",
+    "description": "Given the `root` of a binary tree, return `true` if there exists a **duplicate subtree of size 2 or more** — meaning two distinct nodes root subtrees with the exact same structure and node values, and each such subtree contains **at least two nodes**.\n\nTwo matching leaf nodes alone do not count because a leaf has size 1.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5,null,2,null,null,null,null,4,5]",
+        "output": "true",
+        "explanation": "The subtree rooted at 2 with children (4, 5) appears twice."
+      },
+      {
+        "input": "root = [1,2,2]",
+        "output": "false",
+        "explanation": "Only single-node leaf subtrees (size 1) repeat."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 2000",
+      "-10⁴ ≤ Node.val ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, null, 2, null, null, null, null, 4, 5]], "expected": true },
+      { "args": [[1, 2, 2]], "expected": false },
+      { "args": [[]], "expected": false },
+      { "args": [[1]], "expected": false },
+      { "args": [[1, 2, 2, 3, null, null, 3]], "expected": false },
+      { "args": [[1, 2, 2, 3, null, 3, null]], "expected": true },
+      { "args": [[1, 12, 1, 3, null, 23]], "expected": false },
+      { "args": [[0, -1, -1, 2, null, 2, null]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Assign each distinct subtree structure (val, leftId, rightId) a canonical integer ID bottom-up and count occurrences (or serialize with delimiters and null markers). Only flag duplicates when the subtree has at least one non-null child (size ≥ 2).",
+      "pitfalls": [
+        "Counting leaf nodes wrongly flags trees with duplicate leaf values like [1, 2, 2]",
+        "Concatenating values without separators collides [12, 3] with [1, 23]",
+        "Omitting null markers confuses left-child shape 2(3)(null) with right-child shape 2(null)(3)"
+      ],
+      "hint_ladder": [
+        "How can you represent a subtree unambiguously so that two subtrees produce the same key iff they have identical shape and values?",
+        "Why is checking (node.left || node.right) enough to guarantee subtree size is at least 2?",
+        "In postorder dfs(node), map (node.val, leftId, rightId) to a unique integer ID (0 for null). Increment count for non-leaf nodes (leftId !== 0 || rightId !== 0) and return true if any count reaches 2."
+      ],
+      "optimal": "O(n) time, O(n) space using canonical triplet-ID compression.",
+      "keyterms": ["duplicate subtree", "canonical ID", "postorder", "serialization"]
+    }
+  },
+  {
+    "id": "sum-longest-root-to-leaf-path",
+    "title": "Sum of the Longest Root-to-Leaf Path",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 42,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Tree DFS",
+    "functionName": "sumOfLongRootToLeafPath",
+    "signature": "function sumOfLongRootToLeafPath(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Return the sum of values along the longest root-to-leaf path, breaking length ties by maximum sum (0 if empty).",
+    "description": "Given the `root` of a binary tree, find the longest path (by number of nodes) from `root` to any **leaf**, and return the sum of node values on that path.\n\nIf multiple root-to-leaf paths tie for the longest length, return the **maximum sum** among them. Return `0` if the tree is empty.",
+    "examples": [
+      {
+        "input": "root = [4,2,5,7,1,2,3,null,null,6]",
+        "output": "13",
+        "explanation": "The unique longest path is 4 -> 2 -> 1 -> 6 (length 4, sum 13)."
+      },
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "11",
+        "explanation": "All paths have length 3; 1 -> 3 -> 7 has the largest sum 11."
+      },
+      {
+        "input": "root = []",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 2, 5, 7, 1, 2, 3, null, null, 6]], "expected": 13 },
+      { "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": 11 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[9]], "expected": 9 },
+      { "args": [[-1, -2, -3, -4]], "expected": -7 },
+      { "args": [[1, 100, 1, null, null, null, 1]], "expected": 3 },
+      { "args": [[1, 2, 2, 5, 1, 3, 4]], "expected": 8 },
+      { "args": [[5, -2, null, -3, null, 1]], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Carry (len, sum) down a DFS and update (bestLen, bestSum) only at leaves: replace whenever len > bestLen, or when len === bestLen and sum > bestSum.",
+      "pitfalls": [
+        "Initializing bestSum to 0 instead of -Infinity breaks all-negative trees",
+        "Picking the higher sum globally instead of requiring the longest path first",
+        "Updating the answer at internal null branches instead of true leaf nodes"
+      ],
+      "hint_ladder": [
+        "Which two quantities do you need to track together as you walk down from the root to each leaf?",
+        "When you reach a leaf, in what two cases should (bestLen, bestSum) be replaced?",
+        "Maintain bestLen = 0 and bestSum = -Infinity; at each leaf (!node.left && !node.right), update if len > bestLen || (len === bestLen && sum > bestSum). Return 0 if root is null."
+      ],
+      "optimal": "O(n) time, O(h) recursion stack space.",
+      "keyterms": ["root-to-leaf", "tie-breaking", "DFS", "negative values"]
+    }
+  },
+  {
+    "id": "largest-subtree-sum",
+    "title": "Find Largest Subtree Sum in a Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 43,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Tree DFS",
+    "functionName": "findLargestSubtreeSum",
+    "signature": "function findLargestSubtreeSum(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Return the maximum sum of values across all non-empty rooted subtrees, handling all-negative trees (0 if empty).",
+    "description": "Given the `root` of a binary tree, find the **largest sum** among all **non-empty subtrees**, where a subtree consists of a node together with all of its descendants.\n\nNode values may be negative, so the answer can also be negative. Return `0` if the tree is empty.",
+    "examples": [
+      {
+        "input": "root = [1,-2,3,4,5,-6,2]",
+        "output": "7",
+        "explanation": "The subtree rooted at -2 sums to -2 + 4 + 5 = 7, tying the whole tree sum 7."
+      },
+      {
+        "input": "root = [-1,-2,-3,-4,-5]",
+        "output": "-3",
+        "explanation": "Every subtree sum is negative; the leaf subtree [-3] is the maximum."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, -2, 3, 4, 5, -6, 2]], "expected": 7 },
+      { "args": [[-1, -2, -3, -4, -5]], "expected": -3 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[-5]], "expected": -5 },
+      { "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": 28 },
+      { "args": [[-10, -20, -30]], "expected": -20 },
+      { "args": [[-100, 10, 20, 5, 5]], "expected": 20 },
+      { "args": [[1, -10, 2, null, null, 3, 4]], "expected": 9 }
+    ],
+    "mentor": {
+      "insight": "A single postorder DFS computes every node's subtree sum as node.val + leftSum + rightSum and updates a global best initialized to -Infinity so all-negative trees are handled accurately.",
+      "pitfalls": [
+        "Initializing best to 0 returns 0 instead of the least-negative subtree sum on all-negative trees",
+        "Updating best with the null return value 0 causes the same all-negative bug",
+        "Confusing rooted subtree sum with arbitrary path sum (here you must take the entire subtree below the chosen node)"
+      ],
+      "hint_ladder": [
+        "Once you know the sum of the left and right subtrees of a node, what is the sum of the subtree rooted at that node?",
+        "Why must the global maximum be updated only for real nodes and initialized to -Infinity?",
+        "If !root return 0; set best = -Infinity; in postorder dfs(node), return 0 if !node, compute total = node.val + dfs(node.left) + dfs(node.right), update best = max(best, total), and return total."
+      ],
+      "optimal": "O(n) time, O(h) recursion stack space in a single postorder traversal.",
+      "keyterms": ["subtree sum", "postorder DFS", "all-negative trees", "-Infinity"]
+    }
+  },
+  {
+    "id": "max-sum-non-adjacent-nodes",
+    "title": "Maximum Sum of Non-Adjacent Nodes in a Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 44,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Tree DP",
+    "functionName": "getMaxSumTree",
+    "signature": "function getMaxSumTree(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Return the maximum sum of a subset of nodes (possibly empty, sum 0) with no directly linked parent-child pair selected.",
+    "description": "Given the `root` of a binary tree, return the **maximum possible sum** of values from a subset of nodes such that no two chosen nodes are directly connected by a parent-child edge.\n\nYou may choose the empty subset (sum `0`), which handles empty trees and all-negative trees.",
+    "examples": [
+      {
+        "input": "root = [3,2,3,null,3,null,1]",
+        "output": "7",
+        "explanation": "Choose root 3 and leaves 3 and 1: 3 + 3 + 1 = 7."
+      },
+      {
+        "input": "root = [3,4,5,1,3,null,1]",
+        "output": "9",
+        "explanation": "Choose 4 and 5: 4 + 5 = 9."
+      },
+      {
+        "input": "root = [-5,-2,-3]",
+        "output": "0",
+        "explanation": "Choosing no nodes yields the maximum sum 0."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁴ ≤ Node.val ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 2, 3, null, 3, null, 1]], "expected": 7 },
+      { "args": [[3, 4, 5, 1, 3, null, 1]], "expected": 9 },
+      { "args": [[-5, -2, -3]], "expected": 0 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[10]], "expected": 10 },
+      { "args": [[1, 2, 3, 4, null, 5, 6]], "expected": 16 },
+      { "args": [[4, 1, null, 2, null, 3]], "expected": 7 },
+      { "args": [[10, -2, 3, 5, -1, 4, 6]], "expected": 25 }
+    ],
+    "mentor": {
+      "insight": "For every subtree return two states: [includeRoot, excludeRoot]. Including the root forces excluding both children, whereas excluding the root lets each child independently take its own best of include vs exclude.",
+      "pitfalls": [
+        "Assuming optimal picks alternate strictly by level (odd vs even) fails when skipping two levels in a row is better, like [4,1,null,2,null,3]",
+        "Plain recursion touching grandchildren without memoization runs in exponential time",
+        "Forgetting that excluding the root allows choosing either include or exclude for each child independently"
+      ],
+      "hint_ladder": [
+        "At a given node, what two choices do you have, and how does each choice constrain its immediate children?",
+        "If you exclude a node, must you include its children, or can you pick whichever state is larger for each child?",
+        "Return [take, skip] from postorder dfs(node): null gives [0, 0]; take = node.val + leftSkip + rightSkip; skip = max(leftTake, leftSkip) + max(rightTake, rightSkip)."
+      ],
+      "optimal": "O(n) time, O(h) recursion stack space with two-state postorder tree DP.",
+      "keyterms": ["tree DP", "house robber III", "independent set", "include/exclude"]
+    }
+  },
+  {
+    "id": "count-k-sum-paths",
+    "title": "Count K-Sum Downward Paths",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 45,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Prefix Sum / Tree DFS",
+    "functionName": "pathSumIII",
+    "signature": "function pathSumIII(root, targetSum)",
+    "params": [
+      { "name": "root", "type": "TreeNode" },
+      { "name": "targetSum", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Count all non-empty downward parent-to-child paths in a binary tree whose node values sum to targetSum.",
+    "description": "Given the `root` of a binary tree and an integer `targetSum`, return the number of **non-empty downward paths** (going strictly from parent to child) whose node values sum to `targetSum`.\n\nPaths do not need to start at `root` or end at a leaf.",
+    "examples": [
+      {
+        "input": "root = [10,5,-3,3,2,null,11,3,-2,null,1], targetSum = 8",
+        "output": "3",
+        "explanation": "The three paths are 5 -> 3, 5 -> 2 -> 1, and -3 -> 11."
+      },
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22",
+        "output": "3"
+      },
+      {
+        "input": "root = [0,0,0], targetSum = 0",
+        "output": "5"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁹ ≤ Node.val ≤ 10⁹",
+      "-10⁹ ≤ targetSum ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 5, -3, 3, 2, null, 11, 3, -2, null, 1], 8], "expected": 3 },
+      { "args": [[5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1], 22], "expected": 3 },
+      { "args": [[0, 0, 0], 0], "expected": 5 },
+      { "args": [[], 0], "expected": 0 },
+      { "args": [[1], 1], "expected": 1 },
+      { "args": [[1, -2, -3, 1, 3, -2, null, -1], -1], "expected": 4 },
+      { "args": [[1, 2, null, -2, null, 2], 1], "expected": 2 },
+      { "args": [[1, 2, 3], 10], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Apply the 1D subarray-sum-equals-k trick along every root-to-node path: store prefix-sum frequencies in a hash map seeded with {0: 1}, add map.get(currSum - targetSum) on entry, and decrement currSum on backtrack so sibling branches stay isolated.",
+      "pitfalls": [
+        "Forgetting to seed the prefix map with 0 -> 1 misses paths starting at the root",
+        "Forgetting to decrement currSum when exiting a node leaks ancestor sums into sibling subtrees",
+        "Starting a nested DFS from every node works in O(n²) and degrades on skewed trees"
+      ],
+      "hint_ladder": [
+        "How is counting downward paths ending at the current node identical to counting subarrays summing to targetSum?",
+        "If prefixFreq tracks how often each prefix sum appears above the current node, what lookup gives the count of valid paths ending here?",
+        "Seed prefixFreq with (0 => 1). At node: curr += node.val; count += prefixFreq.get(curr - targetSum) || 0; increment curr; recurse left and right; decrement curr on return."
+      ],
+      "optimal": "O(n) time, O(h) recursion and prefix-map space.",
+      "keyterms": ["prefix sum", "backtracking", "hash map", "path sum III"]
+    }
+  },
+  {
+    "id": "kth-ancestor-in-binary-tree",
+    "title": "Kth Ancestor of a Node in a Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 46,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Tree DFS",
+    "functionName": "kthAncestor",
+    "signature": "function kthAncestor(root, target, k)",
+    "params": [
+      { "name": "root", "type": "TreeNode" },
+      { "name": "target", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Return the value of the kth ancestor of target in a binary tree with unique node values, or -1 if target or that ancestor does not exist.",
+    "description": "Given the `root` of a binary tree with **unique** node values, a `target` value, and a non-negative integer `k`, return the value of the **`k`-th ancestor** of `target`.\n\n`k = 1` means the parent of `target`, `k = 2` means the grandparent, and `k = 0` means `target` itself (if present). Return `-1` if `target` is not in the tree or has fewer than `k` ancestors.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5], target = 4, k = 2",
+        "output": "1",
+        "explanation": "Parent of 4 is 2; 2nd ancestor is 1."
+      },
+      {
+        "input": "root = [1,2,3,4,5], target = 4, k = 3",
+        "output": "-1"
+      },
+      {
+        "input": "root = [1,2,3], target = 2, k = 0",
+        "output": "2"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "0 ≤ k ≤ 10⁴",
+      "All Node.val are unique"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5], 4, 2], "expected": 1 },
+      { "args": [[1, 2, 3, 4, 5], 4, 3], "expected": -1 },
+      { "args": [[1, 2, 3], 2, 0], "expected": 2 },
+      { "args": [[], 1, 1], "expected": -1 },
+      { "args": [[1, 2, 3, 4, 5], 99, 1], "expected": -1 },
+      { "args": [[1, 2, 3, 4, 5], 1, 1], "expected": -1 },
+      { "args": [[0, 2, 3, 4, 5], 4, 2], "expected": 0 },
+      { "args": [[1, 2, null, 3, null, 4, null, 5], 5, 3], "expected": 2 },
+      { "args": [[1, 2, 3, 4, 5], 5, 1], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Maintain the current root-to-node path stack during DFS: the moment node.val equals target, the kth ancestor is simply path[path.length - 1 - k] (or -1 if that index is negative). Alternatively, unwind recursion counting down k.",
+      "pitfalls": [
+        "Treating node value 0 as falsy breaks trees containing a node with value 0",
+        "Not popping from the path stack when backtracking mixes sibling ancestors",
+        "Forgetting to return -1 when target is absent or when k exceeds target's depth"
+      ],
+      "hint_ladder": [
+        "If you keep an array holding all nodes from root down to the current node, which index is the kth ancestor?",
+        "How do you ensure nodes from a finished left subtree are removed before searching the right subtree?",
+        "Push node.val onto path on entry; if node.val === target return k < path.length ? path[path.length - 1 - k] : -1; recurse left and right; pop on exit."
+      ],
+      "optimal": "O(n) time, O(h) recursion and path-stack space (for many queries on a static tree, binary lifting achieves O(log n) per query).",
+      "keyterms": ["kth ancestor", "path stack", "backtracking DFS", "binary lifting"]
+    }
+  },
+  {
+    "id": "find-duplicate-subtrees",
+    "title": "Find Duplicate Subtrees",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 47,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Tree Serialization / Hashing",
+    "functionName": "findDuplicateSubtrees",
+    "signature": "function findDuplicateSubtrees(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "string[]",
+    "harness": "treeNode",
+    "statement": "Return each distinct duplicate subtree (including leaves) exactly once as a comma-joined preorder string using '#' for null children.",
+    "description": "Given the `root` of a binary tree, find all **duplicate subtrees** — subtrees with the exact same structure and node values that appear at two or more distinct nodes.\n\nUnlike the size-≥-2 variant, **single-node leaf subtrees count** here. Return each duplicate subtree **exactly once** as its comma-separated **preorder serialization** using `#` for `null` children (for example, node `2` with left leaf `4` and no right child serializes to `\"2,4,#,#,#\"`). Order does not matter.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,null,2,4,null,null,4]",
+        "output": "[\"2,4,#,#,#\",\"4,#,#\"]"
+      },
+      {
+        "input": "root = [2,1,1]",
+        "output": "[\"1,#,#\"]"
+      },
+      {
+        "input": "root = [2,2,2,3,null,3,null]",
+        "output": "[\"2,3,#,#,#\",\"3,#,#\"]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 5000",
+      "-10⁴ ≤ Node.val ≤ 10⁴"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": [[1, 2, 3, 4, null, 2, 4, null, null, 4]], "expected": ["2,4,#,#,#", "4,#,#"] },
+      { "args": [[2, 1, 1]], "expected": ["1,#,#"] },
+      { "args": [[2, 2, 2, 3, null, 3, null]], "expected": ["2,3,#,#,#", "3,#,#"] },
+      { "args": [[]], "expected": [] },
+      { "args": [[1]], "expected": [] },
+      { "args": [[0, 0, 0, 0, null, null, 0, null, null, null, 0]], "expected": ["0,#,#"] },
+      { "args": [[1, 12, 1, 3, null, 23]], "expected": [] },
+      { "args": [[10, -2, -2, 5, null, 5]], "expected": ["-2,5,#,#,#", "5,#,#"] }
+    ],
+    "mentor": {
+      "insight": "Assign each unique (val, leftId, rightId) triplet an integer ID in postorder to identify duplicate subtrees in O(n) time without quadratic string concatenation. Only record a subtree's preorder string on the exact occurrence where its count hits 2 so triples are never emitted twice.",
+      "pitfalls": [
+        "Pushing when count >= 2 instead of count === 2 emits subtrees appearing 3+ times more than once",
+        "Building full preorder strings for every node takes O(n²) total time on skewed trees unless deduplicated with integer IDs first",
+        "Omitting '#' null markers or comma delimiters causes structural or multi-digit collisions"
+      ],
+      "hint_ladder": [
+        "What condition on a subtree's seen count guarantees each duplicate subtree is added to the output exactly once?",
+        "How can integer IDs for (node.val, leftId, rightId) prevent repeated O(n) string building during traversal?",
+        "In postorder dfs(node), map triplet key node.val + ',' + leftId + ',' + rightId to an integer id; increment freq[id]; when freq[id] === 2 store the node and only serialize those recorded roots to comma-joined preorder strings with '#'."
+      ],
+      "optimal": "O(n) expected time to detect duplicate roots via triplet-ID compression (output serialization is proportional to emitted duplicate sizes), O(n) space.",
+      "keyterms": ["duplicate subtrees", "preorder serialization", "triplet ID", "null marker"]
+    }
+  },
+  {
+    "id": "isomorphic-binary-trees",
+    "title": "Check if Two Binary Trees are Isomorphic",
+    "section": "Binary Trees",
+    "sectionOrder": 6,
+    "order": 48,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Tree DFS",
+    "functionName": "isIsomorphic",
+    "signature": "function isIsomorphic(root1, root2)",
+    "params": [
+      { "name": "root1", "type": "TreeNode" },
+      { "name": "root2", "type": "TreeNode" }
+    ],
+    "returnType": "bool",
+    "harness": "subtree",
+    "statement": "Return true if two binary trees can be made identical by swapping the left and right children of any number of nodes.",
+    "description": "Given the roots of two binary trees `root1` and `root2`, return `true` if they are **isomorphic**.\n\nTwo binary trees are isomorphic if one can be converted into the other by swapping the left and right children at any subset of nodes (including zero swaps).",
+    "examples": [
+      {
+        "input": "root1 = [1,2,3,4], root2 = [1,3,2,null,null,null,4]",
+        "output": "true",
+        "explanation": "Swap children of root 1, then swap children of node 2."
+      },
+      {
+        "input": "root1 = [1,2,3,4], root2 = [1,3,2,4]",
+        "output": "false",
+        "explanation": "Node 4 is a child of node 2 in root1, but a child of node 3 in root2."
+      },
+      {
+        "input": "root1 = [], root2 = []",
+        "output": "true"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes in each tree ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4], [1, 3, 2, null, null, null, 4]], "expected": true },
+      { "args": [[1, 2, 3, 4], [1, 3, 2, 4]], "expected": false },
+      { "args": [[], []], "expected": true },
+      { "args": [[1], []], "expected": false },
+      { "args": [[1], [1]], "expected": true },
+      { "args": [[1, 2, 2, 3, 4, 5, 6], [1, 2, 2, 6, 5, 3, 4]], "expected": true },
+      { "args": [[1, 2, 3, 4, 5, 6, null, null, null, 7, 8], [1, 3, 2, null, 6, 4, 5, null, null, null, null, 8, 7]], "expected": true },
+      { "args": [[1, 2, 3], [1, 2, 4]], "expected": false },
+      { "args": [[1, 2, 2, 3, 4, 5, 6], [1, 2, 2, 3, 5, 4, 6]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Two non-null roots with equal values are isomorphic if their children match unflipped (left-left and right-right) OR flipped (left-right and right-left). Using order-independent canonical triplet IDs (val, min(l, r), max(l, r)) avoids exponential branching on duplicate values and runs in O(n).",
+      "pitfalls": [
+        "Forgetting that flips can happen independently at every internal node, not just the root",
+        "Checking only root1.left vs root2.right without allowing unflipped subtrees deeper down",
+        "Naive recursive branching hits exponential blowup when many nodes share identical values"
+      ],
+      "hint_ladder": [
+        "If root1 and root2 are both non-null with equal values, what are the only two ways their child subtrees can pair up?",
+        "How can you represent a subtree canonically so left and right child order no longer matters?",
+        "Recursively check (!r1 && !r2), fail on (!r1 || !r2 || r1.val !== r2.val), and test (same pairing) || (swapped pairing). For guaranteed O(n) time, assign canonical IDs keyed by (node.val, min(lId, rId), max(lId, rId)) and compare root IDs."
+      ],
+      "optimal": "O(n) time, O(n) space via order-independent canonical triplet IDs (recursive matching is O(n) on unique values, up to exponential with duplicate values).",
+      "keyterms": ["tree isomorphism", "child swap", "canonical ID", "unordered children"]
+    }
+  }
+]

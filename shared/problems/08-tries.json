@@ -1,0 +1,271 @@
+[
+  {
+    "id": "implement-trie-prefix-tree",
+    "title": "Implement Trie (Prefix Tree)",
+    "section": "Tries",
+    "sectionOrder": 8,
+    "order": 1,
+    "difficulty": "Medium",
+    "topic": "Trie",
+    "functionName": "Trie",
+    "signature": "class Trie { insert(word); search(word); startsWith(prefix) }",
+    "params": [],
+    "classMethods": [
+      {
+        "name": "insert",
+        "params": [{ "name": "word", "type": "string" }],
+        "returnType": "void"
+      },
+      {
+        "name": "search",
+        "params": [{ "name": "word", "type": "string" }],
+        "returnType": "bool"
+      },
+      {
+        "name": "startsWith",
+        "params": [{ "name": "prefix", "type": "string" }],
+        "returnType": "bool"
+      }
+    ],
+    "harness": "classDesign",
+    "statement": "Implement a Trie supporting insert(word), search(word), and startsWith(prefix) over lowercase English letters.",
+    "description": "Implement the `Trie` prefix tree class:\n- `insert(word)` adds the string `word` to the trie.\n- `search(word)` returns `true` only if the exact string `word` was inserted.\n- `startsWith(prefix)` returns `true` if any inserted word begins with `prefix`.",
+    "examples": [
+      {
+        "input": "[\"Trie\",\"insert\",\"search\",\"search\",\"startsWith\",\"insert\",\"search\"] / [[],[\"apple\"],[\"apple\"],[\"app\"],[\"app\"],[\"app\"],[\"app\"]]",
+        "output": "[null,null,true,false,true,null,true]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ word.length, prefix.length ≤ 2000",
+      "word and prefix contain only lowercase English letters",
+      "At most 3 × 10⁴ total calls"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["Trie", "insert", "search", "search", "startsWith", "insert", "search"],
+          [[], ["apple"], ["apple"], ["app"], ["app"], ["app"], ["app"]]
+        ],
+        "expected": [null, null, true, false, true, null, true]
+      },
+      {
+        "args": [
+          ["Trie", "search", "startsWith", "insert", "search", "startsWith", "search"],
+          [[], ["a"], ["a"], ["a"], ["a"], ["a"], ["ab"]]
+        ],
+        "expected": [null, false, false, null, true, true, false]
+      },
+      {
+        "args": [
+          ["Trie", "insert", "insert", "search", "search", "startsWith", "search", "insert", "search"],
+          [[], ["abcd"], ["ab"], ["abc"], ["ab"], ["abc"], ["abcd"], ["abc"], ["abc"]]
+        ],
+        "expected": [null, null, null, false, true, true, true, null, true]
+      },
+      {
+        "args": [
+          ["Trie", "insert", "insert", "insert", "search", "startsWith", "search"],
+          [[], ["car"], ["card"], ["cat"], ["ca"], ["ca"], ["care"]]
+        ],
+        "expected": [null, null, null, null, false, true, false]
+      }
+    ],
+    "mentor": {
+      "insight": "Each trie node maps single characters to child nodes and carries an isEnd boolean. search and startsWith share the exact same character walk; search checks isEnd while startsWith only checks that the walk finished.",
+      "pitfalls": [
+        "Returning true from search when only a prefix exists (forgetting the isEnd flag)",
+        "Overwriting an existing child node during insert wipes out previously inserted words sharing that prefix",
+        "Using a plain HashSet fails to support O(L) prefix queries"
+      ],
+      "hint_ladder": [
+        "If 'apple' is stored in a tree character by character, how do you distinguish whether 'app' is also a complete word?",
+        "What helper function can both search and startsWith reuse to avoid duplicating traversal logic?",
+        "Store { children: Map or Object/Array(26), isEnd: false } at each node. Write findNode(str) walking chars; startsWith returns Boolean(findNode(prefix)) and search returns Boolean(node && node.isEnd)."
+      ],
+      "optimal": "O(L) time per operation (L = string length); O(total characters inserted) space.",
+      "keyterms": ["trie", "prefix tree", "isEnd", "children map", "startsWith"]
+    }
+  },
+  {
+    "id": "design-add-and-search-words-data-structure",
+    "title": "Design Add and Search Words Data Structure",
+    "section": "Tries",
+    "sectionOrder": 8,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Trie + DFS",
+    "functionName": "WordDictionary",
+    "signature": "class WordDictionary { addWord(word); search(word) }",
+    "params": [],
+    "classMethods": [
+      {
+        "name": "addWord",
+        "params": [{ "name": "word", "type": "string" }],
+        "returnType": "void"
+      },
+      {
+        "name": "search",
+        "params": [{ "name": "word", "type": "string" }],
+        "returnType": "bool"
+      }
+    ],
+    "harness": "classDesign",
+    "statement": "Design WordDictionary supporting addWord(word) and search(word) where '.' matches any single letter.",
+    "description": "Design a `WordDictionary` class that stores lowercase words and supports wildcard matching:\n- `addWord(word)` inserts `word` into the dictionary.\n- `search(word)` returns `true` if any stored word matches `word`, where the dot character `.` can match any single letter.",
+    "examples": [
+      {
+        "input": "[\"WordDictionary\",\"addWord\",\"addWord\",\"addWord\",\"search\",\"search\",\"search\",\"search\"] / [[],[\"bad\"],[\"dad\"],[\"mad\"],[\"pad\"],[\"bad\"],[\".ad\"],[\"b..\"]]",
+        "output": "[null,null,null,null,false,true,true,true]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ word.length ≤ 25",
+      "addWord receives lowercase English letters; search may also contain '.'",
+      "At most 2 dots in search queries",
+      "At most 10⁴ calls"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["WordDictionary", "addWord", "addWord", "addWord", "search", "search", "search", "search"],
+          [[], ["bad"], ["dad"], ["mad"], ["pad"], ["bad"], [".ad"], ["b.."]]
+        ],
+        "expected": [null, null, null, null, false, true, true, true]
+      },
+      {
+        "args": [
+          ["WordDictionary", "addWord", "addWord", "search", "search", "search", "search", "search"],
+          [[], ["a"], ["a"], ["."], ["a"], ["aa"], [".a"], ["a."]]
+        ],
+        "expected": [null, null, null, true, true, false, false, false]
+      },
+      {
+        "args": [
+          ["WordDictionary", "addWord", "addWord", "addWord", "addWord", "search", "search", "search", "search"],
+          [[], ["at"], ["and"], ["an"], ["add"], ["..."], [".."], ["."], ["...."]]
+        ],
+        "expected": [null, null, null, null, null, true, true, false, false]
+      },
+      {
+        "args": [
+          ["WordDictionary", "addWord", "addWord", "addWord", "addWord", "search", "search", "search", "search"],
+          [[], ["ab"], ["ac"], ["ad"], ["bc"], [".c"], ["a."], [".."], ["b."]]
+        ],
+        "expected": [null, null, null, null, null, true, true, true, true]
+      }
+    ],
+    "mentor": {
+      "insight": "Build a standard trie for addWord, then handle search with DFS over (index, node). Regular characters follow a single edge, while '.' branches across all existing child nodes and returns true if any branch matches.",
+      "pitfalls": [
+        "Returning on the first child tried for '.' instead of checking all children before returning false",
+        "Checking node.isEnd before reaching index === word.length",
+        "Forgetting to check node.isEnd at index === word.length allows prefix-only false positives"
+      ],
+      "hint_ladder": [
+        "Normal trie lookup handles exact characters in one path—what changes when you encounter a '.' wildcard?",
+        "At a '.', which next trie nodes are legal continuations?",
+        "Write dfs(idx, node): at idx === word.length return node.isEnd; if word[idx] === '.' loop through Object.values(node.children) returning true on the first match; else follow node.children[ch]."
+      ],
+      "optimal": "O(L) for addWord; O(L) without dots and O(26^d × L) worst case for search with d dots.",
+      "keyterms": ["trie", "wildcard", "DFS backtracking", "isEnd", "WordDictionary"]
+    }
+  },
+  {
+    "id": "word-search-ii",
+    "title": "Word Search II",
+    "section": "Tries",
+    "sectionOrder": 8,
+    "order": 3,
+    "difficulty": "Hard",
+    "topic": "Trie + backtracking",
+    "functionName": "findWords",
+    "signature": "function findWords(board, words)",
+    "params": [
+      { "name": "board", "type": "char[][]" },
+      { "name": "words", "type": "string[]" }
+    ],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Return all words from words that can be formed on board by stepping orthogonally without reusing any cell.",
+    "description": "Given an `m × n` grid of characters `board` and a list of strings `words`, return all words from `words` that appear on the board.\n\nEach word must be constructed from sequentially adjacent cells (up, down, left, right), and a single cell may not be used more than once within the same word. Return the matched words in any order, with no duplicates.",
+    "examples": [
+      {
+        "input": "board = [[\"o\",\"a\",\"a\",\"n\"],[\"e\",\"t\",\"a\",\"e\"],[\"i\",\"h\",\"k\",\"r\"],[\"i\",\"f\",\"l\",\"v\"]], words = [\"oath\",\"pea\",\"eat\",\"rain\"]",
+        "output": "[\"eat\",\"oath\"]"
+      },
+      {
+        "input": "board = [[\"a\",\"b\"],[\"c\",\"d\"]], words = [\"abcb\"]",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ board.length, board[0].length ≤ 12",
+      "1 ≤ words.length ≤ 3 × 10⁴",
+      "1 ≤ words[i].length ≤ 10",
+      "All strings in words are unique and lowercase"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      {
+        "args": [
+          [
+            ["o", "a", "a", "n"],
+            ["e", "t", "a", "e"],
+            ["i", "h", "k", "r"],
+            ["i", "f", "l", "v"]
+          ],
+          ["oath", "pea", "eat", "rain"]
+        ],
+        "expected": ["eat", "oath"]
+      },
+      {
+        "args": [
+          [
+            ["a", "b"],
+            ["c", "d"]
+          ],
+          ["abcb"]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            ["o", "a", "b", "n"],
+            ["o", "t", "a", "e"],
+            ["a", "h", "k", "r"],
+            ["a", "f", "l", "v"]
+          ],
+          ["oa", "oaa"]
+        ],
+        "expected": ["oa", "oaa"]
+      },
+      {
+        "args": [[["a"]], ["a", "b"]],
+        "expected": ["a"]
+      },
+      {
+        "args": [[["a", "a"]], ["aaa", "aa", "a"]],
+        "expected": ["a", "aa"]
+      }
+    ],
+    "mentor": {
+      "insight": "Insert all target words into a trie first, then run a single DFS from each board cell guided by the trie so shared prefixes are searched once and invalid branches abort immediately. Clear node.word once found and prune empty leaf trie branches for speed.",
+      "pitfalls": [
+        "Running Word Search I separately for each word repeats work across shared prefixes and times out",
+        "Stopping DFS as soon as a word is found misses longer words sharing the same prefix (like 'oa' and 'oaa')",
+        "Returning duplicate words when multiple board paths spell the same word, or forgetting to restore board[r][c] after backtracking"
+      ],
+      "hint_ladder": [
+        "If hundreds of words share the prefix 'pre', why is searching the board once per word wasteful?",
+        "How can a trie tell your grid DFS to stop immediately and avoid revisiting words you already matched?",
+        "Build a trie storing the full word at terminal nodes. DFS from every cell passing the trie node; if node.word is set, push it and set node.word = null (keep recursing!). Mark the cell visited in place, explore 4 neighbors, restore, and optionally delete empty child branches."
+      ],
+      "optimal": "O(m × n × 3^(L-1)) worst-case time (dramatically faster with trie pruning), O(total chars in words) space.",
+      "keyterms": ["trie", "backtracking", "prefix pruning", "in-place visited", "deduplication"]
+    }
+  }
+]

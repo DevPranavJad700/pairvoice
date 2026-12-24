@@ -1,0 +1,1251 @@
+[
+  {
+    "id": "reverse-string-chars",
+    "title": "Reverse String",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 34,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Two pointers",
+    "functionName": "reverseString",
+    "signature": "function reverseString(s)",
+    "params": [
+      { "name": "s", "type": "char[]" }
+    ],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Reverse the character array s in place using O(1) extra memory.",
+    "description": "Given an array of single-character strings `s`, reverse the elements **in place** without returning a new array.\n\nYou must perform the reversal using `O(1)` extra space.",
+    "examples": [
+      {
+        "input": "s = [\"h\",\"e\",\"l\",\"l\",\"o\"]",
+        "output": "[\"o\",\"l\",\"l\",\"e\",\"h\"]"
+      },
+      {
+        "input": "s = [\"H\",\"a\",\"n\",\"n\",\"a\",\"h\"]",
+        "output": "[\"h\",\"a\",\"n\",\"n\",\"a\",\"H\"]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 10⁵",
+      "Each s[i] is a single printable ASCII character"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [["h", "e", "l", "l", "o"]], "expected": ["o", "l", "l", "e", "h"] },
+      { "args": [["H", "a", "n", "n", "a", "h"]], "expected": ["h", "a", "n", "n", "a", "H"] },
+      { "args": [["a"]], "expected": ["a"] },
+      { "args": [[]], "expected": [] },
+      { "args": [["a", "b"]], "expected": ["b", "a"] },
+      { "args": [["1", "2", "3", "4", "5"]], "expected": ["5", "4", "3", "2", "1"] },
+      { "args": [["x", "y", "x"]], "expected": ["x", "y", "x"] }
+    ],
+    "mentor": {
+      "insight": "Place two pointers at opposite ends of the array and swap their characters while moving inward until they meet or cross. Each pair is swapped once with no auxiliary buffer.",
+      "pitfalls": [
+        "Allocating a reversed copy and returning it instead of mutating s in place",
+        "Iterating through the whole array instead of stopping at left < right, which reverses the array twice",
+        "Forgetting empty or single-character arrays"
+      ],
+      "hint_ladder": [
+        "Which two positions in the array must swap places first?",
+        "After swapping the outermost pair, what smaller subproblem remains?",
+        "Set left = 0 and right = s.length - 1; while left < right, swap s[left] and s[right], then do left++ and right--."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["two pointers", "in-place swap", "symmetry", "constant space"]
+    }
+  },
+  {
+    "id": "check-valid-shuffle",
+    "title": "Check Valid Shuffle of Two Strings",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 35,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Dynamic programming",
+    "functionName": "isValidShuffle",
+    "signature": "function isValidShuffle(first, second, result)",
+    "params": [
+      { "name": "first", "type": "string" },
+      { "name": "second", "type": "string" },
+      { "name": "result", "type": "string" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if result is an order-preserving interleaving of first and second, handling repeated characters accurately.",
+    "description": "Given three strings `first`, `second`, and `result`, determine whether `result` can be formed by interleaving all characters of `first` and `second` while preserving the relative order of characters within each input string.\n\nNote that `first` and `second` may contain repeated characters, so a greedy single-choice pointer match can miss valid interleavings.",
+    "examples": [
+      {
+        "input": "first = \"XY\", second = \"12\", result = \"1XY2\"",
+        "output": "true",
+        "explanation": "Characters X, Y keep their order and 1, 2 keep their order"
+      },
+      {
+        "input": "first = \"aa\", second = \"ab\", result = \"aaba\"",
+        "output": "true",
+        "explanation": "Take a from second, a from first, b from second, and a from first"
+      },
+      {
+        "input": "first = \"XY\", second = \"12\", result = \"Y1X2\"",
+        "output": "false",
+        "explanation": "Y appears before X, violating the order of first"
+      }
+    ],
+    "constraints": [
+      "0 ≤ first.length, second.length ≤ 200",
+      "0 ≤ result.length ≤ 400"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["XY", "12", "1XY2"], "expected": true },
+      { "args": ["XY", "12", "Y1X2"], "expected": false },
+      { "args": ["aa", "ab", "aaba"], "expected": true },
+      { "args": ["aabcc", "dbbca", "aadbbcbcac"], "expected": true },
+      { "args": ["aabcc", "dbbca", "aadbbbaccc"], "expected": false },
+      { "args": ["ab", "ba", "abba"], "expected": true },
+      { "args": ["ab", "ac", "acba"], "expected": false },
+      { "args": ["", "", ""], "expected": true },
+      { "args": ["", "abc", "abc"], "expected": true },
+      { "args": ["abc", "def", "abcdefg"], "expected": false },
+      { "args": ["aabb", "ab", "aababb"], "expected": true }
+    ],
+    "mentor": {
+      "insight": "A simple two-pointer greedy check fails when first[i] === second[j] === result[k] because picking the wrong string can block later characters. Model the decision with DP/memoization over (i, j): whether first[0..i-1] and second[0..j-1] can form result[0..i+j-1].",
+      "pitfalls": [
+        "Using greedy two-pointers, which fails on repeated characters like first = \"aa\", second = \"ab\", result = \"aaba\"",
+        "Forgetting the upfront length check first.length + second.length !== result.length",
+        "Sorting characters only verifies anagram counts and ignores relative ordering"
+      ],
+      "hint_ladder": [
+        "What fails if you use greedy two pointers on first = \"aa\", second = \"ab\", and result = \"aaba\"?",
+        "If you have already consumed i characters from first and j from second, which index of result must match next?",
+        "Use a 1D boolean table dp[j] over j = 0..m updated row-by-row for i = 0..n: dp[j] is true if (dp[j] && first[i-1] === result[i+j-1]) or (j > 0 && dp[j-1] && second[j-1] === result[i+j-1])."
+      ],
+      "optimal": "O(n * m) time, O(min(n, m)) space with rolling 1D DP.",
+      "keyterms": ["interleaving string", "dynamic programming", "repeated characters", "order preservation"]
+    }
+  },
+  {
+    "id": "split-binary-string-equal-0s-1s",
+    "title": "Split Binary String Into Equal 0s and 1s",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 36,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Greedy & prefix balance",
+    "functionName": "maxBalancedSplits",
+    "signature": "function maxBalancedSplits(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the maximum number of consecutive non-empty substrings with equal 0s and 1s that partition binary string s, or -1 if impossible.",
+    "description": "Given a binary string `s` consisting only of `'0'` and `'1'`, partition the entire string into the maximum number of consecutive non-empty substrings such that each substring contains an equal number of `'0'`s and `'1'`s.\n\nIf it is not possible to partition `s` this way, return `-1`.",
+    "examples": [
+      {
+        "input": "s = \"0100110101\"",
+        "output": "4",
+        "explanation": "Partition into \"01\", \"0011\", \"01\", \"01\""
+      },
+      {
+        "input": "s = \"0111100010\"",
+        "output": "3",
+        "explanation": "Partition into \"01\", \"111000\", \"10\""
+      },
+      {
+        "input": "s = \"0000000000\"",
+        "output": "-1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 10⁵",
+      "s[i] is '0' or '1'"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["0100110101"], "expected": 4 },
+      { "args": ["0111100010"], "expected": 3 },
+      { "args": ["0000000000"], "expected": -1 },
+      { "args": ["01"], "expected": 1 },
+      { "args": ["10"], "expected": 1 },
+      { "args": ["0011"], "expected": 1 },
+      { "args": ["0100110"], "expected": -1 },
+      { "args": ["101010"], "expected": 3 },
+      { "args": ["0"], "expected": -1 }
+    ],
+    "mentor": {
+      "insight": "Maintain a running balance (+1 for '1', -1 for '0'). Every time the balance returns to 0, cut a substring immediately: delaying a cut can only merge two valid balanced pieces into one. If the final balance is non-zero, no full partition exists so return -1.",
+      "pitfalls": [
+        "Returning the partial count instead of -1 when the whole string has unequal counts of '0' and '1'",
+        "Counting overlapping substrings instead of consecutive disjoint pieces",
+        "Assuming every balanced substring must start with '0'"
+      ],
+      "hint_ladder": [
+        "When can a prefix of s form the earliest possible valid substring?",
+        "Does cutting at the first point where balance hits 0 ever hurt the rest of the string?",
+        "Walk s tracking balance (+1 for '1', -1 for '0') and splits; increment splits whenever balance === 0, then return balance === 0 && splits > 0 ? splits : -1."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["greedy", "prefix balance", "binary string", "partition"]
+    }
+  },
+  {
+    "id": "word-wrap-problem",
+    "title": "Word Wrap Problem",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 37,
+    "difficulty": "Hard",
+    "subtopic": "LB 450",
+    "topic": "Dynamic programming",
+    "functionName": "wordWrapCost",
+    "signature": "function wordWrapCost(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Pack words of lengths nums into lines of max width k to minimize the sum of squared trailing spaces across all lines except the last.",
+    "description": "Given an integer array `nums` where `nums[i]` is the length of the `i`-th word (which must stay in order) and an integer `k` representing the maximum characters allowed per line, arrange the words into lines.\n\nWords placed on the same line are separated by exactly one space, so placing words `i` through `j` on one line uses `sum(nums[i..j]) + (j - i)` characters, which must be `≤ k`. The cost of any line **except the last line** is `(k - lineLength)²`. The last line has cost `0`.\n\nReturn the minimum total cost.",
+    "examples": [
+      {
+        "input": "nums = [3,2,2,5], k = 6",
+        "output": "10",
+        "explanation": "Lines: [3] (3 spaces -> 9), [2, 2] (1 space -> 1), [5] (last line -> 0). Total = 10"
+      },
+      {
+        "input": "nums = [3,2,2], k = 4",
+        "output": "5",
+        "explanation": "Lines: [3] (1), [2] (4), [2] (last -> 0). Total = 5"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 500",
+      "1 ≤ nums[i] ≤ k ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 2, 2, 5], 6], "expected": 10 },
+      { "args": [[3, 2, 2], 4], "expected": 5 },
+      { "args": [[6, 3, 5, 2, 4], 10], "expected": 4 },
+      { "args": [[4, 4, 4, 4], 9], "expected": 0 },
+      { "args": [[1, 1, 1, 1, 5], 5], "expected": 8 },
+      { "args": [[5], 6], "expected": 0 },
+      { "args": [[2, 3, 1], 10], "expected": 0 },
+      { "args": [[4, 2, 3, 1, 4, 2], 7], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Greedy line packing minimizes unused space on the current line but can force a huge penalty on the next line. Define dp[i] as the minimum cost to wrap words i..n-1; try every feasible ending word j >= i on the current line, charging 0 when j reaches n - 1 and (k - lineLen)^2 + dp[j + 1] otherwise.",
+      "pitfalls": [
+        "Charging squared extra spaces on the last line instead of 0",
+        "Forgetting the mandatory single space between consecutive words on the same line",
+        "Using greedy packing instead of DP (fails on [3, 2, 2, 5], k = 6 where greedy gives 16 instead of 10)"
+      ],
+      "hint_ladder": [
+        "On nums = [3, 2, 2, 5] and k = 6, why does packing [3, 2] onto line 1 perform worse than putting only [3] on line 1?",
+        "If dp[i] is the best total cost for words i..n-1, how do you compute dp[i] from dp[j + 1]?",
+        "Fill dp backwards from i = n - 1 down to 0 with dp[n] = 0. Accumulate lineLen while j < n and lineLen <= k; add 0 if j === n - 1, else (k - lineLen)^2 + dp[j + 1]."
+      ],
+      "optimal": "O(n²) time, O(n) space.",
+      "keyterms": ["dynamic programming", "word wrap", "last line exemption", "quadratic penalty"]
+    }
+  },
+  {
+    "id": "sentence-to-mobile-keypad",
+    "title": "Sentence to Mobile Keypad Sequence",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 38,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Lookup table",
+    "functionName": "toKeypadSequence",
+    "signature": "function toKeypadSequence(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Convert an uppercase sentence containing A-Z and spaces into its equivalent multi-tap mobile numeric keypad key sequence.",
+    "description": "Given a string `s` consisting of uppercase English letters `'A'`–`'Z'` and spaces `' '`, convert each character into the sequence of digits pressed on a classic mobile numeric keypad:\n\n- `' '` → `\"0\"`\n- `A, B, C` → `\"2\", \"22\", \"222\"`\n- `D, E, F` → `\"3\", \"33\", \"333\"`\n- `G, H, I` → `\"4\", \"44\", \"444\"`\n- `J, K, L` → `\"5\", \"55\", \"555\"`\n- `M, N, O` → `\"6\", \"66\", \"666\"`\n- `P, Q, R, S` → `\"7\", \"77\", \"777\", \"7777\"`\n- `T, U, V` → `\"8\", \"88\", \"888\"`\n- `W, X, Y, Z` → `\"9\", \"99\", \"999\", \"9999\"`\n\nConcatenate the digit strings for all characters in order and return the result.",
+    "examples": [
+      {
+        "input": "s = \"GEEKS\"",
+        "output": "\"43333557777\""
+      },
+      {
+        "input": "s = \"HELLO WORLD\"",
+        "output": "\"4433555555666096667775553\""
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 10⁴",
+      "s contains only uppercase letters 'A'-'Z' and spaces ' '"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["GEEKS"], "expected": "43333557777" },
+      { "args": ["GEEKSFORGEEKS"], "expected": "4333355777733366677743333557777" },
+      { "args": ["HELLO WORLD"], "expected": "4433555555666096667775553" },
+      { "args": [""], "expected": "" },
+      { "args": [" "], "expected": "0" },
+      { "args": ["PQRS"], "expected": "7777777777" },
+      { "args": ["WXYZ"], "expected": "9999999999" },
+      { "args": ["A B Z"], "expected": "202209999" }
+    ],
+    "mentor": {
+      "insight": "Precompute a 26-entry lookup table mapping each letter index (charCode - 65) directly to its repeated digit string, and emit '0' for spaces. A single scan joins the mapped tokens cleanly in linear time.",
+      "pitfalls": [
+        "Assuming every key has 3 letters instead of 4 letters on keys 7 (PQRS) and 9 (WXYZ)",
+        "Forgetting to handle the space character as '0'",
+        "Inserting pause separators between repeated keys when the output expects direct concatenation"
+      ],
+      "hint_ladder": [
+        "Can you map each uppercase letter directly using its offset from 'A'?",
+        "Which two digits on a classic phone keypad hold four letters instead of three?",
+        "Store the 26 codes in a constant array, append '0' for ' ' and table[s.charCodeAt(i) - 65] for letters, and join the parts."
+      ],
+      "optimal": "O(n) time, O(n) output space.",
+      "keyterms": ["lookup table", "ASCII offset", "string mapping", "simulation"]
+    }
+  },
+  {
+    "id": "count-palindromic-subsequences",
+    "title": "Count Palindromic Subsequences",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 39,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Interval DP",
+    "functionName": "countPalindromicSubseq",
+    "signature": "function countPalindromicSubseq(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count all non-empty palindromic subsequences of s (counting duplicates at distinct index sets separately), modulo 1000000007.",
+    "description": "Given a string `s`, return the total number of **non-empty** palindromic subsequences in `s`, modulo `1000000007`.\n\nSubsequences formed by different subsets of indices are counted separately even if they produce the same characters (unlike counting *distinct* palindromic strings).",
+    "examples": [
+      {
+        "input": "s = \"aab\"",
+        "output": "4",
+        "explanation": "Index subsets forming palindromes: {0} 'a', {1} 'a', {2} 'b', and {0,1} 'aa'"
+      },
+      {
+        "input": "s = \"abcd\"",
+        "output": "4",
+        "explanation": "Each single character is a palindromic subsequence"
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 1000",
+      "s consists of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["aab"], "expected": 4 },
+      { "args": ["abcd"], "expected": 4 },
+      { "args": ["aba"], "expected": 5 },
+      { "args": ["aaaa"], "expected": 15 },
+      { "args": ["abcb"], "expected": 6 },
+      { "args": ["bccb"], "expected": 9 },
+      { "args": ["aaaaa"], "expected": 31 },
+      { "args": ["a"], "expected": 1 },
+      { "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "expected": 359738129 }
+    ],
+    "mentor": {
+      "insight": "Use interval DP where dp[i][j] counts palindromic subsequences inside s[i..j]. By inclusion-exclusion, dp[i+1][j] + dp[i][j-1] double-counts dp[i+1][j-1]; when s[i] === s[j], every subsequence inside s[i+1..j-1] can also be wrapped by (s[i], s[j]) plus the pair itself, so that middle term cancels leaving dp[i+1][j] + dp[i][j-1] + 1.",
+      "pitfalls": [
+        "Confusing this with counting distinct palindromic subsequences (LeetCode 730)",
+        "Negative remainders when subtracting dp[i+1][j-1] without adding MOD before % MOD",
+        "Iterating i forward instead of bottom-up by interval length (or decreasing i)"
+      ],
+      "hint_ladder": [
+        "If s[i] !== s[j], how do palindromic subsequences of s[i..j] relate to s[i+1..j], s[i..j-1], and s[i+1..j-1]?",
+        "If s[i] === s[j], how many new palindromic subsequences use both endpoints s[i] and s[j]?",
+        "Set dp[i][i] = 1. For length 2..n, if s[i] === s[j] set dp[i][j] = (dp[i+1][j] + dp[i][j-1] + 1) % MOD; else set (dp[i+1][j] + dp[i][j-1] - dp[i+1][j-1] + MOD) % MOD."
+      ],
+      "optimal": "O(n²) time, O(n²) space (reducible to O(n) rolling rows).",
+      "keyterms": ["interval DP", "inclusion-exclusion", "palindromic subsequence", "modular arithmetic"]
+    }
+  },
+  {
+    "id": "count-word-in-2d-grid",
+    "title": "Count Word Occurrences in 2D Grid",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 40,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "DFS backtracking",
+    "functionName": "countWordInGrid",
+    "signature": "function countWordInGrid(grid, word)",
+    "params": [
+      { "name": "grid", "type": "char[][]" },
+      { "name": "word", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count all distinct 4-directional non-reusing cell paths in grid that spell word.",
+    "description": "Given a 2D character grid `grid` and a non-empty string `word`, count the total number of times `word` can be formed by walking horizontally or vertically (up, down, left, right) between adjacent cells.\n\nA cell may be visited **at most once** within a single path, and distinct ordered sequences of grid coordinates are counted separately.",
+    "examples": [
+      {
+        "input": "grid = [[\"S\",\"N\",\"B\",\"S\",\"N\"],[\"B\",\"A\",\"K\",\"E\",\"A\"],[\"B\",\"K\",\"B\",\"B\",\"K\"],[\"S\",\"E\",\"B\",\"S\",\"E\"]], word = \"SNAKES\"",
+        "output": "3"
+      },
+      {
+        "input": "grid = [[\"a\",\"b\"],[\"b\",\"a\"]], word = \"aba\"",
+        "output": "4"
+      }
+    ],
+    "constraints": [
+      "1 ≤ grid.length, grid[0].length ≤ 10",
+      "1 ≤ word.length ≤ 15"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          [
+            ["S", "N", "B", "S", "N"],
+            ["B", "A", "K", "E", "A"],
+            ["B", "K", "B", "B", "K"],
+            ["S", "E", "B", "S", "E"]
+          ],
+          "SNAKES"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            ["a", "b"],
+            ["b", "a"]
+          ],
+          "aba"
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            ["D", "D", "D", "G", "D", "D"],
+            ["B", "B", "D", "E", "B", "S"],
+            ["B", "S", "K", "E", "B", "K"],
+            ["D", "D", "D", "D", "D", "E"],
+            ["D", "D", "D", "D", "D", "E"],
+            ["D", "D", "D", "D", "D", "G"]
+          ],
+          "GEEKS"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [[["A", "A"]], "A"],
+        "expected": 2
+      },
+      {
+        "args": [[["A", "A"]], "AA"],
+        "expected": 2
+      },
+      {
+        "args": [[["A", "B"], ["C", "D"]], "XYZ"],
+        "expected": 0
+      },
+      {
+        "args": [[["B", "B"], ["B", "B"]], "BB"],
+        "expected": 8
+      }
+    ],
+    "mentor": {
+      "insight": "Run 4-directional backtracking from every cell matching word[0]. Mark the current cell visited before exploring neighbors and restore it afterward; stop and return 1 as soon as idx === word.length - 1 so the final match is never multiplied by 4 recursive calls.",
+      "pitfalls": [
+        "Checking idx === word.length after recursing into all 4 neighbors, which counts every path 4 times",
+        "Forgetting to restore the visited cell when backtracking, blocking valid alternate paths",
+        "Allowing diagonal steps when this variant only permits horizontal and vertical moves"
+      ],
+      "hint_ladder": [
+        "If you verify grid[r][c] === word[idx] upon entering dfs(r, c, idx), when should you return 1?",
+        "Why must you unmark grid[r][c] after exploring its 4 neighbors?",
+        "Loop over all cells; sum dfs(r, c, 0). Inside dfs, reject out-of-bounds or mismatched cells, return 1 when idx === word.length - 1, temporarily replace grid[r][c] with a sentinel, sum the 4 neighbor calls for idx + 1, then restore grid[r][c]."
+      ],
+      "optimal": "O(R * C * 3^(L - 1)) time, O(L) recursion stack space.",
+      "keyterms": ["backtracking", "4-directional DFS", "visited restoration", "base case"]
+    }
+  },
+  {
+    "id": "search-word-in-8-directions",
+    "title": "Search Word in 8 Directions",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 41,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Matrix traversal",
+    "functionName": "searchWord8Dir",
+    "signature": "function searchWord8Dir(grid, word)",
+    "params": [
+      { "name": "grid", "type": "char[][]" },
+      { "name": "word", "type": "string" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return all distinct starting [row, col] positions from which word matches along a straight line in any of the 8 directions.",
+    "description": "Given a 2D character grid `grid` and a non-empty string `word`, find every starting coordinate `[r, c]` from which `word` can be matched in a **straight line** (no turning) in at least one of the 8 directions: horizontal, vertical, or diagonal.\n\nInclude each matching starting coordinate `[r, c]` **at most once**, even if `word` matches in multiple directions from that cell.",
+    "examples": [
+      {
+        "input": "grid = [[\"a\",\"b\",\"c\"],[\"d\",\"r\",\"f\"],[\"g\",\"h\",\"i\"]], word = \"abc\"",
+        "output": "[[0,0]]"
+      },
+      {
+        "input": "grid = [[\"a\",\"b\",\"a\",\"b\"],[\"a\",\"b\",\"e\",\"b\"],[\"e\",\"b\",\"e\",\"b\"]], word = \"abe\"",
+        "output": "[[0,0],[0,2],[1,0]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ grid.length, grid[0].length ≤ 50",
+      "1 ≤ word.length ≤ 50"
+    ],
+    "compare": "sortedRows",
+    "tests": [
+      {
+        "args": [
+          [
+            ["a", "b", "c"],
+            ["d", "r", "f"],
+            ["g", "h", "i"]
+          ],
+          "abc"
+        ],
+        "expected": [[0, 0]]
+      },
+      {
+        "args": [
+          [
+            ["a", "b", "a", "b"],
+            ["a", "b", "e", "b"],
+            ["e", "b", "e", "b"]
+          ],
+          "abe"
+        ],
+        "expected": [[0, 0], [0, 2], [1, 0]]
+      },
+      {
+        "args": [
+          [
+            ["A", "B", "A"],
+            ["B", "B", "B"],
+            ["A", "B", "A"]
+          ],
+          "ABA"
+        ],
+        "expected": [[0, 0], [0, 2], [2, 0], [2, 2]]
+      },
+      {
+        "args": [
+          [
+            ["x", "y"],
+            ["y", "x"]
+          ],
+          "x"
+        ],
+        "expected": [[0, 0], [1, 1]]
+      },
+      {
+        "args": [
+          [
+            ["G", "E", "E", "K", "S"],
+            ["G", "E", "Q", "U", "I"],
+            ["I", "D", "E", "Q", "A"]
+          ],
+          "GEE"
+        ],
+        "expected": [[0, 0]]
+      },
+      {
+        "args": [
+          [
+            ["a", "b"],
+            ["c", "d"]
+          ],
+          "z"
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            ["c", "a", "t"],
+            ["a", "t", "a"],
+            ["t", "a", "c"]
+          ],
+          "cat"
+        ],
+        "expected": [[0, 0], [2, 2]]
+      }
+    ],
+    "mentor": {
+      "insight": "Unlike backtracking word search, each match travels along one fixed direction vector (dr, dc) from the 8 neighbors. For every cell matching word[0], check all 8 rays and break after the first matching ray so each starting coordinate is recorded at most once.",
+      "pitfalls": [
+        "Pushing the same [r, c] multiple times when a cell matches in more than one direction",
+        "Using DFS that bends corners instead of stepping along a single constant direction (dr, dc)",
+        "Forgetting to check negative directions (up, left, and upper/lower diagonals)"
+      ],
+      "hint_ladder": [
+        "How many direction vectors cover horizontal, vertical, and diagonal movement?",
+        "Once a cell matches word along one direction, why should you stop testing the remaining directions for that cell?",
+        "Iterate over all (r, c) with grid[r][c] === word[0]; test each (dr, dc) in the 8 directions checking grid[r + k*dr][c + k*dc] === word[k] for k = 1..L-1, push [r, c] once and break on success."
+      ],
+      "optimal": "O(R * C * 8 * L) time, O(1) extra space beyond the output list.",
+      "keyterms": ["8 directions", "ray scan", "deduplication", "grid search"]
+    }
+  },
+  {
+    "id": "boyer-moore-pattern-search",
+    "title": "Boyer-Moore Pattern Search",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 42,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "String matching",
+    "functionName": "boyerMooreSearch",
+    "signature": "function boyerMooreSearch(text, pattern)",
+    "params": [
+      { "name": "text", "type": "string" },
+      { "name": "pattern", "type": "string" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return all sorted 0-based start indices (including overlapping occurrences) where pattern appears in text using Boyer-Moore bad-character skipping.",
+    "description": "Given strings `text` and `pattern` (non-empty), return all 0-based starting indices where `pattern` occurs in `text`, in ascending order.\n\n**Overlapping** matches must all be reported. Matching is case-sensitive. Implementing the Boyer-Moore bad-character heuristic allows skipping multiple positions on mismatches.",
+    "examples": [
+      {
+        "input": "text = \"AABAACAADAABAABA\", pattern = \"AABA\"",
+        "output": "[0,9,12]"
+      },
+      {
+        "input": "text = \"AAAA\", pattern = \"AA\"",
+        "output": "[0,1,2]",
+        "explanation": "Overlapping occurrences are included"
+      }
+    ],
+    "constraints": [
+      "0 ≤ text.length ≤ 10⁵",
+      "1 ≤ pattern.length ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["AABAACAADAABAABA", "AABA"], "expected": [0, 9, 12] },
+      { "args": ["AAAA", "AA"], "expected": [0, 1, 2] },
+      { "args": ["ABABA", "ABA"], "expected": [0, 2] },
+      { "args": ["ABAAABCD", "ABC"], "expected": [4] },
+      { "args": ["hello", "world"], "expected": [] },
+      { "args": ["abc", "abcd"], "expected": [] },
+      { "args": ["", "a"], "expected": [] },
+      { "args": ["AbCaBc", "aBc"], "expected": [3] },
+      { "args": ["mississippi", "issi"], "expected": [1, 4] }
+    ],
+    "mentor": {
+      "insight": "Precompute the rightmost index of every character in pattern. Align pattern at shift and compare right-to-left: on a mismatch at index j, slide pattern right by max(1, j - last[text[shift + j]]) so the bad text character lines up with its rightmost occurrence (or jumps past it). On a full match, advance using the next character text[shift + m] (or 1 at the end) so overlapping hits are never missed.",
+      "pitfalls": [
+        "Advancing by m after a full match, which misses overlapping occurrences like \"AA\" in \"AAAA\"",
+        "Allowing a negative or zero shift when last[ch] > j instead of clamping with Math.max(1, ...)",
+        "Using -1 vs undefined inconsistently when a mismatched character is absent from pattern"
+      ],
+      "hint_ladder": [
+        "Why does Boyer-Moore compare characters from right to left (j = m - 1 down to 0)?",
+        "If text[shift + j] mismatches pattern[j] and its last occurrence in pattern is at index L > j, how far should shift move?",
+        "Build last = Map of char -> rightmost index. Loop shift <= n - m: scan j downward; if j < 0 push shift and add (shift + m < n ? m - (last.get(text[shift + m]) ?? -1) : 1), else add Math.max(1, j - (last.get(text[shift + j]) ?? -1))."
+      ],
+      "optimal": "O(n / m) best/typical time, O(n * m) worst case with bad-character only, O(k) space for alphabet size k.",
+      "keyterms": ["Boyer-Moore", "bad-character rule", "pattern matching", "overlapping matches"]
+    }
+  },
+  {
+    "id": "min-flips-binary-string-alternate",
+    "title": "Minimum Flips for Alternating Binary String",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 43,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Greedy scan",
+    "functionName": "minFlipsAlternate",
+    "signature": "function minFlipsAlternate(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of bit flips needed so no two adjacent characters in binary string s are equal.",
+    "description": "Given a binary string `s` of `'0'` and `'1'`, you may flip any character (`'0'` ↔ `'1'`) in one operation.\n\nReturn the minimum number of flips required to make `s` alternating (no two adjacent characters equal).",
+    "examples": [
+      {
+        "input": "s = \"001\"",
+        "output": "1",
+        "explanation": "Flip index 0 to get \"101\""
+      },
+      {
+        "input": "s = \"0001010111\"",
+        "output": "2",
+        "explanation": "Flip indices 1 and 8 to get \"0101010101\""
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 10⁵",
+      "s[i] is '0' or '1'"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["001"], "expected": 1 },
+      { "args": ["0001010111"], "expected": 2 },
+      { "args": ["0101"], "expected": 0 },
+      { "args": ["1010"], "expected": 0 },
+      { "args": ["1111"], "expected": 2 },
+      { "args": ["0"], "expected": 0 },
+      { "args": ["1"], "expected": 0 },
+      { "args": [""], "expected": 0 },
+      { "args": ["1100110"], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "There are only two valid alternating targets for any length n: \"0101...\" and \"1010...\". Because the two targets are exact bitwise complements, if s mismatches \"0101...\" at c indices, it mismatches \"1010...\" at n - c indices; return min(c, n - c).",
+      "pitfalls": [
+        "Only checking the pattern starting with '0' and forgetting the pattern starting with '1'",
+        "Mutating the string greedily left-to-right, which locks in the wrong starting bit",
+        "Using two separate passes when one count determines both via n - c"
+      ],
+      "hint_ladder": [
+        "How many distinct alternating binary strings exist for a fixed length n?",
+        "If index i matches \"0101...\", what do you know about whether it matches \"1010...\"?",
+        "Count mismatches against expected = i % 2 === 0 ? '0' : '1', and return Math.min(mismatches, s.length - mismatches)."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["alternating string", "complement symmetry", "bit flips", "single pass"]
+    }
+  },
+  {
+    "id": "second-most-repeated-string",
+    "title": "Second Most Repeated String",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 44,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Frequency map",
+    "functionName": "secondMostRepeated",
+    "signature": "function secondMostRepeated(words)",
+    "params": [
+      { "name": "words", "type": "string[]" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Return the string with the second highest frequency in words, or \"\" if there are fewer than 2 distinct strings.",
+    "description": "Given an array of strings `words`, return the string that appears the **second most** frequently.\n\nIf `words` contains fewer than 2 distinct strings, return `\"\"`. When at least 2 distinct strings exist, the test inputs guarantee a unique second most repeated string.",
+    "examples": [
+      {
+        "input": "words = [\"aaa\",\"bbb\",\"ccc\",\"bbb\",\"aaa\",\"aaa\"]",
+        "output": "\"bbb\"",
+        "explanation": "Frequencies: aaa=3, bbb=2, ccc=1"
+      },
+      {
+        "input": "words = [\"geek\",\"for\",\"geek\",\"for\",\"geek\",\"aaa\"]",
+        "output": "\"for\""
+      }
+    ],
+    "constraints": [
+      "0 ≤ words.length ≤ 10⁵",
+      "1 ≤ words[i].length ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [["aaa", "bbb", "ccc", "bbb", "aaa", "aaa"]], "expected": "bbb" },
+      { "args": [["geek", "for", "geek", "for", "geek", "aaa"]], "expected": "for" },
+      { "args": [["only", "only", "only"]], "expected": "" },
+      { "args": [[]], "expected": "" },
+      { "args": [["x", "y", "y", "z", "y", "z"]], "expected": "z" },
+      { "args": [["a", "b", "b"]], "expected": "a" },
+      { "args": [["dog", "cat", "bird", "cat", "dog", "cat"]], "expected": "dog" }
+    ],
+    "mentor": {
+      "insight": "Count all frequencies in a hash map first, then do one pass over the unique (word, count) entries tracking the top two frequencies (firstWord, firstCount) and (secondWord, secondCount). Separating counting from ranking avoids corrupting top-two state while counts are still growing.",
+      "pitfalls": [
+        "Returning undefined or throwing when fewer than 2 distinct words exist instead of returning \"\"",
+        "Updating first/second inside the counting loop before final frequencies are known",
+        "Forgetting to demote first into second when a new strictly larger count is discovered"
+      ],
+      "hint_ladder": [
+        "Why is it cleaner to count all words before tracking the top two entries?",
+        "When iterating over (word, count) entries, what are the two conditions that update secondWord?",
+        "If count > firstCount, shift first to second and set first = (word, count); else if count > secondCount, set second = (word, count). Return secondWord."
+      ],
+      "optimal": "O(n) time, O(u) space for u unique words.",
+      "keyterms": ["hash map", "frequency count", "top two", "edge case"]
+    }
+  },
+  {
+    "id": "min-swaps-for-bracket-balancing",
+    "title": "Minimum Swaps for Bracket Balancing",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 45,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Greedy scan",
+    "functionName": "minSwapsBracketBalance",
+    "signature": "function minSwapsBracketBalance(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of adjacent swaps needed to balance a string with equal counts of '[' and ']'.",
+    "description": "Given a string `s` consisting solely of `'['` and `']'` with an **equal** number of opening and closing brackets, return the minimum number of **adjacent character swaps** required to make `s` balanced.",
+    "examples": [
+      {
+        "input": "s = \"[]][][\"",
+        "output": "2",
+        "explanation": "Swap indices (2,3) and (4,5) to form \"[][][]\""
+      },
+      {
+        "input": "s = \"[[][]]\"",
+        "output": "0",
+        "explanation": "Already balanced"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 10⁵",
+      "s.length is even and contains equal counts of '[' and ']'"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["[]][]["], "expected": 2 },
+      { "args": ["[[][]]"], "expected": 0 },
+      { "args": ["]["], "expected": 1 },
+      { "args": ["]][["], "expected": 3 },
+      { "args": ["]]][[["], "expected": 6 },
+      { "args": ["[]"], "expected": 0 },
+      { "args": [""], "expected": 0 },
+      { "args": ["[]][[]"], "expected": 1 },
+      { "args": ["][][]["], "expected": 3 },
+      { "args": ["]]][]][[[["], "expected": 13 }
+    ],
+    "mentor": {
+      "insight": "Each unmatched '[' arriving while closing brackets lead (imbalance = close - open > 0) must be bubbled left across exactly that many excess ']' characters to cancel the earliest deficit. Summing imbalance right before each such '[' fixes the deficit optimally in one pass without actually performing swaps.",
+      "pitfalls": [
+        "Dividing imbalance by 2 (that computes arbitrary swaps, not adjacent swaps)",
+        "Forgetting to decrement imbalance after adding it to swaps when encountering '['",
+        "Tracking imbalance as open - close instead of close - open and getting the sign backwards"
+      ],
+      "hint_ladder": [
+        "If there are currently d more ']' than '[' before the next '[' arrives, how many adjacent swaps bring that '[' past all d excess ']' brackets?",
+        "After fixing one excess ']' with that '[', how does the deficit change?",
+        "Track open, close, imbalance, swaps = 0. On '[': open++, and if imbalance > 0 do swaps += imbalance and imbalance--. On ']': close++, imbalance = close - open."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["greedy", "adjacent swaps", "bracket balance", "deficit tracking"]
+    }
+  },
+  {
+    "id": "restore-ip-addresses",
+    "title": "Restore IP Addresses",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 46,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Backtracking",
+    "functionName": "restoreIpAddresses",
+    "signature": "function restoreIpAddresses(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Return all valid IPv4 addresses formed by inserting exactly three dots into digit string s without reordering digits.",
+    "description": "Given a string `s` containing only digits, return all valid IPv4 addresses formed by inserting exactly three dots `.` between characters.\n\nEach of the four octets must be an integer between `0` and `255` inclusive, and cannot have leading zeros (the single digit `\"0\"` itself is valid).",
+    "examples": [
+      {
+        "input": "s = \"25525511135\"",
+        "output": "[\"255.255.11.135\",\"255.255.111.35\"]"
+      },
+      {
+        "input": "s = \"0000\"",
+        "output": "[\"0.0.0.0\"]"
+      },
+      {
+        "input": "s = \"101023\"",
+        "output": "[\"1.0.10.23\",\"1.0.102.3\",\"10.1.0.23\",\"10.10.2.3\",\"101.0.2.3\"]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 20",
+      "s consists only of digits '0'-'9'"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": ["25525511135"], "expected": ["255.255.11.135", "255.255.111.35"] },
+      { "args": ["0000"], "expected": ["0.0.0.0"] },
+      { "args": ["101023"], "expected": ["1.0.10.23", "1.0.102.3", "10.1.0.23", "10.10.2.3", "101.0.2.3"] },
+      { "args": ["1111"], "expected": ["1.1.1.1"] },
+      { "args": ["010010"], "expected": ["0.10.0.10", "0.100.1.0"] },
+      { "args": ["256256256256"], "expected": [] },
+      { "args": ["123"], "expected": [] },
+      { "args": ["1111111111111"], "expected": [] }
+    ],
+    "mentor": {
+      "insight": "A valid IPv4 string has length 4..12 and splits into exactly 4 segments of length 1..3. Backtrack across segment length choices 1..3, pruning immediately on leading zeros (length > 1 and starts with '0'), values > 255, or remaining lengths impossible for the remaining octets.",
+      "pitfalls": [
+        "Allowing leading zeros such as \"01\" or \"00\"",
+        "Forgetting to reject strings shorter than 4 or longer than 12 digits early",
+        "Accepting an octet with value 256 or checking length === 3 without checking Number(seg) <= 255"
+      ],
+      "hint_ladder": [
+        "What are the minimum and maximum possible lengths of any valid IPv4 digit string?",
+        "When is a candidate segment s[start..start+len-1] invalid?",
+        "Backtrack(start, parts): if parts.length === 4, push join('.') when start === s.length. Try len = 1..3 with remaining-length bounds, break if s[start] === '0' and len > 1, skip if Number(seg) > 255."
+      ],
+      "optimal": "O(1) bounded search (at most 3^4 = 81 splits), O(1) extra space beyond output.",
+      "keyterms": ["backtracking", "pruning", "leading zeros", "IPv4 validation"]
+    }
+  },
+  {
+    "id": "smallest-distinct-window",
+    "title": "Smallest Distinct Window",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 47,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Sliding window",
+    "functionName": "smallestDistinctWindow",
+    "signature": "function smallestDistinctWindow(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the shortest contiguous substring of s that contains every distinct character appearing in s.",
+    "description": "Given a string `s`, return the **length** of the smallest contiguous substring that contains at least one occurrence of **every distinct character** present in `s`.\n\nReturn `0` if `s` is empty.",
+    "examples": [
+      {
+        "input": "s = \"aabcbcdbca\"",
+        "output": "4",
+        "explanation": "The distinct characters are a, b, c, d; shortest window is \"dbca\""
+      },
+      {
+        "input": "s = \"aaab\"",
+        "output": "2",
+        "explanation": "Shortest window containing both a and b is \"ab\""
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["aabcbcdbca"], "expected": 4 },
+      { "args": ["aaab"], "expected": 2 },
+      { "args": ["GEEKSGEEKSFOR"], "expected": 8 },
+      { "args": ["aaaa"], "expected": 1 },
+      { "args": ["abcdef"], "expected": 6 },
+      { "args": ["a"], "expected": 1 },
+      { "args": [""], "expected": 0 },
+      { "args": ["AABBBCBBAC"], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "First compute target = number of distinct characters in s. Then slide a variable window [left, right], tracking character frequencies inside the window and how many distinct characters have count >= 1. Whenever formed === target, shrink left greedily to record the tightest valid window length.",
+      "pitfalls": [
+        "Returning the substring itself instead of its integer length",
+        "Forgetting to return 0 for an empty string",
+        "Recomputing Map.size or scanning the whole map on every step instead of maintaining a formed counter"
+      ],
+      "hint_ladder": [
+        "How do you know the exact set size of characters every valid window must cover?",
+        "Once [left, right] covers all distinct characters, can expanding right ever produce a shorter valid window starting at left?",
+        "Count need = new Set(s).size. Expand right updating counts and formed (when 0 -> 1); while formed === need, update best = min(best, right - left + 1), decrement s[left] (dropping formed when 1 -> 0), and advance left."
+      ],
+      "optimal": "O(n) time, O(k) space for k distinct characters.",
+      "keyterms": ["sliding window", "distinct characters", "two pointers", "frequency map"]
+    }
+  },
+  {
+    "id": "remove-consecutive-duplicates",
+    "title": "Remove Consecutive Duplicates",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 48,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Single pass",
+    "functionName": "removeConsecutiveChars",
+    "signature": "function removeConsecutiveChars(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Collapse every consecutive run of identical characters in s into a single character.",
+    "description": "Given a string `s`, return a new string obtained by collapsing each contiguous run of identical characters into a **single** copy of that character.\n\nThis is a single-pass run collapse (not cascading pair cancellation and not global deduplication), so `\"aabaa\"` becomes `\"aba\"`.",
+    "examples": [
+      {
+        "input": "s = \"aabb\"",
+        "output": "\"ab\""
+      },
+      {
+        "input": "s = \"aabaa\"",
+        "output": "\"aba\""
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["aabb"], "expected": "ab" },
+      { "args": ["aabaa"], "expected": "aba" },
+      { "args": ["aaabbbccc"], "expected": "abc" },
+      { "args": ["abcde"], "expected": "abcde" },
+      { "args": ["aaaa"], "expected": "a" },
+      { "args": ["a"], "expected": "a" },
+      { "args": [""], "expected": "" },
+      { "args": ["abccba"], "expected": "abcba" }
+    ],
+    "mentor": {
+      "insight": "Append s[i] to an output buffer whenever i === 0 or s[i] !== s[i - 1]. Comparing only against the immediately preceding character preserves non-adjacent repeats and collapses arbitrary-length runs in one linear scan.",
+      "pitfalls": [
+        "Using a Set to remove duplicates globally (turns \"aabaa\" into \"ab\" instead of \"aba\")",
+        "Using stack pair-cancellation (turns \"aabb\" into \"\" instead of \"ab\")",
+        "Concatenating strings in a loop in languages where arrays/StringBuilders avoid quadratic copying"
+      ],
+      "hint_ladder": [
+        "When should character s[i] be kept in the output string?",
+        "How does collapsing runs differ from deleting matching adjacent pairs?",
+        "Push s[i] to an array when i === 0 || s[i] !== s[i - 1], then return out.join('')."
+      ],
+      "optimal": "O(n) time, O(n) output space.",
+      "keyterms": ["single pass", "run-length collapse", "string builder", "adjacent comparison"]
+    }
+  },
+  {
+    "id": "customers-without-computer",
+    "title": "Customers Without a Computer",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 49,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Simulation",
+    "functionName": "unservedCustomers",
+    "signature": "function unservedCustomers(computers, events)",
+    "params": [
+      { "name": "computers", "type": "int" },
+      { "name": "events", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Simulate a cyber cafe where each character appears once for arrival and once for departure, returning how many customers leave without using a computer.",
+    "description": "A cyber cafe has `computers` machines. In the event string `events`, each uppercase character represents one customer and appears **twice**: the first occurrence marks the customer's arrival, and the second occurrence marks their departure.\n\nIf a computer is free when a customer arrives, they occupy it until they depart. Otherwise, they leave immediately without ever getting a computer. Return the total number of customers who could not get a computer.",
+    "examples": [
+      {
+        "input": "computers = 2, events = \"ABBAJJKZKZ\"",
+        "output": "0"
+      },
+      {
+        "input": "computers = 3, events = \"GACCBDDBAGEE\"",
+        "output": "1",
+        "explanation": "Customer D arrives while G, A, and B hold all 3 computers"
+      },
+      {
+        "input": "computers = 1, events = \"ABCBCA\"",
+        "output": "2",
+        "explanation": "Both B and C arrive while A uses the only computer"
+      }
+    ],
+    "constraints": [
+      "0 ≤ computers ≤ 26",
+      "0 ≤ events.length ≤ 52",
+      "Each distinct letter in events appears exactly twice"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [2, "ABBAJJKZKZ"], "expected": 0 },
+      { "args": [3, "GACCBDDBAGEE"], "expected": 1 },
+      { "args": [3, "GACCBGDDBAEE"], "expected": 0 },
+      { "args": [1, "ABCBCA"], "expected": 2 },
+      { "args": [1, "ABCBCADEED"], "expected": 3 },
+      { "args": [0, "AABB"], "expected": 2 },
+      { "args": [2, ""], "expected": 0 },
+      { "args": [1, "ABACBC"], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Each customer moves through three states: unseen (0), turned away (1), or seated (2). Only decrement occupied when a seated customer (state 2) departs; when a turned-away customer's second occurrence appears, do not free a computer they never held.",
+      "pitfalls": [
+        "Decrementing occupied when an unserved customer departs, which creates phantom free computers",
+        "Counting both arrival and departure events of an unserved customer (doubling the answer)",
+        "Assuming computers >= 1 and forgetting the computers === 0 edge case"
+      ],
+      "hint_ladder": [
+        "Why is a boolean 'seen' flag not enough to handle a customer's departure safely?",
+        "What are the three possible states for a customer during the simulation?",
+        "Use a state map/array (0=unseen, 1=turned away, 2=seated). On state 0: if occupied < computers set 2 and occupied++, else set 1 and unserved++. On state 2: occupied-- and reset 0. On state 1: reset 0."
+      ],
+      "optimal": "O(n) time, O(1) space (fixed 26-entry state array).",
+      "keyterms": ["simulation", "state machine", "occupancy tracking", "edge case"]
+    }
+  },
+  {
+    "id": "transform-string-move-to-front",
+    "title": "Transform String Using Move-to-Front",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 50,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Greedy & two pointers",
+    "functionName": "minMoveToFrontOps",
+    "signature": "function minMoveToFrontOps(a, b)",
+    "params": [
+      { "name": "a", "type": "string" },
+      { "name": "b", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of move-a-character-to-front operations to turn string a into string b, or -1 if impossible.",
+    "description": "Given two strings `a` and `b`, in a single operation you may choose any character inside `a` and move it to the **front** of `a`.\n\nReturn the minimum number of operations needed to transform `a` into `b`, or `-1` if `a` cannot be transformed into `b`.",
+    "examples": [
+      {
+        "input": "a = \"ABD\", b = \"BAD\"",
+        "output": "1",
+        "explanation": "Move 'B' to the front"
+      },
+      {
+        "input": "a = \"EACBD\", b = \"EABCD\"",
+        "output": "3",
+        "explanation": "Move 'B', then 'A', then 'E' to the front"
+      }
+    ],
+    "constraints": [
+      "0 ≤ a.length, b.length ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["ABD", "BAD"], "expected": 1 },
+      { "args": ["EACBD", "EABCD"], "expected": 3 },
+      { "args": ["abc", "abc"], "expected": 0 },
+      { "args": ["abc", "abd"], "expected": -1 },
+      { "args": ["ab", "abc"], "expected": -1 },
+      { "args": ["aabb", "baba"], "expected": 3 },
+      { "args": ["abcd", "dcba"], "expected": 3 },
+      { "args": ["", ""], "expected": 0 },
+      { "args": ["aab", "aba"], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Transformation is possible iff a and b are anagrams. Any characters you never move retain their relative order and must end up as a suffix of b. Scanning right-to-left greedily matches the longest suffix of b appearing as a subsequence of a; every unmatched character in a must be moved to the front exactly once.",
+      "pitfalls": [
+        "Forgetting to verify equal character frequencies (returning a non-negative count for non-anagrams)",
+        "Scanning left-to-right instead of right-to-left (only unmoved characters stay in a suffix of b)",
+        "Trying to simulate string splices explicitly, which degrades to O(n²)"
+      ],
+      "hint_ladder": [
+        "When is it impossible to transform a into b using move-to-front operations?",
+        "Where do the characters you never move end up in the final string b?",
+        "Check anagram equivalence with a frequency map (return -1 if not). Then walk i = n - 1, j = n - 1 backwards: if a[i] === b[j] decrement both, else increment ops and decrement i. Return ops."
+      ],
+      "optimal": "O(n) time, O(k) space for alphabet size k.",
+      "keyterms": ["anagram check", "greedy", "reverse two pointers", "suffix subsequence"]
+    }
+  },
+  {
+    "id": "sentences-from-word-lists",
+    "title": "All Sentences From Word Lists",
+    "section": "String",
+    "sectionOrder": 3,
+    "order": 51,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Backtracking",
+    "functionName": "buildSentences",
+    "signature": "function buildSentences(lists)",
+    "params": [
+      { "name": "lists", "type": "string[][]" }
+    ],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Return all space-joined sentences formed by picking one word from each list in lists in order.",
+    "description": "Given an array of word lists `lists`, return every sentence formed by selecting **one word** from each list in order and joining the selected words with a single space `\" \"`.\n\nIf `lists` is empty or any inner list is empty, return `[]`. Duplicate entries within a list are treated as distinct choices.",
+    "examples": [
+      {
+        "input": "lists = [[\"you\",\"we\"],[\"have\",\"are\"],[\"sleep\",\"eat\"]]",
+        "output": "[\"we are eat\",\"we are sleep\",\"we have eat\",\"we have sleep\",\"you are eat\",\"you are sleep\",\"you have eat\",\"you have sleep\"]"
+      },
+      {
+        "input": "lists = [[\"hello\",\"world\"]]",
+        "output": "[\"hello\",\"world\"]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ lists.length ≤ 10",
+      "Total output sentences ≤ 5000"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      {
+        "args": [[["you", "we"], ["have", "are"], ["sleep", "eat"]]],
+        "expected": [
+          "we are eat",
+          "we are sleep",
+          "we have eat",
+          "we have sleep",
+          "you are eat",
+          "you are sleep",
+          "you have eat",
+          "you have sleep"
+        ]
+      },
+      {
+        "args": [[["hello", "world"]]],
+        "expected": ["hello", "world"]
+      },
+      {
+        "args": [[["a"], ["b"], ["c"]]],
+        "expected": ["a b c"]
+      },
+      {
+        "args": [[]],
+        "expected": []
+      },
+      {
+        "args": [[["a", "b"], []]],
+        "expected": []
+      },
+      {
+        "args": [[["i", "we"], ["love"], ["code", "dsa"]]],
+        "expected": ["i love code", "i love dsa", "we love code", "we love dsa"]
+      }
+    ],
+    "mentor": {
+      "insight": "This is the Cartesian product of the word lists joined by single spaces. Depth-first backtracking picks one word from lists[row], recurses to row + 1, and joins the current path once row === lists.length. Short-circuit immediately when lists is empty or any row is empty.",
+      "pitfalls": [
+        "Returning [\"\"] instead of [] when lists is empty",
+        "Trailing or leading spaces from manual concatenation instead of path.join(' ')",
+        "Forgetting to pop the pushed word on backtrack"
+      ],
+      "hint_ladder": [
+        "What should the output be if lists is empty or any inner list has length 0?",
+        "How do you represent a partial sentence cleanly during recursion?",
+        "Guard empty lists or empty inner rows returning []. Recurse dfs(row): if row === lists.length push path.join(' '), else for each word in lists[row], push, dfs(row + 1), pop."
+      ],
+      "optimal": "O(P * L) time where P is the total number of sentences and L is lists.length; O(L) auxiliary stack space.",
+      "keyterms": ["backtracking", "Cartesian product", "DFS", "string join"]
+    }
+  }
+]

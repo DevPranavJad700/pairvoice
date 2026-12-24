@@ -1,0 +1,891 @@
+[
+  {
+    "id": "check-kth-bit-set",
+    "title": "Check if K-th Bit Is Set",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Bit masking",
+    "subtopic": "Learn Bit Manipulation",
+    "functionName": "isKthBitSet",
+    "signature": "function isKthBitSet(n, k)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if the k-th bit (0-indexed from the least significant bit) of non-negative integer n is 1, and false otherwise.",
+    "description": "Given a non-negative integer `n` and a bit index `k` (0-indexed starting from the least significant bit), return `true` if the `k`-th bit of `n` in binary is set (`1`), and `false` if it is `0`.",
+    "examples": [
+      {
+        "input": "n = 4, k = 2",
+        "output": "true",
+        "explanation": "4 in binary is 100; bit 2 (value 2²) is 1"
+      },
+      {
+        "input": "n = 4, k = 0",
+        "output": "false",
+        "explanation": "4 in binary is 100; bit 0 is 0"
+      },
+      {
+        "input": "n = 500, k = 3",
+        "output": "false",
+        "explanation": "500 in binary is 111110100; bit 3 is 0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 2³¹ - 1",
+      "0 ≤ k ≤ 30"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [4, 2], "expected": true },
+      { "args": [4, 0], "expected": false },
+      { "args": [500, 3], "expected": false },
+      { "args": [0, 0], "expected": false },
+      { "args": [1, 0], "expected": true },
+      { "args": [13, 2], "expected": true },
+      { "args": [1073741824, 30], "expected": true },
+      { "args": [1073741823, 30], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Shift right by k and inspect the lowest bit with ((n >> k) & 1) === 1, or build a single-bit mask (1 << k) and test (n & (1 << k)) !== 0.",
+      "pitfalls": [
+        "Treating k as 1-indexed instead of 0-indexed from the least significant bit",
+        "Testing (n & (1 << k)) === 1 instead of !== 0 (when k > 0 the masked result is 2^k, not 1)",
+        "Shifting 1 left by 31 in signed 32-bit integer arithmetic yields a negative value"
+      ],
+      "hint_ladder": [
+        "How can you isolate a single bit position k in binary without converting n to a string?",
+        "Compare shifting 1 left by k against shifting n right by k.",
+        "Return ((n >> k) & 1) === 1, or equivalently (n & (1 << k)) !== 0."
+      ],
+      "optimal": "O(1) time, O(1) space using a single shift and bitwise AND.",
+      "keyterms": ["bitmask", "right shift", "left shift", "LSB", "0-indexed"]
+    }
+  },
+  {
+    "id": "check-odd-or-even-bit",
+    "title": "Check If Number Is Odd",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Parity",
+    "subtopic": "Learn Bit Manipulation",
+    "functionName": "isOdd",
+    "signature": "function isOdd(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if signed integer n is odd, and false if it is even, using a bitwise check.",
+    "description": "Given a signed 32-bit integer `n`, return `true` if `n` is odd and `false` if `n` is even.\n\nSolve it using a bitwise operation rather than modulo.",
+    "examples": [
+      {
+        "input": "n = 15",
+        "output": "true",
+        "explanation": "15 in binary is 1111; its least significant bit is 1"
+      },
+      {
+        "input": "n = 44",
+        "output": "false",
+        "explanation": "44 ends in 0 in binary"
+      },
+      {
+        "input": "n = -3",
+        "output": "true"
+      }
+    ],
+    "constraints": [
+      "-2³¹ ≤ n ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": false },
+      { "args": [1], "expected": true },
+      { "args": [2], "expected": false },
+      { "args": [15], "expected": true },
+      { "args": [44], "expected": false },
+      { "args": [-3], "expected": true },
+      { "args": [-4], "expected": false },
+      { "args": [2147483647], "expected": true },
+      { "args": [-2147483648], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Every bit above position 0 contributes a multiple of 2, so parity depends solely on the least significant bit. In two's complement, (n & 1) === 1 holds accurately for positive, zero, and negative integers alike.",
+      "pitfalls": [
+        "Using n % 2 === 1 fails on negative odd numbers in JS/Java/C/C++ because (-3) % 2 evaluates to -1",
+        "Forgetting parentheses around (n & 1) when comparing with === in languages with higher comparison precedence"
+      ],
+      "hint_ladder": [
+        "In binary, every place value except the very last one is divisible by 2. Which bit determines parity?",
+        "Does checking that lowest bit still work for negative numbers stored in two's complement?",
+        "Return (n & 1) === 1."
+      ],
+      "optimal": "O(1) time, O(1) space using bitwise AND with 1.",
+      "keyterms": ["parity", "LSB", "two's complement", "bitwise AND"]
+    }
+  },
+  {
+    "id": "power-of-two",
+    "title": "Power of Two",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 3,
+    "difficulty": "Easy",
+    "topic": "Bit trick",
+    "subtopic": "Learn Bit Manipulation",
+    "functionName": "isPowerOfTwo",
+    "signature": "function isPowerOfTwo(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if integer n equals 2^k for some non-negative integer k, and false otherwise (including n ≤ 0).",
+    "description": "Given a signed 32-bit integer `n`, return `true` if there exists a non-negative integer `k` such that `n == 2^k`, and `false` otherwise.\n\nTry to solve it in `O(1)` time without loops or recursion.",
+    "examples": [
+      {
+        "input": "n = 1",
+        "output": "true",
+        "explanation": "2⁰ = 1"
+      },
+      {
+        "input": "n = 16",
+        "output": "true",
+        "explanation": "2⁴ = 16"
+      },
+      {
+        "input": "n = 3",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "-2³¹ ≤ n ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [1], "expected": true },
+      { "args": [16], "expected": true },
+      { "args": [3], "expected": false },
+      { "args": [0], "expected": false },
+      { "args": [-16], "expected": false },
+      { "args": [-2147483648], "expected": false },
+      { "args": [1073741824], "expected": true },
+      { "args": [1073741825], "expected": false },
+      { "args": [2147483647], "expected": false }
+    ],
+    "mentor": {
+      "insight": "A positive integer is a power of two if and only if its binary representation contains exactly one set bit. Clearing the lowest set bit with n & (n - 1) leaves 0 precisely in that case, so check n > 0 && (n & (n - 1)) === 0.",
+      "pitfalls": [
+        "Forgetting the n > 0 guard: 0 passes (0 & -1) === 0, and -2147483648 overflows (n - 1) in signed 32-bit arithmetic",
+        "Using floating-point Math.log2(n) % 1 === 0, which suffers precision errors on large integers",
+        "Operator precedence mistake: n & n - 1 === 0 parses === before & in JavaScript"
+      ],
+      "hint_ladder": [
+        "How many 1 bits appear in the binary representation of 1, 2, 4, 8, and 16?",
+        "What does the expression n & (n - 1) do to the lowest set bit of n?",
+        "Guard against non-positive inputs and return n > 0 && (n & (n - 1)) === 0."
+      ],
+      "optimal": "O(1) time, O(1) space using n > 0 && (n & (n - 1)) === 0.",
+      "keyterms": ["power of two", "n & (n - 1)", "set bit", "overflow guard"]
+    }
+  },
+  {
+    "id": "set-rightmost-unset-bit",
+    "title": "Set the Rightmost Unset Bit",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 4,
+    "difficulty": "Easy",
+    "topic": "Bit manipulation",
+    "subtopic": "Learn Bit Manipulation",
+    "functionName": "setRightmostUnsetBit",
+    "signature": "function setRightmostUnsetBit(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Flip the rightmost 0 bit in the binary representation of non-negative integer n to 1 and return the resulting integer.",
+    "description": "Given a non-negative integer `n`, set its least significant unset (`0`) bit to `1` and return the resulting integer.\n\nTreat `n` as having leading zero bits, so when all current bits of `n` are `1` (for example `n = 15`, binary `1111`), the next higher bit is set (`11111` = `31`).",
+    "examples": [
+      {
+        "input": "n = 6",
+        "output": "7",
+        "explanation": "6 is 110 in binary; setting bit 0 yields 111 = 7"
+      },
+      {
+        "input": "n = 15",
+        "output": "31",
+        "explanation": "15 is 1111 in binary; setting the rightmost 0 at bit 4 yields 11111 = 31"
+      },
+      {
+        "input": "n = 0",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 2³⁰ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 1 },
+      { "args": [6], "expected": 7 },
+      { "args": [7], "expected": 15 },
+      { "args": [10], "expected": 11 },
+      { "args": [11], "expected": 15 },
+      { "args": [15], "expected": 31 },
+      { "args": [100], "expected": 101 },
+      { "args": [1023], "expected": 2047 }
+    ],
+    "mentor": {
+      "insight": "Adding 1 to n flips all trailing 1 bits to 0 and carries into the rightmost 0 bit, turning it into 1 while leaving higher bits unchanged. Bitwise ORing n with (n + 1) restores those trailing 1s and keeps the newly set bit, yielding n | (n + 1).",
+      "pitfalls": [
+        "Returning n unchanged when n is all 1s (like 15) instead of setting the next higher bit via n | (n + 1)",
+        "Using n + 1 alone, which accidentally clears the trailing 1 bits below the newly set bit",
+        "Looping with a shift mask works, though n | (n + 1) solves it in a single O(1) operation"
+      ],
+      "hint_ladder": [
+        "Compare the binary representations of n and n + 1 on examples like 10 (1010) and 11 (1011), or 11 (1011) and 12 (1100).",
+        "When you add 1, what happens to the trailing 1s and the first 0 bit to their left?",
+        "Return n | (n + 1) so the carry sets that rightmost 0 bit while preserving all existing 1 bits."
+      ],
+      "optimal": "O(1) time, O(1) space using n | (n + 1).",
+      "keyterms": ["bitwise OR", "carry propagation", "unset bit", "n | (n + 1)"]
+    }
+  },
+  {
+    "id": "swap-two-numbers-xor",
+    "title": "Swap Two Numbers",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 6,
+    "difficulty": "Easy",
+    "topic": "XOR swap",
+    "subtopic": "Learn Bit Manipulation",
+    "functionName": "swapNumbers",
+    "signature": "function swapNumbers(a, b)",
+    "params": [
+      { "name": "a", "type": "int" },
+      { "name": "b", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Swap two signed 32-bit integers a and b without using a temporary variable, and return [b, a].",
+    "description": "Given two signed 32-bit integers `a` and `b`, swap their values without using a third temporary variable and return the swapped pair as `[b, a]`.",
+    "examples": [
+      {
+        "input": "a = 13, b = 9",
+        "output": "[9,13]"
+      },
+      {
+        "input": "a = -10, b = 4",
+        "output": "[4,-10]"
+      }
+    ],
+    "constraints": [
+      "-2³¹ ≤ a, b ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [13, 9], "expected": [9, 13] },
+      { "args": [0, 5], "expected": [5, 0] },
+      { "args": [7, 7], "expected": [7, 7] },
+      { "args": [-10, 4], "expected": [4, -10] },
+      { "args": [-5, -12], "expected": [-12, -5] },
+      { "args": [-2147483648, 2147483647], "expected": [2147483647, -2147483648] }
+    ],
+    "mentor": {
+      "insight": "Because XOR is self-inverse (x ^ x = 0 and x ^ 0 = x), three in-place updates swap two distinct variables without overflow: a ^= b, then b ^= a (giving the original a), then a ^= b (giving the original b). Unlike arithmetic (a + b / a - b) swap, XOR never overflows 32-bit bounds.",
+      "pitfalls": [
+        "In pointer/reference code, XOR-swapping a variable with itself (aliasing the same memory slot) zeroes out both values",
+        "Arithmetic swap (a = a + b; b = a - b; a = a - b) can overflow 32-bit signed integers",
+        "Note that in production code a temporary variable or destructuring [a, b] = [b, a] is clearer and often faster on modern CPUs"
+      ],
+      "hint_ladder": [
+        "How can you combine a and b into a single reversible value without risking integer overflow?",
+        "After setting a = a ^ b, what happens when you XOR that combined value with b?",
+        "Perform a ^= b; b ^= a; a ^= b; and return [a, b]."
+      ],
+      "optimal": "O(1) time, O(1) extra space using the three-step XOR swap.",
+      "keyterms": ["XOR swap", "self-inverse", "aliasing", "overflow-free"]
+    }
+  },
+  {
+    "id": "divide-two-integers",
+    "title": "Divide Two Integers",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "Bit shifting",
+    "subtopic": "Learn Bit Manipulation",
+    "functionName": "divide",
+    "signature": "function divide(dividend, divisor)",
+    "params": [
+      { "name": "dividend", "type": "int" },
+      { "name": "divisor", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Divide two signed 32-bit integers without using *, /, or %, truncating toward zero and clamping the result to [-2³¹, 2³¹ - 1].",
+    "description": "Given two signed 32-bit integers `dividend` and `divisor` (`divisor != 0`), compute their integer quotient truncated toward zero without using multiplication (`*`), division (`/`), or modulo (`%`).\n\nIf the exact quotient lies outside the signed 32-bit range `[-2³¹, 2³¹ - 1]`, clamp and return the nearest bound (`2147483647` for overflow).",
+    "examples": [
+      {
+        "input": "dividend = 10, divisor = 3",
+        "output": "3",
+        "explanation": "10 / 3 = 3.333... truncated toward zero is 3"
+      },
+      {
+        "input": "dividend = 7, divisor = -3",
+        "output": "-2",
+        "explanation": "7 / -3 = -2.333... truncated toward zero is -2"
+      },
+      {
+        "input": "dividend = -2147483648, divisor = -1",
+        "output": "2147483647",
+        "explanation": "2147483648 exceeds the signed 32-bit maximum and is clamped to 2147483647"
+      }
+    ],
+    "constraints": [
+      "-2³¹ ≤ dividend, divisor ≤ 2³¹ - 1",
+      "divisor ≠ 0",
+      "Do not use *, /, or %"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [10, 3], "expected": 3 },
+      { "args": [7, -3], "expected": -2 },
+      { "args": [0, 1], "expected": 0 },
+      { "args": [1, 1], "expected": 1 },
+      { "args": [15, -5], "expected": -3 },
+      { "args": [-2147483648, -1], "expected": 2147483647 },
+      { "args": [-2147483648, 1], "expected": -2147483648 },
+      { "args": [-2147483648, 2], "expected": -1073741824 },
+      { "args": [2147483647, -2147483648], "expected": 0 },
+      { "args": [-2147483648, -2147483648], "expected": 1 },
+      { "args": [2147483647, 1], "expected": 2147483647 }
+    ],
+    "mentor": {
+      "insight": "Handle the single overflow case (-2³¹ / -1 → 2³¹ - 1) and record the result sign via (dividend < 0) !== (divisor < 0). Instead of subtracting divisor one copy at a time (O(dividend)), greedily double the divisor (exponential search / binary long division) to subtract the largest power-of-two multiple ≤ remaining dividend in O(log² |dividend|) time.",
+      "pitfalls": [
+        "Forgetting to clamp -2147483648 / -1 to 2147483647",
+        "Negating -2147483648 overflows signed 32-bit ints in Java/C++ (convert both operands to negative values or use unsigned/64-bit carefully)",
+        "Shifting with (divisor << k) in JavaScript wraps around at 32 bits once the value reaches 2³¹; doubling with addition (temp + temp) avoids signed 32-bit wrap-around",
+        "Subtracting divisor linearly times out on (-2147483648, 1)"
+      ],
+      "hint_ladder": [
+        "Which single (dividend, divisor) pair overflows a signed 32-bit integer result, and how do you determine the quotient's sign?",
+        "Subtracting divisor once per step is too slow. How can you subtract 2^k copies of divisor at once?",
+        "Repeatedly find the largest doubled chunk temp (with multiplier mult) such that temp <= a, subtract temp from a, and add mult to quotient. Negate at the end if signs differed."
+      ],
+      "optimal": "O(log² |dividend|) (≤ 32² steps = O(1) for 32-bit ints) time, O(1) space using binary doubling subtraction.",
+      "keyterms": ["binary long division", "exponential doubling", "32-bit clamping", "INT_MIN"]
+    }
+  },
+  {
+    "id": "minimum-bit-flips-to-convert-number",
+    "title": "Minimum Bit Flips to Convert Number",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 8,
+    "difficulty": "Easy",
+    "topic": "Hamming distance",
+    "subtopic": "Interview Problems",
+    "functionName": "minBitFlips",
+    "signature": "function minBitFlips(start, goal)",
+    "params": [
+      { "name": "start", "type": "int" },
+      { "name": "goal", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of single-bit flips required to turn the binary representation of start into goal.",
+    "description": "Given two non-negative integers `start` and `goal`, return the minimum number of bit flips needed to convert `start` into `goal`.\n\nA bit flip changes a single bit from `0` to `1` or from `1` to `0`.",
+    "examples": [
+      {
+        "input": "start = 10, goal = 7",
+        "output": "3",
+        "explanation": "10 is 1010 and 7 is 0111; they differ in 3 bit positions"
+      },
+      {
+        "input": "start = 3, goal = 4",
+        "output": "3",
+        "explanation": "011 and 100 differ in all 3 bit positions"
+      }
+    ],
+    "constraints": [
+      "0 ≤ start, goal ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [10, 7], "expected": 3 },
+      { "args": [3, 4], "expected": 3 },
+      { "args": [0, 0], "expected": 0 },
+      { "args": [7, 7], "expected": 0 },
+      { "args": [8, 15], "expected": 3 },
+      { "args": [0, 1023], "expected": 10 },
+      { "args": [1000000000, 0], "expected": 13 }
+    ],
+    "mentor": {
+      "insight": "A bit position needs a flip if and only if start and goal differ there. Therefore diff = start ^ goal puts a 1 at every position to flip, and the answer is the popcount (Hamming weight) of diff—counted efficiently with Brian Kernighan's trick diff &= diff - 1.",
+      "pitfalls": [
+        "Converting to binary strings without padding the shorter string with leading zeros",
+        "Using signed right shift on values that could have bit 31 set (not triggered under 10⁹, but good habit to use >>> or Kernighan's trick)"
+      ],
+      "hint_ladder": [
+        "Which bitwise operation produces a 1 precisely at positions where two numbers differ?",
+        "Once you compute start ^ goal, what property of that number equals the minimum flip count?",
+        "Set diff = start ^ goal; while diff !== 0, run diff &= diff - 1 and increment count."
+      ],
+      "optimal": "O(number of differing bits) ≤ O(32) = O(1) time, O(1) space.",
+      "keyterms": ["Hamming distance", "XOR", "Brian Kernighan", "popcount"]
+    }
+  },
+  {
+    "id": "xor-of-numbers-from-l-to-r",
+    "title": "XOR of Numbers from L to R",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 11,
+    "difficulty": "Medium",
+    "topic": "Prefix XOR",
+    "subtopic": "Interview Problems",
+    "functionName": "rangeXor",
+    "signature": "function rangeXor(l, r)",
+    "params": [
+      { "name": "l", "type": "int" },
+      { "name": "r", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the bitwise XOR of all integers in the inclusive range [l, r] in O(1) time.",
+    "description": "Given two non-negative integers `l` and `r` (`l ≤ r`), return `l ^ (l + 1) ^ ... ^ r`.\n\nAim for an `O(1)` time and `O(1)` space solution.",
+    "examples": [
+      {
+        "input": "l = 4, r = 8",
+        "output": "8",
+        "explanation": "4 ^ 5 ^ 6 ^ 7 ^ 8 = 8"
+      },
+      {
+        "input": "l = 3, r = 9",
+        "output": "2"
+      },
+      {
+        "input": "l = 0, r = 5",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "0 ≤ l ≤ r ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [4, 8], "expected": 8 },
+      { "args": [3, 9], "expected": 2 },
+      { "args": [0, 5], "expected": 1 },
+      { "args": [0, 0], "expected": 0 },
+      { "args": [1, 1], "expected": 1 },
+      { "args": [5, 10], "expected": 15 },
+      { "args": [10, 15], "expected": 1 },
+      { "args": [101, 1000000], "expected": 999972 },
+      { "args": [0, 1000000000], "expected": 1000000000 }
+    ],
+    "mentor": {
+      "insight": "The prefix XOR f(n) = 0 ^ 1 ^ ... ^ n repeats modulo 4: f(n) is n when n % 4 == 0, 1 when n % 4 == 1, n + 1 when n % 4 == 2, and 0 when n % 4 == 3. Because XOR cancels identical prefixes, rangeXor(l, r) = f(r) ^ f(l - 1) (with f(-1) = 0).",
+      "pitfalls": [
+        "Looping from l to r takes O(r - l) time and times out for large ranges like [0, 10⁹]",
+        "Passing l - 1 = -1 when l = 0 without guarding n < 0: in JavaScript (-1) % 4 is -1, not 3",
+        "Using f(l) instead of f(l - 1), accidentally canceling l out of the inclusive range"
+      ],
+      "hint_ladder": [
+        "Compute the cumulative XOR 0 ^ 1 ^ ... ^ n for n = 0 through 11. What repeating pattern modulo 4 appears?",
+        "How can you combine prefix XORs to leave only the integers from l to r inclusive?",
+        "Define prefix(n): if n < 0 return 0; switch n % 4 → 0: n, 1: 1, 2: n + 1, 3: 0. Return prefix(r) ^ prefix(l - 1)."
+      ],
+      "optimal": "O(1) time, O(1) space using the mod-4 prefix XOR identity.",
+      "keyterms": ["prefix XOR", "modulo 4", "self-inverse", "range query"]
+    }
+  },
+  {
+    "id": "single-number-iii",
+    "title": "Single Number III",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 12,
+    "difficulty": "Medium",
+    "topic": "XOR partitioning",
+    "subtopic": "Interview Problems",
+    "functionName": "singleNumberIII",
+    "signature": "function singleNumberIII(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Every element in nums appears exactly twice except for two distinct elements that appear once. Return those two elements in any order using O(n) time and O(1) extra space.",
+    "description": "Given an integer array `nums` in which exactly two distinct elements appear once and every other element appears exactly twice, find and return the two unique elements in any order.\n\nSolve it in `O(n)` time and `O(1)` extra space.",
+    "examples": [
+      {
+        "input": "nums = [1,2,1,3,2,5]",
+        "output": "[3,5]",
+        "explanation": "Both [3,5] and [5,3] are accepted"
+      },
+      {
+        "input": "nums = [-1,0]",
+        "output": "[-1,0]"
+      }
+    ],
+    "constraints": [
+      "2 ≤ nums.length ≤ 3 × 10⁴",
+      "-2³¹ ≤ nums[i] ≤ 2³¹ - 1",
+      "Every element appears twice except two distinct elements"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": [[1, 2, 1, 3, 2, 5]], "expected": [3, 5] },
+      { "args": [[-1, 0]], "expected": [-1, 0] },
+      { "args": [[0, 1]], "expected": [0, 1] },
+      { "args": [[-5, -5, -2, -9, 3, 3]], "expected": [-9, -2] },
+      { "args": [[-2147483648, 0, 7, 7]], "expected": [-2147483648, 0] },
+      { "args": [[100, 200, 100, 200, 42, -42]], "expected": [-42, 42] }
+    ],
+    "mentor": {
+      "insight": "XORing the entire array yields diff = a ^ b, which is non-zero because a ≠ b. Isolate any set bit of diff—typically the lowest set bit diff & -diff—and partition all elements into two buckets based on whether that bit is set. Identical pairs land in the same bucket and cancel, leaving a in one bucket and b in the other.",
+      "pitfalls": [
+        "Testing (num & rightmost) === 1 instead of !== 0 (the isolated bit mask is a power of two, not necessarily 1)",
+        "Overflow when computing -diff for diff = -2147483648 in strict signed 32-bit C++/Java (use unsigned int or long, though in two's complement JS/bitwise ops diff & -diff keeps the sign bit intact)",
+        "Using a hash map uses O(n) extra space instead of O(1)"
+      ],
+      "hint_ladder": [
+        "If you XOR the whole array, all paired numbers cancel out. What remains?",
+        "Since the two unique numbers are distinct, at least one bit of their XOR must be 1. How can you use that single bit to split the array?",
+        "Compute diff = xor(nums), set bit = diff & -diff, then XOR numbers with (num & bit) !== 0 into a and the rest into b. Return [a, b]."
+      ],
+      "optimal": "O(n) time, O(1) extra space using two-pass XOR bit partitioning.",
+      "keyterms": ["XOR partitioning", "lowest set bit", "diff & -diff", "O(1) space"]
+    }
+  },
+  {
+    "id": "single-number-ii",
+    "title": "Single Number II",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 13,
+    "difficulty": "Medium",
+    "topic": "Bit counting",
+    "subtopic": "Interview Problems",
+    "functionName": "singleNumberII",
+    "signature": "function singleNumberII(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Every element in nums appears exactly three times except for one element that appears once. Find and return that unique element in O(n) time and O(1) extra space.",
+    "description": "Given an integer array `nums` where every element appears three times except for exactly one element that appears once, find and return that unique element.\n\nAim for `O(n)` runtime and `O(1)` extra space.",
+    "examples": [
+      {
+        "input": "nums = [2,2,3,2]",
+        "output": "3"
+      },
+      {
+        "input": "nums = [0,1,0,1,0,1,99]",
+        "output": "99"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 3 × 10⁴",
+      "-2³¹ ≤ nums[i] ≤ 2³¹ - 1",
+      "Every element appears three times except one"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 2, 3, 2]], "expected": 3 },
+      { "args": [[0, 1, 0, 1, 0, 1, 99]], "expected": 99 },
+      { "args": [[-4]], "expected": -4 },
+      { "args": [[-2, -2, 1, 1, 4, 1, 4, 4, -4, -2]], "expected": -4 },
+      { "args": [[-2147483648, 5, 5, 5]], "expected": -2147483648 },
+      { "args": [[2147483647, -1, -1, -1]], "expected": 2147483647 },
+      { "args": [[0, 7, 7, 7]], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Count set bits modulo 3 at each of the 32 bit positions: bits contributed by tripled elements sum to multiples of 3, leaving only the unique element's bits. An equivalent single-pass state machine uses two bitmasks ones and twos (count mod 3 = 1 and 2): ones = (ones ^ num) & ~twos; twos = (twos ^ num) & ~ones.",
+      "pitfalls": [
+        "Only scanning 31 bits and missing the sign bit (bit 31), which breaks negative numbers like -4 and -2147483648",
+        "In Python, forgetting to convert bit 31 back to a signed 32-bit value (subtracting 1 << 32 when result >= 1 << 31)",
+        "Updating twos using the old value of ones instead of the newly updated ones breaks the mod-3 transition"
+      ],
+      "hint_ladder": [
+        "XOR cancels pairs (mod 2). How could you generalize that idea to cancel triples (mod 3) per bit position?",
+        "Either count how many numbers have bit i set for i = 0..31 and take % 3, or track bits seen once and twice in two 32-bit masks.",
+        "Initialize ones = 0, twos = 0; for each num do ones = (ones ^ num) & ~twos; twos = (twos ^ num) & ~ones; return ones."
+      ],
+      "optimal": "O(n) time, O(1) extra space using the ones/twos mod-3 bitmask state machine (or 32-bit counting).",
+      "keyterms": ["mod 3 bit count", "state machine", "ones and twos", "sign bit"]
+    }
+  },
+  {
+    "id": "prime-factors-of-number",
+    "title": "Unique Prime Factors of a Number",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 15,
+    "difficulty": "Easy",
+    "topic": "Trial division",
+    "subtopic": "Advanced Maths",
+    "functionName": "primeFactors",
+    "signature": "function primeFactors(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return all distinct prime factors of positive integer n in any order (empty array for n = 1).",
+    "description": "Given a positive integer `n`, return an array containing all unique (distinct) prime factors of `n` in any order.\n\nIf `n = 1`, return an empty array `[]`.",
+    "examples": [
+      {
+        "input": "n = 100",
+        "output": "[2,5]"
+      },
+      {
+        "input": "n = 37",
+        "output": "[37]"
+      },
+      {
+        "input": "n = 1",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁹"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": [1], "expected": [] },
+      { "args": [2], "expected": [2] },
+      { "args": [12], "expected": [2, 3] },
+      { "args": [37], "expected": [37] },
+      { "args": [49], "expected": [7] },
+      { "args": [100], "expected": [2, 5] },
+      { "args": [360], "expected": [2, 3, 5] },
+      { "args": [30030], "expected": [2, 3, 5, 7, 11, 13] },
+      { "args": [999999937], "expected": [999999937] }
+    ],
+    "mentor": {
+      "insight": "Use trial division up to √n: whenever d divides n, record d once and divide out all powers of d so no composite multiple of d can ever divide the reduced n. If the remaining n is still greater than 1 after the loop, it is guaranteed to be a single prime factor larger than √(original n).",
+      "pitfalls": [
+        "Forgetting to append the leftover n > 1 after the loop drops large prime factors (like 37, or 17 in 34)",
+        "Only dividing n by d once instead of a while (n % d === 0) loop leaves duplicate or composite factors",
+        "Using a fixed upper bound computed from original n instead of checking d * d <= n (which is both cleaner and faster as n shrinks)"
+      ],
+      "hint_ladder": [
+        "Why do you only need to check candidate divisors d with d * d <= n?",
+        "If you divide out every copy of a found factor d, can any composite multiple of d still divide n later?",
+        "Handle d = 2, then odd d with d * d <= n: if n % d === 0, push d and divide while n % d === 0. Finally, if n > 1, push n."
+      ],
+      "optimal": "O(√n) time, O(1) extra space excluding the output list.",
+      "keyterms": ["trial division", "prime factor", "sqrt(n)", "remaining prime"]
+    }
+  },
+  {
+    "id": "count-primes-sieve",
+    "title": "Count Primes",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 16,
+    "difficulty": "Medium",
+    "topic": "Sieve of Eratosthenes",
+    "subtopic": "Advanced Maths",
+    "functionName": "countPrimes",
+    "signature": "function countPrimes(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the count of prime numbers strictly less than n using the Sieve of Eratosthenes.",
+    "description": "Given a non-negative integer `n`, return the number of prime numbers that are strictly less than `n`.",
+    "examples": [
+      {
+        "input": "n = 10",
+        "output": "4",
+        "explanation": "Primes strictly less than 10 are 2, 3, 5, and 7"
+      },
+      {
+        "input": "n = 0",
+        "output": "0"
+      },
+      {
+        "input": "n = 2",
+        "output": "0",
+        "explanation": "Strictly less than 2 means 2 itself is not counted"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 5 × 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 0 },
+      { "args": [1], "expected": 0 },
+      { "args": [2], "expected": 0 },
+      { "args": [3], "expected": 1 },
+      { "args": [10], "expected": 4 },
+      { "args": [100], "expected": 25 },
+      { "args": [1000], "expected": 168 },
+      { "args": [10000], "expected": 1229 },
+      { "args": [100000], "expected": 9592 }
+    ],
+    "mentor": {
+      "insight": "The Sieve of Eratosthenes marks composite multiples in a boolean array of size n in O(n log log n) time. For each prime p with p * p < n, begin crossing off at p * p (not 2 * p), because smaller multiples k * p with k < p were already eliminated by a prime factor of k.",
+      "pitfalls": [
+        "Including n itself instead of counting primes strictly less than n (so n = 2 must return 0, not 1)",
+        "Forgetting to mark 0 and 1 as non-prime or crashing when n <= 2",
+        "Starting the inner loop at 2 * p instead of p * p wastes redundant work (and watch 32-bit overflow on p * p in C++/Java when n is large)"
+      ],
+      "hint_ladder": [
+        "Checking primality of each number independently takes O(n√n). How can you cross out multiples of primes in bulk?",
+        "When processing prime p, what is the smallest multiple of p that has not already been marked by a smaller prime?",
+        "Allocate Uint8Array(n).fill(1), guard n <= 2 returning 0, mark composites from j = p * p step p for each unmarked p with p * p < n, then count remaining 1s for i = 2..n-1."
+      ],
+      "optimal": "O(n log log n) time, O(n) space with the Sieve of Eratosthenes.",
+      "keyterms": ["Sieve of Eratosthenes", "O(n log log n)", "strictly less than", "p * p start"]
+    }
+  },
+  {
+    "id": "prime-factorisation-queries",
+    "title": "Prime Factorisation of Queries",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 17,
+    "difficulty": "Medium",
+    "topic": "SPF sieve",
+    "subtopic": "Advanced Maths",
+    "functionName": "primeFactorizeQueries",
+    "signature": "function primeFactorizeQueries(queries)",
+    "params": [
+      { "name": "queries", "type": "int[]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "For each positive integer in queries, return its prime factorisation in ascending order including multiplicity (1 maps to []).",
+    "description": "Given an array `queries` of positive integers, return a 2D array where the `i`-th entry is the prime factorisation of `queries[i]` listed in non-decreasing order (including repeated prime factors).\n\nFor `queries[i] = 1`, its factorisation is an empty array `[]`.",
+    "examples": [
+      {
+        "input": "queries = [2,3,4,12]",
+        "output": "[[2],[3],[2,2],[2,2,3]]"
+      },
+      {
+        "input": "queries = [1,17,36]",
+        "output": "[[],[17],[2,2,3,3]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ queries.length ≤ 10⁴",
+      "1 ≤ queries[i] ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1]], "expected": [[]] },
+      { "args": [[2, 3, 4, 12]], "expected": [[2], [3], [2, 2], [2, 2, 3]] },
+      { "args": [[1, 17, 36, 100]], "expected": [[], [17], [2, 2, 3, 3], [2, 2, 5, 5]] },
+      { "args": [[30, 49, 64, 97]], "expected": [[2, 3, 5], [7, 7], [2, 2, 2, 2, 2, 2], [97]] },
+      {
+        "args": [[999983, 1000000, 1224]],
+        "expected": [
+          [999983],
+          [2, 2, 2, 2, 2, 2, 5, 5, 5, 5, 5, 5],
+          [2, 2, 2, 3, 3, 17]
+        ]
+      },
+      { "args": [[1, 2, 1, 999999]], "expected": [[], [2], [], [3, 3, 3, 7, 11, 13, 37]] }
+    ],
+    "mentor": {
+      "insight": "Precompute the Smallest Prime Factor (SPF) for every integer up to M = max(queries) using a sieve in O(M log log M) time. Then each query x is factorised in O(log x) steps by repeatedly recording spf[x] and setting x = x / spf[x] until x === 1—guaranteed to emit factors in non-decreasing order with multiplicity.",
+      "pitfalls": [
+        "Overwriting spf[j] when it was already set by a smaller prime breaks the smallest-prime invariant (check spf[j] === j before assigning)",
+        "Running O(√x) trial division per query degrades to O(Q √M) instead of O(M log log M + Q log M)",
+        "Dropping duplicate factors when factorisation asks for multiplicity",
+        "Crashing when queries contains only 1 (M = 1) or forgetting that 1 maps to []"
+      ],
+      "hint_ladder": [
+        "Factorising each query independently with trial division repeats work. What single number stored per value up to max(queries) lets you peel off one prime factor in O(1)?",
+        "Build a sieve array spf initialized to spf[i] = i; for each p with spf[p] === p and p * p <= M, set spf[j] = p for multiples j starting at p * p only if spf[j] === j.",
+        "For each q in queries, push spf[q] and divide q /= spf[q] while q > 1."
+      ],
+      "optimal": "O(M log log M + Q log M) time, O(M) space where M = max(queries) and Q = queries.length.",
+      "keyterms": ["smallest prime factor", "SPF sieve", "precomputation", "multiplicity"]
+    }
+  },
+  {
+    "id": "bitwise-and-of-numbers-range",
+    "title": "Bitwise AND of Numbers Range",
+    "section": "Bit Manipulation",
+    "sectionOrder": 8,
+    "order": 18,
+    "difficulty": "Medium",
+    "topic": "Common bit prefix",
+    "subtopic": "Advanced Maths",
+    "functionName": "rangeBitwiseAnd",
+    "signature": "function rangeBitwiseAnd(left, right)",
+    "params": [
+      { "name": "left", "type": "int" },
+      { "name": "right", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the bitwise AND of all integers in the inclusive range [left, right].",
+    "description": "Given two non-negative integers `left` and `right` (`left ≤ right`), return the bitwise AND of every integer in the inclusive range `[left, right]`.",
+    "examples": [
+      {
+        "input": "left = 5, right = 7",
+        "output": "4",
+        "explanation": "5 (101) & 6 (110) & 7 (111) = 4 (100)"
+      },
+      {
+        "input": "left = 0, right = 0",
+        "output": "0"
+      },
+      {
+        "input": "left = 1, right = 2147483647",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ left ≤ right ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [5, 7], "expected": 4 },
+      { "args": [0, 0], "expected": 0 },
+      { "args": [1, 2147483647], "expected": 0 },
+      { "args": [0, 2147483647], "expected": 0 },
+      { "args": [6, 7], "expected": 6 },
+      { "args": [10, 10], "expected": 10 },
+      { "args": [12, 15], "expected": 12 },
+      { "args": [26, 30], "expected": 24 },
+      { "args": [2147483646, 2147483647], "expected": 2147483646 }
+    ],
+    "mentor": {
+      "insight": "Whenever left < right, at least one bit transitions from 0 to 1 somewhere inside [left, right], forcing that bit and every lower bit in the AND to become 0. Thus the answer is simply the common binary prefix of left and right, computed cleanly with Brian Kernighan's trick: while right > left, clear right's lowest set bit via right &= right - 1.",
+      "pitfalls": [
+        "Iterating from left to right times out when right - left approaches 2³¹ - 1",
+        "In Brian Kernighan's loop, using right >= left instead of right > left clears an extra bit when left === right (especially when left is non-zero)",
+        "Using a shift loop without tracking how many bits were shifted loses the bit positions of the common prefix"
+      ],
+      "hint_ladder": [
+        "Write out consecutive numbers from left to right in binary. Which bits survive unchanged across the entire range?",
+        "Why does clearing the lowest set bit of right preserve the common binary prefix of left and right while right > left?",
+        "While (right > left) right &= right - 1; return right. (Equivalently, right-shift both until equal, then left-shift back by the shift count.)"
+      ],
+      "optimal": "O(1) time (at most 31 iterations for 32-bit non-negative ints), O(1) space.",
+      "keyterms": ["common binary prefix", "Brian Kernighan", "bitwise AND", "range query"]
+    }
+  }
+]

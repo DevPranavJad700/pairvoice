@@ -1,0 +1,559 @@
+[
+  {
+    "id": "contains-duplicate",
+    "title": "Contains Duplicate",
+    "section": "Arrays & Hashing",
+    "sectionOrder": 1,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Hash set",
+    "functionName": "containsDuplicate",
+    "signature": "function containsDuplicate(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if any value appears at least twice in nums, and false if every element is distinct.",
+    "description": "Given an integer array `nums`, return `true` if any value shows up at least twice in the array, and `false` if all elements are unique.",
+    "examples": [
+      {
+        "input": "nums = [1,2,3,1]",
+        "output": "true",
+        "explanation": "1 appears at indices 0 and 3"
+      },
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "false"
+      },
+      {
+        "input": "nums = [1,1,1,3,3,4,3,2,4,2]",
+        "output": "true"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 1]], "expected": true },
+      { "args": [[1, 2, 3, 4]], "expected": false },
+      { "args": [[1, 1, 1, 3, 3, 4, 3, 2, 4, 2]], "expected": true },
+      { "args": [[42]], "expected": false },
+      { "args": [[-5, 0, -5]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Track values you have already visited in a hash set. As soon as you encounter a number already in the set, return true early; otherwise finish the scan and return false.",
+      "pitfalls": [
+        "Comparing every pair takes O(n squared) time",
+        "Sorting in place works in O(n log n) but mutates the input array and is slower than a hash set",
+        "Forgetting that negative numbers and zero are valid entries (falsy checks on values break on 0)"
+      ],
+      "hint_ladder": [
+        "As you walk through the array once, what question do you need to answer about the current number?",
+        "Which data structure lets you check membership and insert new elements in average O(1) time?",
+        "Initialize an empty Set; for each num in nums, return true if seen.has(num), else seen.add(num); return false after the loop."
+      ],
+      "optimal": "O(n) time, O(n) space with a hash set.",
+      "keyterms": ["hash set", "Set", "duplicate", "early return"]
+    }
+  },
+  {
+    "id": "valid-anagram",
+    "title": "Valid Anagram",
+    "section": "Arrays & Hashing",
+    "sectionOrder": 1,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Frequency map",
+    "functionName": "isAnagram",
+    "signature": "function isAnagram(s, t)",
+    "params": [
+      { "name": "s", "type": "string" },
+      { "name": "t", "type": "string" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if string t is a rearrangement of all characters in string s, using every character exactly once.",
+    "description": "Given two strings `s` and `t`, return `true` if `t` is an anagram of `s`, meaning both strings contain the exact same characters with the exact same frequencies, and `false` otherwise.",
+    "examples": [
+      { "input": "s = \"anagram\", t = \"nagaram\"", "output": "true" },
+      { "input": "s = \"rat\", t = \"car\"", "output": "false" }
+    ],
+    "constraints": [
+      "1 ≤ s.length, t.length ≤ 5 × 10⁴",
+      "s and t consist of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["anagram", "nagaram"], "expected": true },
+      { "args": ["rat", "car"], "expected": false },
+      { "args": ["a", "ab"], "expected": false },
+      { "args": ["aacc", "ccac"], "expected": false },
+      { "args": ["listen", "silent"], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Two strings are anagrams if and only if they have the same length and identical character counts. Increment counts for s and decrement for t in a fixed 26-slot array (or hash map), returning false if any count drops below zero.",
+      "pitfalls": [
+        "Using a Set instead of a frequency count fails on inputs like 'aacc' and 'ccac'",
+        "Skipping the quick length mismatch check",
+        "Sorting both strings takes O(n log n) instead of linear time"
+      ],
+      "hint_ladder": [
+        "If two strings have different lengths, can they ever be anagrams?",
+        "Knowing the characters can repeat, what information do you need beyond just which letters appear?",
+        "Create a 26-element count array; increment for each char in s, decrement for each char in t, and return false if any count goes negative."
+      ],
+      "optimal": "O(n) time, O(1) space with a 26-letter frequency array (or O(k) for general Unicode via hash map).",
+      "keyterms": ["anagram", "frequency map", "character count", "hash map"]
+    }
+  },
+  {
+    "id": "two-sum",
+    "title": "Two Sum",
+    "section": "Arrays & Hashing",
+    "sectionOrder": 1,
+    "order": 3,
+    "difficulty": "Easy",
+    "topic": "Hash map",
+    "functionName": "twoSum",
+    "signature": "function twoSum(nums, target)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return indices of the two numbers in nums that add up to target. Exactly one answer exists; an element can't be used twice.",
+    "description": "Given an array of integers `nums` and an integer `target`, return the indices of the two numbers that add up to `target`.\n\nEach input has exactly one valid pair, and you cannot reuse the same index. You may return the pair in any order.",
+    "examples": [
+      {
+        "input": "nums = [2,7,11,15], target = 9",
+        "output": "[0,1]",
+        "explanation": "nums[0] + nums[1] = 9"
+      },
+      {
+        "input": "nums = [3,2,4], target = 6",
+        "output": "[1,2]"
+      }
+    ],
+    "constraints": [
+      "2 ≤ nums.length ≤ 10⁴",
+      "Exactly one valid answer exists"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": [[2, 7, 11, 15], 9], "expected": [0, 1] },
+      { "args": [[3, 2, 4], 6], "expected": [1, 2] },
+      { "args": [[3, 3], 6], "expected": [0, 1] },
+      { "args": [[-1, -2, -3, -4, -5], -8], "expected": [2, 4] },
+      { "args": [[0, 4, 3, 0], 0], "expected": [0, 3] }
+    ],
+    "mentor": {
+      "insight": "For each number, the partner you need is target minus that number. Remember numbers you've already seen in a hash map from value to index, and check for the partner before inserting the current number.",
+      "pitfalls": [
+        "Nested loops give O(n squared); fine as a first step but ask if they can do better",
+        "Inserting the current number before checking can pair an element with itself",
+        "Returning values instead of indices"
+      ],
+      "hint_ladder": [
+        "If you're looking at the number 2 and the target is 9, what number are you hoping to find?",
+        "What data structure answers 'have I seen this value before?' in constant time?",
+        "Walk the array once; for each number compute the complement, look it up, otherwise store the number with its index."
+      ],
+      "optimal": "O(n) time, O(n) space with a hash map.",
+      "keyterms": ["hash map", "complement", "two sum", "Map"]
+    }
+  },
+  {
+    "id": "group-anagrams",
+    "title": "Group Anagrams",
+    "section": "Arrays & Hashing",
+    "sectionOrder": 1,
+    "order": 4,
+    "difficulty": "Medium",
+    "topic": "Hash map",
+    "functionName": "groupAnagrams",
+    "signature": "function groupAnagrams(strs)",
+    "params": [{ "name": "strs", "type": "string[]" }],
+    "returnType": "string[][]",
+    "harness": "function",
+    "statement": "Group strings that are anagrams of each other. Groups and words inside each group may be returned in any order.",
+    "description": "Given an array of lowercase strings `strs`, partition them into groups where every string in a group is an anagram of the others. Both the groups and the strings inside each group can appear in any order.",
+    "examples": [
+      {
+        "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+        "output": "[[\"bat\"],[\"nat\",\"tan\"],[\"ate\",\"eat\",\"tea\"]]"
+      },
+      { "input": "strs = [\"\"]", "output": "[[\"\"]]" }
+    ],
+    "constraints": [
+      "1 ≤ strs.length ≤ 10⁴",
+      "0 ≤ strs[i].length ≤ 100"
+    ],
+    "compare": "sortedGroups",
+    "tests": [
+      {
+        "args": [["eat", "tea", "tan", "ate", "nat", "bat"]],
+        "expected": [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]]
+      },
+      { "args": [[""]], "expected": [[""]] },
+      { "args": [["a"]], "expected": [["a"]] },
+      {
+        "args": [["ab", "ba", "abc", "cba", "b"]],
+        "expected": [["ab", "ba"], ["abc", "cba"], ["b"]]
+      },
+      {
+        "args": [["bdddddddddd", "bbbbbbbbbbc"]],
+        "expected": [["bdddddddddd"], ["bbbbbbbbbbc"]]
+      }
+    ],
+    "mentor": {
+      "insight": "Two words are anagrams iff they share the same canonical signature: either their sorted characters or a 26-letter frequency count key joined by a delimiter. Use that key in a hash map pointing to each group array.",
+      "pitfalls": [
+        "Comparing every pair of words takes O(n squared * k)",
+        "Joining a 26-count array without a separator causes collisions like [1, 11] vs [11, 1]",
+        "Using a plain array as a Map key compares by reference instead of contents"
+      ],
+      "hint_ladder": [
+        "What do 'eat', 'tea', and 'ate' all look identical as if you normalize them?",
+        "Once each word has a canonical key, what data structure buckets words with the same key together?",
+        "Build a Map from a delimited 26-count key (or sorted string) to a list of words; return all map values as an array."
+      ],
+      "optimal": "O(n * k) with a 26-count key (or O(n * k log k) sorting each word), O(n * k) space.",
+      "keyterms": ["anagram", "canonical key", "frequency count", "hash map"]
+    }
+  },
+  {
+    "id": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "section": "Arrays & Hashing",
+    "sectionOrder": 1,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Bucket sort",
+    "functionName": "topKFrequent",
+    "signature": "function topKFrequent(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return the k most frequently occurring integers in nums, in any order.",
+    "description": "Given an integer array `nums` and an integer `k`, return the `k` values that appear most often. The returned array can be in any order, and the answer is guaranteed to be unique.",
+    "examples": [
+      { "input": "nums = [1,1,1,2,2,3], k = 2", "output": "[1,2]" },
+      { "input": "nums = [1], k = 1", "output": "[1]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "1 ≤ k ≤ number of unique elements in nums"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": [[1, 1, 1, 2, 2, 3], 2], "expected": [1, 2] },
+      { "args": [[1], 1], "expected": [1] },
+      { "args": [[-1, -1, 2, 2, 2, 3], 2], "expected": [-1, 2] },
+      { "args": [[4, 1, -1, 2, -1, 2, 3], 2], "expected": [-1, 2] },
+      { "args": [[5, 5, 5, 5], 1], "expected": [5] }
+    ],
+    "mentor": {
+      "insight": "Count occurrences in a hash map, then bucket numbers by their frequency in an array of size n + 1. Because frequencies can never exceed n, walking buckets backward from n down to 1 collects the top k elements in O(n) time.",
+      "pitfalls": [
+        "Sorting unique elements by frequency is O(n log n); bucket sort or a size-k min-heap improves on this",
+        "Using plain object keys turns integers into strings; convert back or use Map",
+        "Forgetting that frequency can be as large as nums.length (off-by-one bucket array size)"
+      ],
+      "hint_ladder": [
+        "What is the highest possible frequency any single element can have in an array of length n?",
+        "Since frequencies are bounded between 1 and n, how can you group elements without comparison sorting?",
+        "Count values in a Map, place each value into buckets[freq], then scan buckets from highest index downward until you collect k items."
+      ],
+      "optimal": "O(n) time, O(n) space with bucket sort (or O(n log k) time with a min-heap).",
+      "keyterms": ["bucket sort", "frequency map", "min-heap", "top k"]
+    }
+  },
+  {
+    "id": "product-except-self",
+    "title": "Product of Array Except Self",
+    "section": "Arrays & Hashing",
+    "sectionOrder": 1,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Prefix & suffix",
+    "functionName": "productExceptSelf",
+    "signature": "function productExceptSelf(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return an array where answer[i] is the product of all elements except nums[i], in O(n) time and without using division.",
+    "description": "Given an integer array `nums`, return an array `answer` where `answer[i]` equals the product of every element in `nums` except `nums[i]`.\n\nRun in `O(n)` time and do not use division.",
+    "examples": [
+      { "input": "nums = [1,2,3,4]", "output": "[24,12,8,6]" },
+      { "input": "nums = [-1,1,0,-3,3]", "output": "[0,0,9,0,0]" }
+    ],
+    "constraints": [
+      "2 ≤ nums.length ≤ 10⁵",
+      "Do not use division"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4]], "expected": [24, 12, 8, 6] },
+      { "args": [[-1, 1, 0, -3, 3]], "expected": [0, 0, 9, 0, 0] },
+      { "args": [[0, 0]], "expected": [0, 0] },
+      { "args": [[2, 3]], "expected": [3, 2] },
+      { "args": [[-2, -3, 4]], "expected": [-12, -8, 6] }
+    ],
+    "mentor": {
+      "insight": "For each index i, the product except self is (product of everything to the left of i) times (product of everything to the right of i). Compute prefix products left-to-right into the output array, then multiply by a running suffix product right-to-left.",
+      "pitfalls": [
+        "Using total product divided by nums[i] violates the constraint and breaks on zeros",
+        "Multiplying -0 in JavaScript when zeros meet negative numbers (normalize or ignore -0)",
+        "Using O(n squared) nested loops"
+      ],
+      "hint_ladder": [
+        "Without division, you can split 'everything except index i' into two separate parts. What are they?",
+        "Can you precompute the product of elements strictly to the left in one forward pass, then the right side in a backward pass?",
+        "Fill out[i] with a running prefix product going left to right; then sweep right to left multiplying out[i] by a running suffix product."
+      ],
+      "optimal": "O(n) time, O(1) extra space excluding the output array.",
+      "keyterms": ["prefix product", "suffix product", "without division", "two passes"]
+    }
+  },
+  {
+    "id": "valid-sudoku",
+    "title": "Valid Sudoku",
+    "section": "Arrays & Hashing",
+    "sectionOrder": 1,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "Hash set",
+    "functionName": "isValidSudoku",
+    "signature": "function isValidSudoku(board)",
+    "params": [{ "name": "board", "type": "char[][]" }],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Check whether a partially filled 9 by 9 Sudoku board has no duplicate digits in any row, column, or 3 by 3 sub-box.",
+    "description": "Given a 9×9 grid `board` where empty squares contain `'.'` and filled squares hold digits `'1'` through `'9'`, verify that the current configuration obeys the Sudoku rules:\n\n- No digit repeats in any row.\n- No digit repeats in any column.\n- No digit repeats in any of the nine 3×3 sub-boxes.\n\nYou only need to validate the filled cells, not check whether the puzzle is solvable.",
+    "examples": [
+      {
+        "input": "board = [[\"5\",\"3\",\".\",\".\",\"7\",\".\",\".\",\".\",\".\"],[\"6\",\".\",\".\",\"1\",\"9\",\"5\",\".\",\".\",\".\"],[\".\",\"9\",\"8\",\".\",\".\",\".\",\".\",\"6\",\".\"],[\"8\",\".\",\".\",\".\",\"6\",\".\",\".\",\".\",\"3\"],[\"4\",\".\",\".\",\"8\",\".\",\"3\",\".\",\".\",\"1\"],[\"7\",\".\",\".\",\".\",\"2\",\".\",\".\",\".\",\"6\"],[\".\",\"6\",\".\",\".\",\".\",\".\",\"2\",\"8\",\".\"],[\".\",\".\",\".\",\"4\",\"1\",\"9\",\".\",\".\",\"5\"],[\".\",\".\",\".\",\".\",\"8\",\".\",\".\",\"7\",\"9\"]]",
+        "output": "true"
+      },
+      {
+        "input": "board = same with top-left changed from \"5\" to \"8\"",
+        "output": "false",
+        "explanation": "Two 8s appear in the first column and top-left 3×3 box"
+      }
+    ],
+    "constraints": [
+      "board.length == 9 and board[i].length == 9",
+      "Each cell is '.' or a digit from '1' to '9'"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[
+          ["5","3",".",".","7",".",".",".","."],
+          ["6",".",".","1","9","5",".",".","."],
+          [".","9","8",".",".",".",".","6","."],
+          ["8",".",".",".","6",".",".",".","3"],
+          ["4",".",".","8",".","3",".",".","1"],
+          ["7",".",".",".","2",".",".",".","6"],
+          [".","6",".",".",".",".","2","8","."],
+          [".",".",".","4","1","9",".",".","5"],
+          [".",".",".",".","8",".",".","7","9"]
+        ]],
+        "expected": true
+      },
+      {
+        "args": [[
+          ["5","3",".",".","7",".",".",".","5"],
+          ["6",".",".","1","9","5",".",".","."],
+          [".","9","8",".",".",".",".","6","."],
+          ["8",".",".",".","6",".",".",".","3"],
+          ["4",".",".","8",".","3",".",".","1"],
+          ["7",".",".",".","2",".",".",".","6"],
+          [".","6",".",".",".",".","2","8","."],
+          [".",".",".","4","1","9",".",".","5"],
+          [".",".",".",".","8",".",".","7","9"]
+        ]],
+        "expected": false
+      },
+      {
+        "args": [[
+          ["5","3",".",".","7",".",".",".","."],
+          ["6",".",".","1","9","5",".",".","."],
+          [".","9","8",".",".",".",".","6","."],
+          ["8",".",".",".","6",".",".",".","3"],
+          ["4",".",".","8",".","3",".",".","1"],
+          ["7",".",".",".","2",".",".",".","6"],
+          [".","6",".",".",".",".","2","8","."],
+          [".",".",".","4","1","9",".",".","5"],
+          ["5",".",".",".","8",".",".","7","9"]
+        ]],
+        "expected": false
+      },
+      {
+        "args": [[
+          ["5","3",".",".","7",".",".",".","."],
+          ["6",".",".","1","9","5",".",".","."],
+          [".","9","5",".",".",".",".","6","."],
+          ["8",".",".",".","6",".",".",".","3"],
+          ["4",".",".","8",".","3",".",".","1"],
+          ["7",".",".",".","2",".",".",".","6"],
+          [".","6",".",".",".",".","2","8","."],
+          [".",".",".","4","1","9",".",".","5"],
+          [".",".",".",".","8",".",".","7","9"]
+        ]],
+        "expected": false
+      },
+      {
+        "args": [[
+          [".",".",".",".",".",".",".",".","."],
+          [".",".",".",".",".",".",".",".","."],
+          [".",".",".",".",".",".",".",".","."],
+          [".",".",".",".",".",".",".",".","."],
+          [".",".",".",".",".",".",".",".","."],
+          [".",".",".",".",".",".",".",".","."],
+          [".",".",".",".",".",".",".",".","."],
+          [".",".",".",".",".",".",".",".","."],
+          [".",".",".",".",".",".",".",".","."]
+        ]],
+        "expected": true
+      }
+    ],
+    "mentor": {
+      "insight": "Maintain 9 sets for rows, 9 sets for columns, and 9 sets for 3x3 boxes. In a single pass over all 81 cells, ignore dots and map each cell (r, c) to box index Math.floor(r / 3) * 3 + Math.floor(c / 3); any duplicate fails immediately.",
+      "pitfalls": [
+        "Forgetting to skip '.' empty cells",
+        "Miscalculating the 3x3 box index with float division instead of integer floor division",
+        "Trying to solve the board with backtracking when only current validity is asked"
+      ],
+      "hint_ladder": [
+        "When you inspect a digit at row r and column c, which three groups must not already contain that digit?",
+        "How can you compute a single box number from 0 to 8 directly from r and c?",
+        "Create three arrays of 9 Sets (rows, cols, boxes); for every non-dot cell, check all three sets before adding the digit."
+      ],
+      "optimal": "O(1) time and O(1) space since the board is fixed at 9x9 (O(n squared) generalized to an n x n board).",
+      "keyterms": ["hash set", "sub-box index", "integer division", "validation"]
+    }
+  },
+  {
+    "id": "encode-and-decode-strings",
+    "title": "Encode and Decode Strings",
+    "section": "Arrays & Hashing",
+    "sectionOrder": 1,
+    "order": 8,
+    "difficulty": "Medium",
+    "topic": "String encoding",
+    "functionName": "encode",
+    "signature": "encode(strs) / decode(str)",
+    "params": [{ "name": "strs", "type": "string[]" }],
+    "returnType": "string[]",
+    "harness": "roundTrip",
+    "starterOverrides": {
+      "javascript": "function encode(strs) {\n  \n}\n\nfunction decode(str) {\n  \n}\n",
+      "typescript": "function encode(strs: string[]): string {\n  \n}\n\nfunction decode(str: string): string[] {\n  \n}\n",
+      "python": "def encode(strs: list[str]) -> str:\n    pass\n\ndef decode(s: str) -> list[str]:\n    pass\n",
+      "java": "class Solution {\n    public String encode(String[] strs) {\n        \n    }\n\n    public String[] decode(String s) {\n        \n    }\n}\n",
+      "cpp": "class Solution {\npublic:\n    std::string encode(std::vector<std::string>& strs) {\n        \n    }\n\n    std::vector<std::string> decode(std::string s) {\n        \n    }\n};\n",
+      "c": "char* encode(char** strs, int strsSize) {\n    \n}\n\nchar** decode(char* s, int* returnSize) {\n    \n}\n",
+      "csharp": "public class Solution {\n    public string Encode(string[] strs) {\n        \n    }\n\n    public string[] Decode(string s) {\n        \n    }\n}\n",
+      "rust": "impl Solution {\n    pub fn encode(strs: Vec<String>) -> String {\n        todo!()\n    }\n\n    pub fn decode(s: String) -> Vec<String> {\n        todo!()\n    }\n}\n"
+    },
+    "statement": "Design encode and decode functions to serialize a list of arbitrary strings into one string and restore the exact original list.",
+    "description": "Implement two functions: `encode(strs)` turns a list of strings into a single string, and `decode(str)` converts that single string back into the exact original list.\n\nInput strings may be empty and may contain any characters, including punctuation, spaces, digits, and delimiters, so avoid relying on a naive separator.",
+    "examples": [
+      {
+        "input": "strs = [\"lint\",\"code\",\"love\",\"you\"]",
+        "output": "[\"lint\",\"code\",\"love\",\"you\"]"
+      },
+      {
+        "input": "strs = [\"we\",\"say\",\":\",\"yes\"]",
+        "output": "[\"we\",\"say\",\":\",\"yes\"]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ strs.length ≤ 200",
+      "Strings may contain any UTF-16 character, including empty strings"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [["lint", "code", "love", "you"]], "expected": ["lint", "code", "love", "you"] },
+      { "args": [[]], "expected": [] },
+      { "args": [[""]], "expected": [""] },
+      { "args": [["", "", ""]], "expected": ["", "", ""] },
+      { "args": [["4#abc", "a#b:c", "hello\nworld", "with spaces", "#"]], "expected": ["4#abc", "a#b:c", "hello\nworld", "with spaces", "#"] }
+    ],
+    "mentor": {
+      "insight": "Use length-prefix framing: encode each string as its length, a delimiter like '#', and the raw characters (for example '4#lint'). During decode, read digits up to '#', parse the length, and slice exactly that many characters without scanning inside the payload.",
+      "pitfalls": [
+        "Splitting on a plain delimiter like ',' or '#' breaks when the input strings contain that character",
+        "Assuming lengths are always a single digit fails for strings of length 10 or more",
+        "Confusing an empty list [] with a list containing one empty string ['']"
+      ],
+      "hint_ladder": [
+        "Why does joining strings with a special separator fail if any character is allowed inside the strings?",
+        "If the decoder knew how many characters to read next, would characters inside the string still confuse it?",
+        "Prefix every string with len + '#' + word. In decode, find the next '#', parse the integer length, slice that exact substring, and advance the cursor."
+      ],
+      "optimal": "O(total characters) time and O(total characters) space for both encode and decode.",
+      "keyterms": ["length prefix", "serialization", "delimiter", "framing"]
+    }
+  },
+  {
+    "id": "longest-consecutive-sequence",
+    "title": "Longest Consecutive Sequence",
+    "section": "Arrays & Hashing",
+    "sectionOrder": 1,
+    "order": 9,
+    "difficulty": "Medium",
+    "topic": "Hash set",
+    "functionName": "longestConsecutive",
+    "signature": "function longestConsecutive(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given an unsorted integer array, return the length of the longest run of consecutive integer values in O(n) time.",
+    "description": "Given an unsorted array of integers `nums`, find the length of the longest sequence of consecutive integers (for instance `1, 2, 3, 4`).\n\nElements do not need to be adjacent in `nums`, and duplicates do not extend the streak. Aim for `O(n)` time complexity.",
+    "examples": [
+      {
+        "input": "nums = [100,4,200,1,3,2]",
+        "output": "4",
+        "explanation": "The sequence is [1, 2, 3, 4]"
+      },
+      {
+        "input": "nums = [0,3,7,2,5,8,4,6,0,1]",
+        "output": "9"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[100, 4, 200, 1, 3, 2]], "expected": 4 },
+      { "args": [[0, 3, 7, 2, 5, 8, 4, 6, 0, 1]], "expected": 9 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[1, 0, 1, 2]], "expected": 3 },
+      { "args": [[9, 1, 4, 7, 3, -1, 0, 5, 8, -1, 6]], "expected": 7 }
+    ],
+    "mentor": {
+      "insight": "Put all numbers into a hash set and iterate over the unique values. Only start counting upward from a number n when n - 1 is absent from the set, guaranteeing each streak is walked exactly once.",
+      "pitfalls": [
+        "Sorting first takes O(n log n) instead of O(n)",
+        "Counting upward from every element (without checking !set.has(n - 1)) degrades to O(n squared)",
+        "Iterating over the original array instead of the Set can redo the same sequence start many times on duplicate inputs"
+      ],
+      "hint_ladder": [
+        "In the sequence 1, 2, 3, 4, what makes the number 1 special compared to 2, 3, and 4?",
+        "Using a Set, how can you test in O(1) time whether a number is the start of a consecutive run?",
+        "Insert all numbers into a Set; for each unique num where num - 1 is not in the Set, advance curr = num + 1 while curr is in the Set and track max length."
+      ],
+      "optimal": "O(n) time, O(n) space with a hash set.",
+      "keyterms": ["hash set", "sequence start", "consecutive", "linear time"]
+    }
+  }
+]

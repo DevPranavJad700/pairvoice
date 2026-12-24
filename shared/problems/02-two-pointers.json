@@ -1,0 +1,280 @@
+[
+  {
+    "id": "valid-palindrome",
+    "title": "Valid Palindrome",
+    "section": "Two Pointers",
+    "sectionOrder": 2,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Two pointers",
+    "functionName": "isPalindrome",
+    "signature": "function isPalindrome(s)",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if string s reads the same forward and backward after converting letters to lowercase and removing non-alphanumeric characters.",
+    "description": "Given a string `s`, return `true` if it is a palindrome after converting uppercase letters to lowercase and ignoring all non-alphanumeric characters (keep only `a-z`, `A-Z`, and `0-9`).",
+    "examples": [
+      {
+        "input": "s = \"A man, a plan, a canal: Panama\"",
+        "output": "true",
+        "explanation": "Cleaned string is \"amanaplanacanalpanama\""
+      },
+      {
+        "input": "s = \"race a car\"",
+        "output": "false",
+        "explanation": "Cleaned string is \"raceacar\""
+      },
+      {
+        "input": "s = \" \"",
+        "output": "true"
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 2 × 10⁵",
+      "s consists of printable ASCII characters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["A man, a plan, a canal: Panama"], "expected": true },
+      { "args": ["race a car"], "expected": false },
+      { "args": [" "], "expected": true },
+      { "args": ["0P"], "expected": false },
+      { "args": [".,"], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Place left and right pointers at the two ends of s. Advance each pointer past non-alphanumeric characters, then compare the lowercased characters and move both inward until they meet.",
+      "pitfalls": [
+        "Forgetting that digits 0-9 count as alphanumeric (e.g. '0P' is false, not true)",
+        "Forgetting to check left < right inside the inner skip loops",
+        "Allocating a cleaned copy and reversed copy uses O(n) extra memory instead of O(1)"
+      ],
+      "hint_ladder": [
+        "If you compare characters from the outside working inward, what should happen when a pointer lands on a comma or space?",
+        "How do you avoid building a brand-new filtered string so space stays O(1)?",
+        "Use left and right pointers; skip non-alphanumeric chars while left < right, compare lowercased chars, return false on mismatch, else advance both."
+      ],
+      "optimal": "O(n) time, O(1) space with converging two pointers.",
+      "keyterms": ["two pointers", "palindrome", "alphanumeric", "in-place"]
+    }
+  },
+  {
+    "id": "two-sum-ii",
+    "title": "Two Sum II - Input Array Is Sorted",
+    "section": "Two Pointers",
+    "sectionOrder": 2,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Two pointers",
+    "functionName": "twoSum",
+    "signature": "function twoSum(numbers, target)",
+    "params": [
+      { "name": "numbers", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Given a sorted integer array numbers and a target, return the 1-indexed positions of the two numbers that add up to target using constant extra space.",
+    "description": "Given a 1-indexed array of integers `numbers` sorted in non-decreasing order, find the unique pair of elements that sum to `target`.\n\nReturn `[index1, index2]` (1-based, with `index1 < index2`). Do not reuse the same element, and use only `O(1)` extra space.",
+    "examples": [
+      {
+        "input": "numbers = [2,7,11,15], target = 9",
+        "output": "[1,2]",
+        "explanation": "2 + 7 = 9 at 1-based positions 1 and 2"
+      },
+      {
+        "input": "numbers = [2,3,4], target = 6",
+        "output": "[1,3]"
+      },
+      {
+        "input": "numbers = [-1,0], target = -1",
+        "output": "[1,2]"
+      }
+    ],
+    "constraints": [
+      "2 ≤ numbers.length ≤ 3 × 10⁴",
+      "numbers is sorted in non-decreasing order with exactly one solution"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 7, 11, 15], 9], "expected": [1, 2] },
+      { "args": [[2, 3, 4], 6], "expected": [1, 3] },
+      { "args": [[-1, 0], -1], "expected": [1, 2] },
+      { "args": [[1, 2, 3, 4, 4, 9, 56, 90], 8], "expected": [4, 5] },
+      { "args": [[-5, -3, 0, 2, 6], -3], "expected": [1, 4] }
+    ],
+    "mentor": {
+      "insight": "Because numbers is sorted, place left at the start and right at the end. If the sum is too small, increment left to raise it; if too large, decrement right to lower it; stop when they match and return 1-based indices.",
+      "pitfalls": [
+        "Returning 0-based indices instead of 1-based indices",
+        "Using a hash map spends O(n) extra space when sorted order allows O(1) space",
+        "Handling duplicate values incorrectly (returning the same index twice)"
+      ],
+      "hint_ladder": [
+        "With the array already sorted, if the sum of the first and last numbers is bigger than target, which number can never be part of the answer?",
+        "How can you shrink the search window from both ends while guaranteeing you never skip the valid pair?",
+        "Start left = 0 and right = numbers.length - 1; compare numbers[left] + numbers[right] to target, move left++ or right--, and return [left + 1, right + 1]."
+      ],
+      "optimal": "O(n) time, O(1) space with two pointers.",
+      "keyterms": ["two pointers", "sorted array", "1-indexed", "constant space"]
+    }
+  },
+  {
+    "id": "3sum",
+    "title": "3Sum",
+    "section": "Two Pointers",
+    "sectionOrder": 2,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Two pointers",
+    "functionName": "threeSum",
+    "signature": "function threeSum(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return all unique triplets in nums whose values sum to zero, with no duplicate triplets in the output.",
+    "description": "Given an integer array `nums`, return every distinct triplet `[nums[i], nums[j], nums[k]]` using three different indices such that `nums[i] + nums[j] + nums[k] === 0`.\n\nThe output must not contain duplicate triplets, and order does not matter.",
+    "examples": [
+      {
+        "input": "nums = [-1,0,1,2,-1,-4]",
+        "output": "[[-1,-1,2],[-1,0,1]]"
+      },
+      { "input": "nums = [0,1,1]", "output": "[]" },
+      { "input": "nums = [0,0,0]", "output": "[[0,0,0]]" }
+    ],
+    "constraints": [
+      "3 ≤ nums.length ≤ 3000",
+      "-10⁵ ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "sortedGroups",
+    "tests": [
+      {
+        "args": [[-1, 0, 1, 2, -1, -4]],
+        "expected": [[-1, -1, 2], [-1, 0, 1]]
+      },
+      { "args": [[0, 1, 1]], "expected": [] },
+      { "args": [[0, 0, 0]], "expected": [[0, 0, 0]] },
+      { "args": [[0, 0, 0, 0]], "expected": [[0, 0, 0]] },
+      {
+        "args": [[-2, 0, 1, 1, 2]],
+        "expected": [[-2, 0, 2], [-2, 1, 1]]
+      }
+    ],
+    "mentor": {
+      "insight": "Sort nums first. Fix each unique anchor nums[i] (stopping early once nums[i] > 0) and run sorted Two Sum with left and right pointers on the suffix, skipping adjacent duplicates whenever a match is recorded.",
+      "pitfalls": [
+        "Sorting lexicographically in JS with nums.sort() instead of numeric nums.sort((a, b) => a - b)",
+        "Forgetting to skip duplicate anchors or duplicate left/right values after recording a triplet",
+        "Using a triple nested loop yields O(n cubed)"
+      ],
+      "hint_ladder": [
+        "If you lock in the first number of a triplet, what familiar problem remains on the rest of the array?",
+        "Why does sorting the array first help with both speed and avoiding duplicate triplets?",
+        "Sort numerically; for each i skipping duplicates, use left = i + 1 and right = n - 1 to match -nums[i], pushing matches and advancing past duplicate left values."
+      ],
+      "optimal": "O(n squared) time, O(1) extra space excluding the sort and output.",
+      "keyterms": ["two pointers", "3sum", "deduplication", "numeric sort"]
+    }
+  },
+  {
+    "id": "container-with-most-water",
+    "title": "Container With Most Water",
+    "section": "Two Pointers",
+    "sectionOrder": 2,
+    "order": 4,
+    "difficulty": "Medium",
+    "topic": "Two pointers",
+    "functionName": "maxArea",
+    "signature": "function maxArea(height)",
+    "params": [{ "name": "height", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Choose two vertical lines in height that together with the x-axis hold the most water, and return that maximum area.",
+    "description": "Given an integer array `height` where `height[i]` is the height of a vertical line at x-coordinate `i`, pick two indices `i < j` that maximize `(j - i) * Math.min(height[i], height[j])`.\n\nReturn that maximum water area.",
+    "examples": [
+      {
+        "input": "height = [1,8,6,2,5,4,8,3,7]",
+        "output": "49",
+        "explanation": "Lines at indices 1 (height 8) and 8 (height 7) give width 7 × height 7 = 49"
+      },
+      { "input": "height = [1,1]", "output": "1" }
+    ],
+    "constraints": [
+      "2 ≤ height.length ≤ 10⁵",
+      "0 ≤ height[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 8, 6, 2, 5, 4, 8, 3, 7]], "expected": 49 },
+      { "args": [[1, 1]], "expected": 1 },
+      { "args": [[4, 3, 2, 1, 4]], "expected": 16 },
+      { "args": [[1, 2, 1]], "expected": 2 },
+      { "args": [[0, 2, 0, 10, 10, 0]], "expected": 10 }
+    ],
+    "mentor": {
+      "insight": "Start with the widest pair (left = 0, right = n - 1). Area is bounded by the shorter wall, so moving the taller wall inward can never increase the area because width shrinks while the bottleneck height stays at most the same. Always advance the shorter side.",
+      "pitfalls": [
+        "Checking all pairs takes O(n squared)",
+        "Moving the taller pointer instead of the shorter pointer misses the optimal container",
+        "Confusing this problem with Trapping Rain Water (this picks only two walls, ignoring bars between them)"
+      ],
+      "hint_ladder": [
+        "Start at the two outermost lines so width is maximized. What limits the water height between them?",
+        "If width strictly decreases on the next step, which wall must you replace to have any chance of getting a larger area?",
+        "While left < right, update best = max(best, (right - left) * min(height[left], height[right])); move left++ if height[left] < height[right], else right--."
+      ],
+      "optimal": "O(n) time, O(1) space with two pointers.",
+      "keyterms": ["two pointers", "greedy", "shorter wall", "area"]
+    }
+  },
+  {
+    "id": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "section": "Two Pointers",
+    "sectionOrder": 2,
+    "order": 5,
+    "difficulty": "Hard",
+    "topic": "Two pointers",
+    "functionName": "trap",
+    "signature": "function trap(height)",
+    "params": [{ "name": "height", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given elevation bars of width 1, compute how much water is trapped between them after raining.",
+    "description": "Given `n` non-negative integers representing bar heights along an elevation map (each bar has width `1`), compute the total volume of rainwater trapped after it rains.",
+    "examples": [
+      {
+        "input": "height = [0,1,0,2,1,0,1,3,2,1,2,1]",
+        "output": "6"
+      },
+      { "input": "height = [4,2,0,3,2,5]", "output": "9" }
+    ],
+    "constraints": [
+      "1 ≤ height.length ≤ 2 × 10⁴",
+      "0 ≤ height[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]], "expected": 6 },
+      { "args": [[4, 2, 0, 3, 2, 5]], "expected": 9 },
+      { "args": [[2, 0, 2]], "expected": 2 },
+      { "args": [[1, 2, 3]], "expected": 0 },
+      { "args": [[5]], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Water above index i equals min(maxLeft[i], maxRight[i]) - height[i] (clamped at 0). Two pointers converging inward with running leftMax and rightMax solve it in O(1) space because whichever max is smaller is already the bottleneck.",
+      "pitfalls": [
+        "Computing maxLeft and maxRight inside a loop gives O(n squared)",
+        "Forgetting that bars can't hold negative water",
+        "Advancing the wrong pointer (always advance the side with the smaller running max)"
+      ],
+      "hint_ladder": [
+        "At any single column, what determines how high the water can rise right above it?",
+        "You can precompute prefix and suffix maximum arrays — or shrink two pointers from both ends. Which side is safe to finalize first?",
+        "Move left and right pointers inward tracking leftMax and rightMax; always process and advance the side with the smaller max."
+      ],
+      "optimal": "O(n) time, O(1) space with two pointers (or O(n) space with prefix/suffix max arrays).",
+      "keyterms": ["rain water", "two pointers", "leftMax", "rightMax", "bottleneck"]
+    }
+  }
+]

@@ -1,0 +1,54 @@
+# Runs the scenarios in agent/scenarios.yaml against PairVoice on LiveKit Cloud.
+# Simulations spend real inference, so this runs on merges to main and on demand.
+# Skips gracefully when LiveKit Cloud secrets are not configured (e.g. on forks).
+name: Simulations
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent
+    env:
+      LIVEKIT_URL: ${{ secrets.LIVEKIT_URL }}
+      LIVEKIT_API_KEY: ${{ secrets.LIVEKIT_API_KEY }}
+      LIVEKIT_API_SECRET: ${{ secrets.LIVEKIT_API_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "$LIVEKIT_URL" ] || [ -z "$LIVEKIT_API_KEY" ] || [ -z "$LIVEKIT_API_SECRET" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "LiveKit secrets not configured; skipping simulations."
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install uv
+        if: steps.secrets.outputs.enabled == 'true'
+        uses: astral-sh/setup-uv@v5
+      - name: Set up Python
+        if: steps.secrets.outputs.enabled == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install dependencies
+        if: steps.secrets.outputs.enabled == 'true'
+        run: uv sync --locked
+      - name: Download model files
+        if: steps.secrets.outputs.enabled == 'true'
+        run: uv run -m livekit.agents download-files
+      - name: Install LiveKit CLI
+        if: steps.secrets.outputs.enabled == 'true'
+        run: curl -sSL https://get.livekit.io/cli | bash
+      - name: Run simulations
+        if: steps.secrets.outputs.enabled == 'true'
+        run: lk agent simulate text --scenarios scenarios.yaml

@@ -1,0 +1,1487 @@
+[
+  {
+    "id": "implement-lower-bound",
+    "title": "Lower Bound",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Binary search",
+    "subtopic": "1D Arrays",
+    "functionName": "lowerBound",
+    "signature": "function lowerBound(nums, target)",
+    "harness": "function",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Return the smallest index in a sorted array nums where nums[i] is greater than or equal to target, or nums.length if none exists.",
+    "description": "Given a non-decreasing integer array `nums` and an integer `target`, return the smallest index `i` such that `nums[i] >= target`.\n\nIf every element in `nums` is strictly smaller than `target`, return `nums.length`. Aim for `O(log n)` time complexity.",
+    "examples": [
+      {
+        "input": "nums = [1,2,2,3], target = 2",
+        "output": "1",
+        "explanation": "Index 1 is the first position where nums[i] >= 2."
+      },
+      {
+        "input": "nums = [3,5,8,15,19], target = 20",
+        "output": "5",
+        "explanation": "No element is >= 20, so return nums.length."
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i], target ≤ 10⁹",
+      "nums is sorted in non-decreasing order"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 2, 3], 2], "expected": 1 },
+      { "args": [[3, 5, 8, 15, 19], 9], "expected": 3 },
+      { "args": [[3, 5, 8, 15, 19], 20], "expected": 5 },
+      { "args": [[3, 5, 8, 15, 19], 1], "expected": 0 },
+      { "args": [[5], 5], "expected": 0 },
+      { "args": [[5], 6], "expected": 1 },
+      { "args": [[-10, -5, -5, 0, 4], -5], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Maintain an answer candidate initialized to nums.length. Whenever nums[mid] >= target, record mid as a possible answer and search strictly left to see if an earlier index also qualifies.",
+      "pitfalls": [
+        "Returning immediately when nums[mid] == target misses earlier duplicates",
+        "Initializing the fallback answer to -1 instead of nums.length",
+        "Updating right = mid inside a left <= right loop causes an infinite loop"
+      ],
+      "hint_ladder": [
+        "If nums[mid] satisfies nums[mid] >= target, could there still be a valid index to its left?",
+        "Store a default answer of nums.length, and tighten it whenever the midpoint meets the condition.",
+        "While left <= right: if nums[mid] >= target set ans = mid and right = mid - 1, else set left = mid + 1."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["lower bound", "binary search", "duplicates", "search boundary"]
+    }
+  },
+  {
+    "id": "implement-upper-bound",
+    "title": "Upper Bound",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 3,
+    "difficulty": "Easy",
+    "topic": "Binary search",
+    "subtopic": "1D Arrays",
+    "functionName": "upperBound",
+    "signature": "function upperBound(nums, target)",
+    "harness": "function",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Return the smallest index in a sorted array nums where nums[i] is strictly greater than target, or nums.length if none exists.",
+    "description": "Given a non-decreasing integer array `nums` and an integer `target`, return the smallest index `i` such that `nums[i] > target`.\n\nIf no element exceeds `target`, return `nums.length`. Aim for `O(log n)` time complexity.",
+    "examples": [
+      {
+        "input": "nums = [1,2,2,3], target = 2",
+        "output": "3",
+        "explanation": "nums[3] = 3 is the first element strictly greater than 2."
+      },
+      {
+        "input": "nums = [2,3,6,7,8,8,11], target = 11",
+        "output": "7"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i], target ≤ 10⁹",
+      "nums is sorted in non-decreasing order"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 2, 3], 2], "expected": 3 },
+      { "args": [[2, 3, 6, 7, 8, 8, 11], 6], "expected": 3 },
+      { "args": [[2, 3, 6, 7, 8, 8, 11], 11], "expected": 7 },
+      { "args": [[2, 3, 6, 7, 8, 8, 11], 1], "expected": 0 },
+      { "args": [[4, 4, 4, 4], 4], "expected": 4 },
+      { "args": [[4], 3], "expected": 0 },
+      { "args": [[-8, -3, -3, 0, 2], -3], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "Upper bound mirrors lower bound with one strict inequality change: treat nums[mid] > target as valid, save mid, and keep searching left. Equal elements must be skipped to the right.",
+      "pitfalls": [
+        "Using >= instead of > computes lower bound instead of upper bound",
+        "Forgetting to return nums.length when target is greater than or equal to the maximum element",
+        "Stopping early on equality instead of advancing left past duplicates"
+      ],
+      "hint_ladder": [
+        "How does the condition for upper bound differ from lower bound when nums[mid] equals target?",
+        "Whenever nums[mid] <= target, where must the first strictly larger value live?",
+        "Initialize ans = nums.length; while left <= right, if nums[mid] > target set ans = mid and right = mid - 1, else left = mid + 1."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["upper bound", "strict inequality", "binary search", "duplicates"]
+    }
+  },
+  {
+    "id": "search-insert-position",
+    "title": "Search Insert Position",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 4,
+    "difficulty": "Easy",
+    "topic": "Binary search",
+    "subtopic": "1D Arrays",
+    "functionName": "searchInsert",
+    "signature": "function searchInsert(nums, target)",
+    "harness": "function",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Return target's index in a sorted array of distinct integers, or the index where it should be inserted to keep the array sorted.",
+    "description": "Given a sorted array `nums` of distinct integers and an integer `target`, return the index where `target` is found. If it is absent, return the index where it would belong to preserve ascending order.\n\nSolve it in `O(log n)` time.",
+    "examples": [
+      { "input": "nums = [1,3,5,6], target = 5", "output": "2" },
+      { "input": "nums = [1,3,5,6], target = 2", "output": "1" },
+      { "input": "nums = [1,3,5,6], target = 7", "output": "4" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁴",
+      "-10⁴ ≤ nums[i], target ≤ 10⁴",
+      "nums contains distinct values sorted in ascending order"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 3, 5, 6], 5], "expected": 2 },
+      { "args": [[1, 3, 5, 6], 2], "expected": 1 },
+      { "args": [[1, 3, 5, 6], 7], "expected": 4 },
+      { "args": [[1, 3, 5, 6], 0], "expected": 0 },
+      { "args": [[5], 5], "expected": 0 },
+      { "args": [[5], 2], "expected": 0 },
+      { "args": [[5], 9], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "The insertion position is literally the lower bound of target: the smallest index i with nums[i] >= target, or nums.length if all elements are smaller. After a standard while (left <= right) loop ends without finding target, left sits right at that insertion index.",
+      "pitfalls": [
+        "Returning right instead of left when the loop terminates (right is one slot too small)",
+        "Forgetting insertion past the last element at index nums.length",
+        "Scanning linearly instead of halving the search interval"
+      ],
+      "hint_ladder": [
+        "Compare this task with finding the lower bound of target — are the two indices ever different?",
+        "When a standard binary search loop exits with left > right, what holds true about elements before left and from left onward?",
+        "Run standard binary search; return mid on equality, otherwise return left after the loop terminates."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["insertion index", "lower bound", "binary search", "loop invariant"]
+    }
+  },
+  {
+    "id": "floor-and-ceil-in-sorted-array",
+    "title": "Floor and Ceil in Sorted Array",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 5,
+    "difficulty": "Easy",
+    "topic": "Binary search",
+    "subtopic": "1D Arrays",
+    "functionName": "floorAndCeil",
+    "signature": "function floorAndCeil(nums, target)",
+    "harness": "function",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "statement": "Given a sorted array of non-negative integers and target, return [floor, ceil] where floor is the largest element <= target and ceil is the smallest >= target, using -1 if absent.",
+    "description": "Given a non-decreasing array `nums` of non-negative integers and an integer `target`, return a two-element array `[floor, ceil]`:\n\n- `floor` is the greatest element in `nums` that is less than or equal to `target`, or `-1` if none exists.\n- `ceil` is the smallest element in `nums` that is greater than or equal to `target`, or `-1` if none exists.\n\nNotice you must return the **values**, not their indices. Aim for `O(log n)` time.",
+    "examples": [
+      { "input": "nums = [3,4,4,7,8,10], target = 5", "output": "[4,7]" },
+      { "input": "nums = [3,4,4,7,8,10], target = 8", "output": "[8,8]" },
+      { "input": "nums = [3,4,4,7,8,10], target = 2", "output": "[-1,3]" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "0 ≤ nums[i], target ≤ 10⁹",
+      "nums is sorted in non-decreasing order"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 4, 4, 7, 8, 10], 5], "expected": [4, 7] },
+      { "args": [[3, 4, 4, 7, 8, 10], 8], "expected": [8, 8] },
+      { "args": [[3, 4, 4, 7, 8, 10], 2], "expected": [-1, 3] },
+      { "args": [[3, 4, 4, 7, 8, 10], 15], "expected": [10, -1] },
+      { "args": [[0, 5, 10], 0], "expected": [0, 0] },
+      { "args": [[7], 7], "expected": [7, 7] },
+      { "args": [[7], 4], "expected": [-1, 7] }
+    ],
+    "mentor": {
+      "insight": "Ceil is the value at the lower bound index (smallest nums[i] >= target). Floor is the largest nums[i] <= target, which you can track in the same binary search loop whenever nums[mid] <= target — or read just before the lower bound if target is absent.",
+      "pitfalls": [
+        "Returning indices instead of element values",
+        "Treating 0 as falsy instead of checking against -1",
+        "Forgetting to check out-of-bounds when target is smaller than nums[0] or larger than nums[n - 1]"
+      ],
+      "hint_ladder": [
+        "When you inspect nums[mid] during binary search, which of floor or ceil can you update if nums[mid] <= target?",
+        "What if nums[mid] == target — can you determine both floor and ceil right away?",
+        "Initialize floor = -1, ceil = -1. While left <= right: if nums[mid] == target return [nums[mid], nums[mid]]; if nums[mid] < target set floor = nums[mid], left = mid + 1; else set ceil = nums[mid], right = mid - 1."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["floor", "ceil", "lower bound", "binary search"]
+    }
+  },
+  {
+    "id": "find-first-and-last-position",
+    "title": "Find First and Last Position of Element in Sorted Array",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Binary search",
+    "subtopic": "1D Arrays",
+    "functionName": "searchRange",
+    "signature": "function searchRange(nums, target)",
+    "harness": "function",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "statement": "Return the starting and ending indices of target in a non-decreasing array, or [-1, -1] if target is absent, in O(log n) time.",
+    "description": "Given an integer array `nums` sorted in non-decreasing order and an integer `target`, return `[first, last]` giving the earliest and latest indices where `target` appears.\n\nIf `target` is not present (including when `nums` is empty), return `[-1, -1]`. Achieve `O(log n)` runtime complexity.",
+    "examples": [
+      { "input": "nums = [5,7,7,8,8,10], target = 8", "output": "[3,4]" },
+      { "input": "nums = [5,7,7,8,8,10], target = 6", "output": "[-1,-1]" },
+      { "input": "nums = [], target = 0", "output": "[-1,-1]" }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i], target ≤ 10⁹",
+      "nums is sorted in non-decreasing order"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 7, 7, 8, 8, 10], 8], "expected": [3, 4] },
+      { "args": [[5, 7, 7, 8, 8, 10], 6], "expected": [-1, -1] },
+      { "args": [[], 0], "expected": [-1, -1] },
+      { "args": [[1], 1], "expected": [0, 0] },
+      { "args": [[1], 2], "expected": [-1, -1] },
+      { "args": [[2, 2, 2, 2], 2], "expected": [0, 3] },
+      { "args": [[1, 2, 3, 4, 5], 5], "expected": [4, 4] }
+    ],
+    "mentor": {
+      "insight": "Run two targeted binary searches: one that biases left on equality to find the first occurrence, and one that biases right on equality to find the last occurrence. Alternatively, compute lowerBound(target) and upperBound(target) - 1, verifying the element exists.",
+      "pitfalls": [
+        "Expanding linearly outward after finding one occurrence degrades to O(n) when all elements match target",
+        "Skipping the existence check after computing lowerBound causes out-of-bounds reads or wrong pairs",
+        "Forgetting empty array input"
+      ],
+      "hint_ladder": [
+        "If you find target once and walk left and right with a loop, what happens when the entire array equals target?",
+        "How can you run two binary searches — one pushing left and one pushing right whenever nums[mid] == target?",
+        "Find first with lowerBound(nums, target). If first === nums.length || nums[first] !== target return [-1, -1]; otherwise return [first, upperBound(nums, target) - 1]."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["lower bound", "upper bound", "range search", "duplicates"]
+    }
+  },
+  {
+    "id": "count-occurrences-in-sorted-array",
+    "title": "Count Occurrences in Sorted Array",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 7,
+    "difficulty": "Easy",
+    "topic": "Binary search",
+    "subtopic": "1D Arrays",
+    "functionName": "countOccurrences",
+    "signature": "function countOccurrences(nums, target)",
+    "harness": "function",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Return the number of times target appears in a sorted non-decreasing array in O(log n) time.",
+    "description": "Given a non-decreasing integer array `nums` and an integer `target`, return how many times `target` occurs in `nums`.\n\nIf `target` does not appear, return `0`. Aim for `O(log n)` time complexity.",
+    "examples": [
+      { "input": "nums = [2,2,3,3,3,3,4], target = 3", "output": "4" },
+      { "input": "nums = [1,1,2,2,2,3], target = 4", "output": "0" }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i], target ≤ 10⁹",
+      "nums is sorted in non-decreasing order"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 2, 3, 3, 3, 3, 4], 3], "expected": 4 },
+      { "args": [[1, 1, 2, 2, 2, 3], 4], "expected": 0 },
+      { "args": [[], 5], "expected": 0 },
+      { "args": [[7, 7, 7, 7, 7], 7], "expected": 5 },
+      { "args": [[7], 7], "expected": 1 },
+      { "args": [[7], 3], "expected": 0 },
+      { "args": [[-5, -5, -1, 0, 2], -5], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "All copies of target form a contiguous block in a sorted array. Its length is simply upperBound(target) - lowerBound(target), which automatically evaluates to 0 when target is absent.",
+      "pitfalls": [
+        "Using last - first + 1 without checking if target exists returns 1 when both are -1",
+        "Linearly scanning or expanding from a single match takes O(n) worst case",
+        "Off-by-one error between lowerBound and upperBound"
+      ],
+      "hint_ladder": [
+        "Because nums is sorted, where do all copies of target sit relative to each other?",
+        "If you know the first index >= target and the first index > target, how do you get the count?",
+        "Compute upperBound(nums, target) - lowerBound(nums, target) and return the difference."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["lower bound", "upper bound", "frequency", "sorted array"]
+    }
+  },
+  {
+    "id": "search-in-rotated-sorted-array-ii",
+    "title": "Search in Rotated Sorted Array II",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 9,
+    "difficulty": "Medium",
+    "topic": "Binary search",
+    "subtopic": "1D Arrays",
+    "functionName": "search",
+    "signature": "function search(nums, target)",
+    "harness": "function",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "bool",
+    "statement": "Return true if target exists in a rotated non-decreasing array that may contain duplicate values, and false otherwise.",
+    "description": "A non-decreasing integer array `nums` (which may contain **duplicates**) has been rotated at an unknown pivot index.\n\nGiven `nums` and an integer `target`, return `true` if `target` is in `nums`, and `false` otherwise. Aim to minimize operations beyond a full scan.",
+    "examples": [
+      { "input": "nums = [2,5,6,0,0,1,2], target = 0", "output": "true" },
+      { "input": "nums = [2,5,6,0,0,1,2], target = 3", "output": "false" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 5000",
+      "-10⁴ ≤ nums[i], target ≤ 10⁴",
+      "nums is a rotated non-decreasing array"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 5, 6, 0, 0, 1, 2], 0], "expected": true },
+      { "args": [[2, 5, 6, 0, 0, 1, 2], 3], "expected": false },
+      { "args": [[1, 0, 1, 1, 1], 0], "expected": true },
+      { "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1], 2], "expected": true },
+      { "args": [[1, 1, 1, 1, 1], 2], "expected": false },
+      { "args": [[3, 1], 1], "expected": true },
+      { "args": [[1], 1], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Just like the distinct version, one half is normally sorted. The only ambiguous case is nums[left] == nums[mid] == nums[right]; since we already checked nums[mid] != target, neither boundary equals target, so safely shrink both ends (left++, right--) and continue.",
+      "pitfalls": [
+        "Assuming nums[left] <= nums[mid] always guarantees a sorted left half fails on inputs like [1, 0, 1, 1, 1]",
+        "Claiming strict O(log n) worst-case complexity: when almost all elements are identical, shrinking ends takes O(n) worst case",
+        "Checking target == nums[mid] after shrinking bounds can skip a match"
+      ],
+      "hint_ladder": [
+        "Try running the distinct rotated-array logic on [1, 0, 1, 1, 1] looking for 0 — where does it break?",
+        "If nums[left], nums[mid], and nums[right] are all equal and not equal to target, can you discard both endpoints?",
+        "Check nums[mid] == target first. If nums[left] == nums[mid] && nums[mid] == nums[right], do left++ and right-- and continue; else pick the sorted half as usual."
+      ],
+      "optimal": "O(log n) average time, O(n) worst-case time when duplicates dominate, O(1) space.",
+      "keyterms": ["rotated array", "duplicates", "shrinking bounds", "binary search"]
+    }
+  },
+  {
+    "id": "find-rotation-count",
+    "title": "Find How Many Times Array Is Rotated",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 11,
+    "difficulty": "Easy",
+    "topic": "Binary search",
+    "subtopic": "1D Arrays",
+    "functionName": "findRotationCount",
+    "signature": "function findRotationCount(nums)",
+    "harness": "function",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "statement": "Return how many times a strictly increasing array has been right-rotated, which equals the index of its minimum element.",
+    "description": "An ascending array of distinct integers has been rotated right between `0` and `nums.length - 1` times.\n\nReturn the rotation count `k` (equivalently, the index of the smallest element in `nums`) in `O(log n)` time.",
+    "examples": [
+      {
+        "input": "nums = [4,5,6,7,0,1,2]",
+        "output": "4",
+        "explanation": "The minimum element 0 sits at index 4."
+      },
+      { "input": "nums = [1,2,3,4,5]", "output": "0" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹",
+      "All elements in nums are distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 5, 6, 7, 0, 1, 2]], "expected": 4 },
+      { "args": [[1, 2, 3, 4, 5]], "expected": 0 },
+      { "args": [[2, 3, 4, 5, 1]], "expected": 4 },
+      { "args": [[2, 1]], "expected": 1 },
+      { "args": [[1]], "expected": 0 },
+      { "args": [[5, 6, 1, 2, 3, 4]], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Each right rotation shifts the minimum element one slot to the right, so the rotation count equals the index of the minimum. Compare nums[mid] with nums[right] to narrow onto that index without losing it.",
+      "pitfalls": [
+        "Returning the minimum value instead of its index",
+        "Setting right = mid - 1 when nums[mid] <= nums[right] can step past the pivot",
+        "Returning nums.length instead of 0 for an already sorted array"
+      ],
+      "hint_ladder": [
+        "In a rotated array starting from [0, 1, 2, 3], where does the original index-0 element end up after k right rotations?",
+        "Compare nums[mid] with nums[right]: which side must contain the minimum element?",
+        "While left < right: if nums[mid] > nums[right] set left = mid + 1, else set right = mid; return left."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["rotation count", "pivot index", "rotated array", "binary search"]
+    }
+  },
+  {
+    "id": "single-element-in-a-sorted-array",
+    "title": "Single Element in a Sorted Array",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 12,
+    "difficulty": "Medium",
+    "topic": "Binary search",
+    "subtopic": "1D Arrays",
+    "functionName": "singleNonDuplicate",
+    "signature": "function singleNonDuplicate(nums)",
+    "harness": "function",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "statement": "Find the only element that appears once in a sorted array where every other element appears exactly twice, in O(log n) time and O(1) space.",
+    "description": "Given a sorted array `nums` where every integer appears exactly twice except for one unique integer that appears once, return that single element.\n\nYour solution must run in `O(log n)` time and `O(1)` extra space.",
+    "examples": [
+      { "input": "nums = [1,1,2,3,3,4,4,8,8]", "output": "2" },
+      { "input": "nums = [3,3,7,7,10,11,11]", "output": "10" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "nums.length is odd",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 1, 2, 3, 3, 4, 4, 8, 8]], "expected": 2 },
+      { "args": [[3, 3, 7, 7, 10, 11, 11]], "expected": 10 },
+      { "args": [[1, 2, 2, 3, 3]], "expected": 1 },
+      { "args": [[1, 1, 2, 2, 3]], "expected": 3 },
+      { "args": [[9]], "expected": 9 },
+      { "args": [[-5, -5, -2, -1, -1]], "expected": -2 }
+    ],
+    "mentor": {
+      "insight": "Before the single element, every pair starts at an even index and ends at an odd index. After the single element, that parity flips to (odd, even). Snap mid to an even index and compare nums[mid] with nums[mid + 1] to discard half the array cleanly.",
+      "pitfalls": [
+        "Using XOR gives O(n) time instead of O(log n)",
+        "Out-of-bounds access when checking mid - 1 or mid + 1 at array edges",
+        "Forgetting to move left by 2 (or snap mid to even) breaks pair alignment"
+      ],
+      "hint_ladder": [
+        "Look at the index parity (even vs. odd) of matching pairs before and after the unique element.",
+        "If you force mid to always be even, what does nums[mid] === nums[mid + 1] tell you?",
+        "Search [0, n - 1] with while (left < right): make mid even (if mid % 2 === 1, mid--). If nums[mid] === nums[mid + 1], left = mid + 2; else right = mid. Return nums[left]."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["index parity", "pairs", "binary search", "even midpoint"]
+    }
+  },
+  {
+    "id": "find-peak-element",
+    "title": "Find Peak Element",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 13,
+    "difficulty": "Medium",
+    "topic": "Binary search",
+    "subtopic": "1D Arrays",
+    "functionName": "findPeakElement",
+    "signature": "function findPeakElement(nums)",
+    "harness": "function",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "statement": "Return the index of any peak element strictly greater than its immediate neighbors in O(log n) time.",
+    "description": "A peak element is one that is strictly greater than its immediate neighbors (treating out-of-bounds positions `nums[-1]` and `nums[n]` as `-∞`).\n\nGiven an integer array `nums` where adjacent elements are always distinct, return the index of **any** peak element in `O(log n)` time.",
+    "examples": [
+      { "input": "nums = [1,2,3,1]", "output": "2" },
+      {
+        "input": "nums = [1,2,1,3,5,6,4]",
+        "output": "5",
+        "explanation": "Both index 1 (value 2) and index 5 (value 6) are valid peaks."
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 1000",
+      "-2³¹ ≤ nums[i] ≤ 2³¹ - 1",
+      "nums[i] ≠ nums[i + 1] for all valid i"
+    ],
+    "compare": "anyOf",
+    "tests": [
+      { "args": [[1, 2, 3, 1]], "expected": [2] },
+      { "args": [[1, 2, 1, 3, 5, 6, 4]], "expected": [1, 5] },
+      { "args": [[1]], "expected": [0] },
+      { "args": [[2, 1]], "expected": [0] },
+      { "args": [[1, 2]], "expected": [1] },
+      { "args": [[1, 5, 1, 2, 1]], "expected": [1, 3] },
+      { "args": [[3, 4, 3, 2, 1]], "expected": [1] }
+    ],
+    "mentor": {
+      "insight": "Binary search still works without global sorting because of local slope: if nums[mid] < nums[mid + 1], values are rising to the right and since the boundary drops to -∞, at least one peak is guaranteed in [mid + 1, right]. Otherwise, a peak is guaranteed in [left, mid].",
+      "pitfalls": [
+        "Assuming binary search only works on sorted arrays",
+        "Comparing nums[mid] with both neighbors without guarding boundaries at 0 and n - 1",
+        "Setting right = mid - 1 when descending skips a peak sitting at mid"
+      ],
+      "hint_ladder": [
+        "If nums[mid] is smaller than nums[mid + 1], must the right half eventually stop climbing?",
+        "Why does while (left < right) let you compare only nums[mid] and nums[mid + 1] safely without bounds errors?",
+        "While left < right: if nums[mid] < nums[mid + 1] set left = mid + 1, else set right = mid; return left."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["peak element", "local slope", "binary search", "invariant"]
+    }
+  },
+  {
+    "id": "sqrt-of-number",
+    "title": "Floor Square Root of an Integer",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 14,
+    "difficulty": "Easy",
+    "topic": "Binary search on answer",
+    "subtopic": "BS on Answers",
+    "functionName": "mySqrt",
+    "signature": "function mySqrt(x)",
+    "harness": "function",
+    "params": [{ "name": "x", "type": "int" }],
+    "returnType": "int",
+    "statement": "Compute the integer floor of the square root of a non-negative integer x without using built-in sqrt or exponent functions.",
+    "description": "Given a non-negative integer `x`, return `floor(sqrt(x))`, the largest integer `r` such that `r * r <= x`.\n\nDo not use built-in square root or exponentiation helpers (`Math.sqrt`, `**`, `Math.pow`). Aim for `O(log x)` time.",
+    "examples": [
+      { "input": "x = 4", "output": "2" },
+      { "input": "x = 8", "output": "2", "explanation": "sqrt(8) ≈ 2.828, floored to 2." }
+    ],
+    "constraints": ["0 ≤ x ≤ 2³¹ - 1"],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 0 },
+      { "args": [1], "expected": 1 },
+      { "args": [4], "expected": 2 },
+      { "args": [8], "expected": 2 },
+      { "args": [27], "expected": 5 },
+      { "args": [2147395599], "expected": 46339 },
+      { "args": [2147483647], "expected": 46340 }
+    ],
+    "mentor": {
+      "insight": "The predicate r * r <= x is monotonic over integers [0, x]: true up to floor(sqrt(x)) and false afterward. Binary search for the largest integer satisfying mid <= x / mid (or mid * mid <= x in languages with 64-bit / double range).",
+      "pitfalls": [
+        "Using mid * mid in 32-bit integers overflows for large x; comparing mid <= Math.floor(x / mid) avoids overflow",
+        "Mishandling x = 0 (division by zero if starting left = 0)",
+        "Returning left instead of right (or saved ans) when the loop finishes"
+      ],
+      "hint_ladder": [
+        "Instead of searching an array, what range of integers contains the answer for x >= 2?",
+        "If mid * mid > x, can any value larger than mid be the floor square root?",
+        "Handle x < 2 by returning x. Binary search [1, Math.floor(x / 2)]: if mid * mid <= x save ans = mid and set left = mid + 1, else set right = mid - 1."
+      ],
+      "optimal": "O(log x) time, O(1) space.",
+      "keyterms": ["binary search on answer", "square root", "overflow", "monotonic"]
+    }
+  },
+  {
+    "id": "nth-root-of-integer",
+    "title": "Nth Root of an Integer",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 15,
+    "difficulty": "Easy",
+    "topic": "Binary search on answer",
+    "subtopic": "BS on Answers",
+    "functionName": "nthRoot",
+    "signature": "function nthRoot(n, m)",
+    "harness": "function",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "m", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Return the exact positive integer nth root of m if one exists, or -1 otherwise.",
+    "description": "Given two positive integers `n` and `m`, return the integer `x` such that `xⁿ == m`.\n\nIf `m` is not a perfect `n`-th power of an integer, return `-1`. Aim for `O(n log m)` time without relying on floating-point `Math.pow` precision.",
+    "examples": [
+      { "input": "n = 3, m = 27", "output": "3", "explanation": "3³ = 27." },
+      { "input": "n = 4, m = 69", "output": "-1" }
+    ],
+    "constraints": ["1 ≤ n ≤ 30", "1 ≤ m ≤ 10⁹"],
+    "compare": "exact",
+    "tests": [
+      { "args": [3, 27], "expected": 3 },
+      { "args": [4, 69], "expected": -1 },
+      { "args": [1, 17], "expected": 17 },
+      { "args": [2, 1], "expected": 1 },
+      { "args": [5, 243], "expected": 3 },
+      { "args": [3, 1000000000], "expected": 1000 },
+      { "args": [10, 1024], "expected": 2 },
+      { "args": [29, 1000000000], "expected": -1 }
+    ],
+    "mentor": {
+      "insight": "Binary search x in [1, m] with a helper that computes x^n by repeated multiplication and stops early the moment the running product exceeds m. Early exit avoids both integer overflow and floating-point rounding bugs.",
+      "pitfalls": [
+        "Using Math.round(Math.pow(m, 1 / n)) suffers from floating-point inaccuracy (e.g., cube root of 1000 returning 9.999999999)",
+        "Computing full mid ** n overflows before comparing to m when n is large",
+        "Returning the floored root instead of -1 when no exact integer root exists"
+      ],
+      "hint_ladder": [
+        "As x grows from 1 to m, how does x^n behave?",
+        "How can you check whether mid^n is less than, equal to, or greater than m without overflowing?",
+        "Write a helper looping up to n times, multiplying prod by mid and returning 2 immediately if prod > m. Binary search [1, m] and return -1 if no exact match is found."
+      ],
+      "optimal": "O(n log m) time, O(1) space.",
+      "keyterms": ["nth root", "binary search on answer", "early exit", "overflow"]
+    }
+  },
+  {
+    "id": "minimum-days-to-make-m-bouquets",
+    "title": "Minimum Number of Days to Make m Bouquets",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 17,
+    "difficulty": "Medium",
+    "topic": "Binary search on answer",
+    "subtopic": "BS on Answers",
+    "functionName": "minDays",
+    "signature": "function minDays(bloomDay, m, k)",
+    "harness": "function",
+    "params": [
+      { "name": "bloomDay", "type": "int[]" },
+      { "name": "m", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Return the minimum day on which at least m bouquets of k adjacent bloomed flowers can be formed, or -1 if impossible.",
+    "description": "You are given an integer array `bloomDay` where flower `i` blooms on day `bloomDay[i]`, plus integers `m` and `k`.\n\nEach bouquet requires `k` **adjacent** bloomed flowers, and no flower can be reused. Return the earliest day you can form `m` bouquets, or `-1` if it is impossible.",
+    "examples": [
+      {
+        "input": "bloomDay = [1,10,3,10,2], m = 3, k = 1",
+        "output": "3",
+        "explanation": "On day 3 flowers at indices 0, 2, and 4 are bloomed."
+      },
+      { "input": "bloomDay = [1,10,3,10,2], m = 3, k = 2", "output": "-1" },
+      { "input": "bloomDay = [7,7,7,7,12,7,7], m = 2, k = 3", "output": "12" }
+    ],
+    "constraints": [
+      "1 ≤ bloomDay.length ≤ 10⁵",
+      "1 ≤ bloomDay[i] ≤ 10⁹",
+      "1 ≤ m ≤ 10⁶, 1 ≤ k ≤ bloomDay.length"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 10, 3, 10, 2], 3, 1], "expected": 3 },
+      { "args": [[1, 10, 3, 10, 2], 3, 2], "expected": -1 },
+      { "args": [[7, 7, 7, 7, 12, 7, 7], 2, 3], "expected": 12 },
+      { "args": [[1000000000, 1000000000], 1, 1], "expected": 1000000000 },
+      { "args": [[1, 10, 2, 9, 3, 8, 4, 7, 5, 6], 4, 2], "expected": 9 },
+      { "args": [[5, 5, 5, 5], 2, 2], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "First guard m * k > bloomDay.length to return -1. Otherwise feasibility is monotonic in day d: count bouquets greedily by tracking consecutive bloomed flowers and resetting the streak whenever a flower has bloomDay[i] > d or reaches k. Binary search d over [min(bloomDay), max(bloomDay)].",
+      "pitfalls": [
+        "Forgetting to check m * k > n before searching (can also overflow in 32-bit int languages)",
+        "Counting total bloomed flowers instead of consecutive runs of length k",
+        "Starting binary search from 1 instead of min(bloomDay) wastes iterations unnecessarily"
+      ],
+      "hint_ladder": [
+        "When is it immediately impossible regardless of how many days pass?",
+        "If you fix a candidate day d, how can you count the maximum number of adjacent k-flower bouquets in one O(n) pass?",
+        "Binary search [min(bloomDay), max(bloomDay)]. In each step count streaks of flowers with bloomDay[i] <= mid; add Math.floor(streak / k) (or reset at k). If bouquets >= m search left, else search right."
+      ],
+      "optimal": "O(n log D) time where D = max(bloomDay) - min(bloomDay), O(1) space.",
+      "keyterms": ["binary search on answer", "consecutive streak", "feasibility check", "greedy"]
+    }
+  },
+  {
+    "id": "find-the-smallest-divisor-given-a-threshold",
+    "title": "Find the Smallest Divisor Given a Threshold",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 18,
+    "difficulty": "Medium",
+    "topic": "Binary search on answer",
+    "subtopic": "BS on Answers",
+    "functionName": "smallestDivisor",
+    "signature": "function smallestDivisor(nums, threshold)",
+    "harness": "function",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "threshold", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Find the smallest positive integer divisor so the sum of ceil(nums[i] / divisor) across all elements is at most threshold.",
+    "description": "Given an array of positive integers `nums` and an integer `threshold`, pick a positive integer `divisor`, divide every element by it, round each result **up** to the nearest integer, and sum them.\n\nReturn the smallest `divisor` for which this sum is less than or equal to `threshold`.",
+    "examples": [
+      {
+        "input": "nums = [1,2,5,9], threshold = 6",
+        "output": "5",
+        "explanation": "ceil(1/5)+ceil(2/5)+ceil(5/5)+ceil(9/5) = 1+1+1+2 = 5 ≤ 6."
+      },
+      { "input": "nums = [44,22,33,11,1], threshold = 5", "output": "44" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 5 × 10⁴",
+      "1 ≤ nums[i] ≤ 10⁶",
+      "nums.length ≤ threshold ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 5, 9], 6], "expected": 5 },
+      { "args": [[44, 22, 33, 11, 1], 5], "expected": 44 },
+      { "args": [[21212, 10101, 12121], 1000000], "expected": 1 },
+      { "args": [[2, 3, 5, 7, 11], 11], "expected": 3 },
+      { "args": [[19], 5], "expected": 4 },
+      { "args": [[10, 20, 30], 6], "expected": 10 }
+    ],
+    "mentor": {
+      "insight": "Increasing the divisor never increases any ceil(nums[i] / d) term, so the total sum is monotonically non-increasing. Since threshold >= nums.length, divisor = max(nums) always yields sum = nums.length <= threshold. Binary search over [1, max(nums)].",
+      "pitfalls": [
+        "Using Math.floor instead of Math.ceil for division",
+        "Starting divisor at 0 causes division by zero",
+        "Scanning divisors linearly from 1 to max(nums) is too slow"
+      ],
+      "hint_ladder": [
+        "As the divisor grows larger, what happens to the sum of rounded-up quotients?",
+        "What is the smallest and largest divisor you could ever need to consider?",
+        "Binary search [1, max(nums)]. Compute total = sum(Math.ceil(x / mid)); if total <= threshold keep mid and move right = mid - 1, else left = mid + 1."
+      ],
+      "optimal": "O(n log M) time where M = max(nums), O(1) space.",
+      "keyterms": ["binary search on answer", "ceiling division", "monotonic", "divisor"]
+    }
+  },
+  {
+    "id": "capacity-to-ship-packages-within-d-days",
+    "title": "Capacity to Ship Packages Within D Days",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 19,
+    "difficulty": "Medium",
+    "topic": "Binary search on answer",
+    "subtopic": "BS on Answers",
+    "functionName": "shipWithinDays",
+    "signature": "function shipWithinDays(weights, days)",
+    "harness": "function",
+    "params": [
+      { "name": "weights", "type": "int[]" },
+      { "name": "days", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Find the minimum ship weight capacity needed to ship ordered packages weights within the given number of days.",
+    "description": "A conveyor belt holds packages with weights `weights[0], weights[1], ...` that must be loaded **in order**.\n\nEach day you load as many consecutive packages as fit within the ship's capacity. Return the minimum capacity that delivers all packages in at most `days` days.",
+    "examples": [
+      { "input": "weights = [1,2,3,4,5,6,7,8,9,10], days = 5", "output": "15" },
+      { "input": "weights = [3,2,2,4,1,4], days = 3", "output": "6" },
+      { "input": "weights = [1,2,3,1,1], days = 4", "output": "3" }
+    ],
+    "constraints": [
+      "1 ≤ days ≤ weights.length ≤ 5 × 10⁴",
+      "1 ≤ weights[i] ≤ 500"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5], "expected": 15 },
+      { "args": [[3, 2, 2, 4, 1, 4], 3], "expected": 6 },
+      { "args": [[1, 2, 3, 1, 1], 4], "expected": 3 },
+      { "args": [[10], 1], "expected": 10 },
+      { "args": [[5, 5, 5, 5], 2], "expected": 10 },
+      { "args": [[1, 2, 3, 4, 5], 1], "expected": 15 }
+    ],
+    "mentor": {
+      "insight": "Capacity must be at least max(weights) so the heaviest package fits, and never needs to exceed sum(weights) which ships everything in one day. Greedily simulate daily loading to test feasibility in O(n), and binary search the capacity over [max(weights), sum(weights)].",
+      "pitfalls": [
+        "Sorting the weights breaks the required conveyor order",
+        "Initializing lower bound below max(weights) allows an infeasible capacity",
+        "Off-by-one error in starting the day counter at 0 instead of 1"
+      ],
+      "hint_ladder": [
+        "What is the absolute smallest capacity that can carry the heaviest single package, and what capacity finishes in 1 day?",
+        "Given a candidate capacity C, how do you greedily count the number of days required without reordering packages?",
+        "Binary search [max(weights), sum(weights)]; simulate days needed (start usedDays = 1, load = 0; when load + w > mid, increment usedDays and reset load = w). If usedDays <= days shrink right, else grow left."
+      ],
+      "optimal": "O(n log S) time where S = sum(weights) - max(weights), O(1) space.",
+      "keyterms": ["binary search on answer", "greedy simulation", "contiguous partition", "capacity"]
+    }
+  },
+  {
+    "id": "kth-missing-positive-number",
+    "title": "Kth Missing Positive Number",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 20,
+    "difficulty": "Easy",
+    "topic": "Binary search",
+    "subtopic": "BS on Answers",
+    "functionName": "findKthPositive",
+    "signature": "function findKthPositive(arr, k)",
+    "harness": "function",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Given a strictly increasing array of positive integers arr, return the kth missing positive integer in O(log n) time.",
+    "description": "Given a strictly increasing array `arr` of positive integers and a positive integer `k`, return the `k`-th positive integer (starting from `1`) that does **not** appear in `arr`.\n\nAim for `O(log n)` time complexity.",
+    "examples": [
+      {
+        "input": "arr = [2,3,4,7,11], k = 5",
+        "output": "9",
+        "explanation": "Missing positives are [1,5,6,8,9,10,...]; the 5th is 9."
+      },
+      { "input": "arr = [1,2,3,4], k = 2", "output": "6" }
+    ],
+    "constraints": [
+      "1 ≤ arr.length ≤ 1000",
+      "1 ≤ arr[i] ≤ 1000",
+      "1 ≤ k ≤ 1000",
+      "arr is strictly increasing"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 3, 4, 7, 11], 5], "expected": 9 },
+      { "args": [[1, 2, 3, 4], 2], "expected": 6 },
+      { "args": [[5, 6, 7], 3], "expected": 3 },
+      { "args": [[2], 1], "expected": 1 },
+      { "args": [[1], 1], "expected": 2 },
+      { "args": [[3, 10], 4], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "At index i, if no numbers were missing the value would be i + 1, so exactly arr[i] - (i + 1) positive integers are missing before arr[i]. That missing count is monotonically non-decreasing, so binary search the first index where missing >= k; the answer simplifies algebraically to left + k.",
+      "pitfalls": [
+        "Walking 1, 2, 3, ... takes O(n + k) time instead of O(log n)",
+        "Using arr[i] - i instead of arr[i] - (i + 1) creates an off-by-one bug",
+        "Forgetting cases where the k-th missing number falls before arr[0] or after arr[n - 1]"
+      ],
+      "hint_ladder": [
+        "If arr[i] = 7 at index i = 3, how many positive integers smaller than 7 are missing from arr?",
+        "Why does the expression arr[mid] - (mid + 1) let you apply binary search?",
+        "While left <= right: if arr[mid] - (mid + 1) < k set left = mid + 1, else set right = mid - 1. Return left + k."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["missing count formula", "binary search", "index offset", "left + k"]
+    }
+  },
+  {
+    "id": "aggressive-cows",
+    "title": "Aggressive Cows",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 21,
+    "difficulty": "Hard",
+    "topic": "Binary search on answer",
+    "subtopic": "BS on Answers",
+    "functionName": "aggressiveCows",
+    "signature": "function aggressiveCows(stalls, k)",
+    "harness": "function",
+    "params": [
+      { "name": "stalls", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Place k cows into given stall coordinates so the minimum distance between any two cows is as large as possible.",
+    "description": "You are given an integer array `stalls` representing distinct stall coordinates along a line (not necessarily sorted) and an integer `k` representing the number of cows.\n\nAssign the `k` cows to `k` distinct stalls to **maximize** the minimum distance between any two placed cows, and return that largest possible minimum distance.",
+    "examples": [
+      {
+        "input": "stalls = [1,2,4,8,9], k = 3",
+        "output": "3",
+        "explanation": "Place cows at 1, 4, and 8 (or 9); the minimum gap is 3."
+      },
+      { "input": "stalls = [0,3,4,7,10,9], k = 4", "output": "3" }
+    ],
+    "constraints": [
+      "2 ≤ stalls.length ≤ 10⁵",
+      "0 ≤ stalls[i] ≤ 10⁹",
+      "2 ≤ k ≤ stalls.length",
+      "All stall coordinates are distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 4, 8, 9], 3], "expected": 3 },
+      { "args": [[0, 3, 4, 7, 10, 9], 4], "expected": 3 },
+      { "args": [[4, 2, 1, 3, 6], 2], "expected": 5 },
+      { "args": [[1, 2, 3], 3], "expected": 1 },
+      { "args": [[5, 17, 100, 11], 2], "expected": 95 },
+      { "args": [[1, 5, 9, 13, 17], 3], "expected": 8 }
+    ],
+    "mentor": {
+      "insight": "Sort the stall positions first. Feasibility flips from true to false as distance d grows: if you can place k cows at least d apart, you can do so for every smaller distance. Test a distance greedily by placing the first cow at stalls[0] and each next cow at the earliest stall >= last + d; binary search for the maximum feasible d in [1, max - min].",
+      "pitfalls": [
+        "Forgetting to sort stalls numerically (in JS, default .sort() sorts lexicographically!)",
+        "Maximizing instead of minimizing reverses the binary search direction (move left up on success)",
+        "Using upper bound stalls[n-1] works, though stalls[n-1] - stalls[0] is tighter"
+      ],
+      "hint_ladder": [
+        "Before choosing stalls greedily, what preprocessing step makes adjacent distances meaningful?",
+        "Given a target minimum distance d, where should you always place the very first cow and each subsequent cow?",
+        "Sort stalls numerically. Binary search [1, stalls[n-1] - stalls[0]]: if greedy placement fits >= k cows with gap >= mid, save ans = mid and set left = mid + 1; else set right = mid - 1."
+      ],
+      "optimal": "O(n log n + n log D) time where D = max(stalls) - min(stalls), O(1) extra space (excluding sort).",
+      "keyterms": ["maximize minimum", "binary search on answer", "greedy placement", "sorting"]
+    }
+  },
+  {
+    "id": "book-allocation-problem",
+    "title": "Allocate Minimum Pages",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 22,
+    "difficulty": "Hard",
+    "topic": "Binary search on answer",
+    "subtopic": "BS on Answers",
+    "functionName": "findPages",
+    "signature": "function findPages(arr, m)",
+    "harness": "function",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "m", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Partition contiguous books among m students so every student gets at least one book, minimizing the maximum pages assigned to any student; return -1 if impossible.",
+    "description": "Given an array `arr` where `arr[i]` is the page count of book `i`, and `m` students, assign every book to one student so that:\n\n- Each student receives a **contiguous** range of at least one book.\n- Every book is assigned to exactly one student.\n\nReturn the minimum possible value of the **maximum** pages given to any student, or `-1` if `m > arr.length`.",
+    "examples": [
+      {
+        "input": "arr = [12,34,67,90], m = 2",
+        "output": "113",
+        "explanation": "Split into [12, 34, 67] (113 pages) and [90] (90 pages)."
+      },
+      { "input": "arr = [25,46,28,49,24], m = 4", "output": "71" },
+      { "input": "arr = [15,17,20], m = 5", "output": "-1" }
+    ],
+    "constraints": [
+      "1 ≤ arr.length ≤ 10⁵",
+      "1 ≤ arr[i] ≤ 10⁵",
+      "1 ≤ m ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[12, 34, 67, 90], 2], "expected": 113 },
+      { "args": [[25, 46, 28, 49, 24], 4], "expected": 71 },
+      { "args": [[15, 17, 20], 5], "expected": -1 },
+      { "args": [[10, 20, 30, 40], 1], "expected": 100 },
+      { "args": [[10, 20, 30, 40], 4], "expected": 40 },
+      { "args": [[1, 1, 1, 1], 2], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "The answer lies in [max(arr), sum(arr)] once m <= arr.length. For a cap mid, greedily pack consecutive books into the current student until adding the next exceeds mid, then start a new student. If the required student count is at most m, mid is feasible because unused splits can always break larger ranges down since m <= n.",
+      "pitfalls": [
+        "Forgetting to return -1 when m > arr.length",
+        "Sorting arr destroys the contiguous-assignment constraint",
+        "Starting the search below max(arr) allows a book that fits no student"
+      ],
+      "hint_ladder": [
+        "What condition on m and arr.length makes a valid allocation impossible?",
+        "Given a maximum page cap C, how can you count the fewest students needed in one linear scan?",
+        "Return -1 if m > arr.length. Binary search [max(arr), sum(arr)]; count students greedily with cap mid. If students <= m, save ans = mid and shrink right; else grow left."
+      ],
+      "optimal": "O(n log S) time where S = sum(arr) - max(arr), O(1) space.",
+      "keyterms": ["minimize maximum", "book allocation", "binary search on answer", "contiguous partition"]
+    }
+  },
+  {
+    "id": "split-array-largest-sum",
+    "title": "Split Array Largest Sum",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 23,
+    "difficulty": "Hard",
+    "topic": "Binary search on answer",
+    "subtopic": "BS on Answers",
+    "functionName": "splitArray",
+    "signature": "function splitArray(nums, k)",
+    "harness": "function",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Split an array of non-negative integers into k non-empty contiguous subarrays to minimize the largest subarray sum.",
+    "description": "Given an array `nums` of non-negative integers and an integer `k`, partition `nums` into `k` non-empty contiguous subarrays so that the largest sum among the `k` subarrays is as small as possible.\n\nReturn that minimized largest sum.",
+    "examples": [
+      {
+        "input": "nums = [7,2,5,10,8], k = 2",
+        "output": "18",
+        "explanation": "Best split is [7,2,5] (14) and [10,8] (18)."
+      },
+      { "input": "nums = [1,2,3,4,5], k = 2", "output": "9" }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 1000",
+      "0 ≤ nums[i] ≤ 10⁶",
+      "1 ≤ k ≤ nums.length"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[7, 2, 5, 10, 8], 2], "expected": 18 },
+      { "args": [[1, 2, 3, 4, 5], 2], "expected": 9 },
+      { "args": [[1, 4, 4], 3], "expected": 4 },
+      { "args": [[0, 0, 0], 2], "expected": 0 },
+      { "args": [[10], 1], "expected": 10 },
+      { "args": [[2, 3, 1, 2, 4, 3], 5], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "This is identical in structure to book allocation and capacity shipping: binary search the maximum allowed subarray sum over [max(nums), sum(nums)], using a greedy scan to count the minimum subarrays needed without exceeding mid.",
+      "pitfalls": [
+        "Requiring an exact count == k instead of <= k breaks when greedy uses fewer subarrays than k (you can always split further)",
+        "Assuming strictly positive values breaks when all elements are 0 (where low = high = 0)",
+        "DP takes O(n²k) while binary search runs in O(n log S)"
+      ],
+      "hint_ladder": [
+        "Notice this asks to minimize the maximum sum of k contiguous blocks — which classic problems share that exact structure?",
+        "If a greedy scan splits nums into fewer than k pieces under cap C, is C still feasible?",
+        "Binary search [max(nums), sum(nums)]. Count pieces greedily with cap mid; if pieces <= k move right = mid - 1 (saving mid), else left = mid + 1."
+      ],
+      "optimal": "O(n log S) time where S = sum(nums) - max(nums), O(1) space.",
+      "keyterms": ["minimize maximum", "binary search on answer", "contiguous subarray", "greedy"]
+    }
+  },
+  {
+    "id": "painters-partition-problem",
+    "title": "Painter's Partition Problem",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 24,
+    "difficulty": "Hard",
+    "topic": "Binary search on answer",
+    "subtopic": "BS on Answers",
+    "functionName": "paintersPartition",
+    "signature": "function paintersPartition(boards, k)",
+    "harness": "function",
+    "params": [
+      { "name": "boards", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Partition contiguous board lengths among k painters working simultaneously (1 unit per unit time) to minimize total completion time.",
+    "description": "You have `boards` where `boards[i]` is the length of board `i`, and `k` painters who paint concurrently at `1` unit of length per unit of time.\n\nEach painter must paint a **contiguous** section of boards (or remain idle if `k > boards.length`). Return the minimum time required to finish painting every board.",
+    "examples": [
+      {
+        "input": "boards = [10,20,30,40], k = 2",
+        "output": "60",
+        "explanation": "Assign [10,20,30] (60) to painter 1 and [40] (40) to painter 2."
+      },
+      { "input": "boards = [5,5,5,5], k = 2", "output": "10" }
+    ],
+    "constraints": [
+      "1 ≤ boards.length ≤ 10⁵",
+      "1 ≤ boards[i] ≤ 10⁵",
+      "1 ≤ k ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 20, 30, 40], 2], "expected": 60 },
+      { "args": [[5, 5, 5, 5], 2], "expected": 10 },
+      { "args": [[2, 1, 5, 6, 2, 3], 2], "expected": 11 },
+      { "args": [[48, 90], 2], "expected": 90 },
+      { "args": [[10, 20, 30], 5], "expected": 30 },
+      { "args": [[1, 2, 3, 4, 5], 1], "expected": 15 }
+    ],
+    "mentor": {
+      "insight": "Because painters work in parallel, total completion time equals the maximum total length assigned to any single painter. Unlike strict book allocation, extra painters can stay idle when k > boards.length, so the answer is simply max(boards) in that case; otherwise binary search [max(boards), sum(boards)].",
+      "pitfalls": [
+        "Returning -1 when k > boards.length instead of max(boards)",
+        "Assuming boards can be reordered across non-contiguous indices",
+        "Starting the greedy painter count at 0 instead of 1"
+      ],
+      "hint_ladder": [
+        "What determines total completion time when all painters start at t = 0?",
+        "If there are more painters than boards, what is the fastest possible time to paint every board?",
+        "Binary search [max(boards), sum(boards)]; count painters needed so no painter exceeds mid. If painters <= k record ans = mid and search left, else search right."
+      ],
+      "optimal": "O(n log S) time where S = sum(boards) - max(boards), O(1) space.",
+      "keyterms": ["painter partition", "minimize maximum", "binary search on answer", "parallel work"]
+    }
+  },
+  {
+    "id": "minimize-max-distance-to-gas-station",
+    "title": "Minimize Max Distance to Gas Station",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 25,
+    "difficulty": "Hard",
+    "topic": "Binary search on answer",
+    "subtopic": "BS on Answers",
+    "functionName": "minmaxGasDist",
+    "signature": "function minmaxGasDist(stations, k)",
+    "harness": "function",
+    "params": [
+      { "name": "stations", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "double",
+    "statement": "Add k new gas stations anywhere along the real line to minimize the largest distance between adjacent stations.",
+    "description": "Given a sorted array `stations` of integer positions on a highway and an integer `k`, you may place `k` additional gas stations at any real-valued positions between them.\n\nReturn the minimum possible value of the **maximum distance** between two adjacent gas stations. Answers within `10⁻⁵` of the true value are accepted.",
+    "examples": [
+      {
+        "input": "stations = [1,2,3,4,5,6,7,8,9,10], k = 9",
+        "output": "0.5",
+        "explanation": "Place one new station midway inside each of the 9 unit gaps."
+      },
+      { "input": "stations = [23,24,36,39,46,56,57,65,84,98], k = 1", "output": "14" }
+    ],
+    "constraints": [
+      "2 ≤ stations.length ≤ 200",
+      "0 ≤ stations[i] ≤ 10⁴",
+      "stations is strictly increasing",
+      "1 ≤ k ≤ 1000"
+    ],
+    "compare": "float",
+    "floatTolerance": 0.00001,
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 9], "expected": 0.5 },
+      { "args": [[23, 24, 36, 39, 46, 56, 57, 65, 84, 98], 1], "expected": 14 },
+      { "args": [[1, 13, 17, 23], 5], "expected": 3 },
+      { "args": [[0, 10], 3], "expected": 2.5 },
+      { "args": [[1, 7], 2], "expected": 2 },
+      { "args": [[0, 1, 2, 3, 100], 2], "expected": 32.333333 }
+    ],
+    "mentor": {
+      "insight": "Binary search directly on the continuous real-valued gap d in [0, maxGap]. To keep every existing gap g at most d, you need Math.ceil(g / d) - 1 new stations (equivalently Math.floor((g - eps) / d), or Math.floor(g / d) while subtracting 1 on exact division). Run while (high - low > 1e-6) or ~80 fixed iterations.",
+      "pitfalls": [
+        "Using discrete integer mid = Math.floor((low + high) / 2) loses fractional answers",
+        "Using Math.floor(g / d) without handling exact multiples adds an unnecessary extra station (e.g., gap 6 with d = 2 needs 2 stations, not 3)",
+        "Using a heap with O(k log n) times out when k is huge, whereas binary search on float is independent of k"
+      ],
+      "hint_ladder": [
+        "Suppose you want no adjacent gap to exceed a real number d. How many new stations must you insert into an existing gap of length g?",
+        "As d shrinks, does the total number of required new stations increase or decrease?",
+        "Binary search d on [0, maxGap] while high - low > 1e-6 (or for 80 iterations). Sum Math.ceil(gap / mid) - 1 across gaps; if needed <= k set high = mid, else set low = mid."
+      ],
+      "optimal": "O(n log(maxGap / eps)) time, O(1) space.",
+      "keyterms": ["continuous binary search", "precision epsilon", "gap subdivision", "floating point"]
+    }
+  },
+  {
+    "id": "kth-element-of-two-sorted-arrays",
+    "title": "Kth Element of Two Sorted Arrays",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 27,
+    "difficulty": "Medium",
+    "topic": "Binary search",
+    "subtopic": "BS on Answers",
+    "functionName": "kthElement",
+    "signature": "function kthElement(nums1, nums2, k)",
+    "harness": "function",
+    "params": [
+      { "name": "nums1", "type": "int[]" },
+      { "name": "nums2", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Return the 1-indexed kth smallest element of two sorted arrays in O(log(min(m, n))) time.",
+    "description": "Given two sorted non-decreasing integer arrays `nums1` and `nums2` of sizes `m` and `n`, and a 1-indexed integer `k` (`1 <= k <= m + n`), return the `k`-th smallest element in their combined sorted order.\n\nAim for `O(log(min(m, n)))` time and `O(1)` extra space.",
+    "examples": [
+      {
+        "input": "nums1 = [2,3,6,7,9], nums2 = [1,4,8,10], k = 5",
+        "output": "6",
+        "explanation": "Merged order is [1,2,3,4,6,7,8,9,10]; the 5th element is 6."
+      },
+      { "input": "nums1 = [100,112,256,349,770], nums2 = [72,86,113,119,265,445,892], k = 7", "output": "256" }
+    ],
+    "constraints": [
+      "0 ≤ nums1.length, nums2.length ≤ 10⁵",
+      "1 ≤ k ≤ nums1.length + nums2.length",
+      "-10⁹ ≤ nums1[i], nums2[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 3, 6, 7, 9], [1, 4, 8, 10], 5], "expected": 6 },
+      { "args": [[100, 112, 256, 349, 770], [72, 86, 113, 119, 265, 445, 892], 7], "expected": 256 },
+      { "args": [[], [1, 2, 3], 2], "expected": 2 },
+      { "args": [[1, 2], [3, 4], 1], "expected": 1 },
+      { "args": [[1, 2], [3, 4], 4], "expected": 4 },
+      { "args": [[1, 1, 3], [1, 2, 2], 4], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "This generalizes Median of Two Sorted Arrays: binary search how many elements `cut1` to take from the shorter array into the left half of size `k`. Clamp `cut1` to `[Math.max(0, k - n), Math.min(k, m)]` so `cut2 = k - cut1` is always valid, and verify `l1 <= r2 && l2 <= r1`; the answer is `Math.max(l1, l2)`.",
+      "pitfalls": [
+        "Setting search bounds to [0, m] without clamping to [max(0, k - n), min(k, m)] pushes cut2 out of bounds",
+        "Merging both arrays takes O(m + n) time and space instead of O(log min(m, n))",
+        "Forgetting ±Infinity sentinels when cut1 or cut2 hits 0 or the array length"
+      ],
+      "hint_ladder": [
+        "If we pick exactly k total elements for the left side across both arrays, and take cut1 from nums1, how many must we take from nums2?",
+        "What bounds on cut1 guarantee both cut1 and cut2 = k - cut1 stay within [0, m] and [0, n]?",
+        "Ensure nums1 is shorter. Binary search cut1 in [max(0, k - n), min(k, m)] with cut2 = k - cut1; use ±Infinity sentinels for boundary values. When l1 <= r2 && l2 <= r1 return max(l1, l2)."
+      ],
+      "optimal": "O(log(min(m, n))) time, O(1) space.",
+      "keyterms": ["partition binary search", "cut bounds", "sentinels", "kth element"]
+    }
+  },
+  {
+    "id": "row-with-max-ones",
+    "title": "Row with Maximum Number of 1s",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 28,
+    "difficulty": "Easy",
+    "topic": "Binary search",
+    "subtopic": "BS on 2D Arrays",
+    "functionName": "rowWithMaxOnes",
+    "signature": "function rowWithMaxOnes(mat)",
+    "harness": "function",
+    "params": [{ "name": "mat", "type": "int[][]" }],
+    "returnType": "int",
+    "statement": "Return the smallest row index containing the most 1s in a row-sorted binary matrix, or -1 if no 1 exists.",
+    "description": "Given an `m × n` binary matrix `mat` where each row contains only `0`s and `1`s and is sorted in non-decreasing order (`0`s followed by `1`s), return the index of the row with the maximum number of `1`s.\n\nIf multiple rows tie for the maximum, return the **smallest** row index. If the matrix has no `1`s at all, return `-1`.",
+    "examples": [
+      {
+        "input": "mat = [[0,1,1,1],[0,0,1,1],[1,1,1,1],[0,0,0,0]]",
+        "output": "2",
+        "explanation": "Row 2 has four 1s, the most in the matrix."
+      },
+      { "input": "mat = [[0,0],[0,0]]", "output": "-1" }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 1000",
+      "mat[i][j] ∈ {0, 1}",
+      "Each row of mat is sorted in non-decreasing order"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[0, 1, 1, 1], [0, 0, 1, 1], [1, 1, 1, 1], [0, 0, 0, 0]]],
+        "expected": 2
+      },
+      { "args": [[[0, 0], [1, 1]]], "expected": 1 },
+      { "args": [[[0, 0], [0, 0]]], "expected": -1 },
+      { "args": [[[0, 1], [0, 1]]], "expected": 0 },
+      { "args": [[[1]]], "expected": 0 },
+      { "args": [[[0]]], "expected": -1 }
+    ],
+    "mentor": {
+      "insight": "Because every row is sorted 0s then 1s, the number of 1s in a row equals cols - lowerBound(row, 1). Track the best count strictly greater than the previous best so ties keep the smallest index. (You can also walk from top-right to bottom-left in O(m + n)!)",
+      "pitfalls": [
+        "Using >= instead of > when updating best row breaks the smallest-index tie rule",
+        "Returning 0 instead of -1 when every row is all zeros",
+        "Scanning every cell naively gives O(m * n)"
+      ],
+      "hint_ladder": [
+        "Since each row consists of 0s followed by 1s, how can you count its 1s without scanning the whole row?",
+        "What does lowerBound(row, 1) give you, and how do you convert that into the count of 1s?",
+        "Initialize maxOnes = 0, bestRow = -1. For each row i, count = cols - lowerBound(mat[i], 1); if count > maxOnes update both. Return bestRow."
+      ],
+      "optimal": "O(m log n) with binary search per row (or O(m + n) with top-right staircase walk), O(1) space.",
+      "keyterms": ["lower bound", "binary matrix", "staircase walk", "tie breaking"]
+    }
+  },
+  {
+    "id": "search-a-2d-matrix-ii",
+    "title": "Search a 2D Matrix II",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 30,
+    "difficulty": "Medium",
+    "topic": "Binary search",
+    "subtopic": "BS on 2D Arrays",
+    "functionName": "searchMatrixII",
+    "signature": "function searchMatrixII(matrix, target)",
+    "harness": "function",
+    "params": [
+      { "name": "matrix", "type": "int[][]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "bool",
+    "statement": "Return true if target appears in an m x n matrix where every row and every column is independently sorted ascending.",
+    "description": "Write an efficient algorithm that searches for `target` in an `m × n` integer `matrix` with these properties:\n\n- Integers in each row are sorted left to right in ascending order.\n- Integers in each column are sorted top to bottom in ascending order.\n\nUnlike a globally sorted matrix, a row's first value can be smaller than the previous row's last value. Return `true` if found, `false` otherwise.",
+    "examples": [
+      {
+        "input": "matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 5",
+        "output": "true"
+      },
+      {
+        "input": "matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 20",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 300",
+      "-10⁹ ≤ matrix[i][j], target ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          [
+            [1, 4, 7, 11, 15],
+            [2, 5, 8, 12, 19],
+            [3, 6, 9, 16, 22],
+            [10, 13, 14, 17, 24],
+            [18, 21, 23, 26, 30]
+          ],
+          5
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            [1, 4, 7, 11, 15],
+            [2, 5, 8, 12, 19],
+            [3, 6, 9, 16, 22],
+            [10, 13, 14, 17, 24],
+            [18, 21, 23, 26, 30]
+          ],
+          20
+        ],
+        "expected": false
+      },
+      { "args": [[[1]], 1], "expected": true },
+      { "args": [[[1]], 2], "expected": false },
+      { "args": [[[1, 3, 5, 7]], 5], "expected": true },
+      { "args": [[[1], [3], [5], [7]], 3], "expected": true },
+      { "args": [[[1, 4, 7], [2, 5, 8], [3, 6, 9]], 3], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Flattened 1D binary search does not work here because rows can overlap in value. Start at the top-right corner (or bottom-left): moving left strictly decreases values and moving down strictly increases them, eliminating one entire row or column per comparison in O(m + n) time.",
+      "pitfalls": [
+        "Trying to treat the matrix as a single sorted 1D array fails when row starts are smaller than prior row ends",
+        "Starting at the top-left corner is ambiguous because both right and down increase",
+        "Looping with wrong boundary signs drops the last row or first column"
+      ],
+      "hint_ladder": [
+        "Which two corners of the matrix have one neighbor strictly smaller and the other strictly larger?",
+        "At the top-right corner, if the current value exceeds target, which entire column can you eliminate?",
+        "Start at row = 0, col = n - 1. While row < m && col >= 0: return true if equal; if val > target do col--, else row++. Return false if the loop exits."
+      ],
+      "optimal": "O(m + n) time, O(1) space.",
+      "keyterms": ["staircase search", "top-right corner", "row and column sorted", "elimination"]
+    }
+  },
+  {
+    "id": "find-a-peak-element-ii",
+    "title": "Find a Peak Element II",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 31,
+    "difficulty": "Medium",
+    "topic": "Binary search",
+    "subtopic": "BS on 2D Arrays",
+    "functionName": "findPeakGrid",
+    "signature": "function findPeakGrid(mat)",
+    "harness": "function",
+    "params": [{ "name": "mat", "type": "int[][]" }],
+    "returnType": "int[]",
+    "statement": "Find any cell [r, c] in a 2D grid that is strictly greater than its four orthogonal neighbors in O(m log n) time.",
+    "description": "A peak in a 2D integer grid `mat` is a cell `[r, c]` strictly greater than its up, down, left, and right neighbors (out-of-bounds neighbors are treated as `-1`).\n\nGiven `mat` where no two adjacent cells share the same value, return the coordinates `[r, c]` of **any** peak cell. Aim for `O(m log n)` (or `O(n log m)`) time.",
+    "examples": [
+      {
+        "input": "mat = [[1,4],[3,2]]",
+        "output": "[0,1]",
+        "explanation": "Both [0,1] (value 4) and [1,0] (value 3) are peaks."
+      },
+      {
+        "input": "mat = [[10,20,15],[21,30,14],[7,16,32]]",
+        "output": "[1,1]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 500",
+      "1 ≤ mat[i][j] ≤ 10⁵",
+      "No two adjacent cells are equal"
+    ],
+    "compare": "anyOf",
+    "tests": [
+      { "args": [[[1, 4], [3, 2]]], "expected": [[0, 1], [1, 0]] },
+      {
+        "args": [[[10, 20, 15], [21, 30, 14], [7, 16, 32]]],
+        "expected": [[1, 1], [2, 2]]
+      },
+      { "args": [[[1]]], "expected": [[0, 0]] },
+      { "args": [[[1, 2, 3, 4, 5]]], "expected": [[0, 4]] },
+      { "args": [[[5], [4], [3]]], "expected": [[0, 0]] },
+      {
+        "args": [[[10, 30, 40, 50, 20], [1, 3, 2, 500, 4]]],
+        "expected": [[1, 3]]
+      }
+    ],
+    "mentor": {
+      "insight": "Binary search over columns. For middle column `mid`, find the row `maxRow` holding the largest value in that column — it is automatically greater than its up and down neighbors. Compare it against left and right neighbors: if neither is larger it is a peak; otherwise step toward the larger neighbor, guaranteeing a strictly larger value exists in that half.",
+      "pitfalls": [
+        "Picking an arbitrary row in the middle column instead of its maximum loses the vertical-neighbor guarantee",
+        "Forgetting -1 sentinels when checking left/right neighbors at column 0 or cols - 1",
+        "Scanning all neighbors of every cell gives O(m * n) instead of O(m log n)"
+      ],
+      "hint_ladder": [
+        "If you pick the largest cell in column mid, what do you already know about its top and bottom neighbors?",
+        "If that cell is smaller than its left neighbor, why must a peak exist somewhere in columns [left, mid - 1]?",
+        "Binary search col in [0, cols - 1]: find maxRow in col mid, compare mat[maxRow][mid] with leftVal and rightVal (default -1). Return [maxRow, mid] if greater than both, else move toward the larger side."
+      ],
+      "optimal": "O(m log n) time (or O(n log m) searching rows), O(1) space.",
+      "keyterms": ["2D peak", "column maximum", "binary search", "slope elimination"]
+    }
+  },
+  {
+    "id": "matrix-median",
+    "title": "Median in a Row-Wise Sorted Matrix",
+    "section": "Binary Search",
+    "sectionOrder": 4,
+    "order": 32,
+    "difficulty": "Hard",
+    "topic": "Binary search on answer",
+    "subtopic": "BS on 2D Arrays",
+    "functionName": "matrixMedian",
+    "signature": "function matrixMedian(mat)",
+    "harness": "function",
+    "params": [{ "name": "mat", "type": "int[][]" }],
+    "returnType": "int",
+    "statement": "Find the median of an R x C row-wise sorted matrix where R * C is odd, without flattening the matrix.",
+    "description": "Given an `R × C` integer matrix `mat` where **each row is sorted** in non-decreasing order and `R * C` is **odd**, return the median value of all elements in the matrix.\n\nAvoid flattening and sorting all elements; aim for `O(R log C · log(max - min))` time and `O(1)` extra space.",
+    "examples": [
+      {
+        "input": "mat = [[1,3,5],[2,6,9],[3,6,9]]",
+        "output": "5",
+        "explanation": "Sorted elements are [1,2,3,3,5,6,6,9,9]; the middle element is 5."
+      },
+      { "input": "mat = [[1],[2],[3]]", "output": "2" }
+    ],
+    "constraints": [
+      "1 ≤ R, C ≤ 500",
+      "R * C is odd",
+      "1 ≤ mat[i][j] ≤ 10⁹",
+      "Each row of mat is sorted in non-decreasing order"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 3, 5], [2, 6, 9], [3, 6, 9]]], "expected": 5 },
+      { "args": [[[1], [2], [3]]], "expected": 2 },
+      { "args": [[[1, 2, 3, 4, 5]]], "expected": 3 },
+      { "args": [[[42]]], "expected": 42 },
+      { "args": [[[1, 1, 1], [2, 2, 2], [3, 3, 3]]], "expected": 2 },
+      { "args": [[[1, 10, 20], [2, 3, 30], [4, 5, 40]]], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "Binary search over the value range [min(first column), max(last column)]. The median is the smallest value x such that strictly more than floor((R * C) / 2) elements in the matrix are <= x. Count elements <= x in each row using upperBound(row, x).",
+      "pitfalls": [
+        "Using lowerBound (< x) instead of upperBound (<= x) breaks when duplicate values equal the median",
+        "Flattening and sorting takes O(R * C log(R * C)) time and O(R * C) extra space",
+        "Checking equality count === half fails with duplicates; find the smallest value with count > half"
+      ],
+      "hint_ladder": [
+        "Where do the overall minimum and maximum values live in a row-wise sorted matrix?",
+        "For any candidate value x, how can you count how many elements across all rows are <= x in O(R log C) time?",
+        "Set required = Math.floor((R * C) / 2) + 1. Binary search value range [minFirstCol, maxLastCol]; count = sum(upperBound(row, mid)). If count < required set low = mid + 1, else set high = mid. Return low."
+      ],
+      "optimal": "O(R log C · log(max - min)) time, O(1) space.",
+      "keyterms": ["binary search on value", "upper bound", "matrix median", "duplicates"]
+    }
+  }
+]

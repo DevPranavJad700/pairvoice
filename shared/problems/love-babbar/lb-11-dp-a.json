@@ -1,0 +1,1036 @@
+[
+  {
+    "id": "binomial-coefficient-ncr",
+    "title": "Binomial Coefficient nCr",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 41,
+    "difficulty": "Easy",
+    "topic": "Pascal's triangle / 1D DP",
+    "subtopic": "LB 450",
+    "functionName": "binomialCoeff",
+    "signature": "function binomialCoeff(n, r)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "r", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Compute the binomial coefficient C(n, r) modulo 10^9 + 7 using Pascal's recurrence, returning 0 when r > n.",
+    "description": "Given two non-negative integers `n` and `r`, return the binomial coefficient `C(n, r)` — the number of ways to choose `r` items from `n` distinct items without regard to order — modulo `1000000007`.\n\nIf `r > n` (or `r < 0`), return `0`.",
+    "examples": [
+      {
+        "input": "n = 5, r = 2",
+        "output": "10",
+        "explanation": "C(5, 2) = 5! / (2! × 3!) = 10."
+      },
+      {
+        "input": "n = 2, r = 4",
+        "output": "0",
+        "explanation": "You cannot choose 4 items from 2 items."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 1000",
+      "0 ≤ r ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [5, 2], "expected": 10 },
+      { "args": [3, 2], "expected": 3 },
+      { "args": [2, 4], "expected": 0 },
+      { "args": [0, 0], "expected": 1 },
+      { "args": [5, 0], "expected": 1 },
+      { "args": [5, 5], "expected": 1 },
+      { "args": [10, 3], "expected": 120 },
+      { "args": [10, 7], "expected": 120 },
+      { "args": [50, 25], "expected": 605552882 },
+      { "args": [100, 50], "expected": 538992043 },
+      { "args": [999, 333], "expected": 551187360 },
+      { "args": [1000, 500], "expected": 159835829 },
+      { "args": [1000, 1], "expected": 1000 },
+      { "args": [1000, 0], "expected": 1 },
+      { "args": [1000, 1000], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Pascal's identity C(i, j) = C(i - 1, j) + C(i - 1, j - 1) avoids factorials and division modulo 10^9 + 7. Updating a single 1D array of length r + 1 from right to left keeps only the previous row, and symmetry C(n, r) = C(n, n - r) halves the work.",
+      "pitfalls": [
+        "Iterating j left to right in the 1D DP array overwrites dp[j - 1] before it is read for dp[j]",
+        "Computing n! / (r!(n - r)!) directly overflows even BigInt-less integers and cannot divide after taking modulo",
+        "Forgetting to return 0 when r > n before applying r = min(r, n - r), which would make r negative"
+      ],
+      "hint_ladder": [
+        "How does the count of subsets of size j from i items split depending on whether the i-th item is included?",
+        "Notice C(i, j) only depends on C(i - 1, j) and C(i - 1, j - 1); what traversal order lets you update a single array in place?",
+        "Return 0 if r > n, replace r with min(r, n - r), seed dp[0] = 1, then for i = 1..n loop j from min(i, r) down to 1 setting dp[j] = (dp[j] + dp[j - 1]) % MOD."
+      ],
+      "optimal": "O(n · min(r, n - r)) time, O(min(r, n - r)) space.",
+      "keyterms": ["Pascal's triangle", "binomial coefficient", "1D rolling DP", "modular addition"]
+    }
+  },
+  {
+    "id": "permutation-coefficient-npr",
+    "title": "Permutation Coefficient nPr",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 42,
+    "difficulty": "Easy",
+    "topic": "Combinatorics / Iterative DP",
+    "subtopic": "LB 450",
+    "functionName": "permutationCoeff",
+    "signature": "function permutationCoeff(n, r)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "r", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Compute the permutation coefficient P(n, r) modulo 10^9 + 7, returning 0 when r > n.",
+    "description": "Given two non-negative integers `n` and `r`, return the permutation coefficient `P(n, r)` — the number of ordered arrangements of `r` items chosen from `n` distinct items — modulo `1000000007`.\n\nIf `r > n` (or `r < 0`), return `0`. Note that `n` can be up to `10^9`, so intermediate modular multiplications can exceed JavaScript's 53-bit safe integer limit; use `BigInt`.",
+    "examples": [
+      {
+        "input": "n = 10, r = 2",
+        "output": "90",
+        "explanation": "P(10, 2) = 10 × 9 = 90."
+      },
+      {
+        "input": "n = 2, r = 4",
+        "output": "0",
+        "explanation": "No ordered selection of 4 items exists from 2 items."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁹",
+      "0 ≤ r ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [10, 2], "expected": 90 },
+      { "args": [10, 3], "expected": 720 },
+      { "args": [10, 0], "expected": 1 },
+      { "args": [10, 1], "expected": 10 },
+      { "args": [5, 5], "expected": 120 },
+      { "args": [2, 4], "expected": 0 },
+      { "args": [0, 0], "expected": 1 },
+      { "args": [20, 10], "expected": 442568110 },
+      { "args": [50, 20], "expected": 438107748 },
+      { "args": [1000, 500], "expected": 160482978 },
+      { "args": [100000, 1000], "expected": 121761987 },
+      { "args": [1000000000, 5], "expected": 999944567 },
+      { "args": [1000000000, 10], "expected": 59430197 }
+    ],
+    "mentor": {
+      "insight": "Although P(n, r) satisfies the DP recurrence P(n, r) = P(n - 1, r) + r · P(n - 1, r - 1), it collapses directly into the falling product n · (n - 1) · … · (n - r + 1). Computing that product iteratively with BigInt modulo 10^9 + 7 runs in O(r) time and O(1) space without precision loss.",
+      "pitfalls": [
+        "Multiplying regular JS numbers modulo 10^9 + 7 loses precision when n is large (e.g., 10^9 × 10^9 > 2^53 - 1)",
+        "Allocating an O(n · r) DP table blows up memory and time when n reaches 10^9",
+        "Returning 1 instead of 0 when r > n, or returning 0 when r = 0 (P(n, 0) = 1)"
+      ],
+      "hint_ladder": [
+        "How many choices do you have for the 1st slot, 2nd slot, ..., r-th slot of an ordered arrangement?",
+        "Does P(n, r) = n! / (n - r)! require computing either full factorial?",
+        "Return 0 if r > n; otherwise initialize res = 1n and loop i from 0 to r - 1 multiplying res = (res * BigInt(n - i)) % 1000000007n, then return Number(res)."
+      ],
+      "optimal": "O(r) time, O(1) space.",
+      "keyterms": ["permutation coefficient", "falling factorial", "BigInt", "modular multiplication"]
+    }
+  },
+  {
+    "id": "nth-catalan-number",
+    "title": "Nth Catalan Number",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 43,
+    "difficulty": "Medium",
+    "topic": "Catalan / 1D DP",
+    "subtopic": "LB 450",
+    "functionName": "catalanNumber",
+    "signature": "function catalanNumber(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the n-th Catalan number modulo 10^9 + 7, where C(0) = C(1) = 1.",
+    "description": "Given a non-negative integer `n`, return the `n`-th **Catalan number** modulo `1000000007`.\n\nThe sequence is defined by `C(0) = 1`, `C(1) = 1`, and for `n ≥ 2`:\n`C(n) = Σ C(i) × C(n - 1 - i)` for `i = 0` to `n - 1`.\n\nUse `BigInt` for modular multiplication so products of values up to `10^9 + 6` stay exact.",
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "5",
+        "explanation": "C(3) = C(0)C(2) + C(1)C(1) + C(2)C(0) = 2 + 1 + 2 = 5."
+      },
+      {
+        "input": "n = 5",
+        "output": "42"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 1 },
+      { "args": [1], "expected": 1 },
+      { "args": [2], "expected": 2 },
+      { "args": [3], "expected": 5 },
+      { "args": [4], "expected": 14 },
+      { "args": [5], "expected": 42 },
+      { "args": [6], "expected": 132 },
+      { "args": [10], "expected": 16796 },
+      { "args": [19], "expected": 767263183 },
+      { "args": [20], "expected": 564120378 },
+      { "args": [50], "expected": 265470434 },
+      { "args": [100], "expected": 558488487 },
+      { "args": [500], "expected": 591137401 },
+      { "args": [1000], "expected": 110961515 }
+    ],
+    "mentor": {
+      "insight": "Each Catalan structure (balanced parentheses, unique BSTs, polygon triangulations) splits into two independent smaller subproblems of sizes j and i - 1 - j. Tabulating dp[i] = Σ dp[j] · dp[i - 1 - j] mod (10^9 + 7) with BigInt handles n ≤ 1000 cleanly in O(n²).",
+      "pitfalls": [
+        "Multiplying dp[j] * dp[i - 1 - j] with plain JS numbers overflows 2^53 - 1 once entries approach 10^8",
+        "Off-by-one errors in the split index j or forgetting base cases C(0) = 1 and C(1) = 1",
+        "Forgetting to take modulo 10^9 + 7 at n = 19 where C(19) = 1,767,263,190 exceeds MOD"
+      ],
+      "hint_ladder": [
+        "When you fix the root of a BST on i nodes, how many nodes go into its left and right subtrees?",
+        "Sum over all possible left-subtree sizes j from 0 to i - 1, multiplying the left count by the right count.",
+        "Use a BigInt array dp initialized with dp[0] = dp[1] = 1n, accumulate (dp[j] * dp[i - 1 - j]) % 1000000007n inside the inner loop, and return Number(dp[n])."
+      ],
+      "optimal": "O(n²) time, O(n) space via DP (or O(n) time using C(2n, n) / (n + 1) with modular inverses).",
+      "keyterms": ["Catalan number", "convolution DP", "BigInt", "combinatorial counting"]
+    }
+  },
+  {
+    "id": "friends-pairing-problem",
+    "title": "Friends Pairing Problem",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 44,
+    "difficulty": "Easy",
+    "topic": "1D DP / Counting",
+    "subtopic": "LB 450",
+    "functionName": "countFriendsPairings",
+    "signature": "function countFriendsPairings(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count the number of ways n friends can each stay single or pair up with one other friend, modulo 10^9 + 7.",
+    "description": "Given `n` distinct friends, each friend can either remain **single** or **pair up** with exactly one other friend. Each friend can be paired at most once, and order within a pair or across pairs does not matter.\n\nReturn the total number of distinct configurations modulo `1000000007`. For `n = 0`, there is `1` empty configuration.",
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "4",
+        "explanation": "{1,2,3}, {(1,2),3}, {(1,3),2}, and {(2,3),1}."
+      },
+      {
+        "input": "n = 4",
+        "output": "10"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": 1 },
+      { "args": [1], "expected": 1 },
+      { "args": [2], "expected": 2 },
+      { "args": [3], "expected": 4 },
+      { "args": [4], "expected": 10 },
+      { "args": [5], "expected": 26 },
+      { "args": [6], "expected": 76 },
+      { "args": [7], "expected": 232 },
+      { "args": [10], "expected": 9496 },
+      { "args": [20], "expected": 758663935 },
+      { "args": [50], "expected": 92062839 },
+      { "args": [100], "expected": 550657349 },
+      { "args": [1000], "expected": 44240669 },
+      { "args": [10000], "expected": 906338234 },
+      { "args": [100000], "expected": 823421181 }
+    ],
+    "mentor": {
+      "insight": "Focus on the i-th friend: either they stay single (leaving dp[i - 1] ways for the rest), or they choose any of the (i - 1) earlier friends as a partner (leaving dp[i - 2] ways for the remaining i - 2). That gives dp[i] = dp[i - 1] + (i - 1) · dp[i - 2], which needs only two rolling BigInt variables.",
+      "pitfalls": [
+        "Multiplying dp[i - 2] by i instead of (i - 1) double-counts pairing the i-th friend with themselves",
+        "Using plain floating-point multiplication risks precision issues if constraints scale higher; BigInt avoids overflow completely",
+        "Allocating an O(n) array when only the previous two states are needed"
+      ],
+      "hint_ladder": [
+        "Fix friend number i. What are the two mutually exclusive choices for that friend?",
+        "If friend i pairs up, how many choices are there for their partner, and how many friends remain unmatched?",
+        "Keep prev2 = 1n, prev1 = 1n. For i = 2..n, compute cur = (prev1 + BigInt(i - 1) * prev2) % 1000000007n and shift prev2 = prev1, prev1 = cur."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["involution number", "1D DP", "rolling variables", "BigInt"]
+    }
+  },
+  {
+    "id": "gold-mine-problem",
+    "title": "Gold Mine Problem",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 45,
+    "difficulty": "Easy",
+    "topic": "Grid DP",
+    "subtopic": "LB 450",
+    "functionName": "maxGoldMine",
+    "signature": "function maxGoldMine(mine)",
+    "params": [
+      { "name": "mine", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the maximum gold collectible moving from any cell in column 0 to column n - 1 via right-up, right, or right-down steps.",
+    "description": "You are given an `m × n` grid `mine` of non-negative integers where `mine[r][c]` is the amount of gold at cell `(r, c)`. A miner starts at **any row in column `0`** and finishes at **any row in column `n - 1`**.\n\nFrom `(r, c)`, the miner may move to `(r - 1, c + 1)`, `(r, c + 1)`, or `(r + 1, c + 1)` while staying inside the grid. Return the maximum total gold that can be collected.",
+    "examples": [
+      {
+        "input": "mine = [[1,3,3],[2,1,4],[0,6,4]]",
+        "output": "12",
+        "explanation": "Start at (1,0)=2, move right-down to (2,1)=6, then right to (2,2)=4 for 2 + 6 + 4 = 12."
+      },
+      {
+        "input": "mine = [[1,3,1,5],[2,2,4,1],[5,0,2,3],[0,6,1,2]]",
+        "output": "16"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 500",
+      "0 ≤ mine[r][c] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 3, 3], [2, 1, 4], [0, 6, 4]]], "expected": 12 },
+      { "args": [[[1, 3, 1, 5], [2, 2, 4, 1], [5, 0, 2, 3], [0, 6, 1, 2]]], "expected": 16 },
+      { "args": [[[10, 33, 13, 15], [22, 21, 4, 1], [5, 0, 2, 3], [0, 6, 14, 2]]], "expected": 83 },
+      { "args": [[[1, 2, 3, 4]]], "expected": 10 },
+      { "args": [[[5], [12], [3]]], "expected": 12 },
+      { "args": [[[7]]], "expected": 7 },
+      { "args": [[[0, 0], [0, 0]]], "expected": 0 },
+      { "args": [[[2, 1, 1, 9], [1, 1, 9, 1], [1, 9, 1, 1], [9, 1, 1, 1]]], "expected": 36 }
+    ],
+    "mentor": {
+      "insight": "Every step advances strictly one column to the right, so columns form a DAG. Iterating columns right to left (or left to right) with a 1D array of size m computes the best score from each row in O(m · n) time and O(m) space.",
+      "pitfalls": [
+        "Updating the 1D column array in place corrupts prev[r - 1] before row r reads it",
+        "Forgetting bounds checks for row 0 (no r - 1) and row m - 1 (no r + 1)",
+        "Assuming the optimal path starts at the largest value in column 0"
+      ],
+      "hint_ladder": [
+        "If you already knew the maximum gold reachable from every cell in column c + 1, how would you compute it for (r, c)?",
+        "Can you process columns from right to left while keeping only the previous column's m values?",
+        "Seed prev[r] = mine[r][n - 1]. For c = n - 2 down to 0, build a fresh array cur where cur[r] = mine[r][c] + max(prev[r - 1], prev[r], prev[r + 1]) in bounds, set prev = cur, and return max(prev)."
+      ],
+      "optimal": "O(m · n) time, O(m) space.",
+      "keyterms": ["grid DP", "column sweep", "rolling array", "three-way transition"]
+    }
+  },
+  {
+    "id": "assembly-line-scheduling",
+    "title": "Assembly Line Scheduling",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 46,
+    "difficulty": "Medium",
+    "topic": "1D DP / Two-state",
+    "subtopic": "LB 450",
+    "functionName": "minAssemblyTime",
+    "signature": "function minAssemblyTime(station, transfer, entry, exit)",
+    "params": [
+      { "name": "station", "type": "int[][]" },
+      { "name": "transfer", "type": "int[][]" },
+      { "name": "entry", "type": "int[]" },
+      { "name": "exit", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Compute the minimum total time to process a chassis through n stations across 2 parallel assembly lines with transfer costs.",
+    "description": "A factory has `2` parallel assembly lines (`0` and `1`), each with `n` stations (`0` to `n - 1`). A chassis enters either line `0` or line `1`, passes through stations `0, 1, …, n - 1` in order (choosing line `0` or `1` at each station), and exits from the line of station `n - 1`.\n\n- `station[line][j]`: processing time at station `j` on `line`.\n- `transfer[line][j]` (for `j ≥ 1`): time to switch from `line` after station `j - 1` to the other line (`1 - line`) before station `j`. `transfer[line][0]` is unused (`0`).\n- `entry[line]`: time to enter `line` before station `0`.\n- `exit[line]`: time to exit `line` after station `n - 1`.\n\nReturn the minimum total time from entry to exit.",
+    "examples": [
+      {
+        "input": "station = [[4,5,3,2],[2,10,1,4]], transfer = [[0,7,4,5],[0,9,2,8]], entry = [10,12], exit = [18,7]",
+        "output": "35",
+        "explanation": "Enter line 0 (10) → s0(4) → s1(5) → switch to line 1 (4) → s2(1) → s3(4) → exit line 1 (7) = 35."
+      },
+      {
+        "input": "station = [[5],[3]], transfer = [[0],[0]], entry = [2,10], exit = [4,1]",
+        "output": "11",
+        "explanation": "Line 0 takes 2 + 5 + 4 = 11; line 1 takes 10 + 3 + 1 = 14."
+      }
+    ],
+    "constraints": [
+      "station.length == 2, transfer.length == 2",
+      "1 ≤ station[0].length == station[1].length == transfer[0].length == transfer[1].length ≤ 10⁵",
+      "entry.length == 2, exit.length == 2",
+      "0 ≤ station[i][j], transfer[i][j], entry[i], exit[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[4, 5, 3, 2], [2, 10, 1, 4]], [[0, 7, 4, 5], [0, 9, 2, 8]], [10, 12], [18, 7]],
+        "expected": 35
+      },
+      {
+        "args": [[[5], [3]], [[0], [0]], [2, 10], [4, 1]],
+        "expected": 11
+      },
+      {
+        "args": [[[1, 100], [100, 1]], [[0, 1], [0, 1]], [0, 0], [0, 0]],
+        "expected": 3
+      },
+      {
+        "args": [[[1, 10], [10, 1]], [[0, 50], [0, 2]], [5, 5], [0, 0]],
+        "expected": 16
+      },
+      {
+        "args": [[[2, 3, 4], [5, 1, 6]], [[0, 0, 0], [0, 0, 0]], [1, 1], [1, 1]],
+        "expected": 9
+      },
+      {
+        "args": [[[10, 1, 10], [1, 10, 1]], [[0, 2, 2], [0, 2, 2]], [3, 5], [4, 2]],
+        "expected": 14
+      }
+    ],
+    "mentor": {
+      "insight": "At each station j, the earliest finish time on line 0 depends only on the previous finish times t0 and t1: min(t0, t1 + transfer[1][j]) + station[0][j], and symmetrically for line 1. Two rolling scalars compute the entire schedule in O(n) time and O(1) space.",
+      "pitfalls": [
+        "Swapping transfer[0][j] and transfer[1][j]: moving INTO line 0 comes FROM line 1, so it uses transfer[1][j]",
+        "Updating t0 in place before computing next1 corrupts the transition for line 1",
+        "Forgetting to add entry times at station 0 or exit times after station n - 1"
+      ],
+      "hint_ladder": [
+        "If you know the minimum time to finish station j - 1 on line 0 and on line 1, what are the two ways to arrive at station j on line 0?",
+        "Which line index indexes the transfer cost when switching from line 1 to line 0 at station j?",
+        "Start with t0 = entry[0] + station[0][0], t1 = entry[1] + station[1][0]. For j = 1..n-1 compute next0 and next1 simultaneously, then return min(t0 + exit[0], t1 + exit[1])."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["two-state DP", "rolling variables", "assembly line", "state transition"]
+    }
+  },
+  {
+    "id": "lcs-of-three-strings",
+    "title": "LCS of Three Strings",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 47,
+    "difficulty": "Medium",
+    "topic": "3D DP / LCS",
+    "subtopic": "LB 450",
+    "functionName": "lcsOfThree",
+    "signature": "function lcsOfThree(a, b, c)",
+    "params": [
+      { "name": "a", "type": "string" },
+      { "name": "b", "type": "string" },
+      { "name": "c", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest common subsequence shared by three strings a, b, and c.",
+    "description": "Given three strings `a`, `b`, and `c`, return the length of their **longest common subsequence** — the longest sequence of characters that appears in all three strings in the same relative order (not necessarily contiguous).",
+    "examples": [
+      {
+        "input": "a = \"geeks\", b = \"geeksfor\", c = \"geeksforgeeks\"",
+        "output": "5",
+        "explanation": "\"geeks\" appears as a subsequence of all three strings."
+      },
+      {
+        "input": "a = \"abcd1e2\", b = \"bc12ea\", c = \"bd1ea\"",
+        "output": "3",
+        "explanation": "\"b1e\" (or \"b1a\") has length 3."
+      }
+    ],
+    "constraints": [
+      "0 ≤ a.length, b.length, c.length ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["geeks", "geeksfor", "geeksforgeeks"], "expected": 5 },
+      { "args": ["abcd1e2", "bc12ea", "bd1ea"], "expected": 3 },
+      { "args": ["abcd", "bdac", "ac"], "expected": 2 },
+      { "args": ["", "", ""], "expected": 0 },
+      { "args": ["abc", "", "abc"], "expected": 0 },
+      { "args": ["abc", "def", "ghi"], "expected": 0 },
+      { "args": ["aaaa", "aaa", "aa"], "expected": 2 },
+      { "args": ["abacaba", "bacabac", "cabacab"], "expected": 5 },
+      { "args": ["xyz", "xyz", "xyz"], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "Extend standard 2D LCS to a 3D state dp[i][j][k] for prefixes of length i, j, k. When a[i - 1] === b[j - 1] === c[k - 1], take 1 + dp[i - 1][j - 1][k - 1]; otherwise take the max of dropping one character from a, b, or c. Two rolling 2D planes reduce space from O(n1·n2·n3) to O(n2·n3).",
+      "pitfalls": [
+        "Computing LCS(LCS(a, b), c) fails when a and b have multiple equal-length LCSs and the chosen one does not match c",
+        "Forgetting to check all three characters match together, not just two of them",
+        "Not resetting or properly swapping the rolling 2D plane between outer iterations"
+      ],
+      "hint_ladder": [
+        "Why can taking an arbitrary LCS of (a, b) first and then matching it with c give the wrong answer?",
+        "If the last characters of the current prefixes all match, must they extend the optimal LCS? What if they do not all match?",
+        "Maintain two flat (n2 + 1) × (n3 + 1) layers prev and cur; on a triple match set cur[j][k] = prev[j - 1][k - 1] + 1, else max(prev[j][k], cur[j - 1][k], cur[j][k - 1])."
+      ],
+      "optimal": "O(n1 · n2 · n3) time, O(n2 · n3) space using two rolling 2D layers.",
+      "keyterms": ["3D DP", "LCS", "rolling plane", "longest common subsequence"]
+    }
+  },
+  {
+    "id": "max-sum-increasing-subsequence",
+    "title": "Maximum Sum Increasing Subsequence",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 48,
+    "difficulty": "Easy",
+    "topic": "LIS / 1D DP",
+    "subtopic": "LB 450",
+    "functionName": "maxSumIS",
+    "signature": "function maxSumIS(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the maximum sum of any non-empty strictly increasing subsequence of nums.",
+    "description": "Given a non-empty integer array `nums`, return the maximum possible sum of a **non-empty strictly increasing subsequence** of `nums`.\n\nA subsequence preserves relative order, and strictly increasing means each chosen element is strictly greater than the previous one (`nums[j] < nums[i]`).",
+    "examples": [
+      {
+        "input": "nums = [1,101,2,3,100]",
+        "output": "106",
+        "explanation": "Pick [1, 2, 3, 100] for sum 106 (better than [1, 101] = 102)."
+      },
+      {
+        "input": "nums = [4,1,2,3]",
+        "output": "6",
+        "explanation": "Pick [1, 2, 3] for sum 6."
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 2000",
+      "-10⁵ ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 101, 2, 3, 100]], "expected": 106 },
+      { "args": [[4, 1, 2, 3]], "expected": 6 },
+      { "args": [[10, 5, 4, 3]], "expected": 10 },
+      { "args": [[5]], "expected": 5 },
+      { "args": [[3, 3, 3, 3]], "expected": 3 },
+      { "args": [[-5, -2, -8, -1, -3]], "expected": -1 },
+      { "args": [[-2, 5, -1, 3, 10, 2, 12]], "expected": 27 },
+      { "args": [[1, 2, 3, 4, 5]], "expected": 15 }
+    ],
+    "mentor": {
+      "insight": "Define dp[i] as the best sum of a strictly increasing subsequence ending exactly at index i. Initialize dp[i] = nums[i] (the singleton subsequence) and relax over every j < i with nums[j] < nums[i]: dp[i] = max(dp[i], dp[j] + nums[i]). Return the maximum over all dp[i].",
+      "pitfalls": [
+        "Using <= instead of < allows equal duplicates into a strictly increasing subsequence",
+        "Initializing best = 0 returns 0 instead of the largest negative element when all values are negative",
+        "Optimizing for longest length instead of maximum sum misses cases like [1, 101, 2, 3, 100] vs [1, 101]"
+      ],
+      "hint_ladder": [
+        "If you fix the last element nums[i] of a strictly increasing subsequence, what property must the previous element nums[j] satisfy?",
+        "How should dp[i] and the global answer be initialized so single-element and all-negative arrays work?",
+        "Set dp[i] = nums[i] and best = -Infinity; for each j < i with nums[j] < nums[i], update dp[i] = max(dp[i], dp[j] + nums[i]), then update best = max(best, dp[i])."
+      ],
+      "optimal": "O(n²) time, O(n) space (or O(n log n) with coordinate compression and a Fenwick/segment tree for positive values).",
+      "keyterms": ["LIS variant", "1D DP", "strictly increasing", "maximum sum"]
+    }
+  },
+  {
+    "id": "count-subsequences-product-less-k",
+    "title": "Count Subsequences with Product Less Than K",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 49,
+    "difficulty": "Medium",
+    "topic": "Knapsack / Sparse DP",
+    "subtopic": "LB 450",
+    "functionName": "countSubseqProductLessK",
+    "signature": "function countSubseqProductLessK(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count non-empty subsequences of positive integers whose product is strictly less than k.",
+    "description": "Given an array `nums` of **positive integers** and an integer `k`, return the number of **non-empty** subsequences of `nums` such that the product of their elements is **strictly less than `k`**.\n\nSubsequences chosen from distinct index sets count separately even when they contain identical values.",
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4], k = 10",
+        "output": "11",
+        "explanation": "The valid subsequences are [1],[2],[3],[4],[1,2],[1,3],[1,4],[2,3],[2,4],[1,2,3],[1,2,4]."
+      },
+      {
+        "input": "nums = [4,8,7,2], k = 50",
+        "output": "9"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 30",
+      "1 ≤ nums[i] ≤ 10⁴",
+      "0 ≤ k ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4], 10], "expected": 11 },
+      { "args": [[4, 8, 7, 2], 50], "expected": 9 },
+      { "args": [[1, 1, 1, 1], 2], "expected": 15 },
+      { "args": [[10, 20, 30], 5], "expected": 0 },
+      { "args": [[1, 2, 3], 1], "expected": 0 },
+      { "args": [[1, 2, 3], 0], "expected": 0 },
+      { "args": [[2, 2, 2], 8], "expected": 6 },
+      { "args": [[2, 2, 2], 9], "expected": 7 },
+      { "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 2], "expected": 1073741823 }
+    ],
+    "mentor": {
+      "insight": "This is a multiplicative 0/1 knapsack: track dp[product] = number of non-empty subsequences seen so far achieving that exact product (< k). For each x < k, buffer updates for the singleton [x] and every (prod * x < k) before merging so x is not reused within its own iteration—especially critical when x = 1.",
+      "pitfalls": [
+        "Mutating the dp map while iterating it reuses the current element x multiple times (turning x = 1 into an infinite loop or wrong count)",
+        "Using <= k instead of strictly < k includes subsequences whose product equals k",
+        "Returning 1 instead of 0 when k <= 1 because the empty subsequence must not be counted"
+      ],
+      "hint_ladder": [
+        "Since every element is positive, what is the answer immediately whenever k ≤ 1?",
+        "If dp maps each reachable product p < k to how many subsequences yield p, how do those entries change when considering a new value x?",
+        "For each x < k, collect [x, 1] plus [prod * x, cnt] for every [prod, cnt] in dp with prod * x < k into a temporary list, then add them into dp; finally sum all counts in dp."
+      ],
+      "optimal": "O(n · P) time and O(P) space where P ≤ k - 1 is the number of distinct reachable products strictly less than k.",
+      "keyterms": ["0/1 knapsack", "multiplicative DP", "sparse map DP", "subsequences"]
+    }
+  },
+  {
+    "id": "longest-subsequence-adjacent-diff-one",
+    "title": "Longest Subsequence with Adjacent Difference 1",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 50,
+    "difficulty": "Easy",
+    "topic": "1D DP / Hash Map",
+    "subtopic": "LB 450",
+    "functionName": "longestDiffOneSubseq",
+    "signature": "function longestDiffOneSubseq(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the length of the longest subsequence where consecutive elements differ by exactly 1.",
+    "description": "Given an integer array `nums`, return the length of the longest subsequence such that the absolute difference between every pair of adjacent elements in the subsequence is **exactly `1`** (`|sub[i] - sub[i - 1]| == 1`).",
+    "examples": [
+      {
+        "input": "nums = [10,9,4,5,4,8,6]",
+        "output": "3",
+        "explanation": "One valid longest subsequence is [10, 9, 8] (or [4, 5, 4])."
+      },
+      {
+        "input": "nums = [1,2,3,2,3,7,2,1]",
+        "output": "7",
+        "explanation": "Skipping 7 leaves [1, 2, 3, 2, 3, 2, 1] of length 7."
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 9, 4, 5, 4, 8, 6]], "expected": 3 },
+      { "args": [[1, 2, 3, 4, 5]], "expected": 5 },
+      { "args": [[1, 2, 3, 2, 3, 7, 2, 1]], "expected": 7 },
+      { "args": [[5]], "expected": 1 },
+      { "args": [[3, 3, 3, 3]], "expected": 1 },
+      { "args": [[-2, -1, -2, -3, -2]], "expected": 5 },
+      { "args": [[1, 10, 1, 2, 1, 2, 1]], "expected": 5 },
+      { "args": [[10, 20, 30, 40]], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "A subsequence ending with value x can only extend a prior subsequence ending with x - 1 or x + 1. Storing dp.get(val) = longest valid length ending at val in a hash map transitions each element in O(1) instead of scanning all earlier indices in O(n²).",
+      "pitfalls": [
+        "Only checking x - 1 misses descending transitions from x + 1 (like [10, 9, 8])",
+        "Allowing difference 0 (duplicate adjacent values) instead of strictly |a - b| === 1",
+        "Scanning all j < i in O(n²) times out when n reaches 10^5"
+      ],
+      "hint_ladder": [
+        "If a valid subsequence ends with value x, what are the only two values that could immediately precede it?",
+        "How can you look up the best length ending at those two values in O(1) time without indexing by potentially negative or huge values?",
+        "Keep a Map dp. For each x in nums, set len = 1 + max(dp.get(x - 1) || 0, dp.get(x + 1) || 0), update dp.set(x, len), and track the maximum len."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["hash map DP", "LIS variant", "adjacent difference", "linear scan"]
+    }
+  },
+  {
+    "id": "max-sum-no-three-consecutive",
+    "title": "Maximum Sum with No Three Consecutive Elements",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 51,
+    "difficulty": "Medium",
+    "topic": "1D DP",
+    "subtopic": "LB 450",
+    "functionName": "maxSumNoThreeConsec",
+    "signature": "function maxSumNoThreeConsec(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the maximum sum of a subsequence of non-negative integers that never selects three consecutive indices.",
+    "description": "Given an array `nums` of **non-negative integers**, return the maximum sum of a subsequence such that **no three selected elements are consecutive** in `nums` (you cannot pick indices `i - 2`, `i - 1`, and `i` together).",
+    "examples": [
+      {
+        "input": "nums = [100,1000,100,1000,1]",
+        "output": "2101",
+        "explanation": "Skip index 2 (100) and take 100 + 1000 + 1000 + 1 = 2101."
+      },
+      {
+        "input": "nums = [1,2,3]",
+        "output": "5",
+        "explanation": "Take 2 + 3 = 5."
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "0 ≤ nums[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[100, 1000, 100, 1000, 1]], "expected": 2101 },
+      { "args": [[1, 2, 3]], "expected": 5 },
+      { "args": [[3000, 2000, 1000, 3, 10]], "expected": 5013 },
+      { "args": [[1, 2, 3, 4, 5, 6, 7, 8]], "expected": 27 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[42]], "expected": 42 },
+      { "args": [[5, 10]], "expected": 15 },
+      { "args": [[10, 10, 10, 10, 10, 10]], "expected": 40 },
+      { "args": [[0, 0, 0, 0]], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "At index i there are three ways to avoid three consecutive picks: skip i (dp[i - 1]), take i and skip i - 1 (dp[i - 2] + nums[i]), or take both i and i - 1 and skip i - 2 (dp[i - 3] + nums[i - 1] + nums[i]). Only the last three DP values are needed.",
+      "pitfalls": [
+        "Omitting the take-pair option dp[i - 3] + nums[i - 1] + nums[i] turns this into House Robber (no two consecutive)",
+        "Forgetting to guard n = 0, 1, 2 and i = 2 where dp[i - 3] equals 0",
+        "Skipping every third element rigidly fails when skipping an earlier smaller value unlocks two larger ones"
+      ],
+      "hint_ladder": [
+        "Looking at the last three elements ending at index i, how many consecutive elements at the very end can you select?",
+        "Write one recurrence branch each for selecting 0, 1, or 2 elements ending at index i.",
+        "Handle n ≤ 2 directly, then initialize dp3 = 0, dp2 = nums[0], dp1 = nums[0] + nums[1]. For i = 2..n-1 set cur = max(dp1, dp2 + nums[i], dp3 + nums[i - 1] + nums[i]) and roll forward."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["1D DP", "rolling variables", "House Robber variant", "three-branch transition"]
+    }
+  },
+  {
+    "id": "max-length-chain-of-pairs",
+    "title": "Maximum Length of Pair Chain",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 52,
+    "difficulty": "Medium",
+    "topic": "LIS / Greedy / DP",
+    "subtopic": "LB 450",
+    "functionName": "findLongestChain",
+    "signature": "function findLongestChain(pairs)",
+    "params": [
+      { "name": "pairs", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Select the longest chain of pairs [a, b] in any order such that each next pair [c, d] satisfies b < c.",
+    "description": "You are given an array `pairs` of `n` pairs where `pairs[i] = [left, right]` with `left < right`. A pair `p2 = [c, d]` follows `p1 = [a, b]` if and only if **`b < c`** (strictly less).\n\nYou may pick pairs in **any order** (not necessarily their original order in `pairs`). Return the length of the longest chain you can form.",
+    "examples": [
+      {
+        "input": "pairs = [[1,2],[2,3],[3,4]]",
+        "output": "2",
+        "explanation": "The longest valid chain is [1,2] → [3,4] because 2 < 3."
+      },
+      {
+        "input": "pairs = [[1,2],[7,8],[4,5]]",
+        "output": "3",
+        "explanation": "Reorder to [1,2] → [4,5] → [7,8]."
+      }
+    ],
+    "constraints": [
+      "1 ≤ pairs.length ≤ 1000",
+      "-10⁹ ≤ left < right ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 2], [2, 3], [3, 4]]], "expected": 2 },
+      { "args": [[[1, 2], [7, 8], [4, 5]]], "expected": 3 },
+      { "args": [[[1, 100], [2, 3], [4, 5], [6, 7]]], "expected": 3 },
+      { "args": [[[5, 24], [39, 60], [15, 28], [27, 40], [50, 90]]], "expected": 3 },
+      { "args": [[[-10, -5], [-4, 0], [0, 5], [6, 10]]], "expected": 3 },
+      { "args": [[[1, 2]]], "expected": 1 },
+      { "args": [[[1, 5], [1, 5], [1, 5]]], "expected": 1 },
+      { "args": [[[3, 4], [2, 3], [1, 2]]], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "This is classic activity selection disguised as an LIS DP problem. While sorting by start and running O(n²) LIS DP works, sorting by ending value pairs[i][1] ascending and greedily picking every pair whose start strictly exceeds the previous end achieves optimal length in O(n log n).",
+      "pitfalls": [
+        "Sorting by start value instead of end value lets a wide interval like [1, 100] block many short intervals inside it",
+        "Using >= instead of strictly > when checking nextStart > currentEnd",
+        "Forgetting that pairs can be reordered rather than taken only as a subsequence of the input"
+      ],
+      "hint_ladder": [
+        "Between two compatible choices for the next pair in a chain, which property leaves the most room for future pairs?",
+        "After sorting pairs by their second element ascending, when can a pair extend the current chain?",
+        "Sort a copy of pairs by a[1] - b[1], initialize count = 1 and end = sorted[0][1], then for each remaining pair with pair[0] > end increment count and set end = pair[1]."
+      ],
+      "optimal": "O(n log n) time, O(n) space for the non-mutating sorted copy (O(n²) with LIS DP).",
+      "keyterms": ["interval scheduling", "greedy", "LIS variant", "strict inequality"]
+    }
+  },
+  {
+    "id": "max-sum-pairs-specific-diff",
+    "title": "Maximum Sum of Pairs with Specific Difference",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 53,
+    "difficulty": "Easy",
+    "topic": "Sorting / 1D DP / Greedy",
+    "subtopic": "LB 450",
+    "functionName": "maxSumPairDiffLessK",
+    "signature": "function maxSumPairDiffLessK(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Form disjoint pairs with |a - b| < k from non-negative integers to maximize the sum of all paired elements.",
+    "description": "Given an array `nums` of **non-negative integers** and an integer `k`, choose a set of **disjoint** pairs `(a, b)` from `nums` such that **`|a - b| < k`** (strictly less than `k`). Each element may be used in at most one pair.\n\nReturn the maximum possible sum of all elements included in the selected pairs, or `0` if no valid pair exists.",
+    "examples": [
+      {
+        "input": "nums = [3,5,10,15,17,12,9], k = 4",
+        "output": "62",
+        "explanation": "Choose pairs (17, 15), (12, 10), and (5, 3): 32 + 22 + 8 = 62."
+      },
+      {
+        "input": "nums = [5,15,10,300], k = 12",
+        "output": "25",
+        "explanation": "Only (15, 10) gives the optimal total (better than pairing (10, 5) = 15)."
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "0 ≤ nums[i] ≤ 10⁴",
+      "0 ≤ k ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 5, 10, 15, 17, 12, 9], 4], "expected": 62 },
+      { "args": [[5, 15, 10, 300], 12], "expected": 25 },
+      { "args": [[1, 2], 1], "expected": 0 },
+      { "args": [[5, 5], 1], "expected": 10 },
+      { "args": [[5, 5], 0], "expected": 0 },
+      { "args": [[7], 10], "expected": 0 },
+      { "args": [[], 5], "expected": 0 },
+      { "args": [[4, 4, 4, 4, 4], 1], "expected": 16 },
+      { "args": [[1, 2, 3, 4, 5, 6], 2], "expected": 21 }
+    ],
+    "mentor": {
+      "insight": "After sorting ascending, optimal disjoint pairs only ever need to be adjacent. Running a House-Robber-style 1D DP (skip nums[i] or pair sorted[i] with sorted[i - 1] when their difference is < k) — or greedily pairing from the right — yields the maximum sum in O(n log n).",
+      "pitfalls": [
+        "Using <= k instead of strictly < k allows invalid pairs whose difference equals k",
+        "Pairing greedily from the smallest end misses better larger pairs like (15, 10) over (10, 5)",
+        "Forgetting k = 0 always returns 0 since |a - b| >= 0 is never strictly less than 0"
+      ],
+      "hint_ladder": [
+        "Once nums is sorted ascending, why is it never worse to pair elements that sit next to each other?",
+        "At sorted index i, if you want to include nums[i] in a pair, which partner maximizes your gain and stays closest?",
+        "Sort a copy ascending. Keep dp2 = 0, dp1 = 0; for i = 1..n-1 set cur = dp1, and if sorted[i] - sorted[i - 1] < k try cur = max(cur, dp2 + sorted[i] + sorted[i - 1])."
+      ],
+      "optimal": "O(n log n) time, O(n) space for the sorted copy (O(1) extra after sorting).",
+      "keyterms": ["sorting", "adjacent pairing", "1D DP", "strict difference"]
+    }
+  },
+  {
+    "id": "max-diff-zeros-ones-binary",
+    "title": "Maximum Difference of Zeros and Ones in Binary String",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 54,
+    "difficulty": "Easy",
+    "topic": "Kadane's Algorithm / 1D DP",
+    "subtopic": "LB 450",
+    "functionName": "maxDiffZerosOnes",
+    "signature": "function maxDiffZerosOnes(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the maximum (#zeros - #ones) across all non-empty substrings of a binary string, or -1 if all characters are '1'.",
+    "description": "Given a non-empty binary string `s` containing only `'0'` and `'1'`, return the maximum value of `(number of '0's) - (number of '1's)` over all **non-empty** contiguous substrings of `s`.\n\nIf `s` contains only `'1'`s, return `-1`.",
+    "examples": [
+      {
+        "input": "s = \"11000010001\"",
+        "output": "6",
+        "explanation": "Substring \"00001000\" has seven '0's and one '1': 7 - 1 = 6."
+      },
+      {
+        "input": "s = \"111111\"",
+        "output": "-1",
+        "explanation": "Every non-empty substring has more '1's than '0's; the best is a single \"1\" with difference -1."
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 10⁵",
+      "s[i] ∈ {'0', '1'}"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["11000010001"], "expected": 6 },
+      { "args": ["111111"], "expected": -1 },
+      { "args": ["0"], "expected": 1 },
+      { "args": ["1"], "expected": -1 },
+      { "args": ["0000"], "expected": 4 },
+      { "args": ["10101"], "expected": 1 },
+      { "args": ["00100"], "expected": 3 },
+      { "args": ["100110001"], "expected": 3 },
+      { "args": ["0101011000100"], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Map each '0' to +1 and each '1' to -1. The quantity (#zeros - #ones) of any substring becomes its exact subarray sum, so standard non-empty Kadane's algorithm solves it in one pass—and naturally returns -1 when every character is '1'.",
+      "pitfalls": [
+        "Clamping the running sum or best answer to 0 returns 0 instead of -1 on all-'1' strings",
+        "Resetting cur to 0 before updating best misses negative single-character substrings",
+        "Checking all substrings in O(n²) times out for length 10^5"
+      ],
+      "hint_ladder": [
+        "How can you assign a numeric weight to '0' and '1' so the difference becomes a simple sum?",
+        "Which classic linear-time algorithm finds the maximum sum of any non-empty contiguous subarray?",
+        "Initialize best = -Infinity and cur = 0. For each char, let val = ch === '0' ? 1 : -1; set cur = max(val, cur + val) and best = max(best, cur)."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["Kadane's algorithm", "prefix reduction", "binary string", "non-empty subarray"]
+    }
+  },
+  {
+    "id": "min-cost-fill-given-weight",
+    "title": "Minimum Cost to Fill Given Weight in a Bag",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 55,
+    "difficulty": "Medium",
+    "topic": "Unbounded Knapsack / 1D DP",
+    "subtopic": "LB 450",
+    "functionName": "minCostFillBag",
+    "signature": "function minCostFillBag(costs, weight)",
+    "params": [
+      { "name": "costs", "type": "int[]" },
+      { "name": "weight", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum cost to buy exactly weight kg using unlimited packets of weight i + 1 with cost costs[i] (-1 means unavailable).",
+    "description": "You are given an integer array `costs` of length `n` and a target integer `weight`. For each index `i`, `costs[i]` is the price of one packet weighing **`i + 1` kg**. Each available packet may be bought **any number of times**.\n\nIf `costs[i] == -1`, packets of weight `i + 1` are **unavailable** and cannot be bought. Return the minimum total cost to reach **exactly** `weight` kg, or `-1` if it is impossible. If `weight == 0`, return `0`.",
+    "examples": [
+      {
+        "input": "costs = [20,10,4,50,100], weight = 5",
+        "output": "14",
+        "explanation": "Buy one 2 kg packet (10) and one 3 kg packet (4) for total cost 14."
+      },
+      {
+        "input": "costs = [-1,-1,4,3,-1], weight = 5",
+        "output": "-1",
+        "explanation": "Only 3 kg and 4 kg packets exist, so exact weight 5 kg cannot be formed."
+      }
+    ],
+    "constraints": [
+      "1 ≤ costs.length ≤ 1000",
+      "0 ≤ weight ≤ 1000",
+      "-1 ≤ costs[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[20, 10, 4, 50, 100], 5], "expected": 14 },
+      { "args": [[-1, -1, 4, 3, -1], 5], "expected": -1 },
+      { "args": [[1, 2, 3, 4, 5], 5], "expected": 5 },
+      { "args": [[10, -1, 3, -1, 2], 6], "expected": 6 },
+      { "args": [[5, 6, 7], 0], "expected": 0 },
+      { "args": [[-1, -1, -1], 3], "expected": -1 },
+      { "args": [[10, 15], 3], "expected": 25 },
+      { "args": [[-1, 5], 4], "expected": 10 },
+      { "args": [[-1, 5], 3], "expected": -1 }
+    ],
+    "mentor": {
+      "insight": "This is unbounded knapsack minimization with 1-indexed item weights (i + 1). Initialize dp[0] = 0 and all other capacities to INF; for each available packet (costs[i] !== -1), sweep capacity forward from w = i + 1 to weight so the same packet weight can be reused.",
+      "pitfalls": [
+        "Sweeping capacity backward implements 0/1 knapsack instead of allowing unlimited copies of a packet",
+        "Treating costs[i] === -1 as a valid negative cost instead of skipping unavailable packets",
+        "Using index i instead of packet weight i + 1, or returning INF instead of -1 when unreachable"
+      ],
+      "hint_ladder": [
+        "How does this problem map to unbounded knapsack, and what is the weight of the item at index i?",
+        "Which loop direction over capacity allows buying multiple packets of the same weight?",
+        "Create dp of size weight + 1 filled with INF and dp[0] = 0. For each i with costs[i] !== -1, let w = i + 1 and loop cap from w to weight updating dp[cap] = min(dp[cap], dp[cap - w] + costs[i]). Return -1 if dp[weight] === INF."
+      ],
+      "optimal": "O(n · weight) time, O(weight) space.",
+      "keyterms": ["unbounded knapsack", "1D DP", "unavailable items", "exact weight"]
+    }
+  },
+  {
+    "id": "min-removals-max-minus-min-k",
+    "title": "Minimum Removals to Make Max - Min ≤ K",
+    "section": "Dynamic Programming",
+    "sectionOrder": 14,
+    "order": 56,
+    "difficulty": "Medium",
+    "topic": "Sliding Window / Binary Search / DP",
+    "subtopic": "LB 450",
+    "functionName": "minRemovalsRangeK",
+    "signature": "function minRemovalsRangeK(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum elements to remove from nums so that the remaining maximum minus minimum is at most k.",
+    "description": "Given an integer array `nums` and a non-negative integer `k`, return the minimum number of elements you must remove so that the remaining elements satisfy **`max - min ≤ k`**.\n\nIf `nums` has `0` or `1` elements, return `0`.",
+    "examples": [
+      {
+        "input": "nums = [1,3,4,9,10,11,12,17,20], k = 4",
+        "output": "5",
+        "explanation": "Keep [9, 10, 11, 12] (12 - 9 = 3 ≤ 4) and remove the other 5 elements."
+      },
+      {
+        "input": "nums = [1,5,6,2,8], k = 2",
+        "output": "3",
+        "explanation": "Keep [1, 2] or [5, 6] (2 elements) and remove 3."
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹",
+      "0 ≤ k ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 3, 4, 9, 10, 11, 12, 17, 20], 4], "expected": 5 },
+      { "args": [[1, 5, 6, 2, 8], 2], "expected": 3 },
+      { "args": [[1, 2, 3], 0], "expected": 2 },
+      { "args": [[4, 4, 4], 0], "expected": 0 },
+      { "args": [[10], 0], "expected": 0 },
+      { "args": [[], 5], "expected": 0 },
+      { "args": [[-5, -2, 0, 3, 10], 5], "expected": 2 },
+      { "args": [[1, 2, 3, 4, 5], 10], "expected": 0 },
+      { "args": [[100, 1, 2, 3, 200], 2], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Minimizing removals equals maximizing kept elements whose range fits within k. After sorting, any valid kept subset lies inside a contiguous window [left..right] with sorted[right] - sorted[left] ≤ k. A two-pointer sliding window improves on the O(n²) interval DP and O(n log n) binary search approaches to cleanly solve it in O(n log n) total.",
+      "pitfalls": [
+        "Sorting without a numeric comparator in JavaScript sorts lexicographically (putting 10 before 2)",
+        "Using >= k instead of > k rejects valid windows where max - min equals k",
+        "Using O(n²) interval DP times out when n reaches 10^5"
+      ],
+      "hint_ladder": [
+        "If you rephrase the goal as keeping as many elements as possible, what happens to the optimal kept subset after sorting nums?",
+        "For each right endpoint in the sorted array, how can you advance the left endpoint without restarting from 0?",
+        "Sort a copy of nums with (a, b) => a - b. Advance right from 0 to n - 1, incrementing left while sorted[right] - sorted[left] > k, track maxKeep = max(maxKeep, right - left + 1), and return n - maxKeep."
+      ],
+      "optimal": "O(n log n) time, O(n) space for the sorted copy (or O(1) extra space if sorting in place).",
+      "keyterms": ["sliding window", "sorting", "two pointers", "range constraint"]
+    }
+  }
+]

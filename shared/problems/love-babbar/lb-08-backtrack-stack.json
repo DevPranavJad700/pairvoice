@@ -1,0 +1,1825 @@
+[
+  {
+    "id": "remove-invalid-parentheses",
+    "title": "Remove Invalid Parentheses",
+    "section": "Backtracking",
+    "sectionOrder": 9,
+    "order": 19,
+    "difficulty": "Hard",
+    "topic": "Backtracking",
+    "subtopic": "LB 450",
+    "functionName": "removeInvalidParentheses",
+    "signature": "function removeInvalidParentheses(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "string[]",
+    "harness": "function",
+    "statement": "Remove the minimum number of misplaced parentheses from s to make it valid, returning all unique valid results.",
+    "description": "Given a string `s` consisting of parentheses `'('`, `')'`, and lowercase English letters, remove the **minimum** number of invalid parentheses so the resulting string is balanced.\n\nReturn a list of all **unique** valid strings achievable with that minimum removal count. Order does not matter. Non-parenthesis characters must stay in their original relative order.",
+    "examples": [
+      {
+        "input": "s = \"()())()\"",
+        "output": "[\"(())()\",\"()()()\"]"
+      },
+      {
+        "input": "s = \"(a)())()\"",
+        "output": "[\"(a())()\",\"(a)()()\"]"
+      },
+      {
+        "input": "s = \")(\"",
+        "output": "[\"\"]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 25",
+      "s contains only '(', ')', and lowercase English letters",
+      "At most 20 parentheses appear in s"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": ["()())()"], "expected": ["(())()", "()()()"] },
+      { "args": ["(a)())()"], "expected": ["(a())()", "(a)()()"] },
+      { "args": [")("], "expected": [""] },
+      { "args": [""], "expected": [""] },
+      { "args": ["((("], "expected": [""] },
+      { "args": ["()()"], "expected": ["()()"] },
+      { "args": ["x("], "expected": ["x"] },
+      { "args": [")a(b)c("], "expected": ["a(b)c"] },
+      { "args": ["(r(()()("], "expected": ["(r())", "(r)()", "r(())", "r()()"] },
+      { "args": [")(f"], "expected": ["f"] }
+    ],
+    "mentor": {
+      "insight": "A single linear pass computes the exact minimum counts of '(' and ')' that must be deleted (`remL` and `remR`). Backtracking with those strict budgets, a non-negative running balance, and a Set for deduplication avoids exploring unnecessary deeper deletions.",
+      "pitfalls": [
+        "Deleting more parentheses than the minimum count by not tracking exact `remL` and `remR` budgets",
+        "Emitting duplicate valid strings when adjacent identical parentheses can each be dropped",
+        "Allowing the running open-parenthesis balance to go negative mid-string"
+      ],
+      "hint_ladder": [
+        "Can you determine how many unmatched '(' and ')' exist in a single left-to-right scan?",
+        "At each parenthesis during DFS, when is it valid to keep it versus delete it?",
+        "Track `(index, openBalance, remL, remR, path)`, prune whenever any counter goes negative or `remL + remR > n - index`, and collect complete matches in a `Set`."
+      ],
+      "optimal": "O(2^n) worst-case time (tightly pruned by `remL`/`remR`), O(n) recursion depth excluding output.",
+      "keyterms": ["backtracking", "minimum removals", "balance counter", "deduplication"]
+    }
+  },
+  {
+    "id": "knights-tour-exists",
+    "title": "Knight's Tour Exists",
+    "section": "Backtracking",
+    "sectionOrder": 9,
+    "order": 20,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "subtopic": "LB 450",
+    "functionName": "hasKnightsTour",
+    "signature": "function hasKnightsTour(n, startR, startC)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "startR", "type": "int" },
+      { "name": "startC", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Determine whether an open Knight's tour exists on an n x n chessboard starting at (startR, startC).",
+    "description": "Given a board size `n` and starting cell `(startR, startC)` (`0`-indexed), return `true` if a chess knight can visit **every** square on the `n × n` board exactly once without revisiting any square.\n\nThe tour is **open**, meaning the final square does not need to be a knight's move away from `(startR, startC)`.",
+    "examples": [
+      {
+        "input": "n = 1, startR = 0, startC = 0",
+        "output": "true"
+      },
+      {
+        "input": "n = 4, startR = 0, startC = 0",
+        "output": "false"
+      },
+      {
+        "input": "n = 5, startR = 0, startC = 0",
+        "output": "true"
+      },
+      {
+        "input": "n = 5, startR = 0, startC = 1",
+        "output": "false",
+        "explanation": "On a 5×5 board, 13 squares share the color of (0,0) and 12 share the color of (0,1). Alternating colors prevents starting on the minority color."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 6",
+      "0 ≤ startR, startC < n"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [1, 0, 0], "expected": true },
+      { "args": [2, 0, 0], "expected": false },
+      { "args": [3, 0, 0], "expected": false },
+      { "args": [4, 0, 0], "expected": false },
+      { "args": [4, 1, 1], "expected": false },
+      { "args": [5, 0, 0], "expected": true },
+      { "args": [5, 2, 2], "expected": true },
+      { "args": [5, 0, 1], "expected": false },
+      { "args": [5, 1, 2], "expected": false },
+      { "args": [6, 0, 0], "expected": true },
+      { "args": [6, 1, 2], "expected": true },
+      { "args": [6, 2, 3], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Combine backtracking with two strong prunings: checkerboard parity (on odd boards, the knight must start on an even `r + c` square) and Warnsdorff's heuristic (try next squares with the fewest onward unvisited moves first) so 5×5 and 6×6 finish nearly instantaneously.",
+      "pitfalls": [
+        "Missing the parity check on 5×5 odd-sum starts, causing huge wasted search trees",
+        "Forgetting to unmark `board[nr][nc]` when backtracking",
+        "Handling `n = 1` incorrectly by checking for a move instead of checking `visited === n * n`"
+      ],
+      "hint_ladder": [
+        "On a 5×5 chessboard, how many squares are light versus dark, and how does a knight's square color change per move?",
+        "Which next move is safest to try first to avoid stranding corner squares with no exit?",
+        "Return `false` if `n` is odd and `(startR + startC)` is odd (for `n > 1`); backtrack with Warnsdorff degree sorting and stop once `visited === n * n`."
+      ],
+      "optimal": "O(8^(n²)) worst-case backtracking; near-linear with Warnsdorff ordering and parity pruning, O(n²) space.",
+      "keyterms": ["knight's tour", "Warnsdorff heuristic", "checkerboard parity", "backtracking"]
+    }
+  },
+  {
+    "id": "tug-of-war-min-diff",
+    "title": "Tug of War Minimum Difference",
+    "section": "Backtracking",
+    "sectionOrder": 9,
+    "order": 21,
+    "difficulty": "Hard",
+    "topic": "Backtracking",
+    "subtopic": "LB 450",
+    "functionName": "tugOfWarMinDiff",
+    "signature": "function tugOfWarMinDiff(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Partition nums into two teams of sizes floor(n/2) and ceil(n/2) to minimize the absolute difference between their sums.",
+    "description": "Given an integer array `nums` of length `n` (which may contain negative numbers and duplicates), split the elements into two disjoint subsets of sizes `⌊n / 2⌋` and `⌈n / 2⌉`.\n\nReturn the **minimum possible** value of `|sum(team1) - sum(team2)|`.",
+    "examples": [
+      {
+        "input": "nums = [3,4,5,-3,100,1,89,54,23,20]",
+        "output": "0",
+        "explanation": "Teams {3,5,-3,89,54} and {4,100,1,23,20} both sum to 148."
+      },
+      {
+        "input": "nums = [1,6,11,5]",
+        "output": "1",
+        "explanation": "Split into {1,11} (sum 12) and {6,5} (sum 11)."
+      },
+      {
+        "input": "nums = [5,5,5]",
+        "output": "5"
+      }
+    ],
+    "constraints": [
+      "2 ≤ nums.length ≤ 18",
+      "-10⁴ ≤ nums[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 4, 5, -3, 100, 1, 89, 54, 23, 20]], "expected": 0 },
+      { "args": [[23, 45, -34, 12, 0, 98, -99, 4, 189, -1, 4]], "expected": 1 },
+      { "args": [[1, 2]], "expected": 1 },
+      { "args": [[5, 5, 5]], "expected": 5 },
+      { "args": [[-10, -2, 3, 7]], "expected": 4 },
+      { "args": [[1, 2, 3, 4]], "expected": 0 },
+      { "args": [[10, 20, 30, 100]], "expected": 60 },
+      { "args": [[1, 6, 11, 5]], "expected": 1 },
+      { "args": [[-5, -5, -5, -5]], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Choosing exactly `floor(n / 2)` elements for team 1 uniquely determines team 2, so the difference simplifies to `|total - 2 * curSum|`. Prune any branch where remaining elements cannot fill `targetSize`.",
+      "pitfalls": [
+        "Ignoring the fixed team size constraint and allowing arbitrary subset sizes",
+        "Assuming elements are non-negative and pruning when `curSum > total / 2` (breaks with negative values)",
+        "Forgetting to check `n - idx < targetSize - count` to stop hopeless branches early"
+      ],
+      "hint_ladder": [
+        "Once you pick `k = floor(n / 2)` items and know their sum `s`, what is the difference between the two teams?",
+        "Why is it unsafe to prune early when `s > total / 2` if `nums` contains negative integers?",
+        "Recurse with `(idx, count, curSum)`: update `best = min(best, |total - 2 * curSum|)` when `count === floor(n/2)`, prune if `n - idx < floor(n/2) - count`, and branch include/exclude."
+      ],
+      "optimal": "O(C(n, n/2)) time, O(n) stack space.",
+      "keyterms": ["backtracking", "balanced partition", "combinations", "negative pruning hazard"]
+    }
+  },
+  {
+    "id": "shortest-safe-route-landmines",
+    "title": "Shortest Safe Route with Landmines",
+    "section": "Backtracking",
+    "sectionOrder": 9,
+    "order": 22,
+    "difficulty": "Medium",
+    "topic": "Matrix search",
+    "subtopic": "LB 450",
+    "functionName": "shortestSafeRoute",
+    "signature": "function shortestSafeRoute(grid)",
+    "params": [
+      { "name": "grid", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum number of cells in a 4-directional path from column 0 to the last column while avoiding mines (0) and their orthogonal neighbors.",
+    "description": "Given a binary matrix `grid` where `0` marks a landmine and `1` marks open ground, both landmines **and** their 4 orthogonally adjacent cells (up, down, left, right) are unsafe to enter.\n\nReturn the length of the shortest safe 4-directional path starting at **any** safe cell in column `0` and ending at **any** safe cell in the last column, measured as the **number of cells** visited (inclusive of start and destination). Return `-1` if no safe route exists.",
+    "examples": [
+      {
+        "input": "grid = [[1,0,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,0,1],[1,1,1,1,0]]",
+        "output": "6"
+      },
+      {
+        "input": "grid = [[1,1,1],[1,0,1],[1,1,1]]",
+        "output": "-1",
+        "explanation": "The center mine blocks the entire middle column."
+      },
+      {
+        "input": "grid = [[1,1],[1,1]]",
+        "output": "2"
+      }
+    ],
+    "constraints": [
+      "1 ≤ rows, cols ≤ 50",
+      "grid[r][c] is 0 or 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[
+          [1,1,1,1,1,1,1,1,1,1],
+          [1,0,1,1,1,1,1,1,1,1],
+          [1,1,1,0,1,1,1,1,1,1],
+          [1,1,1,1,0,1,1,1,1,1],
+          [1,1,1,1,1,1,1,1,1,1],
+          [1,1,1,1,1,0,1,1,1,1],
+          [1,0,1,1,1,1,1,1,0,1],
+          [1,1,1,1,1,1,1,1,1,1],
+          [1,1,1,1,1,1,1,1,1,1],
+          [0,1,1,1,1,0,1,1,1,1],
+          [1,1,1,1,1,1,1,1,1,1],
+          [1,1,1,0,1,1,1,1,1,1]
+        ]],
+        "expected": 14
+      },
+      {
+        "args": [[[1,0,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,0,1],[1,1,1,1,0]]],
+        "expected": 6
+      },
+      { "args": [[[1,1,1],[1,0,1],[1,1,1]]], "expected": -1 },
+      { "args": [[[1,1],[1,1]]], "expected": 2 },
+      { "args": [[[1],[0],[1]]], "expected": -1 },
+      { "args": [[[1]]], "expected": 1 },
+      {
+        "args": [[[1,1,1,1,1],[1,1,1,1,1],[1,1,0,1,1],[1,1,1,1,1],[1,1,1,1,1]]],
+        "expected": 5
+      },
+      {
+        "args": [[[1,1,1,1],[1,0,1,1],[1,1,1,1],[1,1,0,1],[1,1,1,1]]],
+        "expected": -1
+      },
+      { "args": [[[0]]], "expected": -1 }
+    ],
+    "mentor": {
+      "insight": "First mark all mines and their 4-neighbors in a separate `safe` mask so newly blocked cells do not cascade into neighbors of neighbors. Then run a multi-source BFS seeded with every safe cell in column 0.",
+      "pitfalls": [
+        "Mutating `grid` in place to 0 while scanning, causing newly marked cells to chain-block their own neighbors",
+        "Returning edge count instead of visited cell count (off by 1)",
+        "Forgetting the `cols === 1` case where a safe cell in column 0 is already on the destination column"
+      ],
+      "hint_ladder": [
+        "Why must marking unsafe neighbors finish before you begin searching, and why can't you overwrite `0` directly during the same pass?",
+        "Since every move costs 1 step, what traversal finds the shortest path faster than backtracking?",
+        "Build a boolean `safe` grid from original `0` cells and their 4 neighbors, enqueue every safe `(r, 0)` with distance 1, and BFS until reaching column `cols - 1`."
+      ],
+      "optimal": "O(R · C) time, O(R · C) space.",
+      "keyterms": ["multi-source BFS", "safety mask", "avoiding cascade mutation", "shortest path"]
+    }
+  },
+  {
+    "id": "largest-number-in-k-swaps",
+    "title": "Largest Number in K Swaps",
+    "section": "Backtracking",
+    "sectionOrder": 9,
+    "order": 23,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "subtopic": "LB 450",
+    "functionName": "findMaximumNum",
+    "signature": "function findMaximumNum(s, k)",
+    "params": [
+      { "name": "s", "type": "string" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Return the lexicographically largest digit string formed from s by performing at most k swaps.",
+    "description": "Given a string `s` of decimal digits and an integer `k`, you may swap any two characters at most `k` times.\n\nReturn the **largest** number (as a string) that can be obtained after at most `k` swaps. Leading zeros in the input are allowed and preserved as characters.",
+    "examples": [
+      {
+        "input": "s = \"1234567\", k = 4",
+        "output": "\"7654321\""
+      },
+      {
+        "input": "s = \"3435335\", k = 3",
+        "output": "\"5543333\""
+      },
+      {
+        "input": "s = \"6189279543\", k = 4",
+        "output": "\"9987621543\"",
+        "explanation": "A greedy swap picking only one occurrence of a maximum digit fails to place 2 ahead of 1."
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 15",
+      "0 ≤ k ≤ 10",
+      "s contains only characters '0'-'9'"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["1234567", 4], "expected": "7654321" },
+      { "args": ["3435335", 3], "expected": "5543333" },
+      { "args": ["4551711527", 3], "expected": "7755511124" },
+      { "args": ["6189279543", 4], "expected": "9987621543" },
+      { "args": ["9876", 2], "expected": "9876" },
+      { "args": ["5", 1], "expected": "5" },
+      { "args": ["1034", 2], "expected": "4301" },
+      { "args": ["7599", 2], "expected": "9975" },
+      { "args": ["2799", 2], "expected": "9972" },
+      { "args": ["1234", 0], "expected": "1234" }
+    ],
+    "mentor": {
+      "insight": "Advance left-to-right placing the largest suffix digit `maxCh` into position `idx`. If `s[idx]` is already `maxCh`, spend zero swaps and advance; otherwise, you must backtrack over **every** position `j > idx` holding `maxCh` because duplicate maxima affect later digits.",
+      "pitfalls": [
+        "Greedily picking only the first or last occurrence of `maxCh`, which misses better results like `'6189279543'` with `k=4`",
+        "Consuming a swap even when `arr[idx]` already equals `maxCh`",
+        "Parsing `s` as a JS number and losing leading zeros or precision"
+      ],
+      "hint_ladder": [
+        "If `s[idx]` already matches the largest digit in `s[idx..n-1]`, should you spend a swap on position `idx`?",
+        "When the maximum digit appears multiple times to the right of `idx`, why can swapping with different copies change the optimal answer?",
+        "At `(idx, rem)`, find `maxCh` in `arr[idx..n-1]`; if equal to `arr[idx]` recurse `(idx+1, rem)`, else try swapping `idx` with every `j > idx` where `arr[j] === maxCh`, update `best`, recurse `(idx+1, rem-1)`, and swap back."
+      ],
+      "optimal": "O(n^k) worst-case time with max-digit filtering, O(n) space.",
+      "keyterms": ["backtracking", "swap optimization", "duplicate maxima", "lexicographic max"]
+    }
+  },
+  {
+    "id": "path-more-than-k-length",
+    "title": "Path of More Than K Length",
+    "section": "Backtracking",
+    "sectionOrder": 9,
+    "order": 24,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "subtopic": "LB 450",
+    "functionName": "hasPathMoreThanK",
+    "signature": "function hasPathMoreThanK(n, edges, src, k)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" },
+      { "name": "src", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Determine whether an undirected weighted graph contains a simple path starting at src whose total weight is strictly greater than k.",
+    "description": "Given an undirected weighted graph with `n` vertices (`0` to `n - 1`), an edge list `edges` where each entry is `[u, v, w]` (`w ≥ 0`), a starting vertex `src`, and a threshold `k`, return `true` if there exists a **simple path** (no repeated vertex) starting at `src` whose total edge weight is **strictly greater** than `k`.",
+    "examples": [
+      {
+        "input": "n = 4, edges = [[0,1,5],[1,2,6],[2,3,7]], src = 0, k = 17",
+        "output": "true",
+        "explanation": "Path 0 → 1 → 2 → 3 has total weight 18 > 17."
+      },
+      {
+        "input": "n = 4, edges = [[0,1,5],[1,2,6],[2,3,7]], src = 0, k = 18",
+        "output": "false",
+        "explanation": "Total weight must be strictly greater than k."
+      },
+      {
+        "input": "n = 3, edges = [[0,1,4],[1,2,4],[2,0,4]], src = 0, k = 9",
+        "output": "false",
+        "explanation": "Cycles cannot be revisited; the longest simple path has weight 8."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 20",
+      "0 ≤ u, v < n, w ≥ 0",
+      "0 ≤ src < n, k ≥ 0"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          9,
+          [[0,1,4],[0,7,8],[1,2,8],[1,7,11],[2,3,7],[2,8,2],[2,5,4],[3,4,9],[3,5,14],[4,5,10],[5,6,2],[6,7,1],[6,8,6],[7,8,7]],
+          0,
+          58
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          9,
+          [[0,1,4],[0,7,8],[1,2,8],[1,7,11],[2,3,7],[2,8,2],[2,5,4],[3,4,9],[3,5,14],[4,5,10],[5,6,2],[6,7,1],[6,8,6],[7,8,7]],
+          0,
+          60
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          9,
+          [[0,1,4],[0,7,8],[1,2,8],[1,7,11],[2,3,7],[2,8,2],[2,5,4],[3,4,9],[3,5,14],[4,5,10],[5,6,2],[6,7,1],[6,8,6],[7,8,7]],
+          0,
+          62
+        ],
+        "expected": false
+      },
+      { "args": [4, [[0,1,5],[1,2,6],[2,3,7]], 0, 17], "expected": true },
+      { "args": [4, [[0,1,5],[1,2,6],[2,3,7]], 0, 18], "expected": false },
+      { "args": [3, [[0,1,4],[1,2,4],[2,0,4]], 0, 9], "expected": false },
+      { "args": [3, [[0,1,4],[1,2,4],[2,0,4]], 0, 7], "expected": true },
+      { "args": [4, [[0,1,2],[2,3,100]], 0, 10], "expected": false },
+      { "args": [2, [[0,1,0]], 0, 0], "expected": false },
+      { "args": [2, [[0,1,1]], 0, 0], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Longest simple path is NP-hard, so DFS backtracking with a `visited` array is the standard approach. Mark `src` visited before recursing, short-circuit immediately once `dist > k`, and unmark each neighbor upon returning so other branches can traverse it.",
+      "pitfalls": [
+        "Using `dist >= k` instead of strict `dist > k`",
+        "Forgetting to unmark `visited[v]` on backtrack, hiding longer simple paths that visit `v` via another route",
+        "Forgetting to mark `visited[src] = true` before starting DFS, allowing cycles back through `src`"
+      ],
+      "hint_ladder": [
+        "Why does standard Dijkstra or BFS fail when looking for the longest simple path without repeated vertices?",
+        "When exploring neighbors of `u`, what state change must be undone after the recursive call returns `false`?",
+        "Build an undirected adjacency list, mark `visited[src] = true`, and run `dfs(u, dist)` returning `true` if `dist > k` or any unvisited neighbor branch succeeds."
+      ],
+      "optimal": "O((n - 1)!) worst-case time with early return, O(n + E) space.",
+      "keyterms": ["simple path", "DFS backtracking", "visited unmarking", "undirected weighted graph"]
+    }
+  },
+  {
+    "id": "longest-possible-route-matrix",
+    "title": "Longest Possible Route in a Matrix",
+    "section": "Backtracking",
+    "sectionOrder": 9,
+    "order": 25,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "subtopic": "LB 450",
+    "functionName": "longestMatrixRoute",
+    "signature": "function longestMatrixRoute(grid, sr, sc, dr, dc)",
+    "params": [
+      { "name": "grid", "type": "int[][]" },
+      { "name": "sr", "type": "int" },
+      { "name": "sc", "type": "int" },
+      { "name": "dr", "type": "int" },
+      { "name": "dc", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the maximum number of edges in a simple 4-directional path from (sr, sc) to (dr, dc) through open (1) cells, or -1 if unreachable.",
+    "description": "Given a binary matrix `grid` where `1` represents an open cell and `0` represents a hurdle, along with source coordinates `(sr, sc)` and destination coordinates `(dr, dc)`, return the length of the **longest** simple 4-directional path from source to destination.\n\nPath length is measured as the **number of moves (edges)** taken—so if source equals destination on an open cell, return `0`. No cell may be visited more than once. Return `-1` if either endpoint is blocked or no valid path exists.",
+    "examples": [
+      {
+        "input": "grid = [[1,1,1],[1,1,1],[1,1,1]], sr = 0, sc = 0, dr = 2, dc = 2",
+        "output": "8",
+        "explanation": "A Hamiltonian snake path visits all 9 cells in 8 moves."
+      },
+      {
+        "input": "grid = [[1,0,1],[0,0,0],[1,0,1]], sr = 0, sc = 0, dr = 2, dc = 2",
+        "output": "-1"
+      },
+      {
+        "input": "grid = [[1,1],[1,1]], sr = 0, sc = 0, dr = 0, dc = 0",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ rows, cols ≤ 10",
+      "grid[r][c] is 0 or 1",
+      "0 ≤ sr, dr < rows, 0 ≤ sc, dc < cols"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          [
+            [1,1,1,1,1,1,1,1,1,1],
+            [1,1,0,1,1,0,1,1,0,1],
+            [1,1,1,1,1,1,1,1,1,1]
+          ],
+          0, 0, 1, 7
+        ],
+        "expected": 24
+      },
+      { "args": [[[1,1,1],[1,1,1],[1,1,1]], 0, 0, 2, 2], "expected": 8 },
+      { "args": [[[1,1,1,1],[1,0,0,1],[1,1,1,1]], 0, 0, 0, 3], "expected": 7 },
+      { "args": [[[1,0,1],[0,0,0],[1,0,1]], 0, 0, 2, 2], "expected": -1 },
+      { "args": [[[1,1],[1,1]], 0, 0, 0, 0], "expected": 0 },
+      { "args": [[[0,1],[1,1]], 0, 0, 1, 1], "expected": -1 },
+      { "args": [[[1,1],[1,0]], 0, 0, 1, 1], "expected": -1 },
+      { "args": [[[1,1,1],[1,0,1],[1,1,1]], 0, 0, 0, 2], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "Explore all simple 4-directional paths via DFS backtracking, tracking `visited` and restoring it on return. Validate that both `(sr, sc)` and `(dr, dc)` are in bounds and open (`1`) before starting, and update `best` whenever reaching `(dr, dc)`.",
+      "pitfalls": [
+        "Returning `-1` instead of `0` when source equals destination on an open cell",
+        "Counting visited cells instead of edges (off by 1)",
+        "Forgetting to restore `visited[nr][nc] = false` on backtrack"
+      ],
+      "hint_ladder": [
+        "Can you stop searching the first time you reach `(dr, dc)`?",
+        "What edge checks are required before entering DFS if either endpoint might be a hurdle?",
+        "Reject blocked endpoints with `-1`, mark `(sr, sc)` visited, recursively try all 4 open unvisited neighbors with `steps + 1`, record `max(best, steps)` at `(dr, dc)`, and unmark on exit."
+      ],
+      "optimal": "O(3^(R·C)) worst-case backtracking, O(R · C) space.",
+      "keyterms": ["longest path", "matrix backtracking", "simple path", "hurdles"]
+    }
+  },
+  {
+    "id": "all-matrix-paths-right-down",
+    "title": "All Right/Down Paths in a Matrix",
+    "section": "Backtracking",
+    "sectionOrder": 9,
+    "order": 26,
+    "difficulty": "Easy",
+    "topic": "Backtracking",
+    "subtopic": "LB 450",
+    "functionName": "allRightDownPaths",
+    "signature": "function allRightDownPaths(grid)",
+    "params": [
+      { "name": "grid", "type": "int[][]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return all sequences of cell values along paths from (0,0) to (m-1,n-1) moving only right or down.",
+    "description": "Given an `m × n` integer matrix `grid`, return every possible path of cell values from the top-left corner `(0, 0)` to the bottom-right corner `(m - 1, n - 1)` when you may move only **right** `(r, c + 1)` or **down** `(r + 1, c)`.\n\nEach path is an array of length `m + n - 1`. The list of paths may be returned in any order.",
+    "examples": [
+      {
+        "input": "grid = [[1,2,3],[4,5,6]]",
+        "output": "[[1,2,3,6],[1,2,5,6],[1,4,5,6]]"
+      },
+      {
+        "input": "grid = [[1,2],[3,4]]",
+        "output": "[[1,2,4],[1,3,4]]"
+      },
+      {
+        "input": "grid = [[7]]",
+        "output": "[[7]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 8",
+      "m + n ≤ 12",
+      "-100 ≤ grid[r][c] ≤ 100"
+    ],
+    "compare": "sortedRows",
+    "tests": [
+      { "args": [[[1, 2, 3], [4, 5, 6]]], "expected": [[1, 2, 3, 6], [1, 2, 5, 6], [1, 4, 5, 6]] },
+      { "args": [[[1, 2], [3, 4]]], "expected": [[1, 2, 4], [1, 3, 4]] },
+      { "args": [[[7]]], "expected": [[7]] },
+      { "args": [[[1, 2, 3, 4]]], "expected": [[1, 2, 3, 4]] },
+      { "args": [[[1], [2], [3]]], "expected": [[1, 2, 3]] },
+      {
+        "args": [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]],
+        "expected": [
+          [1, 2, 3, 6, 9],
+          [1, 2, 5, 6, 9],
+          [1, 2, 5, 8, 9],
+          [1, 4, 5, 6, 9],
+          [1, 4, 5, 8, 9],
+          [1, 4, 7, 8, 9]
+        ]
+      },
+      { "args": [[[1, 1], [1, 1]]], "expected": [[1, 1, 1], [1, 1, 1]] }
+    ],
+    "mentor": {
+      "insight": "Because moves only go right or down, paths are naturally acyclic so no `visited` matrix is needed. Maintain a single `path` buffer, push `grid[r][c]`, snapshot a copy at `(m - 1, n - 1)`, branch down/right within bounds, and pop before returning.",
+      "pitfalls": [
+        "Pushing the live `path` array instead of a shallow copy `[...path]`",
+        "Popping before checking or skipping `pop()` on the base case branch",
+        "Deduplicating identical value sequences when distinct coordinate paths exist (e.g., `[[1,1],[1,1]]` has 2 paths)"
+      ],
+      "hint_ladder": [
+        "Do you need a `visited` array if every move strictly increases `r + c`?",
+        "What happens if you push `path` directly to `res` without copying it?",
+        "Write `dfs(r, c)`: push `grid[r][c]`, copy `path` at bottom-right else recurse `(r+1, c)` and `(r, c+1)` when in bounds, then pop."
+      ],
+      "optimal": "O((m + n) · C(m + n - 2, m - 1)) time, O(m + n) auxiliary stack space.",
+      "keyterms": ["matrix DFS", "backtracking", "snapshot copy", "combinatorial paths"]
+    }
+  },
+  {
+    "id": "partition-to-k-equal-sum-subsets",
+    "title": "Partition to K Equal Sum Subsets",
+    "section": "Backtracking",
+    "sectionOrder": 9,
+    "order": 27,
+    "difficulty": "Medium",
+    "topic": "Backtracking",
+    "subtopic": "LB 450",
+    "functionName": "canPartitionKSubsets",
+    "signature": "function canPartitionKSubsets(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if nums can be partitioned into k non-empty disjoint subsets that all share the same sum.",
+    "description": "Given an integer array `nums` of positive integers and a positive integer `k`, return `true` if it is possible to divide every element of `nums` into `k` non-empty disjoint subsets whose sums are all equal.",
+    "examples": [
+      {
+        "input": "nums = [4,3,2,3,5,2,1], k = 4",
+        "output": "true",
+        "explanation": "One split is {5}, {1,4}, {2,3}, {2,3}, each summing to 5."
+      },
+      {
+        "input": "nums = [1,2,3,4], k = 3",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ 16",
+      "1 ≤ nums.length ≤ 16",
+      "1 ≤ nums[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 3, 2, 3, 5, 2, 1], 4], "expected": true },
+      { "args": [[1, 2, 3, 4], 3], "expected": false },
+      { "args": [[2, 2, 2, 2, 3, 4, 5], 4], "expected": false },
+      { "args": [[10, 10, 10, 7, 7, 7, 7, 7, 7, 6, 6, 6], 3], "expected": true },
+      { "args": [[1, 1, 1, 1, 2, 2, 2, 2], 2], "expected": true },
+      { "args": [[1, 1, 1, 1, 2, 2, 2, 2], 3], "expected": true },
+      { "args": [[5], 1], "expected": true },
+      { "args": [[3, 3, 3], 4], "expected": false },
+      { "args": [[2, 2, 2, 2], 4], "expected": true },
+      { "args": [[1, 2, 2, 3, 3, 4, 5], 4], "expected": true },
+      { "args": [[2, 2, 3, 3, 3, 3, 4], 4], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Reject immediately if `total % k !== 0`, `k > nums.length`, or `max(nums) > total / k`. Sort descending so large items fail early, skip symmetric buckets with identical current sums, and break out of the bucket loop if placing an item into an empty bucket fails.",
+      "pitfalls": [
+        "Not sorting descending, making impossible placements linger deep in the recursion tree",
+        "Trying multiple empty buckets identically—if putting `val` in one empty bucket fails, every other empty bucket fails symmetrically",
+        "Checking divisibility without checking `sorted[0] > target`"
+      ],
+      "hint_ladder": [
+        "What simple arithmetic checks immediately prove a partition into `k` equal subsets is impossible?",
+        "Why does placing `nums[idx]` into a second bucket that currently holds the same sum as an earlier bucket accomplish nothing new?",
+        "Sort `nums` descending and maintain `k` bucket sums; skip `b` when `buckets[b] + val > target` or `buckets[b] === buckets[b-1]`, and `break` after undoing if `buckets[b]` returned to `0`."
+      ],
+      "optimal": "O(k^n) worst-case time, dramatically pruned by descending sort and symmetry breaking; O(n + k) space.",
+      "keyterms": ["k-partition", "symmetry breaking", "backtracking pruning", "bucket sums"]
+    }
+  },
+  {
+    "id": "implement-two-stacks-array",
+    "title": "Implement Two Stacks in One Array",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 28,
+    "difficulty": "Easy",
+    "topic": "Stack design",
+    "subtopic": "LB 450",
+    "functionName": "TwoStacks",
+    "signature": "class TwoStacks { constructor(); push1(x); push2(x); pop1(); pop2(); }",
+    "harness": "classDesign",
+    "params": [],
+    "classMethods": [
+      { "name": "push1", "params": [{ "name": "x", "type": "int" }], "returnType": "void" },
+      { "name": "push2", "params": [{ "name": "x", "type": "int" }], "returnType": "void" },
+      { "name": "pop1", "params": [], "returnType": "int" },
+      { "name": "pop2", "params": [], "returnType": "int" }
+    ],
+    "statement": "Implement two independent LIFO stacks growing inward from opposite ends of a single array, returning -1 when popping an empty stack.",
+    "description": "Design the `TwoStacks` class representing two independent stacks backed by one shared array growing inward from opposite ends:\n- `push1(x)` pushes integer `x` onto stack 1.\n- `push2(x)` pushes integer `x` onto stack 2.\n- `pop1()` removes and returns the top of stack 1, or `-1` if stack 1 is empty.\n- `pop2()` removes and returns the top of stack 2, or `-1` if stack 2 is empty.\n\nIf the shared array fills up (`top1 + 1 === top2`), resize it (doubling capacity and relocating stack 2 to the new right end) so arbitrary push patterns succeed without wasting fixed half-space.",
+    "examples": [
+      {
+        "input": "[\"TwoStacks\",\"push1\",\"push2\",\"push1\",\"pop1\",\"pop2\",\"pop2\"]\n[[],[2],[3],[4],[],[],[]]",
+        "output": "[null,null,null,null,4,3,-1]"
+      },
+      {
+        "input": "[\"TwoStacks\",\"pop1\",\"pop2\",\"push2\",\"pop1\",\"pop2\"]\n[[],[],[],[9],[],[]]",
+        "output": "[null,-1,-1,null,-1,9]"
+      }
+    ],
+    "constraints": [
+      "-10⁹ ≤ x ≤ 10⁹",
+      "At most 10⁴ operations total"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["TwoStacks", "push1", "push2", "push1", "pop1", "pop2", "pop2"],
+          [[], [2], [3], [4], [], [], []]
+        ],
+        "expected": [null, null, null, null, 4, 3, -1]
+      },
+      {
+        "args": [
+          ["TwoStacks", "pop1", "pop2", "push2", "pop1", "pop2"],
+          [[], [], [], [9], [], []]
+        ],
+        "expected": [null, -1, -1, null, -1, 9]
+      },
+      {
+        "args": [
+          ["TwoStacks", "push1", "push1", "push1", "push1", "push1", "push2", "push2", "push2", "push2", "push2", "pop1", "pop2", "pop1", "pop2"],
+          [[], [1], [2], [3], [4], [5], [10], [20], [30], [40], [50], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, null, null, null, null, null, null, 5, 50, 4, 40]
+      },
+      {
+        "args": [
+          ["TwoStacks", "push1", "pop1", "pop1", "push2", "push2", "pop2", "pop2", "pop2"],
+          [[], [0], [], [], [-3], [7], [], [], []]
+        ],
+        "expected": [null, null, 0, -1, null, null, 7, -3, -1]
+      },
+      {
+        "args": [
+          ["TwoStacks", "push1", "push1", "push1", "push1", "push1", "push1", "push1", "push1", "push1", "pop2", "pop1", "pop1"],
+          [[], [1], [2], [3], [4], [5], [6], [7], [8], [9], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, null, null, null, null, null, -1, 9, 8]
+      }
+    ],
+    "mentor": {
+      "insight": "Start stack 1 at `top1 = -1` (growing right) and stack 2 at `top2 = capacity` (growing left). They share all available slots and only collide when `top1 + 1 === top2`, at which point doubling capacity copies stack 1 to the prefix and stack 2 to the suffix.",
+      "pitfalls": [
+        "Splitting the array statically in half, causing premature overflow when one stack is empty",
+        "Checking `top1 === top2` instead of `top1 + 1 === top2`, overwriting the other stack's top element",
+        "Relocating stack 2 elements at the wrong offset when doubling the backing buffer"
+      ],
+      "hint_ladder": [
+        "If two stacks start at opposite ends of an array, when are they about to collide?",
+        "After doubling the backing array from `oldCap` to `newCap`, where should stack 2's elements live?",
+        "Use `top1 = -1`, `top2 = data.length`; on `top1 + 1 === top2`, copy `0..top1` to the start and `top2..oldCap-1` to `newCap - (oldCap - top2)` onward."
+      ],
+      "optimal": "O(1) amortized time per operation, O(n) space.",
+      "keyterms": ["two stacks", "shared array", "opposite ends", "dynamic resizing"]
+    }
+  },
+  {
+    "id": "middle-element-stack",
+    "title": "Stack with O(1) Middle Operations",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 29,
+    "difficulty": "Medium",
+    "topic": "Stack design",
+    "subtopic": "LB 450",
+    "functionName": "MidStack",
+    "signature": "class MidStack { constructor(); push(x); pop(); findMiddle(); deleteMiddle(); }",
+    "harness": "classDesign",
+    "params": [],
+    "classMethods": [
+      { "name": "push", "params": [{ "name": "x", "type": "int" }], "returnType": "void" },
+      { "name": "pop", "params": [], "returnType": "int" },
+      { "name": "findMiddle", "params": [], "returnType": "int" },
+      { "name": "deleteMiddle", "params": [], "returnType": "int" }
+    ],
+    "statement": "Design a stack supporting push, pop, findMiddle, and deleteMiddle in O(1) time using the lower middle when size is even.",
+    "description": "Implement the `MidStack` class with all four operations in **O(1)** time:\n- `push(x)` pushes integer `x` onto the top of the stack.\n- `pop()` removes and returns the top element, or `-1` if empty.\n- `findMiddle()` returns the middle element without removing it, or `-1` if empty.\n- `deleteMiddle()` removes and returns the middle element, or `-1` if empty.\n\nWith elements ordered from bottom (index `0`) to top (index `size - 1`), the **middle** is defined as index `⌊(size - 1) / 2⌋`—that is, the lower (earlier-pushed) middle element when `size` is even.",
+    "examples": [
+      {
+        "input": "[\"MidStack\",\"push\",\"push\",\"push\",\"push\",\"findMiddle\",\"deleteMiddle\",\"findMiddle\",\"pop\",\"pop\",\"pop\"]\n[[],[1],[2],[3],[4],[],[],[],[],[],[]]",
+        "output": "[null,null,null,null,null,2,2,3,4,3,1]",
+        "explanation": "Stack bottom→top is [1,2,3,4]: lower middle is 2. Deleting 2 leaves [1,3,4], whose middle is 3."
+      },
+      {
+        "input": "[\"MidStack\",\"findMiddle\",\"deleteMiddle\",\"pop\"]\n[[],[],[],[]]",
+        "output": "[null,-1,-1,-1]"
+      }
+    ],
+    "constraints": [
+      "-10⁹ ≤ x ≤ 10⁹",
+      "At most 10⁴ calls across all operations"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["MidStack", "push", "push", "push", "push", "findMiddle", "deleteMiddle", "findMiddle", "pop", "pop", "pop"],
+          [[], [1], [2], [3], [4], [], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, 2, 2, 3, 4, 3, 1]
+      },
+      {
+        "args": [
+          ["MidStack", "findMiddle", "deleteMiddle", "pop"],
+          [[], [], [], []]
+        ],
+        "expected": [null, -1, -1, -1]
+      },
+      {
+        "args": [
+          ["MidStack", "push", "findMiddle", "deleteMiddle", "findMiddle", "pop"],
+          [[], [42], [], [], [], []]
+        ],
+        "expected": [null, null, 42, 42, -1, -1]
+      },
+      {
+        "args": [
+          ["MidStack", "push", "push", "findMiddle", "deleteMiddle", "findMiddle", "deleteMiddle", "pop"],
+          [[], [10], [20], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, 10, 10, 20, 20, -1]
+      },
+      {
+        "args": [
+          ["MidStack", "push", "push", "push", "findMiddle", "deleteMiddle", "findMiddle", "push", "findMiddle", "pop", "findMiddle"],
+          [[], [1], [2], [3], [], [], [], [4], [], [], []]
+        ],
+        "expected": [null, null, null, null, 2, 2, 1, null, 3, 4, 1]
+      },
+      {
+        "args": [
+          ["MidStack", "push", "push", "push", "push", "push", "findMiddle", "pop", "findMiddle", "pop", "findMiddle"],
+          [[], [1], [2], [3], [4], [5], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, null, null, 3, 5, 2, 4, 2]
+      }
+    ],
+    "mentor": {
+      "insight": "A doubly linked list lets you unlink the middle node in O(1). Maintain `tail`, `mid`, and `size` so `mid` always sits at index `floor((size - 1) / 2)`: move `mid` to `mid.next` on push when new `size` is odd (>1), to `mid.prev` on pop when new `size` is even (>0), and on deleteMiddle to `next` if new `size` is odd else `prev`.",
+      "pitfalls": [
+        "Forgetting to update `tail = prev` when `deleteMiddle()` removes the sole element (size 1 → 0)",
+        "Using the upper middle rule on push/pop while using the lower middle rule on deleteMiddle",
+        "Using an array where deleting the middle requires O(n) shifting"
+      ],
+      "hint_ladder": [
+        "Why does a singly linked list or array fall short of O(1) `deleteMiddle()`?",
+        "After adding or deleting one element, by how many positions can the index `floor((size - 1) / 2)` shift?",
+        "Store a doubly linked list with `prev` toward bottom and `next` toward top. Check parity of the updated `size` to step `mid` by at most one link on `push`, `pop`, and `deleteMiddle`."
+      ],
+      "optimal": "O(1) time per operation, O(n) space.",
+      "keyterms": ["doubly linked list", "middle pointer", "parity invariant", "O(1) delete"]
+    }
+  },
+  {
+    "id": "implement-k-stacks-array",
+    "title": "Implement K Stacks in One Array",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 30,
+    "difficulty": "Hard",
+    "topic": "Stack design",
+    "subtopic": "LB 450",
+    "functionName": "KStacks",
+    "signature": "class KStacks { constructor(k, capacity); push(stackIdx, val); pop(stackIdx); }",
+    "harness": "classDesign",
+    "params": [
+      { "name": "k", "type": "int" },
+      { "name": "capacity", "type": "int" }
+    ],
+    "classMethods": [
+      { "name": "push", "params": [{ "name": "stackIdx", "type": "int" }, { "name": "val", "type": "int" }], "returnType": "bool" },
+      { "name": "pop", "params": [{ "name": "stackIdx", "type": "int" }], "returnType": "int" }
+    ],
+    "statement": "Implement k stacks sharing a fixed-capacity array in O(1) per operation using a free list.",
+    "description": "Implement the `KStacks` class managing `k` independent LIFO stacks (`0`-indexed) inside a single shared storage pool of size `capacity`:\n- `push(stackIdx, val)` pushes `val` onto stack `stackIdx` and returns `true`, or returns `false` if the shared pool is full.\n- `pop(stackIdx)` removes and returns the top of stack `stackIdx`, or returns `-1` if that stack is empty.\n\nEach operation should run in `O(1)` time without dividing capacity statically among stacks.",
+    "examples": [
+      {
+        "input": "[\"KStacks\",\"push\",\"push\",\"push\",\"push\",\"pop\",\"pop\",\"pop\"]\n[[3,3],[0,10],[1,20],[0,30],[2,40],[0],[0],[2]]",
+        "output": "[null,true,true,true,false,30,10,-1]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ 100",
+      "0 ≤ capacity ≤ 10⁴",
+      "0 ≤ stackIdx < k",
+      "-10⁹ ≤ val ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["KStacks", "push", "push", "push", "push", "pop", "pop", "pop"],
+          [[3, 3], [0, 10], [1, 20], [0, 30], [2, 40], [0], [0], [2]]
+        ],
+        "expected": [null, true, true, true, false, 30, 10, -1]
+      },
+      {
+        "args": [
+          ["KStacks", "push", "push", "push", "push", "pop", "push", "pop", "pop", "pop", "pop"],
+          [[3, 3], [0, 1], [0, 2], [0, 3], [1, 4], [0], [2, 9], [2], [0], [0], [0]]
+        ],
+        "expected": [null, true, true, true, false, 3, true, 9, 2, 1, -1]
+      },
+      {
+        "args": [
+          ["KStacks", "push", "pop"],
+          [[2, 0], [0, 5], [0]]
+        ],
+        "expected": [null, false, -1]
+      },
+      {
+        "args": [
+          ["KStacks", "push", "push", "pop", "pop", "push", "push", "pop", "pop"],
+          [[2, 2], [0, -5], [1, 0], [0], [0], [1, 7], [1, 8], [1], [1]]
+        ],
+        "expected": [null, true, true, -5, -1, true, false, 7, 0]
+      },
+      {
+        "args": [
+          ["KStacks", "push", "push", "push", "push", "pop", "pop", "pop", "pop"],
+          [[3, 6], [2, 15], [2, 45], [1, 17], [0, 11], [2], [1], [0], [2]]
+        ],
+        "expected": [null, true, true, true, true, 45, 17, 11, 15]
+      }
+    ],
+    "mentor": {
+      "insight": "Maintain three arrays (`arr[capacity]`, `top[k]`, `next[capacity]`) plus a `free` head pointer. Every slot is either linked into one stack's chain (via `next`) or sitting on the free list, making both push and pop pure O(1) index relinks.",
+      "pitfalls": [
+        "Reusing the slot index before reading `next[i]`, corrupting the free list",
+        "Forgetting to initialize `next[capacity - 1] = -1` (or `free = -1` when `capacity === 0`)",
+        "Partitioning capacity into fixed `capacity / k` slices, which fails when one stack grows past its share"
+      ],
+      "hint_ladder": [
+        "How can one `next` array serve as both the free list and the previous-element pointers for every stack simultaneously?",
+        "On `push(stackIdx, val)`, which four pointer assignments move slot `i = free` from the free list onto `top[stackIdx]`?",
+        "Pop `i = free`, set `free = next[i]`, link `next[i] = top[stackIdx]`, set `top[stackIdx] = i`, write `arr[i] = val`; reverse the steps on `pop`."
+      ],
+      "optimal": "O(1) time per operation, O(capacity + k) space.",
+      "keyterms": ["k stacks", "free list", "intrusive linked list", "O(1) pooling"]
+    }
+  },
+  {
+    "id": "reverse-string-using-stack",
+    "title": "Reverse a String Using a Stack",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 31,
+    "difficulty": "Easy",
+    "topic": "Stack",
+    "subtopic": "LB 450",
+    "functionName": "reverseStringStack",
+    "signature": "function reverseStringStack(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Reverse the string s by pushing each character onto a stack and popping them off in LIFO order.",
+    "description": "Given a string `s`, return its reversed string. Practice solving this using an explicit **stack**: push each character left-to-right, then pop characters until the stack is empty to build the reversed output.",
+    "examples": [
+      {
+        "input": "s = \"hello\"",
+        "output": "\"olleh\""
+      },
+      {
+        "input": "s = \"racecar\"",
+        "output": "\"racecar\""
+      },
+      {
+        "input": "s = \"\"",
+        "output": "\"\""
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 10⁵",
+      "s consists of printable ASCII characters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["hello"], "expected": "olleh" },
+      { "args": ["racecar"], "expected": "racecar" },
+      { "args": [""], "expected": "" },
+      { "args": ["A"], "expected": "A" },
+      { "args": ["ab c! 123"], "expected": "321 !c ba" },
+      { "args": ["PairVoice"], "expected": "ecioVriaP" }
+    ],
+    "mentor": {
+      "insight": "A stack's LIFO ordering naturally reverses any sequence pushed into it: the last character pushed is the first character popped.",
+      "pitfalls": [
+        "Popping using `stack.length` inside a `for (let i = 0; i < stack.length; i++)` loop, which terminates halfway as the array shrinks",
+        "Mutating or skipping whitespace characters"
+      ],
+      "hint_ladder": [
+        "If you push characters of `s` onto a stack in order `0..n-1`, which character sits on top?",
+        "Why should the pop loop check `while (stack.length > 0)` instead of counting up to a shrinking `stack.length`?",
+        "Push each `s[i]` onto `stack`, then repeatedly pop into an output array and join at the end."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["LIFO", "stack reversal", "string"]
+    }
+  },
+  {
+    "id": "evaluate-infix-expression",
+    "title": "Evaluate Infix Expression",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 32,
+    "difficulty": "Medium",
+    "topic": "Stack",
+    "subtopic": "LB 450",
+    "functionName": "evaluateInfix",
+    "signature": "function evaluateInfix(expr)",
+    "params": [
+      { "name": "expr", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Evaluate a valid arithmetic infix expression with non-negative integers, +, -, *, /, spaces, and parentheses, truncating division toward zero.",
+    "description": "Given a valid arithmetic infix expression `expr` containing non-negative integers, binary operators `+`, `-`, `*`, `/`, spaces, and balanced parentheses `(` `)`, evaluate and return its integer value.\n\nOperator precedence follows standard rules (`*` and `/` bind tighter than `+` and `-`, left-to-right within equal precedence). Integer division `/` truncates **toward zero**.",
+    "examples": [
+      {
+        "input": "expr = \"3 + 2 * 2\"",
+        "output": "7"
+      },
+      {
+        "input": "expr = \"(3 + 2) * (10 - 4) / 4\"",
+        "output": "7",
+        "explanation": "(5 * 6) / 4 = 30 / 4 = 7."
+      },
+      {
+        "input": "expr = \"(1 - 8) / 3\"",
+        "output": "-2",
+        "explanation": "Truncating toward zero turns -2.333... into -2."
+      }
+    ],
+    "constraints": [
+      "1 ≤ expr.length ≤ 10⁴",
+      "Valid infix expression with non-negative integer literals and binary +, -, *, /",
+      "Division by zero never occurs",
+      "All intermediate and final values fit within safe integers"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["3 + 2 * 2"], "expected": 7 },
+      { "args": ["(3 + 2) * (10 - 4) / 4"], "expected": 7 },
+      { "args": ["(1 - 8) / 3"], "expected": -2 },
+      { "args": ["42"], "expected": 42 },
+      { "args": ["100 - 20 - 10"], "expected": 70 },
+      { "args": ["24 / 4 / 2"], "expected": 3 },
+      { "args": ["((2 + 3) * (4 - 1))"], "expected": 15 },
+      { "args": ["14 - 3 / 2"], "expected": 13 },
+      { "args": [" ( 12 + 34 ) * 2 - 5 "], "expected": 87 },
+      { "args": ["0 * 999 + 7 - 7"], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Maintain two stacks: operands (`vals`) and pending operators/parens (`ops`). Before pushing a new binary operator, evaluate stacked operators while the top is not `'('` and has precedence `>=` the incoming operator (enforcing left associativity); on `')'`, evaluate until `'('`.",
+      "pitfalls": [
+        "Using `Math.floor(a / b)` instead of `Math.trunc(a / b)`, which rounds negative quotients away from zero",
+        "Popping `a` before `b` and computing `b - a` or `b / a`",
+        "Using strict `>` instead of `>=` when comparing precedence, breaking left-associativity for `10 - 5 - 2` and `24 / 4 / 2`"
+      ],
+      "hint_ladder": [
+        "When parsing `10 - 5 - 2`, why must the first `-` run before pushing the second `-`?",
+        "How do you handle multi-digit integers and spaces cleanly while scanning left-to-right?",
+        "Use `vals` and `ops` stacks: parse full digits into `vals`, push `'('`, flush until `'('` on `')'`, flush while `prec(top) >= prec(op)` on operators, and drain `ops` at the end using `Math.trunc` for `/`."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["two-stack evaluator", "operator precedence", "left associativity", "Math.trunc"]
+    }
+  },
+  {
+    "id": "insert-at-bottom-of-stack",
+    "title": "Insert Element at Bottom of Stack",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 33,
+    "difficulty": "Easy",
+    "topic": "Stack",
+    "subtopic": "LB 450",
+    "functionName": "insertAtBottom",
+    "signature": "function insertAtBottom(stack, x)",
+    "params": [
+      { "name": "stack", "type": "int[]" },
+      { "name": "x", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Insert x at index 0 (the bottom) of stack while preserving the order of all existing elements.",
+    "description": "Given an integer array `stack` representing a stack where index `0` is the **bottom** and the last index is the **top**, return the resulting stack after inserting integer `x` at the bottom while keeping all existing elements in their original order.\n\nTry implementing this using only stack operations (`push`/`pop`) and recursion (or an auxiliary stack).",
+    "examples": [
+      {
+        "input": "stack = [4,3,2,1], x = 9",
+        "output": "[9,4,3,2,1]"
+      },
+      {
+        "input": "stack = [], x = 5",
+        "output": "[5]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ stack.length ≤ 10³",
+      "-10⁹ ≤ stack[i], x ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 3, 2, 1], 9], "expected": [9, 4, 3, 2, 1] },
+      { "args": [[], 5], "expected": [5] },
+      { "args": [[7], -2], "expected": [-2, 7] },
+      { "args": [[1, 2, 3], 0], "expected": [0, 1, 2, 3] },
+      { "args": [[5, 5, 5], 5], "expected": [5, 5, 5, 5] }
+    ],
+    "mentor": {
+      "insight": "Pop elements off the stack until it is empty, push `x` onto the empty base, and then push every popped element back in reverse pop order so the original stack order is restored above `x`.",
+      "pitfalls": [
+        "Inserting `x` at the top (`push`) instead of the bottom",
+        "Re-pushing popped elements in FIFO order, which reverses the stack"
+      ],
+      "hint_ladder": [
+        "If you can only touch the top of a stack, how do you expose the bottom slot?",
+        "Where do the popped items go while `x` is placed at the bottom?",
+        "Recursively pop `top`, recurse until empty to push `x`, then push `top` back while unwinding."
+      ],
+      "optimal": "O(n) time, O(n) call-stack space.",
+      "keyterms": ["stack recursion", "auxiliary stack", "order preservation"]
+    }
+  },
+  {
+    "id": "has-redundant-brackets",
+    "title": "Check for Redundant Brackets",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 34,
+    "difficulty": "Easy",
+    "topic": "Stack",
+    "subtopic": "LB 450",
+    "functionName": "hasRedundantBrackets",
+    "signature": "function hasRedundantBrackets(expr)",
+    "params": [
+      { "name": "expr", "type": "string" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if a balanced expression contains any pair of parentheses that wraps no binary operator directly.",
+    "description": "Given a valid, balanced arithmetic expression `expr` (containing letters/digits, spaces, binary operators `+`, `-`, `*`, `/`, and parentheses), return `true` if it contains any **redundant** pair of parentheses.\n\nA pair `(...)` is redundant if there is no binary operator (`+`, `-`, `*`, `/`) directly inside that pair—for example `((a+b))`, `(a)`, or `()`.",
+    "examples": [
+      {
+        "input": "expr = \"((a+b))\"",
+        "output": "true"
+      },
+      {
+        "input": "expr = \"(a+(b)/c)\"",
+        "output": "true",
+        "explanation": "The inner pair (b) wraps no operator."
+      },
+      {
+        "input": "expr = \"((a+b)+(c-d))\"",
+        "output": "false",
+        "explanation": "Every pair encloses at least one direct operator; the outer pair encloses '+'."
+      }
+    ],
+    "constraints": [
+      "1 ≤ expr.length ≤ 10⁴",
+      "All parentheses are balanced"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["((a+b))"], "expected": true },
+      { "args": ["(a+(b)/c)"], "expected": true },
+      { "args": ["((a+b)+(c-d))"], "expected": false },
+      { "args": ["(a+b*(c-d))"], "expected": false },
+      { "args": ["()"], "expected": true },
+      { "args": ["(a)"], "expected": true },
+      { "args": ["a+b"], "expected": false },
+      { "args": ["((a+b)*c)"], "expected": false },
+      { "args": ["((a)+(b))"], "expected": true },
+      { "args": ["(a + (b * c))"], "expected": false },
+      { "args": ["( ( x - y ) )"], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Push characters onto a stack until hitting `')'`. Pop back to the matching `'('` and check whether at least one operator (`+`, `-`, `*`, `/`) appeared among the popped tokens—if not, that pair of parentheses is redundant.",
+      "pitfalls": [
+        "Checking only adjacent `((` and `))`, which misses cases like `(a+(b)/c)` and `((a)+(b))` and falsely flags `((a+b)+(c-d))`",
+        "Forgetting to pop the matching `'('` after scanning its interior"
+      ],
+      "hint_ladder": [
+        "When you finish scanning a closing `')'`, what tokens sit on top of the stack between `'('` and `')'`?",
+        "Why does popping the inner subexpression solve nested cases like `((a+b))` automatically?",
+        "On `')'`, pop until `'('` while recording `hasOp` for `+-*/`; pop `'('` and return `true` immediately if `!hasOp`."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["redundant parentheses", "stack matching", "operator check"]
+    }
+  },
+  {
+    "id": "implement-stack-using-deque",
+    "title": "Implement Stack Using a Deque",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 35,
+    "difficulty": "Easy",
+    "topic": "Stack design",
+    "subtopic": "LB 450",
+    "functionName": "DequeStack",
+    "signature": "class DequeStack { constructor(); push(x); pop(); top(); isEmpty(); }",
+    "harness": "classDesign",
+    "params": [],
+    "classMethods": [
+      { "name": "push", "params": [{ "name": "x", "type": "int" }], "returnType": "void" },
+      { "name": "pop", "params": [], "returnType": "int" },
+      { "name": "top", "params": [], "returnType": "int" },
+      { "name": "isEmpty", "params": [], "returnType": "bool" }
+    ],
+    "statement": "Implement a LIFO stack backed by a doubly ended queue (deque) with O(1) push, pop, top, and isEmpty.",
+    "description": "Implement the `DequeStack` class using a deque (e.g., doubly linked list with `head` and `tail` pointers):\n- `push(x)` inserts integer `x` at the back of the deque.\n- `pop()` removes and returns the back element, or `-1` if empty.\n- `top()` returns the back element without removing it, or `-1` if empty.\n- `isEmpty()` returns `true` if no elements remain, otherwise `false`.\n\nEvery operation must run in strict `O(1)` time.",
+    "examples": [
+      {
+        "input": "[\"DequeStack\",\"isEmpty\",\"push\",\"push\",\"top\",\"pop\",\"pop\",\"pop\",\"isEmpty\"]\n[[],[],[4],[9],[],[],[],[],[]]",
+        "output": "[null,true,null,null,9,9,4,-1,true]"
+      }
+    ],
+    "constraints": [
+      "-10⁹ ≤ x ≤ 10⁹",
+      "At most 10⁴ calls across all operations"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["DequeStack", "isEmpty", "push", "push", "top", "pop", "pop", "pop", "isEmpty"],
+          [[], [], [4], [9], [], [], [], [], []]
+        ],
+        "expected": [null, true, null, null, 9, 9, 4, -1, true]
+      },
+      {
+        "args": [
+          ["DequeStack", "top", "pop", "push", "top", "isEmpty", "pop", "top"],
+          [[], [], [], [0], [], [], [], []]
+        ],
+        "expected": [null, -1, -1, null, 0, false, 0, -1]
+      },
+      {
+        "args": [
+          ["DequeStack", "push", "push", "pop", "push", "top", "pop", "pop", "isEmpty"],
+          [[], [-5], [8], [], [12], [], [], [], []]
+        ],
+        "expected": [null, null, null, 8, null, 12, 12, -5, true]
+      },
+      {
+        "args": [
+          ["DequeStack", "push", "pop", "push", "push", "pop", "top"],
+          [[], [1], [], [2], [2], [], []]
+        ],
+        "expected": [null, null, 1, null, null, 2, 2]
+      }
+    ],
+    "mentor": {
+      "insight": "A deque backed by a doubly linked list gives strict O(1) insertion and removal at either end. Binding `push`, `pop`, and `top` to the same end (`tail`) yields a clean LIFO stack.",
+      "pitfalls": [
+        "Forgetting to reset both `head` and `tail` to `null` when popping the last node",
+        "Pushing at `tail` while popping from `head`, turning the structure into a FIFO queue"
+      ],
+      "hint_ladder": [
+        "If a deque allows O(1) insert and delete at both ends, which end(s) should a stack use?",
+        "What pointer update is needed when the deque transitions from 1 element back to 0?",
+        "Keep doubly-linked `head` and `tail`; `push` appends at `tail`, `pop` removes `tail` and nulls `head` if `tail` becomes `null`."
+      ],
+      "optimal": "O(1) time per operation, O(n) space.",
+      "keyterms": ["deque", "doubly linked list", "LIFO", "O(1)"]
+    }
+  },
+  {
+    "id": "validate-stack-sequences",
+    "title": "Validate Stack Sequences",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 36,
+    "difficulty": "Medium",
+    "topic": "Stack",
+    "subtopic": "LB 450",
+    "functionName": "validateStackSequences",
+    "signature": "function validateStackSequences(pushed, popped)",
+    "params": [
+      { "name": "pushed", "type": "int[]" },
+      { "name": "popped", "type": "int[]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Check whether popped can be produced by a valid sequence of push and pop operations on an initially empty stack given distinct pushed values.",
+    "description": "Given two integer arrays `pushed` and `popped` of equal length containing **distinct** values, return `true` if `popped` could have resulted from a sequence of pushes (in the order of `pushed`) and pops on an initially empty stack.",
+    "examples": [
+      {
+        "input": "pushed = [1,2,3,4,5], popped = [4,5,3,2,1]",
+        "output": "true"
+      },
+      {
+        "input": "pushed = [1,2,3,4,5], popped = [4,3,5,1,2]",
+        "output": "false",
+        "explanation": "After popping 5, 2 sits above 1 so 1 cannot be popped before 2."
+      }
+    ],
+    "constraints": [
+      "0 ≤ pushed.length ≤ 10⁴",
+      "pushed.length === popped.length",
+      "All elements in pushed are distinct, and popped is a permutation of pushed"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5], [4, 5, 3, 2, 1]], "expected": true },
+      { "args": [[1, 2, 3, 4, 5], [4, 3, 5, 1, 2]], "expected": false },
+      { "args": [[], []], "expected": true },
+      { "args": [[1], [1]], "expected": true },
+      { "args": [[1, 2, 3], [3, 1, 2]], "expected": false },
+      { "args": [[1, 2, 3], [2, 1, 3]], "expected": true },
+      { "args": [[2, 1, 0], [1, 2, 0]], "expected": true },
+      { "args": [[0, 1, 2, 3], [0, 1, 2, 3]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Because all values are distinct, greedily popping is always optimal: push the next item from `pushed`, then immediately pop in a `while` loop whenever the stack top matches `popped[j]`.",
+      "pitfalls": [
+        "Using `if` instead of `while` when matching `popped[j]`, missing consecutive pops",
+        "Returning `true` without confirming `j === popped.length` (or `stack.length === 0`)"
+      ],
+      "hint_ladder": [
+        "When the top of the stack already matches the next required popped value (and values are unique), is there any reason to delay popping it?",
+        "How many pops might need to happen right after a single push?",
+        "Iterate over `pushed`: push each value, then `while (stack.length && stack[top] === popped[j]) { stack.pop(); j++; }`. Return `j === popped.length`."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["greedy simulation", "stack permutation", "while loop pop"]
+    }
+  },
+  {
+    "id": "implement-k-queues-array",
+    "title": "Implement K Queues in One Array",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 37,
+    "difficulty": "Hard",
+    "topic": "Queue design",
+    "subtopic": "LB 450",
+    "functionName": "KQueues",
+    "signature": "class KQueues { constructor(k, capacity); enqueue(queueIdx, val); dequeue(queueIdx); }",
+    "harness": "classDesign",
+    "params": [
+      { "name": "k", "type": "int" },
+      { "name": "capacity", "type": "int" }
+    ],
+    "classMethods": [
+      { "name": "enqueue", "params": [{ "name": "queueIdx", "type": "int" }, { "name": "val", "type": "int" }], "returnType": "bool" },
+      { "name": "dequeue", "params": [{ "name": "queueIdx", "type": "int" }], "returnType": "int" }
+    ],
+    "statement": "Implement k FIFO queues sharing a fixed-capacity array in O(1) per operation using a free list.",
+    "description": "Implement the `KQueues` class managing `k` independent FIFO queues (`0`-indexed) inside a single shared pool of size `capacity`:\n- `enqueue(queueIdx, val)` appends `val` to queue `queueIdx` and returns `true`, or returns `false` if the pool is full.\n- `dequeue(queueIdx)` removes and returns the front of queue `queueIdx`, or returns `-1` if that queue is empty.\n\nEach operation must run in `O(1)` time without static partitioning.",
+    "examples": [
+      {
+        "input": "[\"KQueues\",\"enqueue\",\"enqueue\",\"enqueue\",\"enqueue\",\"dequeue\",\"dequeue\",\"enqueue\",\"dequeue\"]\n[[3,3],[0,15],[2,45],[0,17],[1,9],[0],[0],[1,99],[1]]",
+        "output": "[null,true,true,true,false,15,17,true,99]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ 100",
+      "0 ≤ capacity ≤ 10⁴",
+      "0 ≤ queueIdx < k",
+      "-10⁹ ≤ val ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["KQueues", "enqueue", "enqueue", "enqueue", "enqueue", "dequeue", "dequeue", "enqueue", "dequeue"],
+          [[3, 3], [0, 15], [2, 45], [0, 17], [1, 9], [0], [0], [1, 99], [1]]
+        ],
+        "expected": [null, true, true, true, false, 15, 17, true, 99]
+      },
+      {
+        "args": [
+          ["KQueues", "enqueue", "dequeue", "dequeue", "enqueue", "enqueue", "dequeue", "dequeue"],
+          [[2, 2], [0, 5], [0], [0], [0, 8], [0, 9], [0], [0]]
+        ],
+        "expected": [null, true, 5, -1, true, true, 8, 9]
+      },
+      {
+        "args": [
+          ["KQueues", "enqueue", "dequeue"],
+          [[2, 0], [0, 1], [0]]
+        ],
+        "expected": [null, false, -1]
+      },
+      {
+        "args": [
+          ["KQueues", "enqueue", "enqueue", "enqueue", "enqueue", "dequeue", "dequeue", "dequeue", "dequeue", "dequeue"],
+          [[3, 6], [2, 15], [2, 45], [1, 17], [0, 11], [2], [2], [1], [0], [2]]
+        ],
+        "expected": [null, true, true, true, true, 15, 45, 17, 11, -1]
+      },
+      {
+        "args": [
+          ["KQueues", "enqueue", "enqueue", "dequeue", "enqueue", "dequeue", "dequeue", "dequeue"],
+          [[2, 2], [0, 1], [1, 2], [0], [1, 3], [1], [1], [1]]
+        ],
+        "expected": [null, true, true, 1, true, 2, 3, -1]
+      }
+    ],
+    "mentor": {
+      "insight": "Extend the free-list pattern to queues by tracking both `front[k]` and `rear[k]`, linking newly enqueued slots onto `next[rear[q]]` (or setting `front[q] = i` when empty), and resetting `rear[q] = -1` whenever a dequeue drains queue `q`.",
+      "pitfalls": [
+        "Forgetting to set `next[i] = -1` on the newly appended rear slot, leaving stale free-list links attached to the queue tail",
+        "Not resetting `rear[q] = -1` when `front[q]` becomes `-1` after dequeueing the last item",
+        "Reading `arr[i]` after overwriting the slot on a subsequent enqueue"
+      ],
+      "hint_ladder": [
+        "Unlike k stacks, what extra index array does each queue need so enqueue stays O(1)?",
+        "When dequeue removes the last element from queue `q`, what must happen to `rear[q]`?",
+        "Maintain `arr`, `front`, `rear`, `next`, and `free`. Pop slot `i` from `free` and link after `rear[q]` (setting `next[i] = -1`); on dequeue pop `front[q]`, clear `rear[q]` if empty, and push `i` back onto `free`."
+      ],
+      "optimal": "O(1) time per operation, O(capacity + k) space.",
+      "keyterms": ["k queues", "free list", "front/rear pointers", "O(1) pooling"]
+    }
+  },
+  {
+    "id": "design-circular-queue",
+    "title": "Design Circular Queue",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 38,
+    "difficulty": "Medium",
+    "topic": "Queue design",
+    "subtopic": "LB 450",
+    "functionName": "MyCircularQueue",
+    "signature": "class MyCircularQueue { constructor(k); enQueue(val); deQueue(); Front(); Rear(); isEmpty(); isFull(); }",
+    "harness": "classDesign",
+    "params": [
+      { "name": "k", "type": "int" }
+    ],
+    "classMethods": [
+      { "name": "enQueue", "params": [{ "name": "val", "type": "int" }], "returnType": "bool" },
+      { "name": "deQueue", "params": [], "returnType": "bool" },
+      { "name": "Front", "params": [], "returnType": "int" },
+      { "name": "Rear", "params": [], "returnType": "int" },
+      { "name": "isEmpty", "params": [], "returnType": "bool" },
+      { "name": "isFull", "params": [], "returnType": "bool" }
+    ],
+    "statement": "Design a fixed-capacity ring-buffer FIFO queue supporting enQueue, deQueue, Front, Rear, isEmpty, and isFull in O(1).",
+    "description": "Implement the `MyCircularQueue` class with fixed capacity `k`:\n- `enQueue(val)` inserts `val` at the rear and returns `true`, or `false` if full.\n- `deQueue()` removes the front element and returns `true`, or `false` if empty.\n- `Front()` returns the front value, or `-1` if empty.\n- `Rear()` returns the rear value, or `-1` if empty.\n- `isEmpty()` returns whether the queue has zero elements.\n- `isFull()` returns whether the queue holds `k` elements.",
+    "examples": [
+      {
+        "input": "[\"MyCircularQueue\",\"enQueue\",\"enQueue\",\"enQueue\",\"enQueue\",\"Rear\",\"isFull\",\"deQueue\",\"enQueue\",\"Rear\"]\n[[3],[1],[2],[3],[4],[],[],[],[4],[]]",
+        "output": "[null,true,true,true,false,3,true,true,true,4]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ 1000",
+      "0 ≤ val ≤ 1000 (tests also cover negative values)",
+      "At most 3000 calls across all operations"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["MyCircularQueue", "enQueue", "enQueue", "enQueue", "enQueue", "Rear", "isFull", "deQueue", "enQueue", "Rear"],
+          [[3], [1], [2], [3], [4], [], [], [], [4], []]
+        ],
+        "expected": [null, true, true, true, false, 3, true, true, true, 4]
+      },
+      {
+        "args": [
+          ["MyCircularQueue", "isEmpty", "isFull", "Front", "Rear", "deQueue"],
+          [[2], [], [], [], [], []]
+        ],
+        "expected": [null, true, false, -1, -1, false]
+      },
+      {
+        "args": [
+          ["MyCircularQueue", "enQueue", "Front", "Rear", "isFull", "enQueue", "deQueue", "isEmpty", "Front", "Rear"],
+          [[1], [7], [], [], [], [8], [], [], [], []]
+        ],
+        "expected": [null, true, 7, 7, true, false, true, true, -1, -1]
+      },
+      {
+        "args": [
+          ["MyCircularQueue", "enQueue", "enQueue", "deQueue", "enQueue", "enQueue", "Front", "Rear", "deQueue", "Front", "deQueue", "deQueue"],
+          [[3], [10], [20], [], [30], [40], [], [], [], [], [], []]
+        ],
+        "expected": [null, true, true, true, true, true, 20, 40, true, 30, true, true]
+      },
+      {
+        "args": [
+          ["MyCircularQueue", "enQueue", "deQueue", "enQueue", "Front", "Rear"],
+          [[2], [-5], [], [0], [], []]
+        ],
+        "expected": [null, true, true, true, 0, 0]
+      }
+    ],
+    "mentor": {
+      "insight": "Tracking `head` and `size` (instead of separate `head` and `tail` sentinels) eliminates empty-vs-full ambiguity: write new items at `(head + size) % cap` and read the rear item at `(head + size - 1) % cap`.",
+      "pitfalls": [
+        "Confusing `head === tail` between empty and full states when not tracking `size`",
+        "Using `(rear - 1) % cap` without adding `cap` (negative modulo bug in JavaScript)",
+        "Forgetting to wrap `head` modulo `cap` on `deQueue()`"
+      ],
+      "hint_ladder": [
+        "How can one integer counter prevent empty and full queues from looking identical?",
+        "Given `head`, `size`, and `cap`, what formulas locate the next enqueue slot and the current rear element?",
+        "Store `buf` of length `k`, `head = 0`, and `size = 0`; enqueue writes `(head + size) % k`, dequeue increments `head = (head + 1) % k`, `Rear()` reads `(head + size - 1) % k`."
+      ],
+      "optimal": "O(1) time per operation, O(k) space.",
+      "keyterms": ["circular buffer", "ring queue", "modular arithmetic", "head and size"]
+    }
+  },
+  {
+    "id": "reverse-queue-recursion",
+    "title": "Reverse a Queue",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 39,
+    "difficulty": "Easy",
+    "topic": "Queue",
+    "subtopic": "LB 450",
+    "functionName": "reverseQueue",
+    "signature": "function reverseQueue(queue)",
+    "params": [
+      { "name": "queue", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Reverse the order of elements in a FIFO queue (index 0 is front) using recursion or a stack.",
+    "description": "Given an integer array `queue` where index `0` is the **front** and the last index is the **rear**, return the queue with all elements in reversed order.\n\nPractice using only FIFO queue operations (`enqueue`/`dequeue`) combined with recursion (or an explicit stack).",
+    "examples": [
+      {
+        "input": "queue = [4,3,1,10,2,6]",
+        "output": "[6,2,10,1,3,4]"
+      },
+      {
+        "input": "queue = [5]",
+        "output": "[5]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ queue.length ≤ 10³",
+      "-10⁹ ≤ queue[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 3, 1, 10, 2, 6]], "expected": [6, 2, 10, 1, 3, 4] },
+      { "args": [[5]], "expected": [5] },
+      { "args": [[]], "expected": [] },
+      { "args": [[1, 2, 3, 4]], "expected": [4, 3, 2, 1] },
+      { "args": [[-3, 0, 7, -3]], "expected": [-3, 7, 0, -3] }
+    ],
+    "mentor": {
+      "insight": "Dequeue the front item, recursively reverse the remaining queue, and enqueue that saved front item at the rear—using the call stack to invert FIFO order into LIFO order.",
+      "pitfalls": [
+        "Using `Array.prototype.shift()` inside a loop, turning an O(n) reversal into O(n²)",
+        "Forgetting the empty-queue base case, leading to infinite recursion"
+      ],
+      "hint_ladder": [
+        "Once you remove the front element, where must it eventually end up in the reversed queue?",
+        "How can you avoid O(n) shifts per dequeue when simulating a queue with a JS array?",
+        "Track a `head` pointer instead of calling `shift()`; dequeue `front = q[head++]`, recurse until `head === q.length`, then `q.push(front)`."
+      ],
+      "optimal": "O(n) time, O(n) call-stack space.",
+      "keyterms": ["queue reversal", "recursion", "head pointer", "FIFO/LIFO"]
+    }
+  },
+  {
+    "id": "interleave-queue-halves",
+    "title": "Interleave First and Second Halves of a Queue",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 40,
+    "difficulty": "Easy",
+    "topic": "Queue",
+    "subtopic": "LB 450",
+    "functionName": "interleaveQueue",
+    "signature": "function interleaveQueue(queue)",
+    "params": [
+      { "name": "queue", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Interleave the first half of an even-length queue with its second half while keeping relative order inside each half.",
+    "description": "Given an even-length integer array `queue = [a₀, a₁, ..., a_{m-1}, b₀, b₁, ..., b_{m-1}]`, return the interleaved queue `[a₀, b₀, a₁, b₁, ..., a_{m-1}, b_{m-1}]`.\n\nEach element from the first half alternates with the corresponding element from the second half while preserving order within each half.",
+    "examples": [
+      {
+        "input": "queue = [1,2,3,4]",
+        "output": "[1,3,2,4]"
+      },
+      {
+        "input": "queue = [11,12,13,14,15,16,17,18,19,20]",
+        "output": "[11,16,12,17,13,18,14,19,15,20]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ queue.length ≤ 10⁴",
+      "queue.length is even",
+      "-10⁹ ≤ queue[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4]], "expected": [1, 3, 2, 4] },
+      { "args": [[11, 12, 13, 14, 15, 16, 17, 18, 19, 20]], "expected": [11, 16, 12, 17, 13, 18, 14, 19, 15, 20] },
+      { "args": [[]], "expected": [] },
+      { "args": [[1, 2]], "expected": [1, 2] },
+      { "args": [[1, 2, 3, 4, 5, 6]], "expected": [1, 4, 2, 5, 3, 6] },
+      { "args": [[-1, -2, 10, 20]], "expected": [-1, 10, -2, 20] }
+    ],
+    "mentor": {
+      "insight": "Split at `half = queue.length / 2` and emit `(queue[i], queue[i + half])` for `i = 0..half-1`. With strict queue/stack constraints, you can also push the first half onto a stack, enqueue it back, rotate `half` elements, push the first half again (reversed so popping restores FIFO order), and interleave.",
+      "pitfalls": [
+        "Off-by-one indexing into the second half",
+        "Emitting second-half elements in reversed order when implementing with a single stack pass"
+      ],
+      "hint_ladder": [
+        "For index `i` in `0..m-1`, which two elements belong at output positions `2i` and `2i + 1`?",
+        "If restricted to a single auxiliary stack and queue operations, why do you need to reverse the first half twice before interleaving?",
+        "Compute `half = queue.length >> 1` and push `queue[i]`, `queue[i + half]` for each `i` from `0` to `half - 1`."
+      ],
+      "optimal": "O(n) time, O(n) space (O(1) extra with direct output construction).",
+      "keyterms": ["queue interleaving", "half split", "stack reversal"]
+    }
+  },
+  {
+    "id": "check-anagram-levels-binary-trees",
+    "title": "Check if All Levels of Two Trees are Anagrams",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 41,
+    "difficulty": "Medium",
+    "topic": "Queue / BFS",
+    "subtopic": "LB 450",
+    "functionName": "areLevelsAnagrams",
+    "signature": "function areLevelsAnagrams(root1, root2)",
+    "params": [
+      { "name": "root1", "type": "TreeNode" },
+      { "name": "root2", "type": "TreeNode" }
+    ],
+    "returnType": "bool",
+    "harness": "subtree",
+    "statement": "Return true if two binary trees have identical height and the same multiset of node values at every depth.",
+    "description": "Given the roots of two binary trees `root1` and `root2`, return `true` if **every** level of `root1` is an anagram of the corresponding level of `root2`.\n\nThat is, the two trees must have the same number of levels, and at every depth `d`, the multiset of node values (including duplicate frequencies) in `root1` must match `root2`. Parent-child wiring does not need to match.",
+    "examples": [
+      {
+        "input": "root1 = [1,3,2,null,null,5,4], root2 = [1,2,3,4,5]",
+        "output": "true",
+        "explanation": "Level 0: {1}, Level 1: {2,3}, Level 2: {4,5} in both trees."
+      },
+      {
+        "input": "root1 = [1,2,2], root2 = [1,2,3]",
+        "output": "false"
+      },
+      {
+        "input": "root1 = [], root2 = []",
+        "output": "true"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes in each tree ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 3, 2, null, null, 5, 4], [1, 2, 3, 4, 5]], "expected": true },
+      { "args": [[1, 2, 2], [1, 2, 3]], "expected": false },
+      { "args": [[], []], "expected": true },
+      { "args": [[1], []], "expected": false },
+      { "args": [[1, 2, 3], [1, 2, 3, 4]], "expected": false },
+      { "args": [[1, 2, 2, 3], [1, 2, 3, 2]], "expected": false },
+      { "args": [[1, 2, 2, 3, 4], [1, 2, 2, 4, 3]], "expected": true },
+      { "args": [[0, -1, 5, 2, 2], [0, 5, -1, null, 2, 2]], "expected": true },
+      { "args": [[1, 2, 2, 3, 3], [1, 2, 2, 3, 2]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Run synchronized level-order BFS on both trees using two queues. At each level, verify both queue sizes match, increment value counts in a `Map` across tree 1's level, decrement across tree 2's level, and fail immediately on any missing count or leftover key.",
+      "pitfalls": [
+        "Comparing sorted sets instead of multisets, which misses duplicate-frequency mismatches like `[2,2,3]` vs `[2,3,3]`",
+        "Stopping when one queue empties without checking the other queue is also empty",
+        "Using `Array.shift()` inside BFS loops instead of head indices"
+      ],
+      "hint_ladder": [
+        "How do you compare two levels without caring which parent owns each node?",
+        "What is the quickest check at the start of every BFS level before building a frequency map?",
+        "While both queues remain non-empty, check `size1 === size2`, count level 1 values with a `Map`, decrement for level 2 (returning `false` if absent), and verify both queues finish together."
+      ],
+      "optimal": "O(n) time, O(w) space where `w` is max level width.",
+      "keyterms": ["synchronized BFS", "level order", "frequency map", "anagram levels"]
+    }
+  },
+  {
+    "id": "sum-min-max-window-k",
+    "title": "Sum of Minimum and Maximum of All Subarrays of Size K",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 42,
+    "difficulty": "Hard",
+    "topic": "Monotonic deque",
+    "subtopic": "LB 450",
+    "functionName": "sumMinMaxWindows",
+    "signature": "function sumMinMaxWindows(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Compute the sum of (min + max) over every contiguous subarray of length k in O(n) time using two monotonic deques.",
+    "description": "Given an integer array `nums` and a window size `k`, consider every contiguous subarray of length `k`. Return the sum of `min(window) + max(window)` across all `nums.length - k + 1` windows.",
+    "examples": [
+      {
+        "input": "nums = [2,5,-1,7,-3,-1,-2], k = 4",
+        "output": "18",
+        "explanation": "Window (min+max) sums: (-1+7)=6, (-3+7)=4, (-3+7)=4, (-3+7)=4 → total 18."
+      },
+      {
+        "input": "nums = [1,2,3], k = 1",
+        "output": "12",
+        "explanation": "Each element is both min and max: 2*(1+2+3) = 12."
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ nums.length ≤ 10⁵",
+      "-10⁶ ≤ nums[i] ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 5, -1, 7, -3, -1, -2], 4], "expected": 18 },
+      { "args": [[1, 2, 3], 1], "expected": 12 },
+      { "args": [[4, -2, 7, 1], 4], "expected": 5 },
+      { "args": [[5, 5, 5, 5], 2], "expected": 30 },
+      { "args": [[1, 3, -1, -3, 5, 3, 6, 7], 3], "expected": 25 },
+      { "args": [[-5, -2, -8, -1, -4], 2], "expected": -31 },
+      { "args": [[10, 9, 8, 7, 6], 3], "expected": 48 }
+    ],
+    "mentor": {
+      "insight": "Maintain two monotonic index deques in a single pass: an increasing deque whose front is the current window minimum, and a decreasing deque whose front is the current window maximum. Evict out-of-window indices (`<= i - k`) from the front and dominated indices from the back.",
+      "pitfalls": [
+        "Storing values instead of indices in the deques, making window expiration impossible",
+        "Checking `< i - k` instead of `<= i - k` when expiring the front index",
+        "Adding window contributions before reaching index `i >= k - 1`"
+      ],
+      "hint_ladder": [
+        "If an older element in the window is smaller than or equal to the new element, can it ever be the window maximum again?",
+        "Why must the deque store array indices instead of raw values?",
+        "Keep `minDq` (increasing values) and `maxDq` (decreasing values) storing indices; expire `<= i - k` from the front, pop dominated entries from the back, push `i`, and add both front values once `i >= k - 1`."
+      ],
+      "optimal": "O(n) time, O(n) worst-case space (O(k) with bounded ring deque).",
+      "keyterms": ["monotonic deque", "sliding window", "index eviction", "O(n)"]
+    }
+  },
+  {
+    "id": "min-sum-squares-after-k-removals",
+    "title": "Minimum Sum of Squares After K Removals",
+    "section": "Stacks & Queues",
+    "sectionOrder": 10,
+    "order": 43,
+    "difficulty": "Medium",
+    "topic": "Priority queue / greedy",
+    "subtopic": "LB 450",
+    "functionName": "minStringValue",
+    "signature": "function minStringValue(s, k)",
+    "params": [
+      { "name": "s", "type": "string" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Remove k characters from lowercase string s to minimize the sum of squares of remaining character frequencies.",
+    "description": "Given a string `s` of lowercase English letters and an integer `k`, the **value** of a string is the sum of squares of the counts of each distinct character.\n\nRemove `k` characters from `s` (if `k ≥ s.length`, return `0`) so that the value of the remaining string is **minimized**, and return that minimum sum of squares.",
+    "examples": [
+      {
+        "input": "s = \"abccc\", k = 1",
+        "output": "6",
+        "explanation": "Remove one 'c': counts become (1, 1, 2) → 1² + 1² + 2² = 6."
+      },
+      {
+        "input": "s = \"aabcbcbcabcc\", k = 3",
+        "output": "27",
+        "explanation": "Original counts are (3, 4, 5). Decrementing max yields (3, 3, 3) → 9 + 9 + 9 = 27."
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 10⁵",
+      "0 ≤ k ≤ 10⁵",
+      "s contains only lowercase English letters 'a'-'z'"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["abccc", 1], "expected": 6 },
+      { "args": ["aabcbcbcabcc", 3], "expected": 27 },
+      { "args": ["", 5], "expected": 0 },
+      { "args": ["abc", 3], "expected": 0 },
+      { "args": ["abc", 10], "expected": 0 },
+      { "args": ["aaaa", 0], "expected": 16 },
+      { "args": ["aaaa", 2], "expected": 4 },
+      { "args": ["abcd", 2], "expected": 2 },
+      { "args": ["abbcccdddd", 4], "expected": 10 },
+      { "args": ["zzzyyyxxx", 3], "expected": 12 }
+    ],
+    "mentor": {
+      "insight": "Because `f² - (f - 1)² = 2f - 1` strictly increases with `f`, each removal should decrement the highest current frequency. Frequency buckets (from `maxFreq` down to `1`) achieve this in O(n) total time—faster than a heap when `k` is large.",
+      "pitfalls": [
+        "Removing all occurrences of the single most frequent letter instead of re-picking the highest count after each decrement",
+        "Not guarding `k >= s.length` and returning negative or skewed values",
+        "Sorting counts only once before subtracting `k`"
+      ],
+      "hint_ladder": [
+        "If counts are `(5, 3)`, does removing 1 from `5` or from `3` reduce the sum of squares more?",
+        "How can you avoid running a heap pop/push `k` separate times when frequencies are bounded by `s.length`?",
+        "Count character frequencies into `bucket[freq]`, sweep `f` from `maxFreq` downward moving `min(bucket[f], rem)` items to `f - 1`, then sum `bucket[f] * f * f`."
+      ],
+      "optimal": "O(n) time using frequency buckets (O(n + k log σ) with a max-heap), O(n) space.",
+      "keyterms": ["greedy", "frequency buckets", "max-heap", "convexity"]
+    }
+  }
+]

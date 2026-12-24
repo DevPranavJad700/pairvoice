@@ -1,0 +1,1529 @@
+{
+  "id": "love-babbar-450",
+  "name": "Love Babbar 450 DSA Sheet",
+  "description": "Classic 15-topic DSA 450 interview sheet reusing verified NeetCode 150 & Striver A2Z problems plus Love Babbar exclusives.",
+  "steps": [
+    {
+      "stepOrder": 1,
+      "section": "Array",
+      "problems": [
+        {
+          "id": "reverse-an-array",
+          "order": 1
+        },
+        {
+          "id": "largest-element-in-array",
+          "order": 2
+        },
+        {
+          "id": "kth-smallest-element-in-an-array",
+          "order": 3
+        },
+        {
+          "id": "sort-colors",
+          "order": 4
+        },
+        {
+          "id": "move-zeroes",
+          "order": 5
+        },
+        {
+          "id": "union-of-two-sorted-arrays",
+          "order": 6
+        },
+        {
+          "id": "rotate-array-by-k",
+          "order": 7
+        },
+        {
+          "id": "left-rotate-array-by-one",
+          "order": 8
+        },
+        {
+          "id": "maximum-subarray",
+          "order": 9
+        },
+        {
+          "id": "print-subarray-with-max-sum",
+          "order": 10
+        },
+        {
+          "id": "jump-game",
+          "order": 11
+        },
+        {
+          "id": "jump-game-ii",
+          "order": 12
+        },
+        {
+          "id": "find-the-duplicate-number",
+          "order": 13
+        },
+        {
+          "id": "merge-sorted-array",
+          "order": 14
+        },
+        {
+          "id": "merge-intervals",
+          "order": 15
+        },
+        {
+          "id": "next-permutation",
+          "order": 16
+        },
+        {
+          "id": "count-inversions",
+          "order": 17
+        },
+        {
+          "id": "best-time-stock",
+          "order": 18
+        },
+        {
+          "id": "two-sum",
+          "order": 19
+        },
+        {
+          "id": "subarray-sum-equals-k",
+          "order": 20
+        },
+        {
+          "id": "rearrange-array-elements-by-sign",
+          "order": 21
+        },
+        {
+          "id": "largest-subarray-with-zero-sum",
+          "order": 22
+        },
+        {
+          "id": "maximum-product-subarray",
+          "order": 23
+        },
+        {
+          "id": "longest-consecutive-sequence",
+          "order": 24
+        },
+        {
+          "id": "majority-element-ii",
+          "order": 25
+        },
+        {
+          "id": "best-time-stock-ii",
+          "order": 26
+        },
+        {
+          "id": "best-time-stock-iii",
+          "order": 27
+        },
+        {
+          "id": "3sum",
+          "order": 28
+        },
+        {
+          "id": "trapping-rain-water",
+          "order": 29
+        },
+        {
+          "id": "leaders-in-an-array",
+          "order": 30
+        },
+        {
+          "id": "missing-number",
+          "order": 31
+        },
+        {
+          "id": "max-consecutive-ones",
+          "order": 32
+        },
+        {
+          "id": "longest-subarray-with-sum-k",
+          "order": 33
+        },
+        {
+          "id": "reverse-pairs",
+          "order": 34
+        },
+        {
+          "id": "find-missing-and-repeating-number",
+          "order": 35
+        },
+        {
+          "id": "count-subarrays-with-xor-k",
+          "order": 36
+        }
+      ]
+    },
+    {
+      "stepOrder": 2,
+      "section": "Matrix",
+      "problems": [
+        {
+          "id": "spiral-matrix",
+          "order": 1
+        },
+        {
+          "id": "search-a-2d-matrix",
+          "order": 2
+        },
+        {
+          "id": "search-a-2d-matrix-ii",
+          "order": 3
+        },
+        {
+          "id": "matrix-median",
+          "order": 4
+        },
+        {
+          "id": "row-with-max-ones",
+          "order": 5
+        },
+        {
+          "id": "maximal-rectangle",
+          "order": 6
+        },
+        {
+          "id": "rotate-image",
+          "order": 7
+        },
+        {
+          "id": "set-matrix-zeroes",
+          "order": 8
+        },
+        {
+          "id": "valid-sudoku",
+          "order": 9
+        },
+        {
+          "id": "find-a-peak-element-ii",
+          "order": 10
+        }
+      ]
+    },
+    {
+      "stepOrder": 3,
+      "section": "String",
+      "problems": [
+        {
+          "id": "valid-palindrome",
+          "order": 1
+        },
+        {
+          "id": "valid-anagram",
+          "order": 2
+        },
+        {
+          "id": "rotate-string",
+          "order": 3
+        },
+        {
+          "id": "count-and-say",
+          "order": 4
+        },
+        {
+          "id": "longest-palindromic-substring",
+          "order": 5
+        },
+        {
+          "id": "longest-palindromic-subsequence",
+          "order": 6
+        },
+        {
+          "id": "all-subsequences-of-string",
+          "order": 7
+        },
+        {
+          "id": "permutations-ii",
+          "order": 8
+        },
+        {
+          "id": "word-break",
+          "order": 9
+        },
+        {
+          "id": "repeated-string-match",
+          "order": 10
+        },
+        {
+          "id": "find-index-of-first-occurrence",
+          "order": 11
+        },
+        {
+          "id": "longest-happy-prefix",
+          "order": 12
+        },
+        {
+          "id": "z-function-pattern-search",
+          "order": 13
+        },
+        {
+          "id": "minimum-chars-for-palindrome",
+          "order": 14
+        },
+        {
+          "id": "shortest-palindrome",
+          "order": 15
+        },
+        {
+          "id": "roman-to-integer",
+          "order": 16
+        },
+        {
+          "id": "integer-to-roman",
+          "order": 17
+        },
+        {
+          "id": "longest-common-prefix",
+          "order": 18
+        },
+        {
+          "id": "group-anagrams",
+          "order": 19
+        },
+        {
+          "id": "minimum-window-substring",
+          "order": 20
+        },
+        {
+          "id": "isomorphic-strings",
+          "order": 21
+        },
+        {
+          "id": "wildcard-matching",
+          "order": 22
+        },
+        {
+          "id": "string-to-integer-atoi",
+          "order": 23
+        },
+        {
+          "id": "reverse-words-in-a-string",
+          "order": 24
+        },
+        {
+          "id": "remove-outermost-parentheses",
+          "order": 25
+        },
+        {
+          "id": "largest-odd-number-in-string",
+          "order": 26
+        },
+        {
+          "id": "sort-characters-by-frequency",
+          "order": 27
+        },
+        {
+          "id": "sum-of-beauty-of-all-substrings",
+          "order": 28
+        },
+        {
+          "id": "count-substrings-with-k-distinct",
+          "order": 29
+        },
+        {
+          "id": "minimum-add-to-make-parentheses-valid",
+          "order": 30
+        }
+      ]
+    },
+    {
+      "stepOrder": 4,
+      "section": "Searching & Sorting",
+      "problems": [
+        {
+          "id": "find-first-and-last-position",
+          "order": 1
+        },
+        {
+          "id": "count-occurrences-in-sorted-array",
+          "order": 2
+        },
+        {
+          "id": "binary-search",
+          "order": 3
+        },
+        {
+          "id": "implement-lower-bound",
+          "order": 4
+        },
+        {
+          "id": "implement-upper-bound",
+          "order": 5
+        },
+        {
+          "id": "search-insert-position",
+          "order": 6
+        },
+        {
+          "id": "floor-and-ceil-in-sorted-array",
+          "order": 7
+        },
+        {
+          "id": "search-in-rotated-sorted-array",
+          "order": 8
+        },
+        {
+          "id": "search-in-rotated-sorted-array-ii",
+          "order": 9
+        },
+        {
+          "id": "find-minimum-in-rotated-sorted-array",
+          "order": 10
+        },
+        {
+          "id": "find-rotation-count",
+          "order": 11
+        },
+        {
+          "id": "sqrt-of-number",
+          "order": 12
+        },
+        {
+          "id": "nth-root-of-integer",
+          "order": 13
+        },
+        {
+          "id": "majority-element",
+          "order": 14
+        },
+        {
+          "id": "4sum",
+          "order": 15
+        },
+        {
+          "id": "house-robber",
+          "order": 16
+        },
+        {
+          "id": "product-except-self",
+          "order": 17
+        },
+        {
+          "id": "kth-element-of-two-sorted-arrays",
+          "order": 18
+        },
+        {
+          "id": "median-of-two-sorted-arrays",
+          "order": 19
+        },
+        {
+          "id": "aggressive-cows",
+          "order": 20
+        },
+        {
+          "id": "book-allocation-problem",
+          "order": 21
+        },
+        {
+          "id": "split-array-largest-sum",
+          "order": 22
+        },
+        {
+          "id": "painters-partition-problem",
+          "order": 23
+        },
+        {
+          "id": "koko-eating-bananas",
+          "order": 24
+        },
+        {
+          "id": "capacity-to-ship-packages-within-d-days",
+          "order": 25
+        },
+        {
+          "id": "find-the-smallest-divisor-given-a-threshold",
+          "order": 26
+        },
+        {
+          "id": "minimum-days-to-make-m-bouquets",
+          "order": 27
+        },
+        {
+          "id": "minimize-max-distance-to-gas-station",
+          "order": 28
+        },
+        {
+          "id": "single-element-in-a-sorted-array",
+          "order": 29
+        },
+        {
+          "id": "find-peak-element",
+          "order": 30
+        },
+        {
+          "id": "merge-sort",
+          "order": 31
+        },
+        {
+          "id": "quick-sort",
+          "order": 32
+        },
+        {
+          "id": "insertion-sort",
+          "order": 33
+        },
+        {
+          "id": "bubble-sort",
+          "order": 34
+        },
+        {
+          "id": "selection-sort",
+          "order": 35
+        }
+      ]
+    },
+    {
+      "stepOrder": 5,
+      "section": "Linked List",
+      "problems": [
+        {
+          "id": "reverse-linked-list",
+          "order": 1
+        },
+        {
+          "id": "reverse-nodes-in-k-group",
+          "order": 2
+        },
+        {
+          "id": "linked-list-cycle",
+          "order": 3
+        },
+        {
+          "id": "linked-list-cycle-ii",
+          "order": 4
+        },
+        {
+          "id": "length-of-loop-in-linked-list",
+          "order": 5
+        },
+        {
+          "id": "remove-duplicates-from-sorted-dll",
+          "order": 6
+        },
+        {
+          "id": "remove-nth-node-from-end-of-list",
+          "order": 7
+        },
+        {
+          "id": "add-one-to-linked-list-number",
+          "order": 8
+        },
+        {
+          "id": "add-two-numbers",
+          "order": 9
+        },
+        {
+          "id": "merge-two-sorted-lists",
+          "order": 10
+        },
+        {
+          "id": "sort-linked-list",
+          "order": 11
+        },
+        {
+          "id": "middle-of-the-linked-list",
+          "order": 12
+        },
+        {
+          "id": "palindrome-linked-list",
+          "order": 13
+        },
+        {
+          "id": "reverse-a-doubly-linked-list",
+          "order": 14
+        },
+        {
+          "id": "find-pairs-with-given-sum-in-dll",
+          "order": 15
+        },
+        {
+          "id": "rotate-linked-list",
+          "order": 16
+        },
+        {
+          "id": "copy-list-with-random-pointer",
+          "order": 17
+        },
+        {
+          "id": "merge-k-sorted-lists",
+          "order": 18
+        },
+        {
+          "id": "sort-linked-list-of-0s-1s-2s",
+          "order": 19
+        },
+        {
+          "id": "odd-even-linked-list",
+          "order": 20
+        },
+        {
+          "id": "delete-the-middle-node-of-a-linked-list",
+          "order": 21
+        },
+        {
+          "id": "delete-all-occurrences-of-key-in-dll",
+          "order": 22
+        },
+        {
+          "id": "reorder-list",
+          "order": 23
+        },
+        {
+          "id": "insert-at-head-of-linked-list",
+          "order": 24
+        },
+        {
+          "id": "insert-at-tail-of-linked-list",
+          "order": 25
+        },
+        {
+          "id": "length-of-linked-list",
+          "order": 26
+        },
+        {
+          "id": "search-in-linked-list",
+          "order": 27
+        }
+      ]
+    },
+    {
+      "stepOrder": 6,
+      "section": "Binary Trees",
+      "problems": [
+        {
+          "id": "binary-tree-level-order-traversal",
+          "order": 1
+        },
+        {
+          "id": "maximum-depth-of-binary-tree",
+          "order": 2
+        },
+        {
+          "id": "diameter-of-binary-tree",
+          "order": 3
+        },
+        {
+          "id": "invert-binary-tree",
+          "order": 4
+        },
+        {
+          "id": "binary-tree-inorder-traversal",
+          "order": 5
+        },
+        {
+          "id": "binary-tree-preorder-traversal",
+          "order": 6
+        },
+        {
+          "id": "binary-tree-postorder-traversal",
+          "order": 7
+        },
+        {
+          "id": "binary-tree-right-side-view",
+          "order": 8
+        },
+        {
+          "id": "top-view-of-binary-tree",
+          "order": 9
+        },
+        {
+          "id": "bottom-view-of-binary-tree",
+          "order": 10
+        },
+        {
+          "id": "binary-tree-zigzag-level-order",
+          "order": 11
+        },
+        {
+          "id": "balanced-binary-tree",
+          "order": 12
+        },
+        {
+          "id": "boundary-traversal-of-binary-tree",
+          "order": 13
+        },
+        {
+          "id": "vertical-order-traversal",
+          "order": 14
+        },
+        {
+          "id": "flatten-binary-tree-to-linked-list",
+          "order": 15
+        },
+        {
+          "id": "construct-binary-tree-from-preorder-and-inorder-traversal",
+          "order": 16
+        },
+        {
+          "id": "construct-binary-tree-from-inorder-and-postorder",
+          "order": 17
+        },
+        {
+          "id": "children-sum-property",
+          "order": 18
+        },
+        {
+          "id": "lowest-common-ancestor-of-a-binary-tree",
+          "order": 19
+        },
+        {
+          "id": "same-tree",
+          "order": 20
+        },
+        {
+          "id": "subtree-of-another-tree",
+          "order": 21
+        },
+        {
+          "id": "symmetric-tree",
+          "order": 22
+        },
+        {
+          "id": "binary-tree-maximum-path-sum",
+          "order": 23
+        },
+        {
+          "id": "root-to-leaf-paths",
+          "order": 24
+        },
+        {
+          "id": "maximum-width-of-binary-tree",
+          "order": 25
+        },
+        {
+          "id": "all-nodes-distance-k-in-binary-tree",
+          "order": 26
+        },
+        {
+          "id": "count-complete-tree-nodes",
+          "order": 27
+        },
+        {
+          "id": "serialize-and-deserialize-binary-tree",
+          "order": 28
+        },
+        {
+          "id": "count-good-nodes-in-binary-tree",
+          "order": 29
+        }
+      ]
+    },
+    {
+      "stepOrder": 7,
+      "section": "Binary Search Trees",
+      "problems": [
+        {
+          "id": "search-in-a-bst",
+          "order": 1
+        },
+        {
+          "id": "insert-into-a-bst",
+          "order": 2
+        },
+        {
+          "id": "delete-node-in-a-bst",
+          "order": 3
+        },
+        {
+          "id": "min-value-in-bst",
+          "order": 4
+        },
+        {
+          "id": "ceil-in-bst",
+          "order": 5
+        },
+        {
+          "id": "floor-in-bst",
+          "order": 6
+        },
+        {
+          "id": "inorder-successor-in-bst",
+          "order": 7
+        },
+        {
+          "id": "validate-binary-search-tree",
+          "order": 8
+        },
+        {
+          "id": "lowest-common-ancestor-of-a-binary-search-tree",
+          "order": 9
+        },
+        {
+          "id": "construct-bst-from-preorder",
+          "order": 10
+        },
+        {
+          "id": "kth-smallest-element-in-a-bst",
+          "order": 11
+        },
+        {
+          "id": "two-sum-in-bst",
+          "order": 12
+        },
+        {
+          "id": "recover-binary-search-tree",
+          "order": 13
+        },
+        {
+          "id": "largest-bst-in-binary-tree",
+          "order": 14
+        },
+        {
+          "id": "check-valid-bst-inorder",
+          "order": 15
+        }
+      ]
+    },
+    {
+      "stepOrder": 8,
+      "section": "Greedy",
+      "problems": [
+        {
+          "id": "n-meetings-in-one-room",
+          "order": 1
+        },
+        {
+          "id": "job-sequencing-problem",
+          "order": 2
+        },
+        {
+          "id": "fractional-knapsack",
+          "order": 3
+        },
+        {
+          "id": "minimum-platforms",
+          "order": 4
+        },
+        {
+          "id": "minimum-coins-greedy",
+          "order": 5
+        },
+        {
+          "id": "minimum-cost-to-connect-ropes",
+          "order": 6
+        },
+        {
+          "id": "assign-cookies",
+          "order": 7
+        },
+        {
+          "id": "lemonade-change",
+          "order": 8
+        },
+        {
+          "id": "gas-station",
+          "order": 9
+        },
+        {
+          "id": "candy",
+          "order": 10
+        },
+        {
+          "id": "non-overlapping-intervals",
+          "order": 11
+        },
+        {
+          "id": "insert-interval",
+          "order": 12
+        },
+        {
+          "id": "meeting-rooms",
+          "order": 13
+        },
+        {
+          "id": "meeting-rooms-ii",
+          "order": 14
+        },
+        {
+          "id": "partition-labels",
+          "order": 15
+        },
+        {
+          "id": "valid-parenthesis-string",
+          "order": 16
+        },
+        {
+          "id": "shortest-job-first-avg-wait",
+          "order": 17
+        },
+        {
+          "id": "lru-page-faults",
+          "order": 18
+        },
+        {
+          "id": "hand-of-straights",
+          "order": 19
+        }
+      ]
+    },
+    {
+      "stepOrder": 9,
+      "section": "Backtracking",
+      "problems": [
+        {
+          "id": "rat-in-a-maze",
+          "order": 1
+        },
+        {
+          "id": "n-queens",
+          "order": 2
+        },
+        {
+          "id": "m-coloring-problem",
+          "order": 3
+        },
+        {
+          "id": "palindrome-partitioning",
+          "order": 4
+        },
+        {
+          "id": "sudoku-solver",
+          "order": 5
+        },
+        {
+          "id": "combination-sum",
+          "order": 6
+        },
+        {
+          "id": "combination-sum-ii",
+          "order": 7
+        },
+        {
+          "id": "combination-sum-iii",
+          "order": 8
+        },
+        {
+          "id": "subsets",
+          "order": 9
+        },
+        {
+          "id": "subsets-ii",
+          "order": 10
+        },
+        {
+          "id": "permutations",
+          "order": 11
+        },
+        {
+          "id": "kth-permutation-sequence",
+          "order": 12
+        },
+        {
+          "id": "word-search",
+          "order": 13
+        },
+        {
+          "id": "word-search-ii",
+          "order": 14
+        },
+        {
+          "id": "letter-combinations-of-a-phone-number",
+          "order": 15
+        },
+        {
+          "id": "generate-parentheses",
+          "order": 16
+        },
+        {
+          "id": "expression-add-operators",
+          "order": 17
+        },
+        {
+          "id": "subset-sums",
+          "order": 18
+        }
+      ]
+    },
+    {
+      "stepOrder": 10,
+      "section": "Stacks & Queues",
+      "problems": [
+        {
+          "id": "implement-stack-using-array",
+          "order": 1
+        },
+        {
+          "id": "implement-queue-using-array",
+          "order": 2
+        },
+        {
+          "id": "valid-parentheses",
+          "order": 3
+        },
+        {
+          "id": "min-stack",
+          "order": 4
+        },
+        {
+          "id": "next-greater-element-i",
+          "order": 5
+        },
+        {
+          "id": "next-greater-element-ii",
+          "order": 6
+        },
+        {
+          "id": "next-smaller-element",
+          "order": 7
+        },
+        {
+          "id": "the-celebrity-problem",
+          "order": 8
+        },
+        {
+          "id": "evaluate-reverse-polish-notation",
+          "order": 9
+        },
+        {
+          "id": "infix-to-postfix",
+          "order": 10
+        },
+        {
+          "id": "sort-a-stack-using-recursion",
+          "order": 11
+        },
+        {
+          "id": "reverse-a-stack-using-recursion",
+          "order": 12
+        },
+        {
+          "id": "largest-rectangle-histogram",
+          "order": 13
+        },
+        {
+          "id": "implement-stack-using-queues",
+          "order": 14
+        },
+        {
+          "id": "implement-queue-using-stacks",
+          "order": 15
+        },
+        {
+          "id": "lru-cache",
+          "order": 16
+        },
+        {
+          "id": "lfu-cache",
+          "order": 17
+        },
+        {
+          "id": "sliding-window-maximum",
+          "order": 18
+        },
+        {
+          "id": "daily-temperatures",
+          "order": 19
+        },
+        {
+          "id": "online-stock-span",
+          "order": 20
+        },
+        {
+          "id": "asteroid-collision",
+          "order": 21
+        },
+        {
+          "id": "remove-k-digits",
+          "order": 22
+        },
+        {
+          "id": "sum-of-subarray-minimums",
+          "order": 23
+        },
+        {
+          "id": "sum-of-subarray-ranges",
+          "order": 24
+        }
+      ]
+    },
+    {
+      "stepOrder": 11,
+      "section": "Heap",
+      "problems": [
+        {
+          "id": "check-if-array-is-min-heap",
+          "order": 1
+        },
+        {
+          "id": "convert-min-heap-to-max-heap",
+          "order": 2
+        },
+        {
+          "id": "kth-largest-element-in-an-array",
+          "order": 3
+        },
+        {
+          "id": "kth-largest-element-in-a-stream",
+          "order": 4
+        },
+        {
+          "id": "sort-k-sorted-array",
+          "order": 5
+        },
+        {
+          "id": "find-median-from-data-stream",
+          "order": 6
+        },
+        {
+          "id": "top-k-frequent-elements",
+          "order": 7
+        },
+        {
+          "id": "k-closest-points-to-origin",
+          "order": 8
+        },
+        {
+          "id": "task-scheduler",
+          "order": 9
+        },
+        {
+          "id": "last-stone-weight",
+          "order": 10
+        },
+        {
+          "id": "design-twitter",
+          "order": 11
+        },
+        {
+          "id": "maximum-sum-combinations",
+          "order": 12
+        },
+        {
+          "id": "find-k-pairs-with-smallest-sums",
+          "order": 13
+        },
+        {
+          "id": "replace-elements-by-rank",
+          "order": 14
+        }
+      ]
+    },
+    {
+      "stepOrder": 12,
+      "section": "Graph",
+      "problems": [
+        {
+          "id": "bfs-of-graph",
+          "order": 1
+        },
+        {
+          "id": "dfs-of-graph",
+          "order": 2
+        },
+        {
+          "id": "detect-cycle-undirected-graph",
+          "order": 3
+        },
+        {
+          "id": "directed-graph-cycle",
+          "order": 4
+        },
+        {
+          "id": "flood-fill",
+          "order": 5
+        },
+        {
+          "id": "clone-graph",
+          "order": 6
+        },
+        {
+          "id": "make-network-connected",
+          "order": 7
+        },
+        {
+          "id": "word-ladder",
+          "order": 8
+        },
+        {
+          "id": "dijkstra-shortest-path",
+          "order": 9
+        },
+        {
+          "id": "course-schedule",
+          "order": 10
+        },
+        {
+          "id": "course-schedule-ii",
+          "order": 11
+        },
+        {
+          "id": "number-of-islands",
+          "order": 12
+        },
+        {
+          "id": "max-area-of-island",
+          "order": 13
+        },
+        {
+          "id": "alien-dictionary",
+          "order": 14
+        },
+        {
+          "id": "kruskal-mst-weight",
+          "order": 15
+        },
+        {
+          "id": "min-cost-to-connect-all-points",
+          "order": 16
+        },
+        {
+          "id": "bellman-ford-shortest-path",
+          "order": 17
+        },
+        {
+          "id": "floyd-warshall-shortest-paths",
+          "order": 18
+        },
+        {
+          "id": "is-graph-bipartite",
+          "order": 19
+        },
+        {
+          "id": "critical-connections-bridges",
+          "order": 20
+        },
+        {
+          "id": "kosaraju-strongly-connected-components",
+          "order": 21
+        },
+        {
+          "id": "cheapest-flights-within-k-stops",
+          "order": 22
+        },
+        {
+          "id": "number-of-connected-components-in-an-undirected-graph",
+          "order": 23
+        },
+        {
+          "id": "rotting-oranges",
+          "order": 24
+        },
+        {
+          "id": "surrounded-regions",
+          "order": 25
+        },
+        {
+          "id": "pacific-atlantic-water-flow",
+          "order": 26
+        },
+        {
+          "id": "network-delay-time",
+          "order": 27
+        },
+        {
+          "id": "redundant-connection",
+          "order": 28
+        },
+        {
+          "id": "graph-valid-tree",
+          "order": 29
+        },
+        {
+          "id": "01-matrix-nearest-zero",
+          "order": 30
+        },
+        {
+          "id": "number-of-enclaves",
+          "order": 31
+        },
+        {
+          "id": "number-of-distinct-islands",
+          "order": 32
+        },
+        {
+          "id": "find-eventual-safe-states",
+          "order": 33
+        },
+        {
+          "id": "shortest-path-in-dag",
+          "order": 34
+        },
+        {
+          "id": "shortest-path-in-binary-matrix",
+          "order": 35
+        },
+        {
+          "id": "path-with-minimum-effort",
+          "order": 36
+        },
+        {
+          "id": "city-with-smallest-neighbors",
+          "order": 37
+        },
+        {
+          "id": "swim-in-rising-water",
+          "order": 38
+        },
+        {
+          "id": "reconstruct-itinerary",
+          "order": 39
+        }
+      ]
+    },
+    {
+      "stepOrder": 13,
+      "section": "Trie",
+      "problems": [
+        {
+          "id": "implement-trie-prefix-tree",
+          "order": 1
+        },
+        {
+          "id": "implement-trie-ii-counts",
+          "order": 2
+        },
+        {
+          "id": "design-add-and-search-words-data-structure",
+          "order": 3
+        },
+        {
+          "id": "longest-word-with-all-prefixes",
+          "order": 4
+        },
+        {
+          "id": "count-distinct-substrings-trie",
+          "order": 5
+        },
+        {
+          "id": "maximum-xor-of-two-numbers",
+          "order": 6
+        },
+        {
+          "id": "maximum-xor-with-element-queries",
+          "order": 7
+        }
+      ]
+    },
+    {
+      "stepOrder": 14,
+      "section": "Dynamic Programming",
+      "problems": [
+        {
+          "id": "coin-change",
+          "order": 1
+        },
+        {
+          "id": "coin-change-ii",
+          "order": 2
+        },
+        {
+          "id": "zero-one-knapsack",
+          "order": 3
+        },
+        {
+          "id": "matrix-chain-multiplication",
+          "order": 4
+        },
+        {
+          "id": "edit-distance",
+          "order": 5
+        },
+        {
+          "id": "partition-equal-subset-sum",
+          "order": 6
+        },
+        {
+          "id": "subset-sum-equals-target",
+          "order": 7
+        },
+        {
+          "id": "count-subsets-with-sum-k",
+          "order": 8
+        },
+        {
+          "id": "longest-common-subsequence",
+          "order": 9
+        },
+        {
+          "id": "longest-common-substring",
+          "order": 10
+        },
+        {
+          "id": "longest-increasing-subsequence",
+          "order": 11
+        },
+        {
+          "id": "number-of-longest-increasing-subsequence",
+          "order": 12
+        },
+        {
+          "id": "maximal-square",
+          "order": 13
+        },
+        {
+          "id": "minimum-path-sum",
+          "order": 14
+        },
+        {
+          "id": "unique-paths",
+          "order": 15
+        },
+        {
+          "id": "unique-paths-ii",
+          "order": 16
+        },
+        {
+          "id": "triangle-min-path-sum",
+          "order": 17
+        },
+        {
+          "id": "minimum-falling-path-sum",
+          "order": 18
+        },
+        {
+          "id": "house-robber-ii",
+          "order": 19
+        },
+        {
+          "id": "climbing-stairs",
+          "order": 20
+        },
+        {
+          "id": "min-cost-climbing-stairs",
+          "order": 21
+        },
+        {
+          "id": "frog-jump-dp",
+          "order": 22
+        },
+        {
+          "id": "ninjas-training-dp",
+          "order": 23
+        },
+        {
+          "id": "palindrome-partitioning-ii",
+          "order": 24
+        },
+        {
+          "id": "palindromic-substrings",
+          "order": 25
+        },
+        {
+          "id": "distinct-subsequences",
+          "order": 26
+        },
+        {
+          "id": "shortest-common-supersequence-length",
+          "order": 27
+        },
+        {
+          "id": "interleaving-string",
+          "order": 28
+        },
+        {
+          "id": "best-time-stock-with-fee",
+          "order": 29
+        },
+        {
+          "id": "best-time-to-buy-and-sell-stock-with-cooldown",
+          "order": 30
+        },
+        {
+          "id": "target-sum",
+          "order": 31
+        },
+        {
+          "id": "decode-ways",
+          "order": 32
+        },
+        {
+          "id": "burst-balloons",
+          "order": 33
+        },
+        {
+          "id": "minimum-cost-to-cut-a-stick",
+          "order": 34
+        },
+        {
+          "id": "longest-string-chain",
+          "order": 35
+        },
+        {
+          "id": "regular-expression-matching",
+          "order": 36
+        }
+      ]
+    },
+    {
+      "stepOrder": 15,
+      "section": "Bit Manipulation",
+      "problems": [
+        {
+          "id": "number-of-1-bits",
+          "order": 1
+        },
+        {
+          "id": "single-number",
+          "order": 2
+        },
+        {
+          "id": "single-number-ii",
+          "order": 3
+        },
+        {
+          "id": "single-number-iii",
+          "order": 4
+        },
+        {
+          "id": "minimum-bit-flips-to-convert-number",
+          "order": 5
+        },
+        {
+          "id": "counting-bits",
+          "order": 6
+        },
+        {
+          "id": "power-of-two",
+          "order": 7
+        },
+        {
+          "id": "check-kth-bit-set",
+          "order": 8
+        },
+        {
+          "id": "check-odd-or-even-bit",
+          "order": 9
+        },
+        {
+          "id": "set-rightmost-unset-bit",
+          "order": 10
+        },
+        {
+          "id": "swap-two-numbers-xor",
+          "order": 11
+        },
+        {
+          "id": "divide-two-integers",
+          "order": 12
+        },
+        {
+          "id": "sum-of-two-integers",
+          "order": 13
+        },
+        {
+          "id": "reverse-bits",
+          "order": 14
+        },
+        {
+          "id": "xor-of-numbers-from-l-to-r",
+          "order": 15
+        },
+        {
+          "id": "bitwise-and-of-numbers-range",
+          "order": 16
+        },
+        {
+          "id": "prime-factors-of-number",
+          "order": 17
+        },
+        {
+          "id": "count-primes-sieve",
+          "order": 18
+        },
+        {
+          "id": "prime-factorisation-queries",
+          "order": 19
+        }
+      ]
+    }
+  ]
+}

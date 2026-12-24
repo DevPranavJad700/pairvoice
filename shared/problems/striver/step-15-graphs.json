@@ -1,0 +1,1412 @@
+[
+  {
+    "id": "bfs-of-graph",
+    "title": "BFS Traversal of Graph",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Graph BFS",
+    "subtopic": "Learning",
+    "functionName": "bfsOfGraph",
+    "signature": "function bfsOfGraph(adj)",
+    "params": [
+      { "name": "adj", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return the breadth-first traversal order starting from vertex 0 of a graph given as an adjacency list, visiting each node's neighbors in listed order.",
+    "description": "You are given a graph represented as an adjacency list `adj`, where `adj[u]` lists all vertices directly reachable from vertex `u`.\n\nPerform a Breadth-First Search (BFS) starting at vertex `0`, enqueueing unvisited neighbors in the exact order they appear in `adj[u]`, and return the order in which vertices are visited. Include only vertices reachable from `0` (return `[]` if `adj` is empty).",
+    "examples": [
+      {
+        "input": "adj = [[1,2,3],[],[4],[],[]]",
+        "output": "[0,1,2,3,4]",
+        "explanation": "Start at 0, visit its neighbors 1, 2, 3 level by level, then visit 2's neighbor 4."
+      },
+      {
+        "input": "adj = [[1,2],[0,2],[0,1,3,4],[2],[2]]",
+        "output": "[0,1,2,3,4]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ adj.length ≤ 10⁴",
+      "0 ≤ adj[u][i] < adj.length"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 2, 3], [], [4], [], []]], "expected": [0, 1, 2, 3, 4] },
+      { "args": [[[1, 2], [0, 2], [0, 1, 3, 4], [2], [2]]], "expected": [0, 1, 2, 3, 4] },
+      { "args": [[[]]], "expected": [0] },
+      { "args": [[]], "expected": [] },
+      { "args": [[[2, 3, 1], [0], [0, 4], [0], [2]]], "expected": [0, 2, 3, 1, 4] },
+      { "args": [[[1], [0], [3], [2]]], "expected": [0, 1] },
+      { "args": [[[1, 2], [3], [3], [0]]], "expected": [0, 1, 2, 3] }
+    ],
+    "mentor": {
+      "insight": "Use a FIFO queue and a visited array. Mark vertex 0 visited when enqueueing it, and mark each neighbor visited immediately at enqueue time (not dequeue time) so cycles and shared neighbors never cause duplicates.",
+      "pitfalls": [
+        "Marking nodes visited on dequeue instead of enqueue pushes shared neighbors multiple times",
+        "Forgetting to guard against an empty adjacency list",
+        "Traversing disconnected components when the task asks for BFS from vertex 0 only"
+      ],
+      "hint_ladder": [
+        "Which data structure guarantees vertices are explored in order of increasing distance from vertex 0?",
+        "If two queued nodes both point to vertex 3, when must you mark vertex 3 as visited so it enters the queue only once?",
+        "Initialize visited[0] = true and queue = [0] (with a head pointer for O(1) dequeue). While head < queue.length, pop u, push u to result, and enqueue every unvisited neighbor in adj[u] marking it visited right away."
+      ],
+      "optimal": "O(V + E) time, O(V) space for the queue and visited array.",
+      "keyterms": ["bfs", "queue", "adjacency list", "visited", "level order"]
+    }
+  },
+  {
+    "id": "dfs-of-graph",
+    "title": "DFS Traversal of Graph",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Graph DFS",
+    "subtopic": "Learning",
+    "functionName": "dfsOfGraph",
+    "signature": "function dfsOfGraph(adj)",
+    "params": [
+      { "name": "adj", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return the depth-first traversal order starting from vertex 0 of a graph given as an adjacency list, exploring neighbors in listed order.",
+    "description": "You are given a graph represented as an adjacency list `adj`, where `adj[u]` lists the neighbors of vertex `u`.\n\nPerform a Depth-First Search (DFS) starting from vertex `0`, recursively exploring each unvisited neighbor in the order it appears in `adj[u]`, and return the preorder visitation list. Include only vertices reachable from `0` (return `[]` if `adj` is empty).",
+    "examples": [
+      {
+        "input": "adj = [[2,3,1],[0],[0,4],[0],[2]]",
+        "output": "[0,2,4,3,1]",
+        "explanation": "From 0 go to 2, then deepen to 4, backtrack to 0, visit 3, and finally visit 1."
+      },
+      {
+        "input": "adj = [[1,2],[0,2],[0,1,3,4],[2],[2]]",
+        "output": "[0,1,2,3,4]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ adj.length ≤ 10⁴",
+      "0 ≤ adj[u][i] < adj.length"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[2, 3, 1], [0], [0, 4], [0], [2]]], "expected": [0, 2, 4, 3, 1] },
+      { "args": [[[1, 2], [0, 2], [0, 1, 3, 4], [2], [2]]], "expected": [0, 1, 2, 3, 4] },
+      { "args": [[[]]], "expected": [0] },
+      { "args": [[]], "expected": [] },
+      { "args": [[[1, 2], [3], [4], [0], []]], "expected": [0, 1, 3, 2, 4] },
+      { "args": [[[1], [0], [3], [2]]], "expected": [0, 1] },
+      { "args": [[[1, 3], [2], [0, 3], []]], "expected": [0, 1, 2, 3] }
+    ],
+    "mentor": {
+      "insight": "Maintain a visited array, mark the current node visited and record it on entry, then recurse on each unvisited neighbor in adj[u] order. If implementing iteratively with a stack, push neighbors in reverse order so the first listed neighbor is popped first.",
+      "pitfalls": [
+        "Iterative DFS pushing neighbors forward visits them in reverse order compared to recursive DFS",
+        "Forgetting to mark visited before recursing causes infinite loops on cycles",
+        "Including unreachable vertices from disconnected components"
+      ],
+      "hint_ladder": [
+        "As soon as DFS enters a vertex u, what two bookkeeping steps happen before looking at adj[u]?",
+        "Why does an explicit stack need neighbors pushed from back to front to match recursive order?",
+        "Define dfs(u): mark visited[u] = true, append u to order, then for each v in adj[u], call dfs(v) if !visited[v]. Start with dfs(0) if adj.length > 0."
+      ],
+      "optimal": "O(V + E) time, O(V) space for visited and the call stack.",
+      "keyterms": ["dfs", "preorder", "recursion", "adjacency list", "visited"]
+    }
+  },
+  {
+    "id": "flood-fill",
+    "title": "Flood Fill",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 7,
+    "difficulty": "Easy",
+    "topic": "Grid DFS / BFS",
+    "subtopic": "BFS / DFS",
+    "functionName": "floodFill",
+    "signature": "function floodFill(image, sr, sc, color)",
+    "params": [
+      { "name": "image", "type": "int[][]" },
+      { "name": "sr", "type": "int" },
+      { "name": "sc", "type": "int" },
+      { "name": "color", "type": "int" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Recolor the starting pixel (sr, sc) and every 4-directionally connected pixel sharing its original color to the new color.",
+    "description": "Given an `m × n` integer matrix `image`, starting coordinates `(sr, sc)`, and a target `color`, replace the color of `(sr, sc)` and all pixels reachable from it via 4-directional steps through cells that originally had the same color as `image[sr][sc]`.\n\nReturn the updated image.",
+    "examples": [
+      {
+        "input": "image = [[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2",
+        "output": "[[2,2,2],[2,2,0],[2,0,1]]",
+        "explanation": "The bottom-right 1 is only diagonally adjacent, so it stays unchanged."
+      },
+      {
+        "input": "image = [[0,0,0],[0,0,0]], sr = 0, sc = 0, color = 0",
+        "output": "[[0,0,0],[0,0,0]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 50",
+      "0 ≤ image[r][c], color < 2¹⁶",
+      "0 ≤ sr < m, 0 ≤ sc < n"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[1, 1, 1], [1, 1, 0], [1, 0, 1]], 1, 1, 2],
+        "expected": [[2, 2, 2], [2, 2, 0], [2, 0, 1]]
+      },
+      {
+        "args": [[[0, 0, 0], [0, 0, 0]], 0, 0, 0],
+        "expected": [[0, 0, 0], [0, 0, 0]]
+      },
+      {
+        "args": [[[0, 0, 0], [0, 1, 1]], 1, 1, 1],
+        "expected": [[0, 0, 0], [0, 1, 1]]
+      },
+      {
+        "args": [[[5]], 0, 0, 9],
+        "expected": [[9]]
+      },
+      {
+        "args": [[[1, 2, 1], [2, 1, 2], [1, 2, 1]], 1, 1, 7],
+        "expected": [[1, 2, 1], [2, 7, 2], [1, 2, 1]]
+      },
+      {
+        "args": [[[3, 3, 2, 3], [3, 2, 2, 3], [3, 3, 3, 3]], 0, 0, 8],
+        "expected": [[8, 8, 2, 8], [8, 2, 2, 8], [8, 8, 8, 8]]
+      }
+    ],
+    "mentor": {
+      "insight": "Capture the original color first and bail out immediately if it already equals the target color. Otherwise run DFS or BFS from (sr, sc), painting matching 4-directional neighbors with the new color so recoloration itself acts as the visited set.",
+      "pitfalls": [
+        "Forgetting the early return when image[sr][sc] === color causes infinite recursion or loops",
+        "Checking diagonal neighbors instead of only up, down, left, and right",
+        "Comparing against a mutated cell value instead of the saved initial color"
+      ],
+      "hint_ladder": [
+        "What happens if you try to use the new color as your visited marker when the target color matches the starting color?",
+        "After checking that edge case, which pixels should your traversal expand into?",
+        "Save orig = image[sr][sc]; if orig === color return image. Run DFS/BFS from (sr, sc), updating every in-bounds 4-neighbor equal to orig to color before recursing/enqueueing."
+      ],
+      "optimal": "O(m · n) time, O(m · n) worst-case recursion/queue space.",
+      "keyterms": ["flood fill", "dfs", "bfs", "4-directional", "same-color guard"]
+    }
+  },
+  {
+    "id": "detect-cycle-undirected-graph",
+    "title": "Detect Cycle in an Undirected Graph",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 8,
+    "difficulty": "Medium",
+    "topic": "BFS / DFS / Union-Find",
+    "subtopic": "BFS / DFS",
+    "functionName": "hasCycleUndirected",
+    "signature": "function hasCycleUndirected(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Determine whether a simple undirected graph with n vertices (0..n-1) and the given edge list contains any cycle.",
+    "description": "You are given `n` vertices labeled `0` through `n - 1` and a list of undirected `edges` `[u, v]` with no self-loops or duplicate edges.\n\nThe graph may be disconnected. Return `true` if any connected component contains a cycle, and `false` otherwise.",
+    "examples": [
+      {
+        "input": "n = 5, edges = [[0,1],[1,2],[2,3],[3,4],[4,1]]",
+        "output": "true",
+        "explanation": "Vertices 1-2-3-4-1 form a cycle."
+      },
+      {
+        "input": "n = 4, edges = [[0,1],[1,2],[2,3]]",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ edges.length ≤ 10⁴",
+      "0 ≤ u, v < n, u ≠ v, no duplicate edges"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [5, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 1]]], "expected": true },
+      { "args": [4, [[0, 1], [1, 2], [2, 3]]], "expected": false },
+      { "args": [5, [[0, 1], [2, 3], [3, 4], [4, 2]]], "expected": true },
+      { "args": [6, [[0, 1], [2, 3], [4, 5]]], "expected": false },
+      { "args": [1, []], "expected": false },
+      { "args": [3, [[0, 1], [1, 2], [0, 2]]], "expected": true },
+      { "args": [6, [[0, 1], [1, 2], [3, 4], [4, 5], [1, 4]]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "In an undirected traversal, seeing an already-visited neighbor proves a cycle only when that neighbor is not the immediate parent you came from. Check every unvisited vertex to cover disconnected components (or use Union-Find and return true if find(u) === find(v)).",
+      "pitfalls": [
+        "Treating the edge back to the immediate parent as a cycle",
+        "Starting DFS/BFS only from vertex 0 misses cycles in other connected components",
+        "Forgetting to insert edges in both directions when building the adjacency list"
+      ],
+      "hint_ladder": [
+        "When you traverse an undirected edge u → v and v is already visited, why is that not always a cycle?",
+        "What extra piece of information do you pass alongside each node in DFS or store in the BFS queue?",
+        "Track (node, parent) for every unvisited component start. If any neighbor v is already visited and v !== parent, return true. Return false if all components finish without finding one."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space with BFS/DFS (or O(E · α(V)) time, O(V) space with Union-Find).",
+      "keyterms": ["cycle detection", "undirected graph", "parent tracking", "bfs", "dfs", "union-find"]
+    }
+  },
+  {
+    "id": "01-matrix-nearest-zero",
+    "title": "01 Matrix",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 9,
+    "difficulty": "Medium",
+    "topic": "Multi-source BFS",
+    "subtopic": "BFS / DFS",
+    "functionName": "updateMatrix",
+    "signature": "function updateMatrix(mat)",
+    "params": [
+      { "name": "mat", "type": "int[][]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return a matrix where each cell holds the 4-directional shortest distance to the nearest 0 in the given binary matrix.",
+    "description": "Given an `m × n` binary matrix `mat` containing at least one `0`, return a matrix of the same dimensions where cell `(r, c)` stores the minimum number of horizontal or vertical steps from `(r, c)` to any cell holding `0`.\n\nEach step between adjacent cells has distance `1`.",
+    "examples": [
+      {
+        "input": "mat = [[0,0,0],[0,1,0],[0,0,0]]",
+        "output": "[[0,0,0],[0,1,0],[0,0,0]]"
+      },
+      {
+        "input": "mat = [[0,0,0],[0,1,0],[1,1,1]]",
+        "output": "[[0,0,0],[0,1,0],[1,2,1]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 10⁴",
+      "1 ≤ m × n ≤ 10⁴",
+      "mat[r][c] is 0 or 1, with at least one 0"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[0, 0, 0], [0, 1, 0], [0, 0, 0]]],
+        "expected": [[0, 0, 0], [0, 1, 0], [0, 0, 0]]
+      },
+      {
+        "args": [[[0, 0, 0], [0, 1, 0], [1, 1, 1]]],
+        "expected": [[0, 0, 0], [0, 1, 0], [1, 2, 1]]
+      },
+      {
+        "args": [[[0]]],
+        "expected": [[0]]
+      },
+      {
+        "args": [[[1, 1, 1], [1, 1, 1], [1, 1, 0]]],
+        "expected": [[4, 3, 2], [3, 2, 1], [2, 1, 0]]
+      },
+      {
+        "args": [[[1, 0, 1, 1, 1, 0]]],
+        "expected": [[1, 0, 1, 2, 1, 0]]
+      },
+      {
+        "args": [[[1, 1, 1, 1], [1, 0, 1, 1], [1, 1, 1, 1], [1, 1, 1, 0]]],
+        "expected": [[2, 1, 2, 3], [1, 0, 1, 2], [2, 1, 2, 1], [3, 2, 1, 0]]
+      }
+    ],
+    "mentor": {
+      "insight": "Seed a multi-source BFS queue with every 0 cell at distance 0 and mark every 1 cell unvisited (-1). Expanding outward wave by wave guarantees the first visit to any cell records its exact shortest distance to the nearest 0.",
+      "pitfalls": [
+        "Running a separate BFS from every 1 cell yields O((m·n)²)",
+        "Using Array.prototype.shift() on large grids turns O(m·n) queue pops into O((m·n)²)",
+        "Using DFS instead of BFS visits cells along non-shortest paths"
+      ],
+      "hint_ladder": [
+        "Instead of searching from every 1 to find a 0, how can you invert the search into a single pass?",
+        "If every 0 cell starts in the queue with distance 0, what holds the first time BFS reaches an unvisited cell?",
+        "Initialize dist matrix with 0 for zeros (and enqueue them) and -1 for ones. Pop with a head index, and for each 4-neighbor with dist === -1, set dist = cur + 1 and enqueue it."
+      ],
+      "optimal": "O(m · n) time, O(m · n) space.",
+      "keyterms": ["multi-source bfs", "shortest distance", "grid", "queue"]
+    }
+  },
+  {
+    "id": "number-of-enclaves",
+    "title": "Number of Enclaves",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 15,
+    "difficulty": "Medium",
+    "topic": "Boundary DFS / BFS",
+    "subtopic": "BFS / DFS",
+    "functionName": "numEnclaves",
+    "signature": "function numEnclaves(grid)",
+    "params": [
+      { "name": "grid", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count the number of land (1) cells in a binary grid that cannot reach the grid boundary via 4-directional land moves.",
+    "description": "You are given an `m × n` binary matrix `grid` where `0` is sea and `1` is land.\n\nA move steps horizontally or vertically onto an adjacent land cell, or off the edge from a border land cell. Return the total count of land cells from which it is impossible to walk off the grid boundary.",
+    "examples": [
+      {
+        "input": "grid = [[0,0,0,0],[1,0,1,0],[0,1,1,0],[0,0,0,0]]",
+        "output": "3",
+        "explanation": "The three connected 1s in the interior cannot reach any border; the 1 at (1,0) is already on the edge."
+      },
+      {
+        "input": "grid = [[0,1,1,0],[0,0,1,0],[0,0,1,0],[0,0,0,0]]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 500",
+      "grid[r][c] is 0 or 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[0, 0, 0, 0], [1, 0, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]]],
+        "expected": 3
+      },
+      {
+        "args": [[[0, 1, 1, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 0, 0]]],
+        "expected": 0
+      },
+      {
+        "args": [[[1]]],
+        "expected": 0
+      },
+      {
+        "args": [[[0, 0, 0], [0, 1, 0], [0, 0, 0]]],
+        "expected": 1
+      },
+      {
+        "args": [[[1, 1, 1, 1], [1, 0, 0, 1], [1, 0, 1, 1], [1, 1, 1, 1]]],
+        "expected": 0
+      },
+      {
+        "args": [[[0, 0, 0, 0, 0], [0, 1, 0, 1, 0], [0, 0, 1, 0, 0], [0, 1, 0, 1, 0], [0, 0, 0, 0, 0]]],
+        "expected": 5
+      }
+    ],
+    "mentor": {
+      "insight": "Flood-fill inward from every land cell on the four borders to sink (mark visited) all land that can escape. Afterwards, simply count the remaining unvisited 1 cells.",
+      "pitfalls": [
+        "Missing one of the four edges (top, bottom, left, right) during boundary seeding",
+        "Counting connected components instead of total enclosed land cells",
+        "Mutating or flooding diagonally instead of 4-directionally"
+      ],
+      "hint_ladder": [
+        "Which land cells definitely cannot be enclaves?",
+        "After erasing every land cell reachable from the four grid edges, what do the remaining 1s represent?",
+        "Run DFS/BFS from every 1 on row 0, row m-1, col 0, and col n-1, setting reached 1s to 0 (or marking visited). Count all remaining 1s."
+      ],
+      "optimal": "O(m · n) time, O(m · n) worst-case queue/stack space.",
+      "keyterms": ["boundary flood fill", "enclaves", "bfs", "dfs", "grid"]
+    }
+  },
+  {
+    "id": "number-of-distinct-islands",
+    "title": "Number of Distinct Islands",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 16,
+    "difficulty": "Medium",
+    "topic": "DFS + Shape Hashing",
+    "subtopic": "BFS / DFS",
+    "functionName": "numDistinctIslands",
+    "signature": "function numDistinctIslands(grid)",
+    "params": [
+      { "name": "grid", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count how many unique 4-directionally connected island shapes exist in a binary grid, where two islands match if one can be translated (without rotation or reflection) onto the other.",
+    "description": "Given an `m × n` binary grid of `1` (land) and `0` (water), return the number of distinct island shapes.\n\nTwo islands are considered identical if and only if shifting one horizontally and vertically aligns every cell of it with the other. Rotations and reflections count as distinct shapes.",
+    "examples": [
+      {
+        "input": "grid = [[1,1,0,0,0],[1,1,0,0,0],[0,0,0,1,1],[0,0,0,1,1]]",
+        "output": "1",
+        "explanation": "Both 2x2 squares have identical shape under translation."
+      },
+      {
+        "input": "grid = [[1,1,0,1,1],[1,0,0,0,0],[0,0,0,0,1],[1,1,0,1,1]]",
+        "output": "3",
+        "explanation": "Top-left and bottom-right L-shapes have different orientations and do not match under translation."
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 50",
+      "grid[r][c] is 0 or 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[1, 1, 0, 0, 0], [1, 1, 0, 0, 0], [0, 0, 0, 1, 1], [0, 0, 0, 1, 1]]],
+        "expected": 1
+      },
+      {
+        "args": [[[1, 1, 0, 1, 1], [1, 0, 0, 0, 0], [0, 0, 0, 0, 1], [1, 1, 0, 1, 1]]],
+        "expected": 3
+      },
+      {
+        "args": [[[0, 0, 0], [0, 0, 0]]],
+        "expected": 0
+      },
+      {
+        "args": [[[1, 0, 1], [0, 1, 0], [1, 0, 1]]],
+        "expected": 1
+      },
+      {
+        "args": [[[1, 1, 0, 1, 0], [0, 1, 0, 1, 1], [0, 0, 0, 0, 0], [1, 1, 0, 0, 1], [0, 1, 0, 1, 1]]],
+        "expected": 3
+      },
+      {
+        "args": [[[1, 1, 1, 0, 1], [0, 1, 0, 1, 1], [0, 0, 0, 0, 1], [0, 1, 0, 0, 0], [1, 1, 1, 0, 0]]],
+        "expected": 3
+      }
+    ],
+    "mentor": {
+      "insight": "Because every outer scan visits the topmost-leftmost cell of each island first and DFS explores neighbors in a fixed direction order, recording relative coordinates (r - baseR, c - baseC) uniquely canonicalizes every island shape under translation. Store the serialized signature in a Set.",
+      "pitfalls": [
+        "Recording direction letters without a backtrack marker collides two differently branching shapes",
+        "Concatenating relative numbers without delimiters (e.g. (1, 12) vs (11, 2)) causes key collisions",
+        "Sorting coordinates or rotating/reflecting them mistakenly treats distinct orientations as equal"
+      ],
+      "hint_ladder": [
+        "If two islands have the same shape shifted to different places, what stays identical when you subtract each island's starting cell (baseR, baseC)?",
+        "If you explore directions in a fixed order from the top-leftmost cell of each island, why does the list of relative (dr, dc) pairs uniquely identify the shape?",
+        "For each unvisited 1 at (r0, c0), run DFS appending `(r - r0) + ':' + (c - c0)` to an array, join with ',', insert into a Set, and return set.size."
+      ],
+      "optimal": "O(m · n) time, O(m · n) space.",
+      "keyterms": ["distinct islands", "canonicalization", "relative coordinates", "hash set", "dfs"]
+    }
+  },
+  {
+    "id": "is-graph-bipartite",
+    "title": "Is Graph Bipartite?",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 17,
+    "difficulty": "Medium",
+    "topic": "Graph 2-Coloring",
+    "subtopic": "BFS / DFS",
+    "functionName": "isBipartite",
+    "signature": "function isBipartite(graph)",
+    "params": [
+      { "name": "graph", "type": "int[][]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Check whether an undirected graph (given as an adjacency list) can be partitioned into two independent sets using 2-coloring.",
+    "description": "Given an undirected graph with `n` vertices represented by adjacency list `graph` (where `graph[u]` lists all neighbors of `u`), return `true` if the vertices can be split into two groups such that every edge connects a vertex in one group to a vertex in the other.\n\nThe graph may be disconnected and contains no self-loops or parallel edges.",
+    "examples": [
+      {
+        "input": "graph = [[1,2,3],[0,2],[0,1,3],[0,2]]",
+        "output": "false",
+        "explanation": "Vertices 0, 1, and 2 form an odd cycle (triangle), which cannot be 2-colored."
+      },
+      {
+        "input": "graph = [[1,3],[0,2],[1,3],[0,2]]",
+        "output": "true",
+        "explanation": "Groups {0, 2} and {1, 3} share no internal edges."
+      }
+    ],
+    "constraints": [
+      "1 ≤ graph.length ≤ 100",
+      "0 ≤ graph[u][i] < graph.length",
+      "Undirected, no self-loops or parallel edges"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 2, 3], [0, 2], [0, 1, 3], [0, 2]]], "expected": false },
+      { "args": [[[1, 3], [0, 2], [1, 3], [0, 2]]], "expected": true },
+      { "args": [[[]]], "expected": true },
+      { "args": [[[1], [0], [3, 4], [2, 4], [2, 3]]], "expected": false },
+      { "args": [[[2, 3, 4], [2, 3, 4], [0, 1], [0, 1], [0, 1]]], "expected": true },
+      { "args": [[[1, 4], [0, 2], [1, 3], [2, 4], [3, 0]]], "expected": false },
+      { "args": [[[], [], []]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "A graph is bipartite if and only if it is 2-colorable (equivalently, contains no odd-length cycle). Run BFS/DFS from every uncolored node, assigning alternating colors 0 and 1, and return false on any edge whose endpoints share the same color.",
+      "pitfalls": [
+        "Only starting coloring from node 0 misses an odd cycle in another connected component",
+        "Forgetting to check already-colored neighbors for color conflicts",
+        "Conflating bipartite graphs with acyclic graphs (even cycles like 4-cycles are bipartite)"
+      ],
+      "hint_ladder": [
+        "If node u is placed in group 0, which group must every neighbor of u join?",
+        "What contradiction proves no valid bipartition exists?",
+        "Keep a color array initialized to -1. For every node i with color[i] === -1, set color[i] = 0 and BFS/DFS: assign 1 - color[u] to uncolored neighbors, and return false if any neighbor already has color[u]."
+      ],
+      "optimal": "O(V + E) time, O(V) space.",
+      "keyterms": ["bipartite", "2-coloring", "odd cycle", "bfs", "dfs"]
+    }
+  },
+  {
+    "id": "directed-graph-cycle",
+    "title": "Detect Cycle in a Directed Graph",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 18,
+    "difficulty": "Medium",
+    "topic": "Topological Sort / 3-Color DFS",
+    "subtopic": "Topo Sort",
+    "functionName": "hasCycleDirected",
+    "signature": "function hasCycleDirected(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Determine whether a directed graph with n vertices (0..n-1) and directed edges [u, v] contains at least one cycle.",
+    "description": "You are given `n` vertices numbered `0` through `n - 1` and a list of directed `edges`, where `[u, v]` represents an edge from `u` to `v`.\n\nReturn `true` if the graph contains any directed cycle (including a self-loop), and `false` if it is a directed acyclic graph (DAG).",
+    "examples": [
+      {
+        "input": "n = 4, edges = [[0,1],[1,2],[2,3],[3,1]]",
+        "output": "true",
+        "explanation": "1 → 2 → 3 → 1 is a directed cycle."
+      },
+      {
+        "input": "n = 4, edges = [[0,1],[0,2],[1,3],[2,3]]",
+        "output": "false",
+        "explanation": "A diamond shape shares node 3 without forming any cycle."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ edges.length ≤ 10⁵",
+      "0 ≤ u, v < n"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [4, [[0, 1], [1, 2], [2, 3], [3, 1]]], "expected": true },
+      { "args": [4, [[0, 1], [0, 2], [1, 3], [2, 3]]], "expected": false },
+      { "args": [3, [[0, 0]]], "expected": true },
+      { "args": [5, [[0, 1], [2, 3], [3, 4], [4, 2]]], "expected": true },
+      { "args": [4, []], "expected": false },
+      { "args": [3, [[0, 1], [1, 2], [0, 2]]], "expected": false },
+      { "args": [2, [[0, 1], [1, 0]]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "A directed graph has a cycle iff Kahn's algorithm processes fewer than n nodes, or equivalently iff 3-color DFS encounters a back-edge to a node currently on the active recursion stack (color 1).",
+      "pitfalls": [
+        "Using a single visited set like undirected graphs falsely flags diamond DAGs as cycles",
+        "Only checking from node 0 misses disconnected cyclic components",
+        "Forgetting that a self-loop [u, u] is a cycle of length 1 (indegree stays 1 in Kahn's and hits active state in DFS)"
+      ],
+      "hint_ladder": [
+        "Why does visiting an already-seen node in a directed diamond NOT prove there is a cycle?",
+        "How do Kahn's algorithm (indegree peeling) or 3-state DFS (unvisited/visiting/done) distinguish cross-edges from cycles?",
+        "Build adjacency list and indegree[]; enqueue all indegree-0 nodes, decrement neighbor indegrees as nodes pop, count popped nodes, and return popped < n."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space.",
+      "keyterms": ["directed cycle", "Kahn's algorithm", "3-color dfs", "indegree", "DAG"]
+    }
+  },
+  {
+    "id": "find-eventual-safe-states",
+    "title": "Find Eventual Safe States",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 21,
+    "difficulty": "Medium",
+    "topic": "Reverse Topo Sort / 3-Color DFS",
+    "subtopic": "Topo Sort",
+    "functionName": "eventualSafeNodes",
+    "signature": "function eventualSafeNodes(graph)",
+    "params": [
+      { "name": "graph", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return all eventually safe nodes of a directed graph in ascending order — nodes from which every walk terminates at a node with no outgoing edges.",
+    "description": "Given a directed graph with `n` vertices represented by adjacency list `graph`, a node is **terminal** if it has no outgoing edges. A node is **eventually safe** if every possible walk starting from it reaches a terminal node without entering a cycle.\n\nReturn an array of all eventually safe nodes sorted in ascending order.",
+    "examples": [
+      {
+        "input": "graph = [[1,2],[2,3],[5],[0],[5],[],[]]",
+        "output": "[2,4,5,6]",
+        "explanation": "Nodes 5 and 6 are terminal. Nodes 2 and 4 only lead to 5. Nodes 0, 1, and 3 can cycle via 0 → 1 → 3 → 0."
+      },
+      {
+        "input": "graph = [[1,2,3,4],[1,2],[3,4],[0,4],[]]",
+        "output": "[4]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ graph.length ≤ 10⁴",
+      "0 ≤ graph[u][i] < graph.length"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 2], [2, 3], [5], [0], [5], [], []]], "expected": [2, 4, 5, 6] },
+      { "args": [[[1, 2, 3, 4], [1, 2], [3, 4], [0, 4], []]], "expected": [4] },
+      { "args": [[[1], [2], [0]]], "expected": [] },
+      { "args": [[[], [], []]], "expected": [0, 1, 2] },
+      { "args": [[[0], [2], []]], "expected": [1, 2] },
+      { "args": [[[1, 2], [3], [3, 4], [], [1]]], "expected": [0, 1, 2, 3, 4] },
+      { "args": [[[1, 2], [2], [1], [2, 4], []]], "expected": [4] }
+    ],
+    "mentor": {
+      "insight": "A node is safe iff no cycle is reachable from it. Reverse every edge so terminal nodes have indegree 0, then run Kahn's algorithm — every popped node has all outgoing paths terminating safely. Alternatively, use 3-color DFS marking a node safe (2) only after all neighbors return safe.",
+      "pitfalls": [
+        "Forgetting to sort the resulting node indices in ascending order (Kahn's pops them in topological order)",
+        "Assuming a node is safe just because one outgoing edge reaches a terminal node",
+        "Mishandling self-loops, which make the node itself unsafe"
+      ],
+      "hint_ladder": [
+        "Which nodes are definitely safe right away before inspecting any paths?",
+        "If you reverse every edge u → v to v → u, what does a node with indegree 0 become in the reversed graph?",
+        "Build rev[v].push(u) and track outdegree[u] = graph[u].length. Seed a queue with outdegree 0 nodes; decrement outdegree of each reverse neighbor, push when it hits 0, and return all visited nodes sorted ascending."
+      ],
+      "optimal": "O(V + E) time for detection (O(V log V) with sort, or O(V) via boolean safe[] scan), O(V + E) space.",
+      "keyterms": ["safe states", "reverse graph", "Kahn's algorithm", "3-color dfs", "cycles"]
+    }
+  },
+  {
+    "id": "shortest-path-in-dag",
+    "title": "Shortest Path in a Directed Acyclic Graph",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 23,
+    "difficulty": "Medium",
+    "topic": "Topological Sort + Relaxation",
+    "subtopic": "Shortest Path",
+    "functionName": "shortestPathDAG",
+    "signature": "function shortestPathDAG(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Compute the shortest-path distance from vertex 0 to every vertex in a weighted directed acyclic graph (DAG), using -1 for unreachable vertices.",
+    "description": "You are given a weighted directed acyclic graph (DAG) with `n` vertices labeled `0` through `n - 1` and directed `edges` of the form `[u, v, w]` representing an edge from `u` to `v` with non-negative weight `w`.\n\nReturn an array `dist` of length `n` where `dist[i]` is the shortest distance from vertex `0` to vertex `i`, or `-1` if vertex `i` cannot be reached from `0`.",
+    "examples": [
+      {
+        "input": "n = 6, edges = [[0,1,2],[0,4,1],[4,5,4],[4,2,2],[1,2,3],[2,3,6],[5,3,1]]",
+        "output": "[0,2,3,6,1,5]",
+        "explanation": "Shortest path to 3 is 0 → 4 → 5 → 3 (weight 1 + 4 + 1 = 6)."
+      },
+      {
+        "input": "n = 4, edges = [[0,1,2],[2,3,1]]",
+        "output": "[0,2,-1,-1]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ edges.length ≤ 10⁵",
+      "0 ≤ u, v < n, 0 ≤ w ≤ 10⁴",
+      "The graph is guaranteed to be acyclic"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [6, [[0, 1, 2], [0, 4, 1], [4, 5, 4], [4, 2, 2], [1, 2, 3], [2, 3, 6], [5, 3, 1]]],
+        "expected": [0, 2, 3, 6, 1, 5]
+      },
+      {
+        "args": [4, [[0, 1, 2], [2, 3, 1]]],
+        "expected": [0, 2, -1, -1]
+      },
+      {
+        "args": [1, []],
+        "expected": [0]
+      },
+      {
+        "args": [4, [[0, 1, 1], [0, 2, 4], [1, 2, 2], [1, 3, 6], [2, 3, 1]]],
+        "expected": [0, 1, 3, 4]
+      },
+      {
+        "args": [5, [[1, 0, 2], [0, 2, 3], [2, 3, 4], [0, 3, 10], [3, 4, 1]]],
+        "expected": [0, -1, 3, 7, 8]
+      },
+      {
+        "args": [4, [[0, 1, 0], [1, 2, 0], [2, 3, 5], [0, 3, 4]]],
+        "expected": [0, 0, 0, 4]
+      }
+    ],
+    "mentor": {
+      "insight": "Compute a topological order of the DAG first, set dist[0] = 0 (others Infinity), then relax every outgoing edge once in topological order. Because every predecessor of a vertex is already finalized before it is popped, this finds shortest paths in linear O(V + E) time without a priority queue.",
+      "pitfalls": [
+        "Relaxing edges from an unreachable node with Infinity distance (skip when dist[u] === Infinity)",
+        "Assuming vertex 0 comes first in topological order when nodes like 1 have edges into 0",
+        "Returning Infinity instead of converting unreachable nodes to -1"
+      ],
+      "hint_ladder": [
+        "Why doesn't a DAG need a priority queue to process vertices in safe relaxation order?",
+        "If you sort vertices topologically, what is guaranteed about all incoming edges of vertex u when you reach u?",
+        "Run Kahn's algorithm (or DFS post-order reversed) to get topo order. Set dist[0] = 0; for each u in topo order, if dist[u] < Infinity relax dist[v] = min(dist[v], dist[u] + w). Replace Infinity with -1."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space.",
+      "keyterms": ["DAG", "topological sort", "edge relaxation", "shortest path", "linear time"]
+    }
+  },
+  {
+    "id": "dijkstra-shortest-path",
+    "title": "Dijkstra's Shortest Path",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 24,
+    "difficulty": "Medium",
+    "topic": "Dijkstra / Min-Heap",
+    "subtopic": "Shortest Path",
+    "functionName": "dijkstra",
+    "signature": "function dijkstra(n, edges, src)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" },
+      { "name": "src", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Find the shortest distance from src to every vertex in an undirected graph with non-negative edge weights, using -1 for unreachable vertices.",
+    "description": "You are given an undirected weighted graph with `n` vertices labeled `0` through `n - 1`, weighted `edges` of the form `[u, v, w]` with `w ≥ 0`, and a source vertex `src`.\n\nReturn an array `dist` of length `n` where `dist[i]` is the minimum total weight of a path from `src` to `i`, or `-1` if `i` is unreachable from `src`.",
+    "examples": [
+      {
+        "input": "n = 3, edges = [[0,1,1],[1,2,3],[0,2,6]], src = 2",
+        "output": "[4,3,0]",
+        "explanation": "Shortest path from 2 to 0 goes 2 → 1 → 0 with weight 3 + 1 = 4."
+      },
+      {
+        "input": "n = 4, edges = [[0,1,5],[2,3,2]], src = 0",
+        "output": "[0,5,-1,-1]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ edges.length ≤ 10⁵",
+      "0 ≤ u, v, src < n, 0 ≤ w ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [3, [[0, 1, 1], [1, 2, 3], [0, 2, 6]], 2], "expected": [4, 3, 0] },
+      { "args": [4, [[0, 1, 5], [2, 3, 2]], 0], "expected": [0, 5, -1, -1] },
+      {
+        "args": [5, [[0, 1, 2], [0, 2, 10], [1, 2, 1], [1, 3, 4], [2, 3, 2], [3, 4, 3]], 0],
+        "expected": [0, 2, 3, 5, 8]
+      },
+      { "args": [1, [], 0], "expected": [0] },
+      {
+        "args": [6, [[0, 1, 4], [0, 2, 4], [1, 2, 2], [2, 3, 3], [2, 4, 1], [2, 5, 6], [3, 5, 2], [4, 5, 3]], 0],
+        "expected": [0, 4, 4, 7, 5, 8]
+      },
+      {
+        "args": [4, [[0, 1, 10], [0, 1, 2], [1, 2, 3], [2, 3, 0]], 0],
+        "expected": [0, 2, 5, 5]
+      },
+      {
+        "args": [5, [[0, 1, 1], [1, 2, 2], [2, 0, 5], [3, 4, 1]], 3],
+        "expected": [-1, -1, -1, 0, 1]
+      }
+    ],
+    "mentor": {
+      "insight": "Because all edge weights are non-negative, the unvisited vertex with the smallest tentative distance in a min-heap already has its final shortest distance. Skip stale heap entries whenever popped distance > dist[u], and relax all undirected neighbors.",
+      "pitfalls": [
+        "Adding edges in only one direction for an undirected graph",
+        "Forgetting to skip stale entries (`if (d > dist[u]) continue`) causes redundant relaxations",
+        "Using plain BFS instead of a min-heap fails when a multi-hop path is lighter than a direct edge"
+      ],
+      "hint_ladder": [
+        "When all edge weights are non-negative, which vertex's current tentative distance is guaranteed to be final?",
+        "How do you efficiently repeatedly pick the smallest tentative distance and handle duplicate pushes in the queue?",
+        "Initialize dist[src] = 0 and push [0, src] into a min-heap. Pop [d, u]; if d > dist[u] continue. For each [v, w] in adj[u], if d + w < dist[v], update dist[v] and push [d + w, v]. Replace Infinity with -1."
+      ],
+      "optimal": "O((V + E) log V) time, O(V + E) space with a binary min-heap.",
+      "keyterms": ["dijkstra", "min-heap", "priority queue", "greedy relaxation", "non-negative weights"]
+    }
+  },
+  {
+    "id": "shortest-path-in-binary-matrix",
+    "title": "Shortest Path in Binary Matrix",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 25,
+    "difficulty": "Medium",
+    "topic": "8-Directional BFS",
+    "subtopic": "Shortest Path",
+    "functionName": "shortestPathBinaryMatrix",
+    "signature": "function shortestPathBinaryMatrix(grid)",
+    "params": [
+      { "name": "grid", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length (cell count) of the shortest 8-directional path of 0s from top-left to bottom-right in an n × n binary matrix, or -1 if none exists.",
+    "description": "Given an `n × n` binary matrix `grid`, a clear path travels from `(0, 0)` to `(n - 1, n - 1)` through `0` cells only, moving to any of the 8 adjacent cells (horizontal, vertical, or diagonal).\n\nReturn the number of visited cells in the shortest clear path, or `-1` if no clear path exists.",
+    "examples": [
+      {
+        "input": "grid = [[0,1],[1,0]]",
+        "output": "2",
+        "explanation": "Step diagonally from (0,0) directly to (1,1)."
+      },
+      {
+        "input": "grid = [[0,0,0],[1,1,0],[1,1,0]]",
+        "output": "4"
+      },
+      {
+        "input": "grid = [[1,0,0],[1,1,0],[1,1,0]]",
+        "output": "-1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 100",
+      "grid[r][c] is 0 or 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 1], [1, 0]]], "expected": 2 },
+      { "args": [[[0, 0, 0], [1, 1, 0], [1, 1, 0]]], "expected": 4 },
+      { "args": [[[1, 0, 0], [1, 1, 0], [1, 1, 0]]], "expected": -1 },
+      { "args": [[[0]]], "expected": 1 },
+      { "args": [[[1]]], "expected": -1 },
+      { "args": [[[0, 0, 0], [1, 1, 0], [1, 1, 1]]], "expected": -1 },
+      {
+        "args": [[[0, 1, 0, 0], [0, 1, 0, 1], [0, 0, 1, 0], [1, 1, 0, 0]]],
+        "expected": 5
+      }
+    ],
+    "mentor": {
+      "insight": "All 8-directional moves have equal unit cost, so BFS from (0, 0) starting at length 1 finds the shortest clear path the moment it reaches (n - 1, n - 1). Check that both endpoints are 0 upfront.",
+      "pitfalls": [
+        "Only exploring 4 directions instead of all 8 (including diagonals)",
+        "Counting edges (starting at 0) instead of visited cells (starting at 1)",
+        "Forgetting to check if grid[0][0] === 1 or grid[n-1][n-1] === 1 before starting BFS"
+      ],
+      "hint_ladder": [
+        "Every step costs 1—which traversal guarantees the first arrival at (n-1, n-1) is shortest?",
+        "What edge case stops a path immediately even before pushing the start cell?",
+        "If grid[0][0] === 1 or grid[n-1][n-1] === 1 return -1. Seed BFS queue with [0, 0, 1] and mark visited; expand all 8 neighbors with value 0, returning d immediately upon reaching (n-1, n-1)."
+      ],
+      "optimal": "O(n²) time, O(n²) space.",
+      "keyterms": ["8-directional bfs", "shortest path", "binary matrix", "grid"]
+    }
+  },
+  {
+    "id": "path-with-minimum-effort",
+    "title": "Path with Minimum Effort",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 26,
+    "difficulty": "Medium",
+    "topic": "Modified Dijkstra",
+    "subtopic": "Shortest Path",
+    "functionName": "minimumEffortPath",
+    "signature": "function minimumEffortPath(heights)",
+    "params": [
+      { "name": "heights", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum effort path from top-left to bottom-right in a height grid, where effort is the maximum absolute height difference between consecutive 4-directional steps.",
+    "description": "You are given an `m × n` grid `heights` where `heights[r][c]` is the elevation of cell `(r, c)`. Moving 4-directionally between adjacent cells costs the absolute height difference between them.\n\nA path's **effort** is the largest single-step height difference along that path. Return the minimum effort required to travel from `(0, 0)` to `(m - 1, n - 1)`.",
+    "examples": [
+      {
+        "input": "heights = [[1,2,2],[3,8,2],[5,3,5]]",
+        "output": "2",
+        "explanation": "The route 1 → 3 → 5 → 3 → 5 has consecutive differences 2, 2, 2, 2, so effort is 2."
+      },
+      {
+        "input": "heights = [[1,2,3],[3,8,4],[5,3,5]]",
+        "output": "1"
+      },
+      {
+        "input": "heights = [[1,2,1,1,1],[1,2,1,2,1],[1,2,1,2,1],[1,2,1,2,1],[1,1,1,2,1]]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 100",
+      "1 ≤ heights[r][c] ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 2, 2], [3, 8, 2], [5, 3, 5]]], "expected": 2 },
+      { "args": [[[1, 2, 3], [3, 8, 4], [5, 3, 5]]], "expected": 1 },
+      {
+        "args": [[[1, 2, 1, 1, 1], [1, 2, 1, 2, 1], [1, 2, 1, 2, 1], [1, 2, 1, 2, 1], [1, 1, 1, 2, 1]]],
+        "expected": 0
+      },
+      { "args": [[[42]]], "expected": 0 },
+      { "args": [[[1, 10, 6, 7, 9, 10, 4, 9]]], "expected": 9 },
+      { "args": [[[1, 2, 2], [3, 8, 2], [5, 3, 5], [5, 4, 4]]], "expected": 2 },
+      { "args": [[[1, 100, 1], [1, 100, 1], [1, 1, 1]]], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Run Dijkstra where path cost combines with max instead of sum: nextEffort = Math.max(curEffort, Math.abs(h[nr][nc] - h[r][c])). Because max is monotonically non-decreasing, the first time (m-1, n-1) is popped from the min-heap gives the guaranteed optimal effort.",
+      "pitfalls": [
+        "Summing edge differences instead of taking the maximum along the path",
+        "Returning as soon as (m-1, n-1) is enqueued rather than when it is popped from the min-heap",
+        "Forgetting to skip stale heap entries when curEffort > dist[r][c]"
+      ],
+      "hint_ladder": [
+        "How does minimizing the maximum edge along a path differ from minimizing the sum of edges?",
+        "Why does Dijkstra's greedy pop property still hold when combining path cost with max?",
+        "Initialize effort[0][0] = 0 and push [0, 0, 0] into a min-heap. Pop [e, r, c]; skip if e > effort[r][c]; return e when at (m-1, n-1). Relax each 4-neighbor with next = max(e, |heights[nr][nc] - heights[r][c]|)."
+      ],
+      "optimal": "O(m · n · log(m · n)) time, O(m · n) space with a min-heap (or binary search + BFS).",
+      "keyterms": ["modified dijkstra", "min-heap", "minimax path", "grid"]
+    }
+  },
+  {
+    "id": "bellman-ford-shortest-path",
+    "title": "Bellman-Ford Shortest Path",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 29,
+    "difficulty": "Medium",
+    "topic": "Bellman-Ford",
+    "subtopic": "Shortest Path",
+    "functionName": "bellmanFord",
+    "signature": "function bellmanFord(n, edges, src)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" },
+      { "name": "src", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Compute shortest paths from src in a weighted directed graph that may contain negative weights; return [-1] if a negative cycle is reachable from src, and 100000000 for unreachable vertices.",
+    "description": "Given `n` vertices (`0..n-1`), directed weighted `edges` `[u, v, w]` (where `w` may be negative), and a source vertex `src`, compute the shortest distance from `src` to every vertex.\n\nIf a negative-weight cycle is reachable from `src`, return `[-1]`. Otherwise return an array `dist` of length `n` with `100000000` (`1e8`) for every vertex unreachable from `src`.",
+    "examples": [
+      {
+        "input": "n = 3, edges = [[0,1,5],[1,0,3],[1,2,-1],[2,0,1]], src = 2",
+        "output": "[1,6,0]"
+      },
+      {
+        "input": "n = 3, edges = [[0,1,-2],[1,2,-1],[2,0,-3]], src = 0",
+        "output": "[-1]",
+        "explanation": "Cycle 0 → 1 → 2 → 0 has total weight -6 and is reachable from 0."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 500",
+      "0 ≤ edges.length ≤ 10⁴",
+      "0 ≤ u, v, src < n, -10⁴ ≤ w ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [3, [[0, 1, 5], [1, 0, 3], [1, 2, -1], [2, 0, 1]], 2], "expected": [1, 6, 0] },
+      { "args": [3, [[0, 1, -2], [1, 2, -1], [2, 0, -3]], 0], "expected": [-1] },
+      { "args": [5, [[0, 1, 4], [2, 3, -5], [3, 2, 1]], 0], "expected": [0, 4, 100000000, 100000000, 100000000] },
+      { "args": [4, [[2, 3, -1], [1, 2, -2], [0, 1, -3]], 0], "expected": [0, -3, -5, -6] },
+      { "args": [4, [[0, 1, 2], [1, 2, -1], [2, 1, 1], [1, 3, 3]], 0], "expected": [0, 2, 1, 5] },
+      { "args": [5, [[0, 1, 1], [1, 2, -2], [2, 3, -2], [3, 1, 1], [3, 4, 2]], 0], "expected": [-1] },
+      { "args": [2, [[0, 1, 5]], 1], "expected": [100000000, 0] }
+    ],
+    "mentor": {
+      "insight": "Relax all edges n - 1 times, only propagating from already-reachable vertices (dist[u] !== INF). Any edge that can still relax on the n-th pass proves a negative-weight cycle is reachable from src.",
+      "pitfalls": [
+        "Relaxing edges from INF vertices lets unreachable negative cycles falsely trigger [-1]",
+        "Running fewer than n - 1 relaxation passes misses shortest paths ordered opposite to the edge list",
+        "Treating zero-weight cycles as negative cycles (use strictly `<`, never `<=`)"
+      ],
+      "hint_ladder": [
+        "What is the maximum number of edges in a simple shortest path on n vertices?",
+        "Why must you check `dist[u] !== INF` before computing `dist[u] + w < dist[v]`?",
+        "Fill dist with 100000000 and set dist[src] = 0. Repeat n - 1 times: for each [u, v, w], if dist[u] !== INF and dist[u] + w < dist[v], update dist[v]. Do one more scan; if any reachable edge improves, return [-1], else return dist."
+      ],
+      "optimal": "O(V · E) time, O(V) space.",
+      "keyterms": ["bellman-ford", "negative weights", "negative cycle", "edge relaxation"]
+    }
+  },
+  {
+    "id": "floyd-warshall-shortest-paths",
+    "title": "Floyd-Warshall All-Pairs Shortest Paths",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 30,
+    "difficulty": "Medium",
+    "topic": "Floyd-Warshall DP",
+    "subtopic": "Shortest Path",
+    "functionName": "floydWarshall",
+    "signature": "function floydWarshall(matrix)",
+    "params": [
+      { "name": "matrix", "type": "int[][]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Compute all-pairs shortest paths from an adjacency matrix where -1 denotes no direct edge, returning a matrix with -1 for unreachable pairs.",
+    "description": "You are given an `n × n` adjacency matrix `matrix` representing a directed graph with non-negative edge weights.\n\n`matrix[i][i]` is `0`, `matrix[i][j] === -1` means there is no direct edge from `i` to `j`, and any other value is the edge weight. Return the `n × n` matrix of shortest-path distances between every pair `(i, j)`, keeping `-1` where `j` is unreachable from `i`.",
+    "examples": [
+      {
+        "input": "matrix = [[0,25],[-1,0]]",
+        "output": "[[0,25],[-1,0]]"
+      },
+      {
+        "input": "matrix = [[0,1,43],[1,0,6],[-1,-1,0]]",
+        "output": "[[0,1,7],[1,0,6],[-1,-1,0]]",
+        "explanation": "From 0 to 2, going through 1 gives distance 1 + 6 = 7 < 43."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 100",
+      "-1 ≤ matrix[i][j] ≤ 10⁴",
+      "matrix[i][i] == 0; no negative edge weights"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 25], [-1, 0]]], "expected": [[0, 25], [-1, 0]] },
+      { "args": [[[0, 1, 43], [1, 0, 6], [-1, -1, 0]]], "expected": [[0, 1, 7], [1, 0, 6], [-1, -1, 0]] },
+      { "args": [[[0]]], "expected": [[0]] },
+      {
+        "args": [[[0, 5, -1, 10], [-1, 0, 3, -1], [-1, -1, 0, 1], [-1, -1, -1, 0]]],
+        "expected": [[0, 5, 8, 9], [-1, 0, 3, 4], [-1, -1, 0, 1], [-1, -1, -1, 0]]
+      },
+      {
+        "args": [[[0, 2, -1, -1], [-1, 0, 3, -1], [-1, -1, 0, 4], [1, -1, -1, 0]]],
+        "expected": [[0, 2, 5, 9], [8, 0, 3, 7], [5, 7, 0, 4], [1, 3, 6, 0]]
+      },
+      {
+        "args": [[[0, 1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, 2], [-1, -1, -1, 0]]],
+        "expected": [[0, 1, -1, -1], [-1, 0, -1, -1], [-1, -1, 0, 2], [-1, -1, -1, 0]]
+      }
+    ],
+    "mentor": {
+      "insight": "Convert -1 entries to Infinity (leaving the diagonal at 0), then run the triple loop with intermediate vertex k on the outside: dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]). Convert remaining Infinity entries back to -1.",
+      "pitfalls": [
+        "Putting k as the innermost loop instead of the outermost loop breaks the DP invariant",
+        "Leaving -1 as the sentinel during min comparisons treats unreachable edges as shorter than real edges",
+        "Forgetting to check both dist[i][k] and dist[k][j] are finite (if using large ints rather than Infinity)"
+      ],
+      "hint_ladder": [
+        "What DP state lets you gradually allow more intermediate vertices along a path from i to j?",
+        "Why must the loop over intermediate vertex k wrap the loops over i and j?",
+        "Map -1 to Infinity in a copied matrix. For k = 0..n-1, for i = 0..n-1, for j = 0..n-1, update dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]). Convert Infinity back to -1."
+      ],
+      "optimal": "O(n³) time, O(n²) space.",
+      "keyterms": ["floyd-warshall", "all-pairs shortest path", "dynamic programming", "adjacency matrix"]
+    }
+  },
+  {
+    "id": "city-with-smallest-neighbors",
+    "title": "Find the City with the Smallest Number of Neighbors",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 31,
+    "difficulty": "Medium",
+    "topic": "Floyd-Warshall / Multi-Dijkstra",
+    "subtopic": "Shortest Path",
+    "functionName": "findTheCity",
+    "signature": "function findTheCity(n, edges, distanceThreshold)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" },
+      { "name": "distanceThreshold", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the city with the fewest other cities reachable within distanceThreshold in an undirected weighted graph, breaking ties by choosing the largest city index.",
+    "description": "There are `n` cities numbered `0` through `n - 1` connected by undirected weighted `edges` `[u, v, w]`.\n\nFor each city, count how many other cities are reachable via a path of total weight at most `distanceThreshold`. Return the city with the smallest such count; if multiple cities tie, return the one with the **greatest** index.",
+    "examples": [
+      {
+        "input": "n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4",
+        "output": "3",
+        "explanation": "Cities 0 and 3 each reach 2 neighbors within distance 4; pick the larger index, 3."
+      },
+      {
+        "input": "n = 5, edges = [[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]], distanceThreshold = 2",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "2 ≤ n ≤ 100",
+      "0 ≤ edges.length ≤ n × (n - 1) / 2",
+      "1 ≤ w, distanceThreshold ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [4, [[0, 1, 3], [1, 2, 1], [1, 3, 4], [2, 3, 1]], 4], "expected": 3 },
+      { "args": [5, [[0, 1, 2], [0, 4, 8], [1, 2, 3], [1, 4, 2], [2, 3, 1], [3, 4, 1]], 2], "expected": 0 },
+      { "args": [3, [], 5], "expected": 2 },
+      { "args": [4, [[0, 1, 1], [1, 2, 1], [2, 3, 1]], 1], "expected": 3 },
+      { "args": [4, [[0, 1, 5], [1, 2, 5], [2, 3, 5]], 4], "expected": 3 },
+      { "args": [6, [[0, 1, 10], [0, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [1, 5, 1]], 3], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Because n ≤ 100, compute all-pairs shortest paths using Floyd-Warshall (filling both [u][v] and [v][u]). Then for each city i, count j ≠ i with dist[i][j] <= distanceThreshold and update bestCity whenever count <= bestCount so ties favor the largest index.",
+      "pitfalls": [
+        "Forgetting to populate both directions of each undirected edge",
+        "Using strict `< bestCount` instead of `<= bestCount` breaks ties in favor of the smallest index",
+        "Using `< distanceThreshold` instead of `<= distanceThreshold` drops exact-boundary neighbors"
+      ],
+      "hint_ladder": [
+        "Since n is at most 100, which algorithm computes every pair's shortest distance in just three nested loops?",
+        "After building the shortest-distance matrix, how do you break ties toward the largest city number?",
+        "Initialize dist with Infinity and 0 diagonal; set dist[u][v] = dist[v][u] = w; run Floyd-Warshall. Loop i from 0 to n-1 counting j !== i with dist[i][j] <= distanceThreshold; update answer when count <= minCount."
+      ],
+      "optimal": "O(n³) time, O(n²) space with Floyd-Warshall.",
+      "keyterms": ["floyd-warshall", "all-pairs shortest path", "tie-breaking", "threshold"]
+    }
+  },
+  {
+    "id": "kruskal-mst-weight",
+    "title": "Minimum Spanning Tree Weight (Kruskal's)",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 33,
+    "difficulty": "Medium",
+    "topic": "MST / Union-Find",
+    "subtopic": "MST / DSU",
+    "functionName": "minimumSpanningTree",
+    "signature": "function minimumSpanningTree(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the total weight of a minimum spanning tree for a connected undirected weighted graph with n vertices.",
+    "description": "Given a connected undirected graph with `n` vertices numbered `0` through `n - 1` and weighted `edges` of the form `[u, v, w]`, find the minimum possible sum of edge weights of a spanning tree connecting all `n` vertices.\n\nIf `n === 1`, the MST weight is `0`.",
+    "examples": [
+      {
+        "input": "n = 3, edges = [[0,1,5],[1,2,3],[0,2,1]]",
+        "output": "4",
+        "explanation": "Choose edges [0,2,1] and [1,2,3] for total weight 4."
+      },
+      {
+        "input": "n = 4, edges = [[0,1,10],[0,2,6],[0,3,5],[1,3,15],[2,3,4]]",
+        "output": "19"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "n - 1 ≤ edges.length ≤ 10⁵",
+      "0 ≤ u, v < n, 0 ≤ w ≤ 10⁴",
+      "The graph is connected"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [3, [[0, 1, 5], [1, 2, 3], [0, 2, 1]]], "expected": 4 },
+      { "args": [4, [[0, 1, 10], [0, 2, 6], [0, 3, 5], [1, 3, 15], [2, 3, 4]]], "expected": 19 },
+      { "args": [1, []], "expected": 0 },
+      {
+        "args": [5, [[0, 1, 2], [0, 3, 6], [1, 2, 3], [1, 3, 8], [1, 4, 5], [2, 4, 7], [3, 4, 9]]],
+        "expected": 16
+      },
+      {
+        "args": [4, [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 0, 1], [0, 2, 2]]],
+        "expected": 3
+      },
+      {
+        "args": [6, [[0, 1, 4], [0, 2, 4], [1, 2, 2], [2, 3, 3], [2, 4, 2], [2, 5, 4], [3, 4, 3], [4, 5, 3]]],
+        "expected": 14
+      }
+    ],
+    "mentor": {
+      "insight": "Sort all edges in non-decreasing weight order and greedily add each edge whose endpoints lie in different Disjoint Set Union (Union-Find) components. Stop once n - 1 edges have been added.",
+      "pitfalls": [
+        "Sorting edges without a numeric comparator `(a, b) => a[2] - b[2]`",
+        "Adding an edge whose endpoints already share a root creates a cycle",
+        "Omitting path compression or union by rank can slow down DSU on large graphs"
+      ],
+      "hint_ladder": [
+        "If you want to connect all n vertices as cheaply as possible, in what order should you consider edges?",
+        "How do you check in near-constant time whether adding an edge creates a cycle?",
+        "Copy and sort edges by weight ascending. Maintain Union-Find with path compression and rank/size; for each [u, v, w], if union(u, v) merges two distinct sets, add w to total and stop after n - 1 merges."
+      ],
+      "optimal": "O(E log E) time, O(V + E) space.",
+      "keyterms": ["kruskal", "MST", "union-find", "disjoint set", "greedy"]
+    }
+  },
+  {
+    "id": "make-network-connected",
+    "title": "Number of Operations to Make Network Connected",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 37,
+    "difficulty": "Medium",
+    "topic": "Union-Find / Components",
+    "subtopic": "MST / DSU",
+    "functionName": "makeConnected",
+    "signature": "function makeConnected(n, connections)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "connections", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of existing cables to relocate so all n computers form one connected network, or -1 if there are too few cables.",
+    "description": "There are `n` computers numbered `0` through `n - 1` linked by undirected cables listed in `connections` (`[a, b]`).\n\nIn one operation you may unplug any existing cable and reconnect it between any two computers. Return the fewest operations needed to make every computer reachable from every other, or `-1` if it is impossible.",
+    "examples": [
+      {
+        "input": "n = 4, connections = [[0,1],[0,2],[1,2]]",
+        "output": "1",
+        "explanation": "Move cable [1,2] to connect computer 3."
+      },
+      {
+        "input": "n = 6, connections = [[0,1],[0,2],[0,3],[1,2],[1,3]]",
+        "output": "2"
+      },
+      {
+        "input": "n = 6, connections = [[0,1],[0,2],[0,3],[1,2]]",
+        "output": "-1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "0 ≤ connections.length ≤ min(n × (n - 1) / 2, 10⁵)",
+      "0 ≤ a, b < n, a ≠ b, no duplicate cables"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [4, [[0, 1], [0, 2], [1, 2]]], "expected": 1 },
+      { "args": [6, [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3]]], "expected": 2 },
+      { "args": [6, [[0, 1], [0, 2], [0, 3], [1, 2]]], "expected": -1 },
+      { "args": [1, []], "expected": 0 },
+      { "args": [4, [[0, 1], [1, 2], [2, 3]]], "expected": 0 },
+      { "args": [7, [[0, 1], [1, 2], [2, 0], [0, 3], [1, 3], [2, 3]]], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "Connecting n vertices requires at least n - 1 edges. Once connections.length >= n - 1, there are always enough redundant cycle edges to link all components, so the answer is simply (number of connected components) - 1.",
+      "pitfalls": [
+        "Forgetting the upfront feasibility check `connections.length < n - 1`",
+        "Returning the number of redundant edges instead of `components - 1`",
+        "Forgetting isolated computers that never appear in connections"
+      ],
+      "hint_ladder": [
+        "What is the absolute minimum number of cables needed to keep n computers connected?",
+        "If you have at least n - 1 cables and k separate components, why are there guaranteed to be at least k - 1 spare cables?",
+        "If connections.length < n - 1 return -1. Otherwise initialize Union-Find with components = n, decrement components on each successful union(a, b), and return components - 1."
+      ],
+      "optimal": "O(n + E · α(n)) time, O(n) space with Union-Find (or O(V + E) with DFS/BFS).",
+      "keyterms": ["union-find", "connected components", "spanning tree", "redundant edges"]
+    }
+  },
+  {
+    "id": "critical-connections-bridges",
+    "title": "Critical Connections in a Network",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 39,
+    "difficulty": "Hard",
+    "topic": "Tarjan's Bridges",
+    "subtopic": "Other",
+    "functionName": "criticalConnections",
+    "signature": "function criticalConnections(n, connections)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "connections", "type": "int[][]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Find all bridge edges in a connected undirected graph whose removal disconnects the network, returning each bridge normalized as [min, max].",
+    "description": "Given `n` servers (`0..n-1`) linked by undirected `connections` forming a connected network, a **critical connection** (bridge) is an edge whose removal disconnects some pair of servers.\n\nReturn all critical connections in any order, with each edge normalized as `[u, v]` where `u < v`.",
+    "examples": [
+      {
+        "input": "n = 4, connections = [[0,1],[1,2],[2,0],[1,3]]",
+        "output": "[[1,3]]",
+        "explanation": "Removing [1,3] isolates node 3; every other edge lies inside triangle 0-1-2."
+      },
+      {
+        "input": "n = 2, connections = [[0,1]]",
+        "output": "[[0,1]]"
+      }
+    ],
+    "constraints": [
+      "2 ≤ n ≤ 10⁵",
+      "n - 1 ≤ connections.length ≤ 10⁵",
+      "0 ≤ u, v < n, u ≠ v, no duplicate edges"
+    ],
+    "compare": "sortedRows",
+    "tests": [
+      { "args": [4, [[0, 1], [1, 2], [2, 0], [1, 3]]], "expected": [[1, 3]] },
+      { "args": [2, [[0, 1]]], "expected": [[0, 1]] },
+      { "args": [4, [[0, 1], [1, 2], [2, 3], [3, 0]]], "expected": [] },
+      { "args": [5, [[0, 1], [1, 2], [1, 3], [3, 4]]], "expected": [[0, 1], [1, 2], [1, 3], [3, 4]] },
+      {
+        "args": [6, [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 5], [5, 3]]],
+        "expected": [[2, 3]]
+      },
+      {
+        "args": [7, [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4], [4, 1], [3, 5], [5, 6]]],
+        "expected": [[3, 5], [5, 6]]
+      }
+    ],
+    "mentor": {
+      "insight": "Use Tarjan's DFS tracking discovery time `tin[u]` and lowest reachable discovery time `low[u]` without reusing the parent edge. Tree edge (u, v) is a bridge iff `low[v] > tin[u]`, meaning v's subtree has no alternate path back to u or any ancestor of u.",
+      "pitfalls": [
+        "Using `low[v] >= tin[u]` instead of strict `>` wrongly labels cycle edges as bridges (that condition is for articulation points, not bridges)",
+        "Forgetting to skip the direct parent edge makes every edge look like a cycle back to u",
+        "Returning [u, v] without normalizing [min(u, v), max(u, v)]"
+      ],
+      "hint_ladder": [
+        "If edge (u, v) connects parent u to child v in a DFS tree, when can v still reach u after deleting (u, v)?",
+        "What two timestamps per node let you detect whether v's subtree has a back-edge to u or higher?",
+        "Track tin[u] and low[u] in DFS. Skip v === parent. For unvisited v, recurse, update low[u] = min(low[u], low[v]), and if low[v] > tin[u] push [min(u, v), max(u, v)]. For visited v, update low[u] = min(low[u], tin[v])."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space.",
+      "keyterms": ["tarjan", "bridges", "critical connections", "low-link", "discovery time"]
+    }
+  },
+  {
+    "id": "kosaraju-strongly-connected-components",
+    "title": "Strongly Connected Components (Kosaraju's)",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 40,
+    "difficulty": "Hard",
+    "topic": "Kosaraju's SCC",
+    "subtopic": "Other",
+    "functionName": "countSCC",
+    "signature": "function countSCC(n, edges)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the number of strongly connected components (SCCs) in a directed graph with n vertices and the given directed edges.",
+    "description": "Given a directed graph with `n` vertices numbered `0` through `n - 1` and directed `edges` `[u, v]`, return the number of **strongly connected components (SCCs)**.\n\nTwo vertices belong to the same SCC if each is reachable from the other via directed paths. Isolated vertices each form an SCC of size 1.",
+    "examples": [
+      {
+        "input": "n = 5, edges = [[1,0],[0,2],[2,1],[0,3],[3,4]]",
+        "output": "3",
+        "explanation": "The SCCs are {0, 1, 2}, {3}, and {4}."
+      },
+      {
+        "input": "n = 3, edges = [[0,1],[1,2],[2,0]]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ edges.length ≤ 10⁵",
+      "0 ≤ u, v < n"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [5, [[1, 0], [0, 2], [2, 1], [0, 3], [3, 4]]], "expected": 3 },
+      { "args": [3, [[0, 1], [1, 2], [2, 0]]], "expected": 1 },
+      { "args": [4, [[0, 1], [1, 2], [2, 3]]], "expected": 4 },
+      { "args": [4, []], "expected": 4 },
+      { "args": [5, [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 2]]], "expected": 1 },
+      {
+        "args": [8, [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 5], [5, 3], [6, 5], [6, 7]]],
+        "expected": 4
+      },
+      { "args": [6, [[0, 1], [1, 0], [1, 2], [2, 3], [3, 2], [4, 5]]], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Kosaraju's algorithm runs two DFS passes: first record vertices on a stack by finishing time on the original graph; second reverse every edge and pop vertices from the stack, running DFS from each unvisited vertex. Each second-pass DFS isolates exactly one SCC.",
+      "pitfalls": [
+        "Recording vertices in preorder instead of finishing (postorder) time breaks the second pass",
+        "Forgetting to reset the visited array before the second DFS pass",
+        "Only launching the first DFS from node 0 misses disconnected components"
+      ],
+      "hint_ladder": [
+        "If two SCCs A and B have a directed edge A → B, what happens to that cross-edge when you reverse all edges?",
+        "Which node is guaranteed to finish last in the first DFS pass so it starts inside a source SCC of the original graph?",
+        "Pass 1: DFS every unvisited vertex on adj, pushing u to stack after all neighbors finish. Build reversed graph rev. Reset visited. Pass 2: pop from stack; each unvisited vertex starts a DFS on rev and increments the SCC count."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space.",
+      "keyterms": ["kosaraju", "strongly connected components", "finish time", "transpose graph", "dfs"]
+    }
+  }
+]

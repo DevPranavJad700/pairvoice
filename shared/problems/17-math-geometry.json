@@ -1,0 +1,529 @@
+[
+  {
+    "id": "rotate-image",
+    "title": "Rotate Image",
+    "section": "Math & Geometry",
+    "sectionOrder": 17,
+    "order": 1,
+    "difficulty": "Medium",
+    "topic": "Matrix",
+    "functionName": "rotate",
+    "signature": "function rotate(matrix)",
+    "params": [
+      { "name": "matrix", "type": "int[][]" }
+    ],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Rotate an n by n 2D matrix 90 degrees clockwise in place without allocating another matrix.",
+    "description": "Given an `n × n` 2D `matrix`, rotate it by 90 degrees clockwise.\n\nModify `matrix` directly in place—do not allocate a second 2D matrix to perform the rotation.",
+    "examples": [
+      {
+        "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "[[7,4,1],[8,5,2],[9,6,3]]"
+      },
+      {
+        "input": "matrix = [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]",
+        "output": "[[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]"
+      }
+    ],
+    "constraints": [
+      "n == matrix.length == matrix[i].length",
+      "1 ≤ n ≤ 20",
+      "-1000 ≤ matrix[i][j] ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]],
+        "expected": [[7, 4, 1], [8, 5, 2], [9, 6, 3]]
+      },
+      {
+        "args": [[[5, 1, 9, 11], [2, 4, 8, 10], [13, 3, 6, 7], [15, 14, 12, 16]]],
+        "expected": [[15, 13, 2, 5], [14, 3, 4, 1], [12, 6, 8, 9], [16, 7, 10, 11]]
+      },
+      {
+        "args": [[[1, 2], [3, 4]]],
+        "expected": [[3, 1], [4, 2]]
+      },
+      {
+        "args": [[[42]]],
+        "expected": [[42]]
+      }
+    ],
+    "mentor": {
+      "insight": "A 90-degree clockwise rotation decomposes cleanly into two in-place reflections: transpose across the main diagonal (swap (r, c) with (c, r) for c > r), then reverse every row. Alternatively, cycle four cells per layer around the perimeter.",
+      "pitfalls": [
+        "Transposing over the entire matrix swaps each pair twice and leaves it unchanged",
+        "Reversing rows before transposing rotates 90 degrees counter-clockwise instead of clockwise",
+        "Allocating a new matrix or returning one instead of mutating matrix in place"
+      ],
+      "hint_ladder": [
+        "Look at where row 0 moves after a clockwise 90-degree turn. Which simple matrix operation turns rows into columns?",
+        "After transposing across the main diagonal, what is the difference between the result and the desired clockwise rotation?",
+        "Swap matrix[r][c] and matrix[c][r] for all c > r, then reverse each row in place."
+      ],
+      "optimal": "O(n squared) time, O(1) extra space.",
+      "keyterms": ["transpose", "reverse rows", "in-place", "matrix rotation"]
+    }
+  },
+  {
+    "id": "spiral-matrix",
+    "title": "Spiral Matrix",
+    "section": "Math & Geometry",
+    "sectionOrder": 17,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Matrix",
+    "functionName": "spiralOrder",
+    "signature": "function spiralOrder(matrix)",
+    "params": [
+      { "name": "matrix", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return all elements of an m by n matrix in clockwise spiral order starting from the top-left corner.",
+    "description": "Given an `m × n` integer `matrix`, return a flat array containing all of its elements traversed in clockwise spiral order, starting at the top-left corner.",
+    "examples": [
+      {
+        "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "[1,2,3,6,9,8,7,4,5]"
+      },
+      {
+        "input": "matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]",
+        "output": "[1,2,3,4,8,12,11,10,9,5,6,7]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 10",
+      "-100 ≤ matrix[i][j] ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]],
+        "expected": [1, 2, 3, 6, 9, 8, 7, 4, 5]
+      },
+      {
+        "args": [[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]],
+        "expected": [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]
+      },
+      {
+        "args": [[[1, 2, 3, 4]]],
+        "expected": [1, 2, 3, 4]
+      },
+      {
+        "args": [[[1], [2], [3]]],
+        "expected": [1, 2, 3]
+      },
+      {
+        "args": [[[7]]],
+        "expected": [7]
+      }
+    ],
+    "mentor": {
+      "insight": "Maintain four shrinking boundaries: top, bottom, left, right. Walk right along top (then top++), down along right (right--), check boundaries, walk left along bottom (bottom--), and up along left (left++).",
+      "pitfalls": [
+        "Forgetting to re-check top <= bottom and left <= right before the bottom and left sweeps, duplicating elements on single-row or single-column remnants",
+        "Off-by-one boundary updates that repeat corner cells",
+        "Assuming the matrix is square (m == n)"
+      ],
+      "hint_ladder": [
+        "How can four boundary indices describe the unvisited rectangle inside the matrix?",
+        "After peeling off the top row and right column, what edge case happens if only one row or one column remained?",
+        "Loop while top <= bottom and left <= right: traverse top, right, then if top <= bottom traverse bottom, and if left <= right traverse left, shrinking each edge after reading it."
+      ],
+      "optimal": "O(m * n) time, O(1) extra space excluding the output array.",
+      "keyterms": ["spiral order", "four boundaries", "matrix traversal", "simulation"]
+    }
+  },
+  {
+    "id": "set-matrix-zeroes",
+    "title": "Set Matrix Zeroes",
+    "section": "Math & Geometry",
+    "sectionOrder": 17,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Matrix",
+    "functionName": "setZeroes",
+    "signature": "function setZeroes(matrix)",
+    "params": [
+      { "name": "matrix", "type": "int[][]" }
+    ],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "If any cell in an m by n matrix is 0, set its entire row and column to 0 in place using O(1) extra space.",
+    "description": "Given an `m × n` integer `matrix`, whenever an element is `0`, set every element in its entire row and column to `0`.\n\nPerform the update directly in place, ideally using `O(1)` extra space.",
+    "examples": [
+      {
+        "input": "matrix = [[1,1,1],[1,0,1],[1,1,1]]",
+        "output": "[[1,0,1],[0,0,0],[1,0,1]]"
+      },
+      {
+        "input": "matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]",
+        "output": "[[0,0,0,0],[0,4,5,0],[0,3,1,0]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 200",
+      "-2³¹ ≤ matrix[i][j] ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[1, 1, 1], [1, 0, 1], [1, 1, 1]]],
+        "expected": [[1, 0, 1], [0, 0, 0], [1, 0, 1]]
+      },
+      {
+        "args": [[[0, 1, 2, 0], [3, 4, 5, 2], [1, 3, 1, 5]]],
+        "expected": [[0, 0, 0, 0], [0, 4, 5, 0], [0, 3, 1, 0]]
+      },
+      {
+        "args": [[[1, 0, 3]]],
+        "expected": [[0, 0, 0]]
+      },
+      {
+        "args": [[[1], [0], [3]]],
+        "expected": [[0], [0], [0]]
+      },
+      {
+        "args": [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]],
+        "expected": [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+      }
+    ],
+    "mentor": {
+      "insight": "Instead of O(m + n) marker arrays, reuse the matrix's own first row and first column as markers for which columns and rows should be zeroed. Use separate booleans (or one extra flag for row 0) so matrix[0][0] doesn't conflate row 0 and column 0.",
+      "pitfalls": [
+        "Zeroing cells as soon as you find a 0 causes a chain reaction that wipes the whole matrix",
+        "Letting matrix[0][0] represent both row 0 and column 0 without a separate flag",
+        "Zeroing the first row or column before finishing updates to the interior cells"
+      ],
+      "hint_ladder": [
+        "If you had O(m + n) space, you'd keep two boolean arrays to remember zero rows and zero columns. Where inside the matrix itself could those markers live?",
+        "Row 0 and column 0 overlap at cell (0, 0). How do you avoid mixing up whether row 0 or column 0 originally held a zero?",
+        "Record firstRowZero and firstColZero booleans first; mark inner zeros in matrix[r][0] and matrix[0][c]; zero the inner submatrix using those markers; finally zero row 0 and/or col 0 if their flags are true."
+      ],
+      "optimal": "O(m * n) time, O(1) extra space.",
+      "keyterms": ["in-place markers", "first row and column", "O(1) space", "matrix"]
+    }
+  },
+  {
+    "id": "happy-number",
+    "title": "Happy Number",
+    "section": "Math & Geometry",
+    "sectionOrder": 17,
+    "order": 4,
+    "difficulty": "Easy",
+    "topic": "Cycle detection",
+    "functionName": "isHappy",
+    "signature": "function isHappy(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Repeatedly replace n by the sum of the squares of its digits. Return true if the process reaches 1, or false if it enters a cycle.",
+    "description": "Write a function to determine whether a positive integer `n` is a happy number.\n\nStarting with `n`, repeatedly replace it with the sum of the squares of its base-10 digits. Return `true` if this sequence eventually hits `1`, or `false` if it loops forever without reaching `1`.",
+    "examples": [
+      {
+        "input": "n = 19",
+        "output": "true",
+        "explanation": "1² + 9² = 82 → 68 → 100 → 1"
+      },
+      {
+        "input": "n = 2",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [19], "expected": true },
+      { "args": [2], "expected": false },
+      { "args": [1], "expected": true },
+      { "args": [7], "expected": true },
+      { "args": [4], "expected": false }
+    ],
+    "mentor": {
+      "insight": "The digit-square-sum sequence is bounded and eventually enters a cycle (either the fixed point 1, or a loop not containing 1). Detect the cycle with a HashSet of seen values, or in O(1) space with Floyd's slow and fast pointers.",
+      "pitfalls": [
+        "Looping infinitely when n is not happy because cycles are never detected",
+        "Using floating-point division without Math.floor when peeling off digits",
+        "Initializing both slow and fast to n and checking equality before advancing once"
+      ],
+      "hint_ladder": [
+        "If the process never reaches 1, why can't the numbers grow forever?",
+        "How do you detect when a deterministic sequence repeats a value you've visited before?",
+        "Use a Set to detect repeats (or slow = next(n), fast = next(next(n)) until fast === 1 or slow === fast)."
+      ],
+      "optimal": "O(log n) time per step (constant bound after first step), O(1) space with Floyd's cycle detection.",
+      "keyterms": ["cycle detection", "Floyd's tortoise and hare", "hash set", "digits"]
+    }
+  },
+  {
+    "id": "plus-one",
+    "title": "Plus One",
+    "section": "Math & Geometry",
+    "sectionOrder": 17,
+    "order": 5,
+    "difficulty": "Easy",
+    "topic": "Array math",
+    "functionName": "plusOne",
+    "signature": "function plusOne(digits)",
+    "params": [
+      { "name": "digits", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Increment a non-negative integer represented as an array of decimal digits (most significant first) and return the resulting digit array.",
+    "description": "A large non-negative integer is stored as an array `digits`, ordered from most significant digit to least significant digit, with no leading zeros (except for `0` itself).\n\nAdd `1` to the integer and return the updated array of digits.",
+    "examples": [
+      {
+        "input": "digits = [1,2,3]",
+        "output": "[1,2,4]"
+      },
+      {
+        "input": "digits = [4,3,2,1]",
+        "output": "[4,3,2,2]"
+      },
+      {
+        "input": "digits = [9]",
+        "output": "[1,0]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ digits.length ≤ 100",
+      "0 ≤ digits[i] ≤ 9",
+      "No leading zeros except [0]"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3]], "expected": [1, 2, 4] },
+      { "args": [[4, 3, 2, 1]], "expected": [4, 3, 2, 2] },
+      { "args": [[9]], "expected": [1, 0] },
+      { "args": [[9, 9, 9]], "expected": [1, 0, 0, 0] },
+      { "args": [[1, 9, 9]], "expected": [2, 0, 0] }
+    ],
+    "mentor": {
+      "insight": "Walk backward from the last digit. The first digit less than 9 absorbs the carry: increment it and return immediately. Every 9 turns into 0; if the loop finishes, every digit was 9, so prepend 1.",
+      "pitfalls": [
+        "Converting the array to Number or parseInt overflows once digits.length exceeds 15-16",
+        "Forgetting the all-nines carry-out case like [9,9,9] -> [1,0,0,0]",
+        "Not returning early after incrementing a non-9 digit"
+      ],
+      "hint_ladder": [
+        "Why is converting the digits into a regular integer unsafe when there can be 100 digits?",
+        "Starting from the rightmost digit, when does adding 1 stop propagating a carry?",
+        "Loop from the end: if digits[i] < 9, increment and return; otherwise set digits[i] = 0. If the loop ends, return [1, ...digits]."
+      ],
+      "optimal": "O(n) time, O(1) extra space (O(n) only when all digits are 9).",
+      "keyterms": ["carry propagation", "array arithmetic", "edge case all nines"]
+    }
+  },
+  {
+    "id": "powx-n",
+    "title": "Pow(x, n)",
+    "section": "Math & Geometry",
+    "sectionOrder": 17,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Binary exponentiation",
+    "functionName": "myPow",
+    "signature": "function myPow(x, n)",
+    "params": [
+      { "name": "x", "type": "double" },
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "double",
+    "harness": "function",
+    "compare": "float",
+    "floatTolerance": 1e-5,
+    "statement": "Compute x raised to the integer power n in O(log |n|) time without using built-in exponentiation.",
+    "description": "Implement `myPow(x, n)` to compute `xⁿ` (`x` raised to the integer power `n`).\n\nHandle positive, zero, and negative exponents in `O(log |n|)` time without relying on `Math.pow` or the `**` operator.",
+    "examples": [
+      {
+        "input": "x = 2.0, n = 10",
+        "output": "1024.0"
+      },
+      {
+        "input": "x = 2.1, n = 3",
+        "output": "9.261"
+      },
+      {
+        "input": "x = 2.0, n = -2",
+        "output": "0.25"
+      }
+    ],
+    "constraints": [
+      "-100.0 < x < 100.0",
+      "-2³¹ ≤ n ≤ 2³¹ - 1",
+      "n is an integer"
+    ],
+    "tests": [
+      { "args": [2.0, 10], "expected": 1024.0 },
+      { "args": [2.1, 3], "expected": 9.261 },
+      { "args": [2.0, -2], "expected": 0.25 },
+      { "args": [5.0, 0], "expected": 1.0 },
+      { "args": [2.0, -2147483648], "expected": 0.0 }
+    ],
+    "mentor": {
+      "insight": "Binary exponentiation (exponentiation by squaring) halves the exponent each step: when n is odd, multiply the result by the current base; square the base and halve n. If n < 0, invert the base (x = 1/x) and negate n using a wide-enough integer type.",
+      "pitfalls": [
+        "Multiplying x n times is O(|n|) and times out for n near 2³¹",
+        "Negating 32-bit INT_MIN (-2147483648) overflows 32-bit signed integers in languages like Java/C++, and bitwise shifts like n >> 1 break in JS for 2³¹",
+        "Forgetting base case n = 0 returns 1"
+      ],
+      "hint_ladder": [
+        "How does x^10 relate to x^5? Can you cut the exponent in half repeatedly?",
+        "What changes when the current exponent is odd versus even, or negative at the start?",
+        "If exp < 0, set base = 1/base and exp = -exp. While exp > 0, multiply res by base when exp is odd, square base, and floor-divide exp by 2."
+      ],
+      "optimal": "O(log |n|) time, O(1) space iteratively (O(log |n|) call stack recursively).",
+      "keyterms": ["binary exponentiation", "exponentiation by squaring", "INT_MIN", "log n"]
+    }
+  },
+  {
+    "id": "multiply-strings",
+    "title": "Multiply Strings",
+    "section": "Math & Geometry",
+    "sectionOrder": 17,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "Big integer math",
+    "functionName": "multiply",
+    "signature": "function multiply(num1, num2)",
+    "params": [
+      { "name": "num1", "type": "string" },
+      { "name": "num2", "type": "string" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Multiply two non-negative integers given as decimal strings and return their product as a string without using built-in big-integer libraries.",
+    "description": "Given two non-negative integers `num1` and `num2` represented as decimal strings, return their product as a decimal string.\n\nDo not convert the inputs directly into integers or use a built-in arbitrary-precision library such as `BigInt`.",
+    "examples": [
+      {
+        "input": "num1 = \"2\", num2 = \"3\"",
+        "output": "\"6\""
+      },
+      {
+        "input": "num1 = \"123\", num2 = \"456\"",
+        "output": "\"56088\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ num1.length, num2.length ≤ 200",
+      "num1 and num2 contain only digits '0'-'9'",
+      "No leading zeros except \"0\" itself"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["2", "3"], "expected": "6" },
+      { "args": ["123", "456"], "expected": "56088" },
+      { "args": ["0", "9999"], "expected": "0" },
+      { "args": ["99", "99"], "expected": "9801" },
+      { "args": ["123456789", "987654321"], "expected": "121932631112635269" }
+    ],
+    "mentor": {
+      "insight": "The product of an m-digit and n-digit number has at most m + n digits. Simulate grade-school multiplication in an integer array of length m + n: digit i times digit j contributes to indices i + j + 1 (ones place) and i + j (carry).",
+      "pitfalls": [
+        "Using Number() or parseInt() loses precision well before 200 digits",
+        "Forgetting to strip leading zeros, turning '0' * '9999' into '00000'",
+        "Writing carry into the wrong slot or forgetting to propagate carries cleanly"
+      ],
+      "hint_ladder": [
+        "If num1 has length m and num2 has length n, what is the maximum number of digits their product can have?",
+        "When you multiply digit num1[i] by digit num2[j], which two positions in the result array receive the product and its carry?",
+        "Allocate pos = new Array(m + n).fill(0). Loop i and j right to left, add prod + pos[i+j+1], store sum % 10 at i+j+1 and carry at i+j, then strip leading zeros (returning '0' if empty)."
+      ],
+      "optimal": "O(m * n) time, O(m + n) space.",
+      "keyterms": ["grade-school multiplication", "digit array", "carry", "no BigInt"]
+    }
+  },
+  {
+    "id": "detect-squares",
+    "title": "Detect Squares",
+    "section": "Math & Geometry",
+    "sectionOrder": 17,
+    "order": 8,
+    "difficulty": "Medium",
+    "topic": "Hash map / Geometry",
+    "functionName": "DetectSquares",
+    "signature": "class DetectSquares { add(point), count(point) }",
+    "params": [],
+    "classMethods": [
+      {
+        "name": "add",
+        "params": [{ "name": "point", "type": "int[]" }],
+        "returnType": "void"
+      },
+      {
+        "name": "count",
+        "params": [{ "name": "point", "type": "int[]" }],
+        "returnType": "int"
+      }
+    ],
+    "harness": "classDesign",
+    "statement": "Design a class supporting add(point) to store 2D integer points (with duplicates allowed) and count(point) to return how many positive-area axis-aligned squares can be formed using the query point and three stored points.",
+    "description": "Design a data structure for a 2D integer grid supporting two operations:\n\n- `add(point)` records a new point `[x, y]`. Duplicate points are kept and counted separately.\n- `count(point)` returns the number of distinct ways to pick three stored points that, together with the query `point`, form an axis-aligned square of positive area.",
+    "examples": [
+      {
+        "input": "[\"DetectSquares\",\"add\",\"add\",\"add\",\"count\",\"count\",\"add\",\"count\"], [[],[[3,10]],[[11,2]],[[3,2]],[[11,10]],[[14,8]],[[11,2]],[[11,10]]]",
+        "output": "[null,null,null,null,1,0,null,2]",
+        "explanation": "Adding a duplicate [11,2] doubles the number of valid squares for [11,10]"
+      }
+    ],
+    "constraints": [
+      "point.length == 2",
+      "0 ≤ x, y ≤ 1000",
+      "At most 3000 total calls to add and count"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["DetectSquares", "add", "add", "add", "count", "count", "add", "count"],
+          [[], [[3, 10]], [[11, 2]], [[3, 2]], [[11, 10]], [[14, 8]], [[11, 2]], [[11, 10]]]
+        ],
+        "expected": [null, null, null, null, 1, 0, null, 2]
+      },
+      {
+        "args": [
+          ["DetectSquares", "add", "add", "add", "add", "count"],
+          [[], [[0, 0]], [[0, 2]], [[2, 0]], [[2, 2]], [[0, 0]]]
+        ],
+        "expected": [null, null, null, null, null, 1]
+      },
+      {
+        "args": [
+          ["DetectSquares", "add", "add", "add", "count"],
+          [[], [[0, 0]], [[0, 2]], [[3, 0]], [[3, 2]]]
+        ],
+        "expected": [null, null, null, null, 0]
+      },
+      {
+        "args": [
+          ["DetectSquares", "count", "add", "add", "add", "add", "add", "count"],
+          [[], [[1, 1]], [[1, 3]], [[3, 1]], [[3, 3]], [[1, 3]], [[3, 3]], [[1, 1]]]
+        ],
+        "expected": [null, 0, null, null, null, null, null, 4]
+      }
+    ],
+    "mentor": {
+      "insight": "Store point frequencies in a nested map (x -> y -> count). On count(qx, qy), iterate over every stored point sharing the same x (with y != qy); that fixes side length = |y - qy|, leaving only two possible opposite x-coordinates (qx - side and qx + side). Multiply the counts of the three other corners.",
+      "pitfalls": [
+        "Counting degenerate zero-area squares when a stored point equals the query point",
+        "Using a Set instead of frequency counts, which breaks when duplicate points exist",
+        "Forgetting to check both sides (qx - side and qx + side) of the vertical segment",
+        "Checking axis-aligned rectangles instead of enforcing equal width and height"
+      ],
+      "hint_ladder": [
+        "Once you pick the query point and one other point forming a vertical edge of the square, how many choices remain for the other two corners?",
+        "Because duplicate points count separately, what should you store instead of a Set of coordinates?",
+        "Group frequencies in a map from x to (y -> count). For each (qx, y) with y != qy, compute side = |y - qy| and add count(qx,y) * count(nx,qy) * count(nx,y) for nx = qx ± side."
+      ],
+      "optimal": "add is O(1); count is O(points sharing x) (at most O(n)); O(n) space.",
+      "keyterms": ["hash map", "multiplicity", "axis-aligned square", "diagonal"]
+    }
+  }
+]

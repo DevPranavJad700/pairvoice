@@ -1,0 +1,485 @@
+[
+  {
+    "id": "implement-trie-ii-counts",
+    "title": "Implement Trie II (Prefix Tree with Counts)",
+    "section": "Tries",
+    "sectionOrder": 17,
+    "order": 4,
+    "difficulty": "Medium",
+    "topic": "Trie",
+    "subtopic": "Theory & Problems",
+    "functionName": "TrieII",
+    "signature": "class TrieII { insert(word); countWordsEqualTo(word); countWordsStartingWith(prefix); erase(word) }",
+    "params": [],
+    "classMethods": [
+      {
+        "name": "insert",
+        "params": [{ "name": "word", "type": "string" }],
+        "returnType": "void"
+      },
+      {
+        "name": "countWordsEqualTo",
+        "params": [{ "name": "word", "type": "string" }],
+        "returnType": "int"
+      },
+      {
+        "name": "countWordsStartingWith",
+        "params": [{ "name": "prefix", "type": "string" }],
+        "returnType": "int"
+      },
+      {
+        "name": "erase",
+        "params": [{ "name": "word", "type": "string" }],
+        "returnType": "void"
+      }
+    ],
+    "harness": "classDesign",
+    "statement": "Implement TrieII supporting duplicate insertions, exact word counts, prefix counts, and single-occurrence deletion over lowercase English letters.",
+    "description": "Implement the `TrieII` prefix tree class that tracks multiplicity for words and prefixes:\n- `insert(word)` inserts one copy of `word` into the trie.\n- `countWordsEqualTo(word)` returns how many copies of `word` are currently stored.\n- `countWordsStartingWith(prefix)` returns how many stored words (counting duplicates) begin with `prefix`.\n- `erase(word)` removes one copy of `word` from the trie. Each `erase(word)` call is guaranteed to refer to a word currently present at least once in the trie.",
+    "examples": [
+      {
+        "input": "[\"TrieII\",\"insert\",\"insert\",\"countWordsEqualTo\",\"countWordsStartingWith\",\"erase\",\"countWordsEqualTo\",\"countWordsStartingWith\",\"erase\",\"countWordsStartingWith\"] / [[],[\"apple\"],[\"apple\"],[\"apple\"],[\"app\"],[\"apple\"],[\"apple\"],[\"app\"],[\"apple\"],[\"app\"]]",
+        "output": "[null,null,null,2,2,null,1,1,null,0]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ word.length, prefix.length ≤ 2000",
+      "word and prefix contain only lowercase English letters",
+      "At most 3 × 10⁴ total calls",
+      "Every erase(word) is guaranteed to target a word with countWordsEqualTo(word) ≥ 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          [
+            "TrieII",
+            "insert",
+            "insert",
+            "countWordsEqualTo",
+            "countWordsStartingWith",
+            "erase",
+            "countWordsEqualTo",
+            "countWordsStartingWith",
+            "erase",
+            "countWordsStartingWith"
+          ],
+          [[], ["apple"], ["apple"], ["apple"], ["app"], ["apple"], ["apple"], ["app"], ["apple"], ["app"]]
+        ],
+        "expected": [null, null, null, 2, 2, null, 1, 1, null, 0]
+      },
+      {
+        "args": [
+          [
+            "TrieII",
+            "insert",
+            "insert",
+            "insert",
+            "countWordsEqualTo",
+            "countWordsEqualTo",
+            "countWordsStartingWith",
+            "countWordsStartingWith",
+            "erase",
+            "countWordsEqualTo",
+            "countWordsStartingWith",
+            "erase",
+            "countWordsEqualTo",
+            "countWordsStartingWith"
+          ],
+          [[], ["app"], ["apple"], ["apps"], ["app"], ["ap"], ["app"], ["a"], ["app"], ["app"], ["app"], ["apple"], ["apple"], ["app"]]
+        ],
+        "expected": [null, null, null, null, 1, 0, 3, 3, null, 0, 2, null, 0, 1]
+      },
+      {
+        "args": [
+          [
+            "TrieII",
+            "countWordsEqualTo",
+            "countWordsStartingWith",
+            "insert",
+            "erase",
+            "countWordsEqualTo",
+            "countWordsStartingWith",
+            "insert",
+            "insert",
+            "countWordsEqualTo",
+            "countWordsStartingWith"
+          ],
+          [[], ["a"], ["a"], ["a"], ["a"], ["a"], ["a"], ["a"], ["ab"], ["a"], ["a"]]
+        ],
+        "expected": [null, 0, 0, null, null, 0, 0, null, null, 1, 2]
+      },
+      {
+        "args": [
+          [
+            "TrieII",
+            "insert",
+            "insert",
+            "insert",
+            "insert",
+            "countWordsStartingWith",
+            "countWordsEqualTo",
+            "erase",
+            "countWordsStartingWith",
+            "countWordsEqualTo",
+            "erase",
+            "countWordsStartingWith",
+            "countWordsEqualTo",
+            "countWordsStartingWith"
+          ],
+          [[], ["coding"], ["code"], ["coder"], ["coding"], ["cod"], ["coding"], ["coding"], ["cod"], ["coding"], ["code"], ["cod"], ["code"], ["coding"]]
+        ],
+        "expected": [null, null, null, null, null, 4, 2, null, 3, 1, null, 2, 0, 1]
+      },
+      {
+        "args": [
+          [
+            "TrieII",
+            "insert",
+            "insert",
+            "insert",
+            "erase",
+            "countWordsEqualTo",
+            "countWordsStartingWith",
+            "countWordsEqualTo",
+            "countWordsStartingWith",
+            "erase",
+            "countWordsEqualTo",
+            "countWordsStartingWith"
+          ],
+          [[], ["car"], ["card"], ["dog"], ["card"], ["card"], ["car"], ["car"], ["d"], ["car"], ["car"], ["c"]]
+        ],
+        "expected": [null, null, null, null, null, 0, 1, 1, 1, null, 0, 0]
+      },
+      {
+        "args": [
+          [
+            "TrieII",
+            "insert",
+            "insert",
+            "insert",
+            "countWordsEqualTo",
+            "countWordsStartingWith",
+            "erase",
+            "erase",
+            "countWordsEqualTo",
+            "countWordsStartingWith",
+            "insert",
+            "countWordsEqualTo"
+          ],
+          [[], ["x"], ["x"], ["x"], ["x"], ["x"], ["x"], ["x"], ["x"], ["x"], ["xyz"], ["x"]]
+        ],
+        "expected": [null, null, null, null, 3, 3, null, null, 1, 1, null, 1]
+      }
+    ],
+    "mentor": {
+      "insight": "Replace the single isEnd boolean from a basic trie with two integer counters on every node: prefixCount (how many active words pass through this node) and endCount (how many active words terminate here). insert increments both along the path and at the end; erase decrements them and can delete child edges whose prefixCount reaches zero.",
+      "pitfalls": [
+        "Using booleans instead of integer counters loses duplicate counts when the same word is inserted multiple times",
+        "Decrementing prefixCount during erase without checking that the word exists can corrupt counts if inputs were unguarded",
+        "Deleting a node simply because endCount hits 0 destroys longer words sharing that prefix; only unlink a child when prefixCount hits 0"
+      ],
+      "hint_ladder": [
+        "In a basic trie, why does a boolean isEnd fail once duplicate insertions and deletions are allowed?",
+        "Which two counters per node let you answer both countWordsEqualTo and countWordsStartingWith in O(L) without scanning subtrees?",
+        "Store { children, prefixCount: 0, endCount: 0 } at each node. On insert, walk chars creating missing children and incrementing next.prefixCount, then increment node.endCount. On erase, verify the word exists, decrement prefixCount along the path (deleting a child when it hits 0), and decrement endCount at the terminal node."
+      ],
+      "optimal": "O(L) time per operation (L = string length); O(total characters currently stored) space.",
+      "keyterms": ["trie", "prefixCount", "endCount", "duplicate counts", "erase"]
+    }
+  },
+  {
+    "id": "longest-word-with-all-prefixes",
+    "title": "Longest Word with All Prefixes",
+    "section": "Tries",
+    "sectionOrder": 17,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Trie",
+    "subtopic": "Theory & Problems",
+    "functionName": "completeString",
+    "signature": "function completeString(words)",
+    "params": [
+      { "name": "words", "type": "string[]" }
+    ],
+    "returnType": "string",
+    "harness": "function",
+    "statement": "Return the longest word in words whose every non-empty prefix is also in words, breaking ties lexicographically, or empty string if none exists.",
+    "description": "Given an array of lowercase English strings `words`, find the longest string `w` in `words` such that every non-empty prefix of `w` is also present in `words`.\n\nIf several valid strings share the maximum length, return the lexicographically smallest one. If no word qualifies, return `\"\"`.",
+    "examples": [
+      {
+        "input": "words = [\"n\",\"ni\",\"nin\",\"ninj\",\"ninja\",\"ninga\"]",
+        "output": "\"ninja\"",
+        "explanation": "Every non-empty prefix of \"ninja\" is in the array, whereas \"ninga\" is missing \"ning\"."
+      },
+      {
+        "input": "words = [\"ab\",\"abc\",\"bp\"]",
+        "output": "\"\"",
+        "explanation": "No single-character prefix is present, so no word has all of its prefixes."
+      }
+    ],
+    "constraints": [
+      "0 ≤ words.length ≤ 10⁵",
+      "1 ≤ words[i].length ≤ 1000",
+      "Total characters across words ≤ 10⁵",
+      "words[i] contains only lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [["n", "ni", "nin", "ninj", "ninja", "ninga"]],
+        "expected": "ninja"
+      },
+      {
+        "args": [["a", "banana", "app", "appl", "ap", "apply", "apple"]],
+        "expected": "apple"
+      },
+      {
+        "args": [["ab", "abc", "bp"]],
+        "expected": ""
+      },
+      {
+        "args": [[]],
+        "expected": ""
+      },
+      {
+        "args": [["z", "c", "m"]],
+        "expected": "c"
+      },
+      {
+        "args": [["a", "ab", "b", "ba"]],
+        "expected": "ab"
+      },
+      {
+        "args": [["a", "a", "ab", "ab", "abc", "abc"]],
+        "expected": "abc"
+      },
+      {
+        "args": [["a", "ab", "abcd", "b", "bc", "bcd"]],
+        "expected": "bcd"
+      }
+    ],
+    "mentor": {
+      "insight": "Insert all strings into a trie marking isEnd at each word's terminal node. A word has all non-empty prefixes present if and only if every node along its path below the root has isEnd set to true. Checking this during a DFS (visiting children from 'a' to 'z') or per word yields the longest valid word with lexicographic tie-breaking.",
+      "pitfalls": [
+        "Forgetting to check the first character node (requiring isEnd on every node along the path, not only the last)",
+        "Breaking equal-length ties in favor of the later word instead of the lexicographically smaller one",
+        "Mutating the prefix buffer incorrectly during DFS backtracking"
+      ],
+      "hint_ladder": [
+        "After inserting all words into a trie, what property do the nodes along a valid word's path share?",
+        "How can you guarantee the first longest word discovered at any depth is automatically lexicographically smallest?",
+        "Build a trie with isEnd flags. Run DFS from the root only descending into child nodes where child.isEnd === true, iterating characters 'a' through 'z' in sorted order. Update best only when current.length > best.length."
+      ],
+      "optimal": "O(total characters across words) time and space.",
+      "keyterms": ["trie", "all prefixes", "isEnd", "lexicographic tie-breaking", "DFS"]
+    }
+  },
+  {
+    "id": "count-distinct-substrings-trie",
+    "title": "Count Distinct Substrings",
+    "section": "Tries",
+    "sectionOrder": 17,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Trie",
+    "subtopic": "Theory & Problems",
+    "functionName": "countDistinctSubstrings",
+    "signature": "function countDistinctSubstrings(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count the total number of distinct substrings of s, explicitly including the empty substring \"\".",
+    "description": "Given a string `s` of lowercase English letters, return the total number of distinct substrings of `s`, **including the empty substring `\"\"`**.\n\nA substring is any contiguous slice of `s`. Duplicate occurrences of the same substring count only once.",
+    "examples": [
+      {
+        "input": "s = \"abab\"",
+        "output": "8",
+        "explanation": "The distinct substrings are \"\", \"a\", \"b\", \"ab\", \"ba\", \"aba\", \"bab\", and \"abab\"."
+      },
+      {
+        "input": "s = \"\"",
+        "output": "1",
+        "explanation": "Only the empty substring \"\" exists."
+      }
+    ],
+    "constraints": [
+      "0 ≤ s.length ≤ 1000",
+      "s contains only lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["abab"], "expected": 8 },
+      { "args": ["aa"], "expected": 3 },
+      { "args": [""], "expected": 1 },
+      { "args": ["a"], "expected": 2 },
+      { "args": ["abc"], "expected": 7 },
+      { "args": ["abcd"], "expected": 11 },
+      { "args": ["sds"], "expected": 6 },
+      { "args": ["aaaaa"], "expected": 6 },
+      { "args": ["ababa"], "expected": 10 },
+      { "args": ["abcab"], "expected": 13 }
+    ],
+    "mentor": {
+      "insight": "Every substring of s is a prefix of some suffix of s. Inserting every suffix s[i..] into a trie creates exactly one node per unique non-empty substring, so counting newly created nodes plus 1 for the root (the empty substring \"\") gives the exact total without storing full substring copies in a hash set.",
+      "pitfalls": [
+        "Forgetting to add 1 for the empty substring \"\", returning one less than expected",
+        "Building a hash set of all sliced substrings takes O(n^3) time and memory in worst case",
+        "Returning n*(n+1)/2 + 1 directly ignores repeated substrings"
+      ],
+      "hint_ladder": [
+        "How does every contiguous substring s[i..j] relate to the suffix starting at index i?",
+        "When you insert all suffixes s[i..] into a trie, what does each distinct node below the root represent?",
+        "Start with an empty trie root and count = 1 (for \"\"). For each starting index i from 0 to s.length - 1, walk from root through s[i..s.length - 1], creating missing child nodes and incrementing count each time a new node is allocated."
+      ],
+      "optimal": "O(n²) time and O(n²) worst-case space using a suffix trie (O(n) is possible with suffix automaton or suffix array + LCP).",
+      "keyterms": ["trie", "suffixes", "distinct substrings", "empty substring", "node count"]
+    }
+  },
+  {
+    "id": "maximum-xor-of-two-numbers",
+    "title": "Maximum XOR of Two Numbers in an Array",
+    "section": "Tries",
+    "sectionOrder": 17,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "Bitwise Trie",
+    "subtopic": "Theory & Problems",
+    "functionName": "findMaximumXOR",
+    "signature": "function findMaximumXOR(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the maximum bitwise XOR of any two elements nums[i] ^ nums[j] (0 ≤ i, j < n) in an array of non-negative 31-bit integers.",
+    "description": "Given an integer array `nums` of non-negative 31-bit integers, return the maximum value of `nums[i] ^ nums[j]` over all index pairs `0 ≤ i, j < nums.length`.\n\nIf `nums` contains only one element, the only pair is `(0, 0)`, so the answer is `0`.",
+    "examples": [
+      {
+        "input": "nums = [3,10,5,25,2,8]",
+        "output": "28",
+        "explanation": "5 ^ 25 = 28, which is the largest XOR achievable from any pair."
+      },
+      {
+        "input": "nums = [42]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 2 × 10⁵",
+      "0 ≤ nums[i] ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 10, 5, 25, 2, 8]], "expected": 28 },
+      { "args": [[14, 70, 53, 83, 49, 91, 36, 80, 92, 51, 66, 70]], "expected": 127 },
+      { "args": [[0]], "expected": 0 },
+      { "args": [[42]], "expected": 0 },
+      { "args": [[7, 7, 7]], "expected": 0 },
+      { "args": [[0, 1]], "expected": 1 },
+      { "args": [[8, 10, 2]], "expected": 10 },
+      { "args": [[0, 2147483647]], "expected": 2147483647 },
+      { "args": [[1073741824, 1073741823]], "expected": 2147483647 },
+      { "args": [[4, 6, 7]], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "Insert the fixed-width 31-bit binary representation (MSB bit 30 down to LSB bit 0) of each number into a binary trie. To maximize XOR for a number x, greedily traverse the opposite bit branch (1 - bit) whenever it exists so higher-order bits are set to 1 first.",
+      "pitfalls": [
+        "Scanning from LSB to MSB instead of MSB (bit 30) down to LSB fails to prioritize higher powers of two",
+        "Using 1 << 31 produces a negative signed 32-bit integer in JavaScript; start at bit 30 for non-negative 31-bit ints",
+        "Forgetting that a single-element array produces 0 (self-XOR)"
+      ],
+      "hint_ladder": [
+        "When comparing two candidate XOR results, why does winning at a higher bit position beat winning all lower bits combined?",
+        "If all numbers are padded to 31 bits (bit 30 down to bit 0), what branch should you prefer in a binary trie when querying x?",
+        "Insert each num into a binary trie where each node has two slots [child0, child1] for bits 30..0. For each x, walk from root taking child[1 - bit] if present (adding 1 << b to xor) and otherwise falling back to child[bit]; track the global maximum."
+      ],
+      "optimal": "O(n × B) time and space where B = 31 bits (linear in n for fixed integer width).",
+      "keyterms": ["bitwise trie", "MSB-first", "greedy XOR", "31-bit integer", "binary prefix"]
+    }
+  },
+  {
+    "id": "maximum-xor-with-element-queries",
+    "title": "Maximum XOR With an Element From Array",
+    "section": "Tries",
+    "sectionOrder": 17,
+    "order": 8,
+    "difficulty": "Hard",
+    "topic": "Bitwise Trie",
+    "subtopic": "Theory & Problems",
+    "functionName": "maximizeXor",
+    "signature": "function maximizeXor(nums, queries)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "queries", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Answer each query [xi, mi] with the maximum xi ^ num over all num in nums with num ≤ mi, or -1 if no such element exists.",
+    "description": "You are given an array `nums` of non-negative 31-bit integers and a list of queries `queries`, where `queries[i] = [xi, mi]`.\n\nReturn an array `answer` of the same length as `queries`, where `answer[i]` is the maximum bitwise XOR `xi ^ num` among all elements `num` in `nums` satisfying `num ≤ mi`. If no element in `nums` is less than or equal to `mi`, set `answer[i] = -1`.",
+    "examples": [
+      {
+        "input": "nums = [0,1,2,3,4], queries = [[3,1],[1,3],[5,6]]",
+        "output": "[3,3,7]",
+        "explanation": "For [3,1] candidates are {0,1} (3^0=3); for [1,3] candidates are {0,1,2,3} (1^2=3); for [5,6] all elements qualify (5^2=7)."
+      },
+      {
+        "input": "nums = [5,2,4,6,6,3], queries = [[12,4],[8,1],[6,3]]",
+        "output": "[15,-1,5]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length, queries.length ≤ 10⁵",
+      "queries[i].length == 2",
+      "0 ≤ nums[i], xi, mi ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[0, 1, 2, 3, 4], [[3, 1], [1, 3], [5, 6]]],
+        "expected": [3, 3, 7]
+      },
+      {
+        "args": [[5, 2, 4, 6, 6, 3], [[12, 4], [8, 1], [6, 3]]],
+        "expected": [15, -1, 5]
+      },
+      {
+        "args": [[5, 10], [[3, 4], [0, 0]]],
+        "expected": [-1, -1]
+      },
+      {
+        "args": [[0, 8], [[7, 0], [7, 7], [7, 8]]],
+        "expected": [7, 7, 15]
+      },
+      {
+        "args": [[42], [[42, 42], [0, 41], [7, 100]]],
+        "expected": [0, -1, 45]
+      },
+      {
+        "args": [[10, 3, 10, 1, 7], [[4, 2], [4, 7], [4, 10], [4, 2]]],
+        "expected": [5, 7, 14, 5]
+      },
+      {
+        "args": [[1073741824, 1000000000, 0], [[2147483647, 0], [1073741823, 1073741824], [0, 2147483647]]],
+        "expected": [2147483647, 2147483647, 1073741824]
+      }
+    ],
+    "mentor": {
+      "insight": "Process the queries offline by sorting both nums ascending and queries by their upper bound mi ascending (preserving each query's original index). Advance a pointer inserting all nums[p] ≤ mi into a 31-bit bitwise trie; if nothing has been inserted yet answer -1, otherwise greedily query the trie MSB-first for maximum XOR with xi.",
+      "pitfalls": [
+        "Rebuilding the trie from scratch per query turns the algorithm into O(q × n × B)",
+        "Forgetting to map answers back to each query's original index after sorting queries by mi",
+        "Using strict '< mi' instead of '≤ mi', or forgetting to return -1 when the trie is still empty"
+      ],
+      "hint_ladder": [
+        "If you could answer the queries in any order, which ordering ensures you only ever insert into the bitwise trie and never delete?",
+        "How do you make sure each answer ends up at its original position in the output array?",
+        "Copy and sort nums ascending. Create indexed queries [xi, mi, idx] sorted by mi ascending. Maintain pointer p = 0; for each query, while p < nums.length && nums[p] <= mi, insert nums[p++] into the 31-bit trie. If p === 0 set ans[idx] = -1, else query max XOR with xi."
+      ],
+      "optimal": "O((n + q) × B + n log n + q log q) time with B = 31 bits; O(n × B + q) space.",
+      "keyterms": ["offline queries", "bitwise trie", "sorting", "MSB-first", "greedy XOR"]
+    }
+  }
+]

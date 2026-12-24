@@ -1,0 +1,435 @@
+[
+  {
+    "id": "insert-interval",
+    "title": "Insert Interval",
+    "section": "Intervals",
+    "sectionOrder": 16,
+    "order": 1,
+    "difficulty": "Medium",
+    "topic": "Intervals",
+    "functionName": "insert",
+    "signature": "function insert(intervals, newInterval)",
+    "params": [
+      { "name": "intervals", "type": "int[][]" },
+      { "name": "newInterval", "type": "int[]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Insert newInterval into a sorted list of non-overlapping intervals, merging any overlaps, and return the resulting sorted list.",
+    "description": "You are given an array of non-overlapping `intervals` sorted in ascending order by start time, where each entry is `[start, end]`, along with a `newInterval`.\n\nInsert `newInterval` into `intervals` so the result remains sorted by start time and has no overlapping intervals, merging any that overlap or touch. Return the updated array.",
+    "examples": [
+      {
+        "input": "intervals = [[1,3],[6,9]], newInterval = [2,5]",
+        "output": "[[1,5],[6,9]]"
+      },
+      {
+        "input": "intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]], newInterval = [4,8]",
+        "output": "[[1,2],[3,10],[12,16]]",
+        "explanation": "[4,8] overlaps [3,5], [6,7], and [8,10], merging into [3,10]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ intervals.length ≤ 10⁴",
+      "intervals[i].length == newInterval.length == 2",
+      "0 ≤ start ≤ end ≤ 10⁵",
+      "intervals is sorted by start and non-overlapping"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[1, 3], [6, 9]], [2, 5]],
+        "expected": [[1, 5], [6, 9]]
+      },
+      {
+        "args": [[[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8]],
+        "expected": [[1, 2], [3, 10], [12, 16]]
+      },
+      {
+        "args": [[], [5, 7]],
+        "expected": [[5, 7]]
+      },
+      {
+        "args": [[[3, 5], [8, 10]], [1, 2]],
+        "expected": [[1, 2], [3, 5], [8, 10]]
+      },
+      {
+        "args": [[[1, 5]], [2, 3]],
+        "expected": [[1, 5]]
+      }
+    ],
+    "mentor": {
+      "insight": "Because the input is already sorted and disjoint, partition it into three phases in one linear scan: intervals ending strictly before newInterval starts, intervals overlapping newInterval (absorb them with min start and max end), and intervals starting strictly after newInterval ends.",
+      "pitfalls": [
+        "Re-sorting after pushing costs O(n log n) when a single O(n) pass suffices",
+        "Forgetting to handle an empty intervals array or inserting at the very front or very end",
+        "Treating touching intervals like [1,3] and [3,5] as non-overlapping instead of using strict less-than"
+      ],
+      "hint_ladder": [
+        "Since the existing intervals are already sorted and non-overlapping, how does each interval relate to newInterval?",
+        "Can you split the scan into three clear cases: strictly before, overlapping, and strictly after?",
+        "Copy intervals with end < newStart, merge overlapping ones into [min(start), max(end)], push the merged interval, then append the rest."
+      ],
+      "optimal": "O(n) time, O(n) space for the output array.",
+      "keyterms": ["intervals", "three-phase scan", "overlap", "merge"]
+    }
+  },
+  {
+    "id": "merge-intervals",
+    "title": "Merge Intervals",
+    "section": "Intervals",
+    "sectionOrder": 16,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Sort and sweep",
+    "functionName": "merge",
+    "signature": "function merge(intervals)",
+    "params": [
+      { "name": "intervals", "type": "int[][]" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Merge all overlapping intervals and return them sorted by start. Touching intervals like [1,4] and [4,5] merge.",
+    "description": "Given an array of `intervals` where `intervals[i] = [start, end]`, merge all overlapping intervals.\n\nReturn the non-overlapping intervals that cover all the input intervals, sorted by start.",
+    "examples": [
+      {
+        "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+        "output": "[[1,6],[8,10],[15,18]]"
+      },
+      {
+        "input": "intervals = [[1,4],[4,5]]",
+        "output": "[[1,5]]",
+        "explanation": "Touching intervals merge"
+      }
+    ],
+    "constraints": [
+      "1 ≤ intervals.length ≤ 10⁴",
+      "start ≤ end"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[1, 3], [2, 6], [8, 10], [15, 18]]],
+        "expected": [[1, 6], [8, 10], [15, 18]]
+      },
+      {
+        "args": [[[1, 4], [4, 5]]],
+        "expected": [[1, 5]]
+      },
+      {
+        "args": [[[1, 4], [0, 4]]],
+        "expected": [[0, 4]]
+      },
+      {
+        "args": [[[1, 4], [2, 3]]],
+        "expected": [[1, 4]]
+      },
+      {
+        "args": [[[5, 6]]],
+        "expected": [[5, 6]]
+      }
+    ],
+    "mentor": {
+      "insight": "Sort by start. Then any overlap can only be with the last merged interval: if the current start is at most the last end, extend the end to the max; otherwise start a new interval.",
+      "pitfalls": [
+        "Not sorting first",
+        "Using the current end instead of the max end, for example [1,4] and [2,3]",
+        "Using strict less than, so touching intervals don't merge"
+      ],
+      "hint_ladder": [
+        "Would this be easier if the intervals arrived in some particular order?",
+        "After sorting by start, which previous interval could the current one possibly overlap with?",
+        "Keep a result list; compare each interval with the last one in the result, then either extend its end with max or push a new interval."
+      ],
+      "optimal": "O(n log n) for the sort, O(n) output.",
+      "keyterms": ["intervals", "sort", "overlap", "Math.max"]
+    }
+  },
+  {
+    "id": "non-overlapping-intervals",
+    "title": "Non-overlapping Intervals",
+    "section": "Intervals",
+    "sectionOrder": 16,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Greedy intervals",
+    "functionName": "eraseOverlapIntervals",
+    "signature": "function eraseOverlapIntervals(intervals)",
+    "params": [
+      { "name": "intervals", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of intervals to remove so the remaining intervals do not overlap. Touching intervals like [1,2] and [2,3] do not overlap.",
+    "description": "Given an array of `intervals` where `intervals[i] = [start, end]`, return the minimum number of intervals you must remove so that none of the remaining intervals overlap.\n\nIntervals that only share an endpoint, such as `[1, 2]` and `[2, 3]`, are considered non-overlapping.",
+    "examples": [
+      {
+        "input": "intervals = [[1,2],[2,3],[3,4],[1,3]]",
+        "output": "1",
+        "explanation": "Remove [1,3] to leave three non-overlapping intervals"
+      },
+      {
+        "input": "intervals = [[1,2],[1,2],[1,2]]",
+        "output": "2"
+      },
+      {
+        "input": "intervals = [[1,2],[2,3]]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ intervals.length ≤ 10⁵",
+      "intervals[i].length == 2",
+      "-5 × 10⁴ ≤ start < end ≤ 5 × 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[1, 2], [2, 3], [3, 4], [1, 3]]],
+        "expected": 1
+      },
+      {
+        "args": [[[1, 2], [1, 2], [1, 2]]],
+        "expected": 2
+      },
+      {
+        "args": [[[1, 2], [2, 3]]],
+        "expected": 0
+      },
+      {
+        "args": [[[1, 100], [11, 22], [1, 11], [2, 12]]],
+        "expected": 2
+      },
+      {
+        "args": [[[-5, -2], [-3, 0], [0, 3], [2, 5]]],
+        "expected": 2
+      }
+    ],
+    "mentor": {
+      "insight": "Minimizing removals is equivalent to maximizing the number of non-overlapping intervals kept. Greedily sort by end time (or sort by start and keep the smaller end on overlap) so you always leave the maximum room for future intervals.",
+      "pitfalls": [
+        "Sorting by start and keeping the current interval instead of the one with the smaller end",
+        "Treating touching endpoints like [1,2] and [2,3] as overlapping",
+        "Using DP in O(n squared) when the greedy choice is optimal and O(n log n)"
+      ],
+      "hint_ladder": [
+        "When two intervals overlap, which one should you throw away to leave the most room for later intervals?",
+        "Does sorting by start time or end time make that greedy choice immediate?",
+        "Sort by end time; keep a prevEnd, increment removed whenever start < prevEnd, otherwise update prevEnd to end."
+      ],
+      "optimal": "O(n log n) time for sorting, O(1) extra space (excluding sort).",
+      "keyterms": ["greedy", "earliest finish time", "intervals", "sort by end"]
+    }
+  },
+  {
+    "id": "meeting-rooms",
+    "title": "Meeting Rooms",
+    "section": "Intervals",
+    "sectionOrder": 16,
+    "order": 4,
+    "difficulty": "Easy",
+    "topic": "Intervals",
+    "functionName": "canAttendMeetings",
+    "signature": "function canAttendMeetings(intervals)",
+    "params": [
+      { "name": "intervals", "type": "int[][]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Given meeting time intervals [start, end], return true if one person can attend all meetings without any overlap. Back-to-back meetings are allowed.",
+    "description": "Given an array of meeting `intervals` where `intervals[i] = [start, end]`, determine whether a single person can attend every meeting.\n\nMeetings that meet at a boundary, like `[0, 8]` and `[8, 10]`, do not conflict.",
+    "examples": [
+      {
+        "input": "intervals = [[0,30],[5,10],[15,20]]",
+        "output": "false"
+      },
+      {
+        "input": "intervals = [[7,10],[2,4]]",
+        "output": "true"
+      }
+    ],
+    "constraints": [
+      "0 ≤ intervals.length ≤ 10⁴",
+      "intervals[i].length == 2",
+      "0 ≤ start < end ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[0, 30], [5, 10], [15, 20]]],
+        "expected": false
+      },
+      {
+        "args": [[[7, 10], [2, 4]]],
+        "expected": true
+      },
+      {
+        "args": [[[0, 8], [8, 10]]],
+        "expected": true
+      },
+      {
+        "args": [[]],
+        "expected": true
+      },
+      {
+        "args": [[[1, 5], [2, 3]]],
+        "expected": false
+      }
+    ],
+    "mentor": {
+      "insight": "Sort the meetings by start time. Once sorted, a conflict exists if and only if some meeting starts strictly before the previous meeting ends.",
+      "pitfalls": [
+        "Using <= instead of < so back-to-back meetings like [0,8] and [8,10] wrongly return false",
+        "Comparing every pair of meetings in O(n squared) instead of sorting first",
+        "Mutating the caller's input array when a shallow copy could avoid side effects"
+      ],
+      "hint_ladder": [
+        "If the meetings are arranged chronologically by start time, which pairs do you actually need to check?",
+        "After sorting by start, compare each meeting's start with the preceding meeting's end.",
+        "Return false immediately if sorted[i][0] < sorted[i - 1][1]; otherwise return true."
+      ],
+      "optimal": "O(n log n) time for sorting, O(1) extra space (or O(n) if copying before sort).",
+      "keyterms": ["intervals", "sort", "conflict detection", "back-to-back"]
+    }
+  },
+  {
+    "id": "meeting-rooms-ii",
+    "title": "Meeting Rooms II",
+    "section": "Intervals",
+    "sectionOrder": 16,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Sweep line",
+    "functionName": "minMeetingRooms",
+    "signature": "function minMeetingRooms(intervals)",
+    "params": [
+      { "name": "intervals", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of conference rooms required so all meetings can take place. Back-to-back meetings can reuse the same room.",
+    "description": "Given an array of meeting time `intervals` where `intervals[i] = [start, end]`, return the minimum number of conference rooms needed to host every meeting.\n\nA room vacated at time `t` can immediately host another meeting starting at time `t`.",
+    "examples": [
+      {
+        "input": "intervals = [[0,30],[5,10],[15,20]]",
+        "output": "2"
+      },
+      {
+        "input": "intervals = [[7,10],[2,4]]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "0 ≤ intervals.length ≤ 10⁴",
+      "intervals[i].length == 2",
+      "0 ≤ start < end ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[0, 30], [5, 10], [15, 20]]],
+        "expected": 2
+      },
+      {
+        "args": [[[7, 10], [2, 4]]],
+        "expected": 1
+      },
+      {
+        "args": [[[0, 8], [8, 10]]],
+        "expected": 1
+      },
+      {
+        "args": [[]],
+        "expected": 0
+      },
+      {
+        "args": [[[1, 10], [2, 7], [3, 19], [8, 12], [10, 20], [11, 30]]],
+        "expected": 4
+      }
+    ],
+    "mentor": {
+      "insight": "The minimum number of rooms equals the maximum number of meetings happening simultaneously. Either split starts and ends into two sorted arrays and sweep with two pointers, or sort by start and track active end times in a min-heap.",
+      "pitfalls": [
+        "Treating a meeting ending at t and another starting at t as overlapping instead of freeing the room first",
+        "Sorting without tracking multiple concurrent end times, which misses cases like [1,10], [2,7], [3,19]",
+        "Forgetting to return 0 when intervals is empty"
+      ],
+      "hint_ladder": [
+        "Instead of assigning specific rooms, what single number tells you how many rooms you need at peak load?",
+        "At any timestamp, how do start events and end events change the count of active meetings?",
+        "Sort all start times and end times separately; sweep with two pointers, incrementing active when start < end and decrementing when end <= start, tracking the max."
+      ],
+      "optimal": "O(n log n) time, O(n) space with two sorted arrays or a min-heap of end times.",
+      "keyterms": ["sweep line", "two pointers", "min-heap", "peak overlap"]
+    }
+  },
+  {
+    "id": "minimum-interval-to-include-each-query",
+    "title": "Minimum Interval to Include Each Query",
+    "section": "Intervals",
+    "sectionOrder": 16,
+    "order": 6,
+    "difficulty": "Hard",
+    "topic": "Sort + Min heap",
+    "functionName": "minInterval",
+    "signature": "function minInterval(intervals, queries)",
+    "params": [
+      { "name": "intervals", "type": "int[][]" },
+      { "name": "queries", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "For each query q, return the size (right - left + 1) of the smallest interval [left, right] containing q, or -1 if none contains it.",
+    "description": "You are given a 2D array `intervals` where `intervals[i] = [left, right]` has inclusive length `right - left + 1`, and an integer array `queries`.\n\nFor each query value `q`, find the minimum size among all intervals such that `left ≤ q ≤ right`, or `-1` if no such interval exists. Return the answers in the original order of `queries`.",
+    "examples": [
+      {
+        "input": "intervals = [[1,4],[2,4],[3,6],[4,4]], queries = [2,3,4,5]",
+        "output": "[3,3,1,4]"
+      },
+      {
+        "input": "intervals = [[2,3],[2,5],[1,8],[20,25]], queries = [2,19,5,22]",
+        "output": "[2,-1,4,6]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ intervals.length ≤ 10⁵",
+      "1 ≤ queries.length ≤ 10⁵",
+      "1 ≤ left ≤ right ≤ 10⁷",
+      "1 ≤ queries[j] ≤ 10⁷"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[1, 4], [2, 4], [3, 6], [4, 4]], [2, 3, 4, 5]],
+        "expected": [3, 3, 1, 4]
+      },
+      {
+        "args": [[[2, 3], [2, 5], [1, 8], [20, 25]], [2, 19, 5, 22]],
+        "expected": [2, -1, 4, 6]
+      },
+      {
+        "args": [[[1, 10], [3, 4], [5, 5]], [5, 1, 3, 11, 3]],
+        "expected": [1, 10, 2, -1, 2]
+      },
+      {
+        "args": [[[10, 20]], [1, 9, 10, 20, 21]],
+        "expected": [-1, -1, 11, 11, -1]
+      }
+    ],
+    "mentor": {
+      "insight": "Process queries offline in sorted order alongside intervals sorted by start. Push every interval that has started by query q into a min-heap keyed by length (breaking ties or storing end time), then pop expired intervals whose end < q; the heap top is the smallest valid interval for q.",
+      "pitfalls": [
+        "Scanning all intervals per query is O(n * q) and times out on large inputs",
+        "Overwriting results when queries contains duplicate values if you store answers in a map keyed only by value (still works if deterministic, or better yet sort [query, originalIndex] pairs)",
+        "Forgetting inclusive length is right - left + 1, not right - left",
+        "Popping only once instead of a while loop for expired intervals at the top of the heap"
+      ],
+      "hint_ladder": [
+        "If you answer the queries in ascending order instead of their given order, what becomes easy to maintain?",
+        "As the query value moves right, intervals become active when left <= q and expire when right < q. What structure gives you the shortest active interval?",
+        "Sort intervals by left and queries as [q, idx] pairs; for each q push [len, right] for all intervals with left <= q, pop while heap top has right < q, then read the top."
+      ],
+      "optimal": "O((n + q) log n + q log q) time, O(n + q) space.",
+      "keyterms": ["offline queries", "min-heap", "priority queue", "intervals", "sort"]
+    }
+  }
+]

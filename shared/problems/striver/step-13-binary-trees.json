@@ -1,0 +1,1136 @@
+[
+  {
+    "id": "binary-tree-preorder-traversal",
+    "title": "Binary Tree Preorder Traversal",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Tree DFS",
+    "subtopic": "Traversals",
+    "functionName": "preorderTraversal",
+    "signature": "function preorderTraversal(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Return the preorder traversal (root, left, right) of a binary tree's node values.",
+    "description": "Given the `root` of a binary tree, return an array of its node values visited in **preorder** sequence: visit the current node first, then traverse its left subtree, and finally traverse its right subtree.",
+    "examples": [
+      {
+        "input": "root = [1,null,2,3]",
+        "output": "[1,2,3]"
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,8,null,null,6,7,9]",
+        "output": "[1,2,4,5,6,7,3,8,9]"
+      },
+      {
+        "input": "root = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 100",
+      "-100 ≤ Node.val ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, null, 2, 3]], "expected": [1, 2, 3] },
+      { "args": [[1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9]], "expected": [1, 2, 4, 5, 6, 7, 3, 8, 9] },
+      { "args": [[]], "expected": [] },
+      { "args": [[1]], "expected": [1] },
+      { "args": [[1, 2, null, 3, null, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[1, null, 2, null, 3, null, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[-5, 3, -2, 3, 0]], "expected": [-5, 3, 3, 0, -2] },
+      { "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": [1, 2, 4, 5, 3, 6, 7] }
+    ],
+    "mentor": {
+      "insight": "Preorder processes each node immediately upon arrival before descending left and then right. You can write it recursively or iteratively with a stack by pushing the right child before the left so left is popped first.",
+      "pitfalls": [
+        "In the iterative version, pushing left before right yields root-right-left instead of root-left-right",
+        "Forgetting to return [] when root is null or pushing null children onto the stack",
+        "Mutating a global result array outside the function breaks repeated test runs"
+      ],
+      "hint_ladder": [
+        "In what order should the root, left subtree, and right subtree be recorded?",
+        "If you replace the call stack with an explicit LIFO stack, which child must be pushed first so the other is popped next?",
+        "Record node.val, push node.right if present, then push node.left if present; repeat until the stack is empty."
+      ],
+      "optimal": "O(n) time, O(h) space (recursive stack or explicit stack); Morris traversal reduces extra space to O(1).",
+      "keyterms": ["preorder", "DFS", "stack", "LIFO", "Morris traversal"]
+    }
+  },
+  {
+    "id": "binary-tree-inorder-traversal",
+    "title": "Binary Tree Inorder Traversal",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Tree DFS",
+    "subtopic": "Traversals",
+    "functionName": "inorderTraversal",
+    "signature": "function inorderTraversal(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Return the inorder traversal (left, root, right) of a binary tree's node values.",
+    "description": "Given the `root` of a binary tree, return an array of its node values visited in **inorder** sequence: traverse the left subtree first, then record the current node's value, and finally traverse its right subtree.",
+    "examples": [
+      {
+        "input": "root = [1,null,2,3]",
+        "output": "[1,3,2]"
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,8,null,null,6,7,9]",
+        "output": "[4,2,6,5,7,1,3,9,8]"
+      },
+      {
+        "input": "root = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 100",
+      "-100 ≤ Node.val ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, null, 2, 3]], "expected": [1, 3, 2] },
+      { "args": [[1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9]], "expected": [4, 2, 6, 5, 7, 1, 3, 9, 8] },
+      { "args": [[]], "expected": [] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[1, 2, null, 3, null, 4]], "expected": [4, 3, 2, 1] },
+      { "args": [[1, null, 2, null, 3, null, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[4, 2, 6, 1, 3, 5, 7]], "expected": [1, 2, 3, 4, 5, 6, 7] },
+      { "args": [[-1, -3, 2, -4, -2]], "expected": [-4, -3, -2, -1, 2] }
+    ],
+    "mentor": {
+      "insight": "Inorder finishes the entire left spine before recording a node and stepping into its right subtree. Iteratively, keep pushing left links until null, pop and emit the node, then pivot to node.right.",
+      "pitfalls": [
+        "Stopping the iterative loop when cur becomes null while the stack is still non-empty (or vice versa)",
+        "Forgetting to set cur = node.right after popping and recording a node",
+        "Emitting the node when pushing it onto the stack instead of when popping it"
+      ],
+      "hint_ladder": [
+        "Before emitting any node, which descendants must already have been visited?",
+        "Using a cursor and a stack, how do you walk all the way down the left side before visiting a node?",
+        "Loop while cur || stack.length: push cur and advance cur = cur.left while non-null; else pop node, append node.val, and set cur = node.right."
+      ],
+      "optimal": "O(n) time, O(h) space (recursive or iterative stack); O(1) extra space with Morris threading.",
+      "keyterms": ["inorder", "DFS", "left spine", "stack", "Morris traversal"]
+    }
+  },
+  {
+    "id": "binary-tree-postorder-traversal",
+    "title": "Binary Tree Postorder Traversal",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 3,
+    "difficulty": "Easy",
+    "topic": "Tree DFS",
+    "subtopic": "Traversals",
+    "functionName": "postorderTraversal",
+    "signature": "function postorderTraversal(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Return the postorder traversal (left, right, root) of a binary tree's node values.",
+    "description": "Given the `root` of a binary tree, return an array of its node values visited in **postorder** sequence: traverse the left subtree, then the right subtree, and finally record the current node's value.",
+    "examples": [
+      {
+        "input": "root = [1,null,2,3]",
+        "output": "[3,2,1]"
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,8,null,null,6,7,9]",
+        "output": "[4,6,7,5,2,9,8,3,1]"
+      },
+      {
+        "input": "root = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 100",
+      "-100 ≤ Node.val ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, null, 2, 3]], "expected": [3, 2, 1] },
+      { "args": [[1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9]], "expected": [4, 6, 7, 5, 2, 9, 8, 3, 1] },
+      { "args": [[]], "expected": [] },
+      { "args": [[7]], "expected": [7] },
+      { "args": [[1, 2, null, 3, null, 4]], "expected": [4, 3, 2, 1] },
+      { "args": [[1, null, 2, null, 3, null, 4]], "expected": [4, 3, 2, 1] },
+      { "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": [4, 5, 2, 6, 7, 3, 1] },
+      { "args": [[-1, 2, -3, -4, 5]], "expected": [-4, 5, 2, -3, -1] }
+    ],
+    "mentor": {
+      "insight": "Postorder is the exact reverse of root-right-left preorder. Iteratively, you can either reverse a modified preorder (push left then right), or track lastVisited on a single stack to emit each parent only after its right subtree completes.",
+      "pitfalls": [
+        "In the single-stack version, failing to track lastVisited causes an infinite loop revisiting the right child",
+        "Reversing a standard root-left-right preorder produces right-left-root instead of left-right-root",
+        "Forgetting to guard against an empty root"
+      ],
+      "hint_ladder": [
+        "What sequence do you get if you reverse left-right-root?",
+        "How can you generate root-right-left using a single stack, just like iterative preorder?",
+        "Push root, pop node, append node.val, then push left before right; reverse the collected array at the end (or use lastVisited for direct emission)."
+      ],
+      "optimal": "O(n) time, O(h) space (single stack with lastVisited) or O(n) space (reverse root-right-left).",
+      "keyterms": ["postorder", "DFS", "lastVisited", "reverse preorder", "stack"]
+    }
+  },
+  {
+    "id": "all-dfs-traversals",
+    "title": "All DFS Traversals in One Pass",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Tree DFS",
+    "subtopic": "Traversals",
+    "functionName": "allTraversals",
+    "signature": "function allTraversals(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[][]",
+    "harness": "treeNode",
+    "statement": "Compute preorder, inorder, and postorder traversals of a binary tree and return [preorder, inorder, postorder].",
+    "description": "Given the `root` of a binary tree, compute all three depth-first traversals and return them together as `[preorder, inorder, postorder]`.\n\nFor an empty tree, return `[[], [], []]`.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "[[1,2,4,5,3,6,7],[4,2,5,1,6,3,7],[4,5,2,6,7,3,1]]"
+      },
+      {
+        "input": "root = []",
+        "output": "[[],[],[]]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁴ ≤ Node.val ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[1, 2, 3, 4, 5, 6, 7]],
+        "expected": [[1, 2, 4, 5, 3, 6, 7], [4, 2, 5, 1, 6, 3, 7], [4, 5, 2, 6, 7, 3, 1]]
+      },
+      {
+        "args": [[]],
+        "expected": [[], [], []]
+      },
+      {
+        "args": [[9]],
+        "expected": [[9], [9], [9]]
+      },
+      {
+        "args": [[1, 2, 3]],
+        "expected": [[1, 2, 3], [2, 1, 3], [2, 3, 1]]
+      },
+      {
+        "args": [[1, 2, 3, 4, 5, null, 6]],
+        "expected": [[1, 2, 4, 5, 3, 6], [4, 2, 5, 1, 3, 6], [4, 5, 2, 6, 3, 1]]
+      },
+      {
+        "args": [[1, 2, null, 3, null, 4]],
+        "expected": [[1, 2, 3, 4], [4, 3, 2, 1], [4, 3, 2, 1]]
+      },
+      {
+        "args": [[1, null, 2, null, 3, null, 4]],
+        "expected": [[1, 2, 3, 4], [1, 2, 3, 4], [4, 3, 2, 1]]
+      },
+      {
+        "args": [[-1, 0, 2, null, -3, 4]],
+        "expected": [[-1, 0, -3, 2, 4], [0, -3, -1, 4, 2], [-3, 0, 4, 2, -1]]
+      }
+    ],
+    "mentor": {
+      "insight": "Every node is entered three times during a single DFS walk: on entry (preorder), after finishing its left subtree (inorder), and after finishing its right subtree (postorder). Track a `[node, state]` pair with state 1, 2, 3 on one stack to collect all three in a single pass.",
+      "pitfalls": [
+        "Returning [] instead of [[], [], []] when root is null",
+        "Returning the three arrays in the wrong order instead of [preorder, inorder, postorder]",
+        "In the single-stack state machine, failing to re-push the node with state + 1 before pushing the child"
+      ],
+      "hint_ladder": [
+        "At what three moments relative to its left and right subtrees does DFS visit each node?",
+        "If each stack entry stores [node, state] where state is 1, 2, or 3, what happens in each state?",
+        "State 1: append to preorder, re-push [node, 2], push [left, 1]. State 2: append to inorder, re-push [node, 3], push [right, 1]. State 3: append to postorder."
+      ],
+      "optimal": "O(n) time (each node touched 3 times), O(n) space including the output arrays (O(h) stack space).",
+      "keyterms": ["preorder", "inorder", "postorder", "state machine", "single pass DFS"]
+    }
+  },
+  {
+    "id": "binary-tree-zigzag-level-order",
+    "title": "Binary Tree Zigzag Level Order Traversal",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Tree BFS",
+    "subtopic": "Traversals",
+    "functionName": "zigzagLevelOrder",
+    "signature": "function zigzagLevelOrder(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[][]",
+    "harness": "treeNode",
+    "statement": "Return level-order node values alternating direction on each level: left-to-right, then right-to-left, and so on.",
+    "description": "Given the `root` of a binary tree, return the **zigzag level-order** traversal of its node values. Traverse level 0 from left to right, level 1 from right to left, and keep alternating direction for every subsequent level.",
+    "examples": [
+      {
+        "input": "root = [3,9,20,null,null,15,7]",
+        "output": "[[3],[20,9],[15,7]]"
+      },
+      {
+        "input": "root = [1]",
+        "output": "[[1]]"
+      },
+      {
+        "input": "root = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 2000",
+      "-100 ≤ Node.val ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 9, 20, null, null, 15, 7]], "expected": [[3], [20, 9], [15, 7]] },
+      { "args": [[1]], "expected": [[1]] },
+      { "args": [[]], "expected": [] },
+      { "args": [[1, 2, 3, 4, null, null, 5]], "expected": [[1], [3, 2], [4, 5]] },
+      { "args": [[1, 2, 3, 4, 5, 6, 7, 8, 9, null, 10, null, null, 11, 12]], "expected": [[1], [3, 2], [4, 5, 6, 7], [12, 11, 10, 9, 8]] },
+      { "args": [[1, 2]], "expected": [[1], [2]] },
+      { "args": [[0, -1, 2, -3, 4, null, -5]], "expected": [[0], [2, -1], [-3, 4, -5]] }
+    ],
+    "mentor": {
+      "insight": "Keep the BFS queue strictly in normal left-to-right order and only flip the write index inside the current level's output array (`leftToRight ? i : size - 1 - i`). That avoids reversing child enqueue logic.",
+      "pitfalls": [
+        "Flipping the order children are pushed onto a normal FIFO queue scrambles deeper levels",
+        "Forgetting to toggle the leftToRight flag at the end of every level",
+        "Re-reading queue.length inside the inner loop instead of snapshotting level size first"
+      ],
+      "hint_ladder": [
+        "Should you change how BFS stores nodes in the queue, or only how each level's values are placed in the output array?",
+        "If you pre-allocate an array of length `size` for the current level, where does the i-th popped node belong on an even vs odd level?",
+        "Snapshot size = q.length - head, fill level[leftToRight ? i : size - 1 - i] = node.val while enqueuing left then right, then invert leftToRight."
+      ],
+      "optimal": "O(n) time with a head-index queue, O(w) auxiliary space.",
+      "keyterms": ["BFS", "zigzag", "level order", "index placement", "alternating"]
+    }
+  },
+  {
+    "id": "boundary-traversal-of-binary-tree",
+    "title": "Boundary Traversal of Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 13,
+    "difficulty": "Medium",
+    "topic": "Tree DFS",
+    "subtopic": "Medium",
+    "functionName": "boundaryOfBinaryTree",
+    "signature": "function boundaryOfBinaryTree(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Return the anticlockwise boundary of a binary tree: root, left boundary without leaves, all leaves left-to-right, and reversed right boundary without leaves.",
+    "description": "Given the `root` of a binary tree, return its **anticlockwise boundary traversal** without duplicating any node:\n\n1. Start with `root`.\n2. **Left boundary** (top-down, excluding `root` and leaves): starting at `root.left`, repeatedly step to the left child if it exists, otherwise to the right child, stopping before null.\n3. **Leaves**: all leaf nodes ordered from left to right.\n4. **Right boundary** (bottom-up, excluding `root` and leaves): starting at `root.right`, repeatedly step to the right child if it exists, otherwise to the left child, then append the collected non-leaf nodes in reverse order.\n\nIf `root` is empty return `[]`; if `root` is itself a leaf return `[root.val]`.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5,6,7,null,null,8,9]",
+        "output": "[1,2,4,8,9,6,7,3]",
+        "explanation": "Root is 1, left boundary is [2], leaves are [4,8,9,6,7], reversed right boundary is [3]."
+      },
+      {
+        "input": "root = [1,null,2,3,4]",
+        "output": "[1,3,4,2]",
+        "explanation": "There is no left subtree, so the left boundary is empty; leaves are [3,4] and reversed right boundary is [2]."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁴ ≤ Node.val ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, 6, 7, null, null, 8, 9]], "expected": [1, 2, 4, 8, 9, 6, 7, 3] },
+      { "args": [[1, null, 2, 3, 4]], "expected": [1, 3, 4, 2] },
+      { "args": [[]], "expected": [] },
+      { "args": [[1]], "expected": [1] },
+      { "args": [[1, 2, null, 3, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[1, 2, 3, null, 4, 5, null, 6, 7, null, 8]], "expected": [1, 2, 4, 6, 7, 8, 5, 3] },
+      { "args": [[1, 2, 3, 4, 5, null, 6, null, null, 7, 8, 9, null]], "expected": [1, 2, 4, 7, 8, 9, 6, 3] },
+      { "args": [[1, null, 2, null, 3, 4]], "expected": [1, 4, 3, 2] }
+    ],
+    "mentor": {
+      "insight": "Split the walk into four disjoint parts so no corner node gets emitted twice: push root only once (returning early if it is a leaf), walk the left edge excluding leaves, collect leaves via left-to-right DFS, and walk the right edge excluding leaves in reverse.",
+      "pitfalls": [
+        "Duplicating a single-node root in both the root step and the leaves step",
+        "Treating a missing root.left as reason to step into root.right for the left boundary (that duplicates the right boundary!)",
+        "Including leaf endpoints in the left or right boundary arrays instead of letting the leaves pass emit them once"
+      ],
+      "hint_ladder": [
+        "Which nodes risk being visited twice if you combine the root, left edge, leaves, and right edge?",
+        "When root has no left child, should the left boundary walk fall back to root.right?",
+        "Handle null and leaf roots first; then push root.val, walk left from root.left skipping leaves, DFS all leaves left-to-right, and walk right from root.right skipping leaves before reversing and appending."
+      ],
+      "optimal": "O(n) time, O(h) extra space (plus O(n) output array).",
+      "keyterms": ["boundary traversal", "anticlockwise", "leaves", "left boundary", "right boundary"]
+    }
+  },
+  {
+    "id": "vertical-order-traversal",
+    "title": "Vertical Order Traversal of a Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 14,
+    "difficulty": "Hard",
+    "topic": "Tree BFS",
+    "subtopic": "Medium",
+    "functionName": "verticalTraversal",
+    "signature": "function verticalTraversal(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[][]",
+    "harness": "treeNode",
+    "statement": "Group binary tree nodes by vertical column from left to right, sorting nodes inside each column by row then value.",
+    "description": "Assign the `root` coordinates `(row = 0, col = 0)`. For every node at `(row, col)`, its left child sits at `(row + 1, col - 1)` and its right child sits at `(row + 1, col + 1)`.\n\nReturn an array of columns ordered from leftmost (`min col`) to rightmost (`max col`). Within each column, order node values by ascending `row`, breaking ties at the same `(row, col)` by ascending `val`.",
+    "examples": [
+      {
+        "input": "root = [3,9,20,null,null,15,7]",
+        "output": "[[9],[3,15],[20],[7]]"
+      },
+      {
+        "input": "root = [1,2,3,4,6,5,7]",
+        "output": "[[4],[2],[1,5,6],[3],[7]]",
+        "explanation": "Nodes 5 and 6 both sit at (row=2, col=0), so 5 precedes 6."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 1000",
+      "0 ≤ Node.val ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 9, 20, null, null, 15, 7]], "expected": [[9], [3, 15], [20], [7]] },
+      { "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": [[4], [2], [1, 5, 6], [3], [7]] },
+      { "args": [[1, 2, 3, 4, 6, 5, 7]], "expected": [[4], [2], [1, 5, 6], [3], [7]] },
+      { "args": [[]], "expected": [] },
+      { "args": [[10]], "expected": [[10]] },
+      { "args": [[3, 1, 4, 0, 2, 2]], "expected": [[0], [1], [3, 2, 2], [4]] },
+      { "args": [[1, 9, 2, null, 5, 4, null, null, 3]], "expected": [[9], [1, 4, 5], [2, 3]] },
+      { "args": [[1, 2, null, 3, null, 4]], "expected": [[4], [3], [2], [1]] }
+    ],
+    "mentor": {
+      "insight": "Tag every node with `(col, row, val)` during DFS or BFS, then sort once by `(col, row, val)` or bucket by `col` and sort each bucket by `(row, val)`. Tracking `minCol..maxCol` avoids sorting column keys.",
+      "pitfalls": [
+        "Sorting only by column and BFS visit order breaks ties wrong when two nodes share `(row, col)` and the right one has a smaller value",
+        "Using DFS without storing `row` can put a deeper node before a shallower node in the same column",
+        "Using JavaScript `.sort()` without a numeric comparator sorts negative column keys or values lexicographically"
+      ],
+      "hint_ladder": [
+        "What coordinates uniquely specify each node's horizontal and vertical position?",
+        "Why isn't left-to-right BFS alone sufficient when two nodes share the exact same `(row, col)`?",
+        "Collect `{ col, row, val }` tuples for all nodes, sort by `a.col - b.col || a.row - b.row || a.val - b.val`, and group consecutive entries with the same `col`."
+      ],
+      "optimal": "O(n log n) time, O(n) space.",
+      "keyterms": ["vertical order", "row and col coordinates", "tuple sort", "tie-breaking"]
+    }
+  },
+  {
+    "id": "top-view-of-binary-tree",
+    "title": "Top View of Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 15,
+    "difficulty": "Medium",
+    "topic": "Tree BFS",
+    "subtopic": "Medium",
+    "functionName": "topView",
+    "signature": "function topView(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Return the values of nodes visible from directly above a binary tree, ordered from leftmost column to rightmost column.",
+    "description": "Assign `root` horizontal column `0`, with each left child at `col - 1` and right child at `col + 1`.\n\nImagine looking straight down at the binary tree from above. Return the node values visible from the top, ordered from the smallest column to the largest. Using level-order (BFS) visiting left child before right child, the first node reached in each column is the one visible.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "[4,2,1,3,7]"
+      },
+      {
+        "input": "root = [1,2,3,null,4,null,null,null,5,null,6]",
+        "output": "[2,1,3,6]",
+        "explanation": "Nodes 2, 1, and 3 occupy columns -1, 0, and 1, while node 6 extends right to column 2 and is the first node seen there."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁴ ≤ Node.val ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": [4, 2, 1, 3, 7] },
+      { "args": [[1, 2, 3, null, 4, null, null, null, 5, null, 6]], "expected": [2, 1, 3, 6] },
+      { "args": [[]], "expected": [] },
+      { "args": [[1]], "expected": [1] },
+      { "args": [[1, 2, 3, null, 5, 6, null, 7]], "expected": [2, 1, 3] },
+      { "args": [[1, 2, 3, null, 4, null, null, 5, null, 6]], "expected": [6, 2, 1, 3] },
+      { "args": [[1, null, 2, null, 3, null, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[1, 2, 3, 4, null, null, null, null, 5, null, 6, null, 7, null, 8]], "expected": [4, 2, 1, 3, 8] }
+    ],
+    "mentor": {
+      "insight": "Run BFS tracking `(node, col)` and record the first node seen for each column in a Map. Because BFS visits strictly shallower levels first (and left before right), the first entry per column is always visible from above.",
+      "pitfalls": [
+        "Using plain DFS without tracking depth can visit a deep node in column +1 before a shallower node in column +1",
+        "Iterating Map insertion order instead of sweeping `minCol` to `maxCol` scrambles the left-to-right column order",
+        "Overwriting an already-recorded column produces the bottom view instead of the top view"
+      ],
+      "hint_ladder": [
+        "Which traversal guarantees that for any column, you encounter the shallowest node before any deeper node?",
+        "Once a column already has a recorded node during BFS, should a later node in the same column overwrite it?",
+        "Run BFS with `(node, col)`, set `firstByCol.set(col, node.val)` only if `!firstByCol.has(col)`, track `minCol`/`maxCol`, then emit values from `minCol` to `maxCol`."
+      ],
+      "optimal": "O(n) time with a head-index queue and minCol..maxCol sweep, O(n) space.",
+      "keyterms": ["top view", "BFS", "horizontal distance", "column map"]
+    }
+  },
+  {
+    "id": "symmetric-tree",
+    "title": "Symmetric Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 17,
+    "difficulty": "Easy",
+    "topic": "Tree DFS",
+    "subtopic": "Medium",
+    "functionName": "isSymmetric",
+    "signature": "function isSymmetric(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "bool",
+    "harness": "treeNode",
+    "statement": "Return true if a binary tree is a mirror image of itself around its center.",
+    "description": "Given the `root` of a binary tree, return `true` if the tree is symmetric around its center (its left and right subtrees are mirror reflections of each other), and `false` otherwise.",
+    "examples": [
+      {
+        "input": "root = [1,2,2,3,4,4,3]",
+        "output": "true"
+      },
+      {
+        "input": "root = [1,2,2,null,3,null,3]",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 1000",
+      "-100 ≤ Node.val ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 2, 3, 4, 4, 3]], "expected": true },
+      { "args": [[1, 2, 2, null, 3, null, 3]], "expected": false },
+      { "args": [[]], "expected": true },
+      { "args": [[1]], "expected": true },
+      { "args": [[1, 2, 2, 3, null, 3, null]], "expected": false },
+      { "args": [[1, 2, 3]], "expected": false },
+      { "args": [[1, -2, -2, 3, null, null, 3]], "expected": true },
+      { "args": [[1, 2, 2, 2, null, 2]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "A tree is symmetric iff its left and right subtrees are mirror images: both null matches, one null or unequal values fail, and otherwise the outer pair `(a.left, b.right)` and inner pair `(a.right, b.left)` must both mirror.",
+      "pitfalls": [
+        "Comparing (a.left, b.left) and (a.right, b.right) checks equality rather than mirror symmetry",
+        "Checking only if the inorder traversal is a palindrome fails on asymmetric structures with equal values like [1,2,2,2,null,2]",
+        "Forgetting to guard for an empty root"
+      ],
+      "hint_ladder": [
+        "How does checking mirror symmetry differ from checking Same Tree?",
+        "Given mirrored nodes `a` and `b`, which child of `b` must match `a.left`?",
+        "Write `isMirror(a, b)`: true if both null, false if one null or `a.val !== b.val`, else `isMirror(a.left, b.right) && isMirror(a.right, b.left)`."
+      ],
+      "optimal": "O(n) time, O(h) recursion stack space (or O(w) queue space iteratively).",
+      "keyterms": ["symmetric", "mirror", "DFS", "outer and inner pairs"]
+    }
+  },
+  {
+    "id": "bottom-view-of-binary-tree",
+    "title": "Bottom View of Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 20,
+    "difficulty": "Medium",
+    "topic": "Tree BFS",
+    "subtopic": "Medium",
+    "functionName": "bottomView",
+    "signature": "function bottomView(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Return the values of nodes visible from directly below a binary tree, ordered from leftmost to rightmost column.",
+    "description": "Assign `root` horizontal column `0`, with each left child at `col - 1` and right child at `col + 1`.\n\nImagine looking straight up at the binary tree from below. Return the bottom-most node value in each column from leftmost to rightmost. Traverse in level order (BFS, left child before right child) so that whenever two nodes share the same `(row, col)`, the later (rightmost) node overwrites the earlier one.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "[4,2,6,3,7]",
+        "explanation": "Nodes 1, 5, and 6 share column 0; in BFS left-to-right order 6 is visited last."
+      },
+      {
+        "input": "root = [20,8,22,5,3,null,25,null,null,10,14]",
+        "output": "[5,10,3,14,25]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁴ ≤ Node.val ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": [4, 2, 6, 3, 7] },
+      { "args": [[20, 8, 22, 5, 3, null, 25, null, null, 10, 14]], "expected": [5, 10, 3, 14, 25] },
+      { "args": [[]], "expected": [] },
+      { "args": [[42]], "expected": [42] },
+      { "args": [[1, 2, null, 3, null, 4]], "expected": [4, 3, 2, 1] },
+      { "args": [[1, null, 2, null, 3, null, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[1, 2, 3, 4, 5, 6, 7, null, null, 8]], "expected": [4, 8, 6, 3, 7] },
+      { "args": [[20, 8, 22, 5, 3, 4, 25, null, null, 10, 14]], "expected": [5, 10, 4, 14, 25] }
+    ],
+    "mentor": {
+      "insight": "Bottom view is the exact counterpart of top view: run BFS left-to-right with `(node, col)` and unconditionally overwrite `colMap.set(col, node.val)`. Deeper rows always arrive later, and on equal row the rightmost node overwrites.",
+      "pitfalls": [
+        "Only writing when `!colMap.has(col)` produces top view instead of bottom view",
+        "Using DFS without comparing depth lets a shallower right-branch node overwrite a deeper left-branch node",
+        "Forgetting to track `minCol..maxCol` and outputting columns in insertion order"
+      ],
+      "hint_ladder": [
+        "In top view you keep the first node BFS visits in each column; what changes for bottom view?",
+        "Why does BFS handle both deeper rows and same-row ties automatically?",
+        "Run BFS enqueuing left before right with `(node, col)`, always call `colMap.set(col, node.val)`, update `minCol`/`maxCol`, and read out `minCol..maxCol`."
+      ],
+      "optimal": "O(n) time with a head-index queue and minCol..maxCol sweep, O(n) space.",
+      "keyterms": ["bottom view", "BFS", "horizontal distance", "overwrite", "column map"]
+    }
+  },
+  {
+    "id": "root-to-leaf-paths",
+    "title": "Root to Leaf Paths",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 21,
+    "difficulty": "Medium",
+    "topic": "Tree DFS",
+    "subtopic": "Hard",
+    "functionName": "rootToLeafPaths",
+    "signature": "function rootToLeafPaths(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int[][]",
+    "harness": "treeNode",
+    "statement": "Return all root-to-leaf paths of a binary tree ordered left to right.",
+    "description": "Given the `root` of a binary tree, return every path from `root` down to a leaf node as an array of node values, ordered from left to right according to DFS traversal.\n\nA leaf is a node with neither a left nor a right child.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,null,5]",
+        "output": "[[1,2,5],[1,3]]"
+      },
+      {
+        "input": "root = [1]",
+        "output": "[[1]]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 1000",
+      "-1000 ≤ Node.val ≤ 1000"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, null, 5]], "expected": [[1, 2, 5], [1, 3]] },
+      { "args": [[1]], "expected": [[1]] },
+      { "args": [[]], "expected": [] },
+      { "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": [[1, 2, 4], [1, 2, 5], [1, 3, 6], [1, 3, 7]] },
+      { "args": [[1, 2, null, 3, null, 4]], "expected": [[1, 2, 3, 4]] },
+      { "args": [[1, null, 2, null, 3, null, 4]], "expected": [[1, 2, 3, 4]] },
+      { "args": [[-1, -2, -3, null, -4, 5]], "expected": [[-1, -2, -4], [-1, -3, 5]] },
+      { "args": [[10, 20, 30, 40, null, null, 50, null, 60]], "expected": [[10, 20, 40, 60], [10, 30, 50]] }
+    ],
+    "mentor": {
+      "insight": "Maintain one mutable `path` array during preorder DFS: push `node.val`, snapshot `[...path]` when both children are null, recurse left then right, and pop on backtrack.",
+      "pitfalls": [
+        "Pushing `path` directly without copying (`[...path]`) causes later pops to empty every saved path",
+        "Recording the path when reaching a null child emits every leaf twice and incorrectly includes internal nodes with one missing child",
+        "Forgetting to pop after returning from a node leaks values into sibling branches"
+      ],
+      "hint_ladder": [
+        "How should you detect a true leaf versus just hitting one null child of an internal node?",
+        "Why must you clone the current path array when storing it in the result list?",
+        "Push `node.val`; if `!node.left && !node.right` push `[...path]`, else recurse left and right; finally `path.pop()`."
+      ],
+      "optimal": "O(n × h) worst-case time to copy leaf paths, O(h) auxiliary recursion space (excluding output).",
+      "keyterms": ["root-to-leaf", "backtracking", "DFS", "snapshot copy", "leaf check"]
+    }
+  },
+  {
+    "id": "lowest-common-ancestor-of-a-binary-tree",
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 22,
+    "difficulty": "Medium",
+    "topic": "Tree DFS",
+    "subtopic": "Hard",
+    "functionName": "lowestCommonAncestor",
+    "signature": "function lowestCommonAncestor(root, p, q)",
+    "params": [
+      { "name": "root", "type": "TreeNode" },
+      { "name": "p", "type": "TreeNode" },
+      { "name": "q", "type": "TreeNode" }
+    ],
+    "returnType": "TreeNode",
+    "harness": "bstLca",
+    "statement": "Find the lowest node in a general binary tree that is an ancestor of both nodes p and q.",
+    "description": "Given the `root` of a binary tree (not necessarily a BST) and two distinct nodes `p` and `q` guaranteed to exist in the tree, return their **lowest common ancestor (LCA)**.\n\nThe LCA is the deepest node that has both `p` and `q` as descendants, where a node counts as a descendant of itself.",
+    "examples": [
+      {
+        "input": "root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 1",
+        "output": "3"
+      },
+      {
+        "input": "root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 4",
+        "output": "5",
+        "explanation": "Node 5 is an ancestor of itself and of node 4."
+      }
+    ],
+    "constraints": [
+      "2 ≤ number of nodes ≤ 10⁵",
+      "All Node.val are unique",
+      "p and q are distinct nodes guaranteed to exist in the tree"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 1], "expected": 3 },
+      { "args": [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 4], "expected": 5 },
+      { "args": [[1, 2], 1, 2], "expected": 1 },
+      { "args": [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 7, 4], "expected": 2 },
+      { "args": [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 6, 7], "expected": 5 },
+      { "args": [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 7, 8], "expected": 3 },
+      { "args": [[-1, -2, -3, -4, null, null, -5], -4, -5], "expected": -1 },
+      { "args": [[10, 20, null, 30, null, 40], 20, 40], "expected": 20 }
+    ],
+    "mentor": {
+      "insight": "In a single postorder DFS, return the node itself immediately when it is null, `p`, or `q`. Otherwise recurse on both sides: if both return non-null then the current node is the split point (LCA); if only one side is non-null propagate it upward.",
+      "pitfalls": [
+        "Applying BST value comparisons fails because a general binary tree has no ordering guarantee",
+        "Returning a value instead of the TreeNode reference",
+        "Forgetting that when `p` is an ancestor of `q`, returning `p` immediately is right because `q` is inside `p`'s subtree (and both are guaranteed present)"
+      ],
+      "hint_ladder": [
+        "What should a recursive call return if the current node is null, equals `p`, or equals `q`?",
+        "Suppose both left and right recursive calls return non-null nodes. What does that tell you about the current node?",
+        "Return `root` if `!root || root === p || root === q`; recurse `left` and `right`; return `left && right ? root : (left || right)`."
+      ],
+      "optimal": "O(n) time, O(h) recursion stack space.",
+      "keyterms": ["LCA", "postorder DFS", "split point", "binary tree"]
+    }
+  },
+  {
+    "id": "maximum-width-of-binary-tree",
+    "title": "Maximum Width of Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 23,
+    "difficulty": "Medium",
+    "topic": "Tree BFS",
+    "subtopic": "Hard",
+    "functionName": "widthOfBinaryTree",
+    "signature": "function widthOfBinaryTree(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Return the maximum width across all levels of a binary tree, counting null gaps between the leftmost and rightmost non-null nodes.",
+    "description": "Given the `root` of a binary tree, return its **maximum width**.\n\nThe width of a level is the distance (inclusive of endpoints) between its leftmost and rightmost non-null nodes, counting any missing `null` positions in between as if the tree were a complete binary tree.",
+    "examples": [
+      {
+        "input": "root = [1,3,2,5,3,null,9]",
+        "output": "4",
+        "explanation": "Level 2 spans [5,3,null,9], width 4."
+      },
+      {
+        "input": "root = [1,3,2,5,null,null,9,6,null,7]",
+        "output": "7",
+        "explanation": "Level 3 spans [6,null,null,null,null,null,7], width 7."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 3000",
+      "-100 ≤ Node.val ≤ 100",
+      "The answer fits in a 32-bit signed integer"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 3, 2, 5, 3, null, 9]], "expected": 4 },
+      { "args": [[1, 3, 2, 5, null, null, 9, 6, null, 7]], "expected": 7 },
+      { "args": [[1, 3, 2, 5]], "expected": 2 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[1]], "expected": 1 },
+      { "args": [[1, 2, null, 3, null, 4, null, 5]], "expected": 1 },
+      { "args": [[1, 2, 3, 4, null, null, 5, 6, null, null, 7, 8, null, null, 9]], "expected": 16 },
+      { "args": [[1, 2, 3, null, 4, 5, null]], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Assign heap-style indices (`2*i` and `2*i + 1`) during BFS so each level's width is `lastIdx - firstIdx + 1`. Subtract the level's starting index `base` before computing child indices so indices never overflow on deep trees.",
+      "pitfalls": [
+        "Counting only non-null nodes per level ignores the null gaps between endpoints",
+        "Letting `2*i` grow unnormalized overflows 32-bit ints or even 53-bit JS safe integers on deep trees",
+        "Forgetting `+ 1` in `last - first + 1` (single-node level has width 1)"
+      ],
+      "hint_ladder": [
+        "If nodes are numbered like a complete binary tree (left = 2i, right = 2i + 1), how do you measure a level's width in O(1)?",
+        "Why does subtracting the first node's index on each level preserve every level's width while keeping numbers small?",
+        "Run BFS storing `[node, idx]`. At each level read `base = q[head][1]`, compute `rel = idx - base`, update `maxWidth = max(maxWidth, last - first + 1)`, and push children with `2n * rel` and `2n * rel + 1n` (BigInt prevents overflow even on extreme depths)."
+      ],
+      "optimal": "O(n) time with a head-index queue, O(w) auxiliary space.",
+      "keyterms": ["BFS", "heap indexing", "overflow normalization", "maximum width"]
+    }
+  },
+  {
+    "id": "children-sum-property",
+    "title": "Check Children Sum Property",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 24,
+    "difficulty": "Medium",
+    "topic": "Tree DFS",
+    "subtopic": "Hard",
+    "functionName": "isChildrenSum",
+    "signature": "function isChildrenSum(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "bool",
+    "harness": "treeNode",
+    "statement": "Return true if every non-leaf node's value equals the sum of its existing children's values.",
+    "description": "Given the `root` of a binary tree, determine whether it satisfies the **children sum property**:\n\n- An empty tree or a leaf node automatically satisfies the property (`true`).\n- Every non-leaf node must satisfy `node.val === (node.left?.val ?? 0) + (node.right?.val ?? 0)`, and both subtrees must also satisfy the property.",
+    "examples": [
+      {
+        "input": "root = [10,4,6,1,3,2,4]",
+        "output": "true"
+      },
+      {
+        "input": "root = [10,10]",
+        "output": "true",
+        "explanation": "The single missing child contributes 0, so 10 = 10 + 0."
+      },
+      {
+        "input": "root = [10,4,6,2,3,2,4]",
+        "output": "false",
+        "explanation": "Node 4 has children 2 and 3 whose sum is 5."
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 10⁴",
+      "-10⁴ ≤ Node.val ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 4, 6, 1, 3, 2, 4]], "expected": true },
+      { "args": [[10, 10]], "expected": true },
+      { "args": [[10, 4, 6, 2, 3, 2, 4]], "expected": false },
+      { "args": [[]], "expected": true },
+      { "args": [[5]], "expected": true },
+      { "args": [[10, 5]], "expected": false },
+      { "args": [[0, 0, 0]], "expected": true },
+      { "args": [[-5, -2, -3, -1, -1]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "A node must pass both locally and recursively: if it is null or a leaf return true; otherwise check `node.val === leftVal + rightVal` (treating a missing child as 0) AND recurse on both children.",
+      "pitfalls": [
+        "Forgetting the leaf check rejects every leaf whose non-zero value does not equal 0 + 0",
+        "Checking only the root misses violations deeper inside subtrees",
+        "Dereferencing node.left.val without null-checking when a node has only one child"
+      ],
+      "hint_ladder": [
+        "What base cases should immediately return true so leaves are not compared against 0?",
+        "For a node with only one child, what value does the absent child contribute to the sum?",
+        "If `!node || (!node.left && !node.right)` return true; sum existing child values, check equality with `node.val`, and recurse `&&` on both children."
+      ],
+      "optimal": "O(n) time, O(h) recursion stack space (or O(w) with BFS).",
+      "keyterms": ["children sum", "leaf base case", "DFS", "null guard"]
+    }
+  },
+  {
+    "id": "all-nodes-distance-k-in-binary-tree",
+    "title": "All Nodes Distance K in Binary Tree",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 25,
+    "difficulty": "Medium",
+    "topic": "Tree BFS",
+    "subtopic": "Hard",
+    "functionName": "distanceK",
+    "signature": "function distanceK(root, targetVal, k)",
+    "params": [
+      { "name": "root", "type": "TreeNode" },
+      { "name": "targetVal", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "treeNode",
+    "statement": "Return all node values at exact edge distance k from the node holding targetVal in a binary tree with unique values.",
+    "description": "Given the `root` of a binary tree with all unique node values, an integer `targetVal` guaranteed to exist in the tree, and a non-negative integer `k`, return an array containing the values of all nodes at exact distance `k` (in edges) from the node with value `targetVal`.\n\nYou may return the values in any order.",
+    "examples": [
+      {
+        "input": "root = [3,5,1,6,2,0,8,null,null,7,4], targetVal = 5, k = 2",
+        "output": "[7,4,1]"
+      },
+      {
+        "input": "root = [1], targetVal = 1, k = 3",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ number of nodes ≤ 500",
+      "All Node.val are unique",
+      "-500 ≤ Node.val ≤ 500",
+      "targetVal exists in the tree",
+      "0 ≤ k ≤ 1000"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 2], "expected": [1, 4, 7] },
+      { "args": [[1], 1, 3], "expected": [] },
+      { "args": [[1], 1, 0], "expected": [1] },
+      { "args": [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 3, 2], "expected": [0, 2, 6, 8] },
+      { "args": [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 7, 4], "expected": [1] },
+      { "args": [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 2, 0], "expected": [2] },
+      { "args": [[0, 1, null, 3, 2], 2, 1], "expected": [1] },
+      { "args": [[-1, -2, -3, -4, -5], -4, 3], "expected": [-3] }
+    ],
+    "mentor": {
+      "insight": "A binary tree becomes an undirected graph as soon as you record parent pointers in a Map during a first pass (while locating `targetVal`). From the target node, run a standard level-by-level BFS moving along `left`, `right`, and `parent` with a `visited` set and stop at layer `k`.",
+      "pitfalls": [
+        "Searching only downward misses ancestors and nodes across the target's parent",
+        "Omitting a `visited` set causes BFS to bounce back and forth between parent and child infinitely",
+        "Forgetting the `k === 0` case where the answer is simply `[targetVal]`"
+      ],
+      "hint_ladder": [
+        "Why can't you reach every node at distance k by only traversing left and right pointers from the target?",
+        "Once each node knows its parent, what graph algorithm finds all vertices at exact distance k from a source?",
+        "Build `parent` map via DFS/BFS while finding `target`. Then BFS from `target` using neighbors `[node.left, node.right, parent.get(node)]` and a `visited` Set; when `dist === k`, return all queued node values."
+      ],
+      "optimal": "O(n) time, O(n) space for parent map, visited set, and BFS queue.",
+      "keyterms": ["BFS", "parent pointers", "undirected tree", "visited set", "distance k"]
+    }
+  },
+  {
+    "id": "count-complete-tree-nodes",
+    "title": "Count Complete Tree Nodes",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 26,
+    "difficulty": "Easy",
+    "topic": "Binary Search / Trees",
+    "subtopic": "Hard",
+    "functionName": "countNodes",
+    "signature": "function countNodes(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "int",
+    "harness": "treeNode",
+    "statement": "Count the total number of nodes in a complete binary tree faster than O(n) time.",
+    "description": "Given the `root` of a **complete binary tree**, return the total number of nodes in the tree.\n\nIn a complete binary tree, every level except possibly the last is completely filled, and all nodes in the last level are as far left as possible. Aim for a solution running in less than `O(n)` time.",
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5,6]",
+        "output": "6"
+      },
+      {
+        "input": "root = []",
+        "output": "0"
+      },
+      {
+        "input": "root = [1]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 5 × 10⁴",
+      "0 ≤ Node.val ≤ 5 × 10⁴",
+      "The input tree is guaranteed to be complete"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5, 6]], "expected": 6 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[1]], "expected": 1 },
+      { "args": [[1, 2]], "expected": 2 },
+      { "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": 7 },
+      { "args": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]], "expected": 12 },
+      { "args": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]], "expected": 15 },
+      { "args": [[1, 2, 3, 4]], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "For any subtree in a complete binary tree, follow the leftmost spine and rightmost spine. If both heights equal `h`, that subtree is completely full and holds `(1 << h) - 1` nodes in O(1); otherwise at least one child subtree is full, so recursing visits only O(log n) nodes with O(log n) spine walks each.",
+      "pitfalls": [
+        "Traversing every node with plain DFS runs in O(n) and misses the sublinear bound",
+        "Off-by-one between counting edges vs nodes when computing `(1 << h) - 1`",
+        "Misapplying this shortcut to non-complete trees where equal edge spines do not guarantee a full interior"
+      ],
+      "hint_ladder": [
+        "If a complete binary tree's leftmost path and rightmost path have the exact same node count `h`, what do you know about the tree?",
+        "When they differ, why must at least one of `root.left` or `root.right` still be a perfect binary tree?",
+        "Compute `lh` walking `.left` and `rh` walking `.right` (counting nodes). If `lh === rh`, return `(1 << lh) - 1`; else return `1 + countNodes(root.left) + countNodes(root.right)`."
+      ],
+      "optimal": "O((log n)²) time, O(log n) recursion stack space.",
+      "keyterms": ["complete binary tree", "perfect subtree", "spine height", "O(log^2 n)"]
+    }
+  },
+  {
+    "id": "construct-binary-tree-from-inorder-and-postorder",
+    "title": "Construct Binary Tree from Inorder and Postorder Traversal",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 28,
+    "difficulty": "Medium",
+    "topic": "Tree DFS",
+    "subtopic": "Hard",
+    "functionName": "buildTreeInPost",
+    "signature": "function buildTreeInPost(inorder, postorder)",
+    "params": [
+      { "name": "inorder", "type": "int[]" },
+      { "name": "postorder", "type": "int[]" }
+    ],
+    "returnType": "TreeNode",
+    "harness": "treeNode",
+    "statement": "Rebuild and return a binary tree from its inorder and postorder traversal arrays of unique values.",
+    "description": "Given two integer arrays `inorder` and `postorder` representing the inorder and postorder traversals of the same binary tree (with all unique values), reconstruct and return the binary tree.",
+    "examples": [
+      {
+        "input": "inorder = [9,3,15,20,7], postorder = [9,15,7,20,3]",
+        "output": "[3,9,20,null,null,15,7]"
+      },
+      {
+        "input": "inorder = [-1], postorder = [-1]",
+        "output": "[-1]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ inorder.length ≤ 3000",
+      "postorder.length == inorder.length",
+      "-3000 ≤ inorder[i], postorder[i] ≤ 3000",
+      "All values are unique and form a valid tree"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[9, 3, 15, 20, 7], [9, 15, 7, 20, 3]], "expected": [3, 9, 20, null, null, 15, 7] },
+      { "args": [[-1], [-1]], "expected": [-1] },
+      { "args": [[3, 2, 1], [3, 2, 1]], "expected": [1, 2, null, 3] },
+      { "args": [[1, 2, 3], [3, 2, 1]], "expected": [1, null, 2, null, 3] },
+      { "args": [[4, 2, 5, 1, 6, 3], [4, 5, 2, 6, 3, 1]], "expected": [1, 2, 3, 4, 5, 6] },
+      { "args": [[4, 2, 1, 5, 3, 6], [4, 2, 5, 6, 3, 1]], "expected": [1, 2, 3, 4, null, 5, 6] },
+      { "args": [[-4, -2, 0, 3, -1], [-4, -2, 3, -1, 0]], "expected": [0, -2, -1, -4, null, 3] }
+    ],
+    "mentor": {
+      "insight": "Reading `postorder` backwards yields root, right, left. Precompute an `inorder` value-to-index map, decrement a shared `postIdx` cursor from the end, and always construct the **right** subtree before the **left** subtree.",
+      "pitfalls": [
+        "Building the left subtree before the right subtree consumes postorder values in the wrong order",
+        "Using `indexOf` and slicing arrays inside the recursion turns O(n) into O(n²)",
+        "Off-by-one bugs on the `[inLeft, inRight]` bounds around `mid`"
+      ],
+      "hint_ladder": [
+        "Which element in `postorder` is guaranteed to be the root of the entire tree?",
+        "Walking backwards through `postorder`, which subtree's root appears immediately before the overall root?",
+        "Map each inorder value to its index, keep `postIdx = postorder.length - 1`, and recurse `(l, r)`: create node from `postorder[postIdx--]`, set `node.right = build(mid + 1, r)`, then `node.left = build(l, mid - 1)`."
+      ],
+      "optimal": "O(n) time, O(n) space using an inorder index hash map.",
+      "keyterms": ["postorder", "inorder", "right before left", "hash map", "divide and conquer"]
+    }
+  },
+  {
+    "id": "flatten-binary-tree-to-linked-list",
+    "title": "Flatten Binary Tree to Linked List",
+    "section": "Binary Trees",
+    "sectionOrder": 13,
+    "order": 30,
+    "difficulty": "Medium",
+    "topic": "Tree DFS",
+    "subtopic": "Hard",
+    "functionName": "flattenToRightList",
+    "signature": "function flattenToRightList(root)",
+    "params": [
+      { "name": "root", "type": "TreeNode" }
+    ],
+    "returnType": "TreeNode",
+    "harness": "treeNode",
+    "statement": "Flatten a binary tree into a right-skewed chain in preorder sequence with every left pointer set to null, and return the root.",
+    "description": "Given the `root` of a binary tree, flatten the tree into a right-skewed linked list following **preorder** traversal order (root, left, right).\n\nEvery node's `left` pointer must be `null`, and its `right` pointer must point to the next node in preorder. Return the flattened `root` (or `null` for an empty tree).",
+    "examples": [
+      {
+        "input": "root = [1,2,5,3,4,null,6]",
+        "output": "[1,null,2,null,3,null,4,null,5,null,6]"
+      },
+      {
+        "input": "root = []",
+        "output": "[]"
+      },
+      {
+        "input": "root = [0]",
+        "output": "[0]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ number of nodes ≤ 2000",
+      "-100 ≤ Node.val ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 5, 3, 4, null, 6]], "expected": [1, null, 2, null, 3, null, 4, null, 5, null, 6] },
+      { "args": [[]], "expected": [] },
+      { "args": [[0]], "expected": [0] },
+      { "args": [[1, 2, null, 3]], "expected": [1, null, 2, null, 3] },
+      { "args": [[1, null, 2, null, 3]], "expected": [1, null, 2, null, 3] },
+      { "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": [1, null, 2, null, 4, null, 5, null, 3, null, 6, null, 7] },
+      { "args": [[-1, 2, -3, null, 4, -5]], "expected": [-1, null, 2, null, 4, null, -3, null, -5] }
+    ],
+    "mentor": {
+      "insight": "Either splice iteratively in O(1) space (like Morris traversal): whenever `cur.left` exists, connect the rightmost node of `cur.left` to `cur.right`, move `cur.left` to `cur.right`, and null out `cur.left`. Or walk reverse postorder (right, left, root) maintaining a `prev` pointer.",
+      "pitfalls": [
+        "Forgetting to set `node.left = null` leaves stale branches in the serialized tree",
+        "Reassigning `cur.right = cur.left` before saving or attaching the original `cur.right` loses the right subtree",
+        "Forgetting to return `root` at the end"
+      ],
+      "hint_ladder": [
+        "If `cur` has a left subtree, which node in that left subtree is visited last in preorder?",
+        "Where should the original `cur.right` subtree attach once `cur.left` takes its place?",
+        "While `cur`: if `cur.left`, find its rightmost node `pred`, set `pred.right = cur.right`, `cur.right = cur.left`, `cur.left = null`; advance `cur = cur.right`. Return `root`."
+      ],
+      "optimal": "O(n) time, O(1) extra space using Morris-style splicing.",
+      "keyterms": ["flatten", "preorder", "Morris splicing", "in-place", "right-skewed"]
+    }
+  }
+]

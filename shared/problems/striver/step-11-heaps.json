@@ -1,0 +1,499 @@
+[
+  {
+    "id": "check-if-array-is-min-heap",
+    "title": "Check if Array Represents a Min Heap",
+    "section": "Heaps / Priority Queues",
+    "sectionOrder": 11,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Min-heap property",
+    "subtopic": "Learning",
+    "functionName": "isMinHeap",
+    "signature": "function isMinHeap(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Determine whether a 0-indexed integer array satisfies the binary min-heap property.",
+    "description": "Given a 0-indexed integer array `nums` representing a complete binary tree in level order—where the node at index `i` has left child `2i + 1` and right child `2i + 2`—return `true` if every parent node is less than or equal to each of its existing children, and `false` otherwise.\n\nAn empty array or a single-element array trivially represents a valid min-heap.",
+    "examples": [
+      {
+        "input": "nums = [10,15,20,17,25]",
+        "output": "true",
+        "explanation": "10 ≤ 15, 20 and 15 ≤ 17, 25; all remaining nodes are leaves."
+      },
+      {
+        "input": "nums = [10,15,20,17,12]",
+        "output": "false",
+        "explanation": "Parent nums[1] = 15 is greater than its right child nums[4] = 12."
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 15, 20, 17, 25]], "expected": true },
+      { "args": [[10, 15, 20, 17, 12]], "expected": false },
+      { "args": [[10, 20, 5, 30, 40]], "expected": false },
+      { "args": [[]], "expected": true },
+      { "args": [[42]], "expected": true },
+      { "args": [[5, 5, 5, 5, 5]], "expected": true },
+      { "args": [[1, 2]], "expected": true },
+      { "args": [[2, 1]], "expected": false },
+      { "args": [[-10, -5, -8, 0, -5, -7]], "expected": true },
+      { "args": [[1, 3, 2, 4, 5, 6, 0]], "expected": false },
+      { "args": [[1, 3, 2, 4, 5, 1]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "A complete binary tree stored in an array only needs parent-to-child checks on internal nodes: indices 0 through floor(n / 2) - 1. Every index from floor(n / 2) onward is a leaf with no children to violate the property.",
+      "pitfalls": [
+        "Using >= instead of > when rejecting violations wrongly fails arrays with equal parent and child values",
+        "Forgetting to guard right = 2 * i + 2 < n when the last internal node only has a left child",
+        "Assuming the array must be fully sorted rather than only checking parent <= child"
+      ],
+      "hint_ladder": [
+        "Which array indices correspond to the left and right children of a node at index i in a 0-indexed binary heap?",
+        "Do leaf nodes need to be checked, or only indices that have at least one child?",
+        "Loop i from 0 to Math.floor(n / 2) - 1; return false if left < n and nums[i] > nums[left], or right < n and nums[i] > nums[right]. Otherwise return true."
+      ],
+      "optimal": "O(n) time and O(1) extra space.",
+      "keyterms": ["min-heap", "complete binary tree", "internal node", "level-order array", "heap property"]
+    }
+  },
+  {
+    "id": "convert-min-heap-to-max-heap",
+    "title": "Convert Min Heap to Max Heap",
+    "section": "Heaps / Priority Queues",
+    "sectionOrder": 11,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Bottom-up heapify",
+    "subtopic": "Learning",
+    "functionName": "minHeapToMaxHeap",
+    "signature": "function minHeapToMaxHeap(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "void",
+    "harness": "inPlace",
+    "statement": "Convert a valid min-heap array into a max-heap in place using bottom-up Floyd max-heapify.",
+    "description": "Given a 0-indexed integer array `nums` representing a valid min-heap, convert it **in place** into a valid max-heap (every parent `>=` both existing children) using **bottom-up (Floyd's) max-heapify**.\n\nTo make the resulting array layout deterministic, iterate `i` from `floor(n / 2) - 1` down to `0` and sift `nums[i]` down: at each step, set `largest = i`, replace `largest` with the left child `2i + 1` only if strictly greater (`>`), then replace `largest` with the right child `2i + 2` only if strictly greater (`>`). If `largest !== i`, swap `nums[i]` and `nums[largest]` and continue sifting from `largest`.",
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "[4,2,3,1]",
+        "explanation": "Sift down i=1: [1,4,3,2]. Sift down i=0: swap 1 with 4 -> [4,1,3,2], then swap 1 with 2 -> [4,2,3,1]."
+      },
+      {
+        "input": "nums = [1,3,2,7,6,4,5]",
+        "output": "[7,6,5,3,1,4,2]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹",
+      "Input nums is a valid 0-indexed min-heap"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4]], "expected": [4, 2, 3, 1] },
+      { "args": [[3, 5, 9, 6, 8, 20, 10, 12, 18, 9]], "expected": [20, 18, 10, 12, 9, 9, 3, 5, 6, 8] },
+      { "args": [[1, 3, 2, 7, 6, 4, 5]], "expected": [7, 6, 5, 3, 1, 4, 2] },
+      { "args": [[1, 2, 2, 3, 4, 4, 3]], "expected": [4, 3, 4, 1, 2, 2, 3] },
+      { "args": [[]], "expected": [] },
+      { "args": [[7]], "expected": [7] },
+      { "args": [[2, 5]], "expected": [5, 2] },
+      { "args": [[5, 5, 5, 5]], "expected": [5, 5, 5, 5] },
+      { "args": [[-10, -5, -8, -1, 0, -3, -2]], "expected": [0, -1, -2, -10, -5, -3, -8] },
+      { "args": [[1, 1, 2, 2, 3, 3, 4]], "expected": [4, 3, 3, 2, 1, 1, 2] }
+    ],
+    "mentor": {
+      "insight": "Ignore the fact that the input happens to be a min-heap—any array can be turned into a max-heap in linear time with Floyd's bottom-up heapify. Starting at the last internal node floor(n / 2) - 1 guarantees both subtrees are already valid max-heaps before you sift a parent down.",
+      "pitfalls": [
+        "Sorting the array descending takes O(n log n) instead of O(n) and does not match the required heap layout",
+        "Iterating top-down from 0 to floor(n / 2) - 1 fails to establish the max-heap invariant on subtrees first",
+        "Using >= instead of > breaks the left-before-right tie-breaking rule on equal children"
+      ],
+      "hint_ladder": [
+        "Why is every leaf node from floor(n / 2) to n - 1 already a valid 1-node max-heap?",
+        "If both children of index i already root valid max-heaps, how do you restore the max-heap property at i?",
+        "Loop i from Math.floor(n / 2) - 1 down to 0 and iteratively swap nums[i] with its strictly larger child (checking left then right with >) until neither child is larger."
+      ],
+      "optimal": "O(n) time and O(1) extra space with iterative bottom-up Floyd max-heapify.",
+      "keyterms": ["Floyd heapify", "bottom-up build-heap", "sift down", "in-place", "max-heap"]
+    }
+  },
+  {
+    "id": "kth-smallest-element-in-an-array",
+    "title": "Kth Smallest Element in an Array",
+    "section": "Heaps / Priority Queues",
+    "sectionOrder": 11,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Max-heap / Quickselect",
+    "subtopic": "Medium",
+    "functionName": "findKthSmallest",
+    "signature": "function findKthSmallest(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the 1-indexed kth smallest element in an unsorted array, counting duplicates.",
+    "description": "Given an integer array `nums` and a 1-indexed integer `k`, return the `k`-th smallest element in sorted ascending order (duplicates count as separate positions, not distinct values).\n\nAim for better than full `O(n log n)` sorting using a bounded max-heap of size `k` or Quickselect.",
+    "examples": [
+      {
+        "input": "nums = [7,10,4,3,20,15], k = 3",
+        "output": "7",
+        "explanation": "Sorted ascending is [3,4,7,10,15,20], so the 3rd smallest element is 7."
+      },
+      {
+        "input": "nums = [3,1,2,3,1,2,4], k = 4",
+        "output": "2",
+        "explanation": "Sorted ascending is [1,1,2,2,3,3,4], so the 4th smallest element is 2."
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ nums.length ≤ 10⁵",
+      "-10⁵ ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[7, 10, 4, 3, 20, 15], 3], "expected": 7 },
+      { "args": [[7, 10, 4, 20, 15], 4], "expected": 15 },
+      { "args": [[42], 1], "expected": 42 },
+      { "args": [[5, 2, 9, 1, 7], 1], "expected": 1 },
+      { "args": [[5, 2, 9, 1, 7], 5], "expected": 9 },
+      { "args": [[3, 1, 2, 3, 1, 2, 4], 4], "expected": 2 },
+      { "args": [[-5, -1, -10, -3, 0], 2], "expected": -5 },
+      { "args": [[6, 6, 6, 6], 3], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "Maintain a max-heap of size k holding the k smallest elements seen so far. Its root is the largest among those k—which is exactly the kth smallest element—letting you evict larger candidates in O(log k).",
+      "pitfalls": [
+        "Using a min-heap of size k evicts the smallest values instead of the largest",
+        "Returning the kth distinct value instead of counting duplicate entries",
+        "Off-by-one target index k vs k - 1 when implementing Quickselect"
+      ],
+      "hint_ladder": [
+        "If you only track the k smallest numbers seen so far, which one do you need to compare against each new element?",
+        "Should your bounded heap of size k be a min-heap or a max-heap so the largest of the k sits at the top?",
+        "Push the first k elements into a max-heap. For each remaining value num, if num < heap.peek(), pop the top and push num. Return heap.peek() at the end."
+      ],
+      "optimal": "O(n log k) worst-case time and O(k) space with a max-heap; O(n) average time with randomized Quickselect.",
+      "keyterms": ["max-heap", "order statistic", "Quickselect", "bounded heap", "1-indexed"]
+    }
+  },
+  {
+    "id": "sort-k-sorted-array",
+    "title": "Sort a K-Sorted Array",
+    "section": "Heaps / Priority Queues",
+    "sectionOrder": 11,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Min-heap / Sliding window",
+    "subtopic": "Medium",
+    "functionName": "sortKSortedArray",
+    "signature": "function sortKSortedArray(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Sort a nearly sorted array where every element is at most k positions from its sorted index.",
+    "description": "Given an integer array `nums` and a non-negative integer `k`, every element in `nums` is guaranteed to be at most `k` positions away from its final position in non-decreasing sorted order (i.e., there exists a valid assignment of elements to sorted indices with `|i - sortedIndex| ≤ k`).\n\nReturn a new array containing all elements sorted in non-decreasing order. If `k >= nums.length`, all elements still lie within the window.",
+    "examples": [
+      {
+        "input": "nums = [6,5,3,2,8,10,9], k = 3",
+        "output": "[2,3,5,6,8,9,10]",
+        "explanation": "Every value is at most 3 indices from its final sorted spot."
+      },
+      {
+        "input": "nums = [2,1,4,3,6,5], k = 1",
+        "output": "[1,2,3,4,5,6]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "0 ≤ k ≤ 10⁴",
+      "-10⁵ ≤ nums[i] ≤ 10⁵",
+      "Every element is at most k positions from its sorted index"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[6, 5, 3, 2, 8, 10, 9], 3], "expected": [2, 3, 5, 6, 8, 9, 10] },
+      { "args": [[1, 4, 5, 2, 3, 7, 8, 6, 10, 9], 2], "expected": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+      { "args": [[], 0], "expected": [] },
+      { "args": [[5], 0], "expected": [5] },
+      { "args": [[1, 2, 3, 4], 0], "expected": [1, 2, 3, 4] },
+      { "args": [[2, 1, 4, 3, 6, 5], 1], "expected": [1, 2, 3, 4, 5, 6] },
+      { "args": [[4, 3, 2, 1], 3], "expected": [1, 2, 3, 4] },
+      { "args": [[3, 1, 3, 2, 5, 4], 2], "expected": [1, 2, 3, 3, 4, 5] },
+      { "args": [[0, -3, -1, 5, 2, 4], 2], "expected": [-3, -1, 0, 2, 4, 5] },
+      { "args": [[3, 2, 1], 10], "expected": [1, 2, 3] }
+    ],
+    "mentor": {
+      "insight": "The true smallest element must lie within indices 0 through k, so pushing the first k + 1 elements into a min-heap guarantees its top is sorted index 0. Each time you pop the next smallest value and push the next element in the array, the heap window stays size k + 1.",
+      "pitfalls": [
+        "Initializing the heap with only k elements instead of k + 1 misses the element sitting exactly k steps right of index 0",
+        "Forgetting to clamp the initial window to Math.min(n, k + 1) when k >= n",
+        "Falling back to a full sort in O(n log n) instead of taking advantage of the k-sorted bound"
+      ],
+      "hint_ladder": [
+        "Given the k-sorted guarantee, what is the farthest index where the overall minimum element can appear?",
+        "After emitting the minimum from indices 0..k, which single new index becomes eligible to hold the second-smallest element?",
+        "Seed a min-heap with the first min(n, k + 1) elements. For each remaining index i, pop the min to the output and push nums[i]. Finally drain the remaining heap elements."
+      ],
+      "optimal": "O(n log min(n, k + 1)) time and O(min(n, k + 1)) extra space with a sliding min-heap.",
+      "keyterms": ["min-heap", "nearly sorted", "k-sorted array", "sliding window", "drain"]
+    }
+  },
+  {
+    "id": "replace-elements-by-rank",
+    "title": "Replace Elements by Rank",
+    "section": "Heaps / Priority Queues",
+    "sectionOrder": 11,
+    "order": 8,
+    "difficulty": "Easy",
+    "topic": "Min-heap / Ranking",
+    "subtopic": "Medium",
+    "functionName": "replaceWithRank",
+    "signature": "function replaceWithRank(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Replace each element in nums with its 1-indexed dense rank in ascending order.",
+    "description": "Given an integer array `nums`, return a new array of the same length where each element is replaced by its **1-indexed dense rank** in ascending order:\n- The smallest distinct value gets rank `1`.\n- Equal elements share the exact same rank.\n- Each next strictly larger distinct value increments the rank by `1` (no gaps are left for ties).\n\nFor example, `[40, 10, 20, 10]` maps to `[3, 1, 2, 1]`.",
+    "examples": [
+      {
+        "input": "nums = [40,10,20,10]",
+        "output": "[3,1,2,1]",
+        "explanation": "Distinct sorted values are 10 (rank 1), 20 (rank 2), and 40 (rank 3)."
+      },
+      {
+        "input": "nums = [20,15,26,2,98,6]",
+        "output": "[4,3,5,1,6,2]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[40, 10, 20, 10]], "expected": [3, 1, 2, 1] },
+      { "args": [[20, 15, 26, 2, 98, 6]], "expected": [4, 3, 5, 1, 6, 2] },
+      { "args": [[2, 20, 10, 3, 14, 16, 14]], "expected": [1, 6, 3, 2, 4, 5, 4] },
+      { "args": [[]], "expected": [] },
+      { "args": [[42]], "expected": [1] },
+      { "args": [[7, 7, 7, 7]], "expected": [1, 1, 1, 1] },
+      { "args": [[-10, 0, -20, 0, 5, -10]], "expected": [2, 3, 1, 3, 4, 2] },
+      { "args": [[5, 4, 3, 2, 1]], "expected": [5, 4, 3, 2, 1] }
+    ],
+    "mentor": {
+      "insight": "Process elements in ascending order together with their original indices using a min-heap of [value, index] pairs (or sort + map). Increment the rank counter only when the popped value differs from the previous value so duplicates share the same dense rank.",
+      "pitfalls": [
+        "Using competition ranking (skipping ranks after ties, like 1, 1, 3) instead of dense ranking (1, 1, 2)",
+        "Initializing prev to 0 or -1 without a flag misranks arrays whose smallest element equals that sentinel",
+        "Returning 0-indexed ranks instead of 1-indexed ranks"
+      ],
+      "hint_ladder": [
+        "How can you visit every element from smallest to largest without losing track of where it belongs in the output?",
+        "When two consecutive popped values are equal, what should happen to the current rank?",
+        "Push [nums[i], i] into a min-heap keyed by value. Pop entries one by one; increment rank only on the first pop or when val !== prev, then write result[i] = rank."
+      ],
+      "optimal": "O(n log n) time and O(n) space using a min-heap of [value, index] pairs (or sorting with a hash map).",
+      "keyterms": ["dense rank", "coordinate compression", "min-heap", "duplicate handling", "index mapping"]
+    }
+  },
+  {
+    "id": "minimum-cost-to-connect-ropes",
+    "title": "Minimum Cost to Connect Ropes",
+    "section": "Heaps / Priority Queues",
+    "sectionOrder": 11,
+    "order": 13,
+    "difficulty": "Medium",
+    "topic": "Min-heap / Greedy",
+    "subtopic": "Hard",
+    "functionName": "minCostToConnectRopes",
+    "signature": "function minCostToConnectRopes(ropes)",
+    "params": [{ "name": "ropes", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Connect all ropes into one with minimum total cost, where joining two ropes costs the sum of their lengths.",
+    "description": "Given an integer array `ropes` of positive rope lengths, you may repeatedly pick any two ropes and tie them together into a single rope at a cost equal to the sum of their lengths. Continue until at most one rope remains.\n\nReturn the minimum total cost required to connect all ropes. If `ropes` is empty or contains only a single rope, the cost is `0`.",
+    "examples": [
+      {
+        "input": "ropes = [4,3,2,6]",
+        "output": "29",
+        "explanation": "Join 2+3=5 (cost 5), 4+5=9 (cost 9), and 6+9=15 (cost 15); total = 5 + 9 + 15 = 29."
+      },
+      {
+        "input": "ropes = [4,2,7,6,9]",
+        "output": "62",
+        "explanation": "Join 2+4=6, 6+6=12, 7+9=16, and 12+16=28; total = 6 + 12 + 16 + 28 = 62."
+      }
+    ],
+    "constraints": [
+      "0 ≤ ropes.length ≤ 10³",
+      "1 ≤ ropes[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 3, 2, 6]], "expected": 29 },
+      { "args": [[4, 2, 7, 6, 9]], "expected": 62 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[5]], "expected": 0 },
+      { "args": [[3, 7]], "expected": 10 },
+      { "args": [[1, 2, 3, 4, 5]], "expected": 33 },
+      { "args": [[5, 5, 5, 5]], "expected": 40 },
+      { "args": [[1, 1, 1, 1, 1]], "expected": 12 },
+      { "args": [[10, 1, 1, 1, 10]], "expected": 41 }
+    ],
+    "mentor": {
+      "insight": "Every rope contributes its length once per merge step above it in the merge tree (Huffman coding). Greedily merging the two shortest available ropes using a min-heap ensures the longest ropes are merged as late and as few times as possible.",
+      "pitfalls": [
+        "Sorting once and accumulating a running prefix sum fails when the newly merged rope grows larger than untouched ropes (for example [1,2,3,4,5])",
+        "Forgetting to push the merged length back into the min-heap",
+        "Returning the final merged rope length instead of the accumulated sum of merge costs"
+      ],
+      "hint_ladder": [
+        "If a rope is merged early, how many times does its length get added to the total cost compared to one merged last?",
+        "After combining the two shortest ropes, can their combined rope be shorter than some remaining ropes?",
+        "Heapify all rope lengths into a min-heap. While size > 1, pop a and b, add a + b to totalCost, and push a + b back into the heap. Return totalCost."
+      ],
+      "optimal": "O(n log n) time and O(n) space using a min-heap (optimal Huffman merge pattern).",
+      "keyterms": ["min-heap", "greedy", "Huffman coding", "optimal merge pattern", "prefix cost"]
+    }
+  },
+  {
+    "id": "maximum-sum-combinations",
+    "title": "Maximum Sum Combinations",
+    "section": "Heaps / Priority Queues",
+    "sectionOrder": 11,
+    "order": 15,
+    "difficulty": "Hard",
+    "topic": "Max-heap / Two arrays",
+    "subtopic": "Hard",
+    "functionName": "maxSumCombinations",
+    "signature": "function maxSumCombinations(a, b, k)",
+    "params": [
+      { "name": "a", "type": "int[]" },
+      { "name": "b", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Find the k largest pairwise sums a[i] + b[j] across two arrays in descending order.",
+    "description": "Given two integer arrays `a` and `b` and a positive integer `k`, consider all `a.length × b.length` index pairs `(i, j)` and their sums `a[i] + b[j]` (each distinct index pair is used at most once; duplicate values at different indices still form separate combinations).\n\nReturn an array containing the `k` largest sums sorted in non-increasing (descending) order.",
+    "examples": [
+      {
+        "input": "a = [3,2], b = [1,4], k = 2",
+        "output": "[7,6]",
+        "explanation": "All sums are 3+4=7, 2+4=6, 3+1=4, 2+1=3. The top 2 are [7,6]."
+      },
+      {
+        "input": "a = [1,4,2,3], b = [2,5,1,6], k = 4",
+        "output": "[10,9,9,8]",
+        "explanation": "Top pairs: 4+6=10, 4+5=9, 3+6=9, 3+5=8."
+      }
+    ],
+    "constraints": [
+      "1 ≤ a.length, b.length ≤ 10⁴",
+      "1 ≤ k ≤ a.length × b.length",
+      "-10⁵ ≤ a[i], b[j] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 2], [1, 4], 2], "expected": [7, 6] },
+      { "args": [[1, 4, 2, 3], [2, 5, 1, 6], 4], "expected": [10, 9, 9, 8] },
+      { "args": [[5], [8], 1], "expected": [13] },
+      { "args": [[2, 2, 2], [3, 3, 3], 5], "expected": [5, 5, 5, 5, 5] },
+      { "args": [[-1, -5, -2], [-3, -10, -4], 4], "expected": [-4, -5, -5, -6] },
+      { "args": [[10, 1], [10, 1], 4], "expected": [20, 11, 11, 2] },
+      { "args": [[1, 5, 3], [100, 0], 3], "expected": [105, 103, 101] },
+      { "args": [[4, 2, 5, 1], [8, 0, 3, 5, 2], 6], "expected": [13, 12, 10, 10, 9, 9] }
+    ],
+    "mentor": {
+      "insight": "Sort both arrays descending so (0, 0) yields the maximum sum. From any popped index pair (i, j), the only immediate unexpanded candidates are (i + 1, j) and (i, j + 1); a max-heap paired with a visited set extracts the top k sums without enumerating all m × n pairs.",
+      "pitfalls": [
+        "Omitting a visited set pushes pair (i + 1, j + 1) twice—once from (i + 1, j) and once from (i, j + 1)—corrupting the output with duplicate index pairs",
+        "Assuming a.length === b.length when computing bounds or encoding keys (use i * b.length + j, not i * a.length + j)",
+        "Materializing all m × n sums runs out of time and memory when arrays are large"
+      ],
+      "hint_ladder": [
+        "If both arrays are sorted descending, which index pair is guaranteed to have the largest sum?",
+        "Once you pop (i, j), which two neighboring index pairs can be next largest, and how do you avoid pushing the same pair twice?",
+        "Seed a max-heap and a visited Set with [a[0] + b[0], 0, 0]. Repeat k times: pop [sum, i, j], record sum, and push (i + 1, j) and (i, j + 1) when in bounds and unvisited."
+      ],
+      "optimal": "O(m log m + n log n + k log k) time and O(k + m + n) space with sorting, a max-heap, and a visited set.",
+      "keyterms": ["max-heap", "visited set", "two sorted arrays", "best-first search", "top k sums"]
+    }
+  },
+  {
+    "id": "find-k-pairs-with-smallest-sums",
+    "title": "Find K Pairs with Smallest Sums",
+    "section": "Heaps / Priority Queues",
+    "sectionOrder": 11,
+    "order": 18,
+    "difficulty": "Medium",
+    "topic": "Min-heap / K-way merge",
+    "subtopic": "Hard",
+    "functionName": "kSmallestPairs",
+    "signature": "function kSmallestPairs(nums1, nums2, k)",
+    "params": [
+      { "name": "nums1", "type": "int[]" },
+      { "name": "nums2", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Return up to k pairs [u, v] with one element from each sorted array having the smallest sums.",
+    "description": "Given two integer arrays `nums1` and `nums2` sorted in non-decreasing order and a positive integer `k`, define a pair `(u, v)` as one element `u` from `nums1` and one element `v` from `nums2` (each index pair `(i, j)` may be chosen at most once).\n\nReturn up to `k` pairs `[u, v]` with the smallest sums `u + v` in any order. If `k` is greater than `nums1.length × nums2.length`, return all possible pairs.",
+    "examples": [
+      {
+        "input": "nums1 = [1,7,11], nums2 = [2,4,6], k = 3",
+        "output": "[[1,2],[1,4],[1,6]]",
+        "explanation": "Smallest sums are 1+2=3, 1+4=5, and 1+6=7."
+      },
+      {
+        "input": "nums1 = [1,1,2], nums2 = [1,2,3], k = 2",
+        "output": "[[1,1],[1,1]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums1.length, nums2.length ≤ 10⁴",
+      "1 ≤ k ≤ 10⁴",
+      "-10⁹ ≤ nums1[i], nums2[j] ≤ 10⁹",
+      "nums1 and nums2 are sorted in non-decreasing order"
+    ],
+    "compare": "sortedRows",
+    "tests": [
+      { "args": [[1, 7, 11], [2, 4, 6], 3], "expected": [[1, 2], [1, 4], [1, 6]] },
+      { "args": [[1, 1, 2], [1, 2, 3], 2], "expected": [[1, 1], [1, 1]] },
+      { "args": [[1, 2], [3], 3], "expected": [[1, 3], [2, 3]] },
+      { "args": [[1, 2, 4, 5, 6], [3, 5, 7, 9], 3], "expected": [[1, 3], [2, 3], [1, 5]] },
+      { "args": [[-10, -4, 0, 1], [-5, -2, 3], 4], "expected": [[-10, -5], [-10, -2], [-4, -5], [-10, 3]] },
+      { "args": [[5], [7], 1], "expected": [[5, 7]] },
+      { "args": [[0, 2, 10], [1, 3, 12], 5], "expected": [[0, 1], [0, 3], [2, 1], [2, 3], [10, 1]] },
+      { "args": [[1, 1, 2], [1, 1, 2], 4], "expected": [[1, 1], [1, 1], [1, 1], [1, 1]] },
+      { "args": [[1, 2], [10, 20, 30], 6], "expected": [[1, 10], [2, 10], [1, 20], [2, 20], [1, 30], [2, 30]] }
+    ],
+    "mentor": {
+      "insight": "View the pair sums as nums1.length sorted lists—row i is nums1[i] + nums2[0], nums1[i] + nums2[1], ... Running a k-way merge with a min-heap seeded at j = 0 for the first min(nums1.length, k) rows eliminates the need for a visited set altogether.",
+      "pitfalls": [
+        "Looping while result.length < k without checking heap.size > 0 crashes when k exceeds nums1.length × nums2.length",
+        "Pushing both (i + 1, j) and (i, j + 1) without a visited set produces duplicate index pairs",
+        "Reversing pair order to [nums2[j], nums1[i]] instead of [nums1[i], nums2[j]]"
+      ],
+      "hint_ladder": [
+        "For a fixed element nums1[i], how are the sums nums1[i] + nums2[j] ordered as j increases?",
+        "How does finding the k smallest sums map onto merging sorted lists with a min-heap?",
+        "Push [nums1[i] + nums2[0], i, 0] for i = 0..min(nums1.length, k) - 1 into a min-heap. Pop up to k times (while heap is non-empty), append [nums1[i], nums2[j]], and push [nums1[i] + nums2[j + 1], i, j + 1] if j + 1 < nums2.length."
+      ],
+      "optimal": "O(k log min(nums1.length, k)) time and O(min(nums1.length, k)) space with k-way min-heap merge.",
+      "keyterms": ["min-heap", "k-way merge", "sorted arrays", "pair sums", "frontier"]
+    }
+  }
+]

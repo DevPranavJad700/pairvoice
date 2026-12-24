@@ -1,0 +1,625 @@
+[
+  {
+    "id": "assign-cookies",
+    "title": "Assign Cookies",
+    "section": "Greedy Algorithms",
+    "sectionOrder": 12,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Greedy & two pointers",
+    "subtopic": "Easy",
+    "functionName": "findContentChildren",
+    "signature": "function findContentChildren(g, s)",
+    "params": [
+      { "name": "g", "type": "int[]" },
+      { "name": "s", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given children's greed factors g and cookie sizes s, return the maximum number of children you can satisfy with at most one cookie each where s[j] >= g[i].",
+    "description": "You have a group of children where child `i` has a greed factor `g[i]` representing the smallest cookie size they will accept, and a supply of cookies where cookie `j` has size `s[j]`.\n\nEach child may receive at most one cookie, and each cookie can be given to at most one child. Return the maximum number of children you can make content.",
+    "examples": [
+      {
+        "input": "g = [1,2,3], s = [1,1]",
+        "output": "1",
+        "explanation": "Only one child with greed factor 1 can be satisfied by a cookie of size 1"
+      },
+      {
+        "input": "g = [1,2], s = [1,2,3]",
+        "output": "2",
+        "explanation": "Both children can be satisfied using cookies of sizes 1 and 2"
+      }
+    ],
+    "constraints": [
+      "0 ≤ g.length ≤ 3 × 10⁴",
+      "0 ≤ s.length ≤ 3 × 10⁴",
+      "1 ≤ g[i], s[j] ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3], [1, 1]], "expected": 1 },
+      { "args": [[1, 2], [1, 2, 3]], "expected": 2 },
+      { "args": [[10, 9, 8, 7], [5, 6, 7, 8]], "expected": 2 },
+      { "args": [[1, 2, 3], []], "expected": 0 },
+      { "args": [[], [1, 2]], "expected": 0 },
+      { "args": [[5, 5, 5], [4, 4, 4]], "expected": 0 },
+      { "args": [[2, 2, 3], [2, 2, 2, 3]], "expected": 3 },
+      { "args": [[7, 3, 1, 5], [6, 2, 8, 1]], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "Sort both arrays ascending and match the least greedy remaining child with the smallest cookie that still satisfies them. Using a larger-than-needed cookie on an easy child can only hurt your chance of satisfying greedier children later.",
+      "pitfalls": [
+        "Sorting in JavaScript without a numeric comparator `(a, b) => a - b` sorts lexicographically",
+        "Advancing the child pointer even when the current cookie is too small",
+        "Trying to assign the largest cookies to the least greedy children wastes capacity"
+      ],
+      "hint_ladder": [
+        "For the child with the smallest greed factor, which valid cookie leaves you the most flexibility for everyone else?",
+        "How does sorting both `g` and `s` let you make every assignment in a single linear pass?",
+        "Sort `g` and `s` ascending, then use two pointers `i` and `j`: advance `j` every step, and advance `i` whenever `s[j] >= g[i]`. Return `i`."
+      ],
+      "optimal": "O(n log n + m log m) time for sorting, O(1) extra space (excluding sort buffers).",
+      "keyterms": ["greedy", "two pointers", "sorting", "exchange argument"]
+    }
+  },
+  {
+    "id": "fractional-knapsack",
+    "title": "Fractional Knapsack",
+    "section": "Greedy Algorithms",
+    "sectionOrder": 12,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Greedy & sorting",
+    "subtopic": "Easy",
+    "functionName": "fractionalKnapsack",
+    "signature": "function fractionalKnapsack(values, weights, capacity)",
+    "params": [
+      { "name": "values", "type": "int[]" },
+      { "name": "weights", "type": "int[]" },
+      { "name": "capacity", "type": "int" }
+    ],
+    "returnType": "double",
+    "harness": "function",
+    "statement": "Given item values, weights, and a knapsack capacity where items may be split into fractions, return the maximum achievable total value.",
+    "description": "You are given `n` items where item `i` has total value `values[i]` and total weight `weights[i]`, along with a knapsack of maximum weight `capacity`.\n\nUnlike 0/1 knapsack, you may take any fraction of an item for the same fraction of its value. Return the maximum total value that fits in the knapsack.",
+    "examples": [
+      {
+        "input": "values = [60,100,120], weights = [10,20,30], capacity = 50",
+        "output": "240",
+        "explanation": "Take all of items 0 and 1 (weight 30, value 160), then 2/3 of item 2 (weight 20, value 80)"
+      },
+      {
+        "input": "values = [500], weights = [30], capacity = 10",
+        "output": "166.66667",
+        "explanation": "Take 1/3 of the single item"
+      }
+    ],
+    "constraints": [
+      "0 ≤ values.length == weights.length ≤ 10⁵",
+      "1 ≤ values[i], weights[i] ≤ 10⁴",
+      "0 ≤ capacity ≤ 10⁹"
+    ],
+    "compare": "float",
+    "floatTolerance": 1e-5,
+    "tests": [
+      { "args": [[60, 100, 120], [10, 20, 30], 50], "expected": 240 },
+      { "args": [[60, 100], [10, 20], 50], "expected": 160 },
+      { "args": [[500], [30], 10], "expected": 166.66666666666666 },
+      { "args": [[10, 20, 30], [5, 10, 15], 0], "expected": 0 },
+      { "args": [[], [], 100], "expected": 0 },
+      { "args": [[40, 100, 50, 60], [20, 10, 40, 30], 60], "expected": 200 },
+      { "args": [[10, 5, 15, 7, 6, 18, 3], [2, 3, 5, 7, 1, 4, 1], 15], "expected": 55.333333333333336 },
+      { "args": [[100], [25], 25], "expected": 100 }
+    ],
+    "mentor": {
+      "insight": "Because items are divisible, every unit of remaining capacity should earn the highest value per unit weight. Sort items by descending `value / weight` ratio, take whole items while they fit, then take the remaining fraction of the next item and stop.",
+      "pitfalls": [
+        "Sorting by raw value or smallest weight instead of value-to-weight density",
+        "Using integer division for the ratio or the final fraction truncates the answer",
+        "Forgetting to break after taking a partial item, or skipping the `capacity === 0` case"
+      ],
+      "hint_ladder": [
+        "Since you can slice items arbitrarily, which single metric measures how valuable one unit of weight from an item is?",
+        "After sorting items from highest to lowest value per unit weight, what do you do when the next item is heavier than your remaining capacity?",
+        "Maintain `remaining = capacity` and `total = 0`. For each item sorted by `value / weight` descending, if `weight <= remaining` add full value and subtract `weight`; otherwise add `value * (remaining / weight)` and break."
+      ],
+      "optimal": "O(n log n) time to sort by density, O(n) space for the paired item list.",
+      "keyterms": ["fractional knapsack", "value per weight", "greedy", "density sorting"]
+    }
+  },
+  {
+    "id": "minimum-coins-greedy",
+    "title": "Minimum Number of Coins",
+    "section": "Greedy Algorithms",
+    "sectionOrder": 12,
+    "order": 3,
+    "difficulty": "Easy",
+    "topic": "Greedy",
+    "subtopic": "Easy",
+    "functionName": "minCoins",
+    "signature": "function minCoins(amount)",
+    "params": [
+      { "name": "amount", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Using unlimited coins and notes from the canonical set [1, 2, 5, 10, 20, 50, 100, 200, 500, 2000], return the minimum count needed to sum to amount.",
+    "description": "Given a non-negative integer `amount` and an unlimited supply of denominations `[1, 2, 5, 10, 20, 50, 100, 200, 500, 2000]`, return the minimum number of coins or notes required to make up exactly `amount`.\n\nBecause this denomination set is canonical, repeatedly taking the largest denomination that does not exceed the remaining amount always yields an optimal count.",
+    "examples": [
+      {
+        "input": "amount = 43",
+        "output": "4",
+        "explanation": "20 + 20 + 2 + 1 uses 4 pieces"
+      },
+      {
+        "input": "amount = 121",
+        "output": "3",
+        "explanation": "100 + 20 + 1 uses 3 pieces"
+      }
+    ],
+    "constraints": [
+      "0 ≤ amount ≤ 10⁹",
+      "Denominations: [1, 2, 5, 10, 20, 50, 100, 200, 500, 2000]"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [43], "expected": 4 },
+      { "args": [121], "expected": 3 },
+      { "args": [0], "expected": 0 },
+      { "args": [1], "expected": 1 },
+      { "args": [2000], "expected": 1 },
+      { "args": [70], "expected": 2 },
+      { "args": [999], "expected": 9 },
+      { "args": [2753], "expected": 6 }
+    ],
+    "mentor": {
+      "insight": "Scan the fixed denominations from largest (`2000`) down to smallest (`1`). For each denomination `d`, take `floor(amount / d)` pieces and replace `amount` with `amount % d` so even huge amounts finish in constant time.",
+      "pitfalls": [
+        "Subtracting `d` one coin at a time in a `while` loop turns O(1) into O(amount) for large inputs like `10^9`",
+        "Assuming greedy works for arbitrary non-canonical coin sets like `[1, 3, 4]` with target `6` (where DP is required)",
+        "Missing `200` or `2000` from the canonical denomination array"
+      ],
+      "hint_ladder": [
+        "For this canonical currency system, does taking the largest piece that fits ever prevent you from reaching the minimum count?",
+        "How can you count how many times a denomination fits without looping one coin at a time?",
+        "Walk `[2000, 500, 200, 100, 50, 20, 10, 5, 2, 1]`, adding `Math.floor(remaining / d)` to `count` and updating `remaining %= d`."
+      ],
+      "optimal": "O(k) = O(1) time (10 fixed denominations) and O(1) space using division and modulo.",
+      "keyterms": ["canonical coins", "greedy", "division and modulo", "currency"]
+    }
+  },
+  {
+    "id": "lemonade-change",
+    "title": "Lemonade Change",
+    "section": "Greedy Algorithms",
+    "sectionOrder": 12,
+    "order": 4,
+    "difficulty": "Easy",
+    "topic": "Greedy",
+    "subtopic": "Easy",
+    "functionName": "lemonadeChange",
+    "signature": "function lemonadeChange(bills)",
+    "params": [
+      { "name": "bills", "type": "int[]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Each lemonade costs 5 and customers pay sequentially with 5, 10, or 20 bills; return true if you can always provide exact change starting empty.",
+    "description": "You run a lemonade stand where every cup costs `5`. Customers stand in a queue and each pays with a single bill worth `5`, `10`, or `20`.\n\nStarting with no cash on hand, return `true` if you can hand every customer exact change in order, or `false` otherwise.",
+    "examples": [
+      {
+        "input": "bills = [5,5,5,10,20]",
+        "output": "true",
+        "explanation": "Collect three 5s, swap a 5 for a 10, then return 10 + 5 for the 20"
+      },
+      {
+        "input": "bills = [5,5,10,10,20]",
+        "output": "false",
+        "explanation": "When the 20 arrives, only two 10s remain and no 5 is available to make 15 in change"
+      }
+    ],
+    "constraints": [
+      "0 ≤ bills.length ≤ 10⁵",
+      "bills[i] is one of 5, 10, or 20"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 5, 5, 10, 20]], "expected": true },
+      { "args": [[5, 5, 10, 10, 20]], "expected": false },
+      { "args": [[10, 5, 5]], "expected": false },
+      { "args": [[20]], "expected": false },
+      { "args": [[5, 5, 5, 20]], "expected": true },
+      { "args": [[5, 5, 5, 10, 20, 10]], "expected": true },
+      { "args": [[5, 5, 10, 5, 20, 20]], "expected": false },
+      { "args": [[]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Only the counts of 5 and 10 bills matter (20s are never given back as change). For a 10 you must return one 5; for a 20, greedily give one 10 plus one 5 before falling back to three 5s, because 5s are strictly more flexible.",
+      "pitfalls": [
+        "Giving three 5s instead of one 10 and one 5 when changing a 20 can starve a later customer paying with 10",
+        "Tracking 20 bills unnecessarily when they can never be used as change",
+        "Forgetting to check both `tens > 0` and `fives > 0` before taking the `10 + 5` branch"
+      ],
+      "hint_ladder": [
+        "Which bill denominations can actually be handed back as change for future customers?",
+        "When someone hands you a 20, you have two ways to return 15. Which option keeps more flexibility for future 10 bills?",
+        "Track `fives` and `tens`: for `5` increment `fives`; for `10` decrement `fives` and increment `tens`; for `20` prefer `tens--, fives--`, else `fives -= 3`. Return `false` if any required bill is unavailable."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["greedy choice", "change making", "bill dominance", "simulation"]
+    }
+  },
+  {
+    "id": "n-meetings-in-one-room",
+    "title": "N Meetings in One Room",
+    "section": "Greedy Algorithms",
+    "sectionOrder": 12,
+    "order": 6,
+    "difficulty": "Easy",
+    "topic": "Activity selection",
+    "subtopic": "Medium / Hard",
+    "functionName": "maxMeetings",
+    "signature": "function maxMeetings(start, end)",
+    "params": [
+      { "name": "start", "type": "int[]" },
+      { "name": "end", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given meeting start and end times, return the maximum number of non-overlapping meetings one room can host, requiring nextStart > lastEnd.",
+    "description": "There is a single meeting room and `n` proposed meetings, where meeting `i` starts at `start[i]` and finishes at `end[i]`.\n\nA meeting can follow another only if its start time is **strictly greater** than the previous meeting's end time (`nextStart > lastEnd`). Return the maximum number of meetings that can be scheduled.",
+    "examples": [
+      {
+        "input": "start = [1,3,0,5,8,5], end = [2,4,6,7,9,9]",
+        "output": "4",
+        "explanation": "Schedule [1,2], [3,4], [5,7], and [8,9]"
+      },
+      {
+        "input": "start = [10,12,20], end = [20,25,30]",
+        "output": "1",
+        "explanation": "Because nextStart must be strictly greater than lastEnd, [20,30] cannot follow [10,20]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ start.length == end.length ≤ 10⁵",
+      "0 ≤ start[i] ≤ end[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 3, 0, 5, 8, 5], [2, 4, 6, 7, 9, 9]], "expected": 4 },
+      { "args": [[10, 12, 20], [20, 25, 30]], "expected": 1 },
+      { "args": [[1, 2], [2, 3]], "expected": 1 },
+      { "args": [[], []], "expected": 0 },
+      { "args": [[5], [10]], "expected": 1 },
+      { "args": [[0, 0, 2], [0, 3, 4]], "expected": 2 },
+      { "args": [[1, 2, 3, 4], [10, 9, 8, 7]], "expected": 1 },
+      { "args": [[7, 1, 5, 3, 10], [8, 3, 6, 4, 12]], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Classic activity selection: sort meetings by earliest end time. Always picking the compatible meeting that finishes earliest leaves the largest remaining timeline for future meetings.",
+      "pitfalls": [
+        "Sorting by start time or shortest duration fails on counterexamples",
+        "Using `>=` instead of strict `>` violates the rule that touching endpoints cannot share the room",
+        "Initializing `lastEnd` to `0` fails when a meeting starts at time `0`"
+      ],
+      "hint_ladder": [
+        "If you can pick only one meeting first, which property leaves the most free time afterward: earliest start, shortest length, or earliest finish?",
+        "After pairing `(start[i], end[i])` and sorting by `end` ascending, how do you decide whether the next meeting fits?",
+        "Initialize `count = 0` and `lastEnd = -Infinity`; loop through meetings sorted by `end` ascending, and whenever `s > lastEnd`, increment `count` and set `lastEnd = e`."
+      ],
+      "optimal": "O(n log n) time for sorting, O(n) space for paired intervals.",
+      "keyterms": ["activity selection", "earliest finish time", "strict inequality", "interval scheduling"]
+    }
+  },
+  {
+    "id": "minimum-platforms",
+    "title": "Minimum Number of Platforms",
+    "section": "Greedy Algorithms",
+    "sectionOrder": 12,
+    "order": 9,
+    "difficulty": "Medium",
+    "topic": "Greedy & two pointers",
+    "subtopic": "Medium / Hard",
+    "functionName": "findPlatform",
+    "signature": "function findPlatform(arr, dep)",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "dep", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given train arrival and departure times, return the minimum number of platforms required so no train waits; equal arrival and departure times need separate platforms.",
+    "description": "Given two arrays `arr` and `dep` representing the arrival and departure times of `n` trains at a station, return the minimum number of platforms needed so that no train ever has to wait.\n\nEach train stays at the station during the closed interval `[arr[i], dep[i]]`. Therefore, if one train arrives at the exact same time another departs (`arr[i] === dep[j]`), they cannot share a platform.",
+    "examples": [
+      {
+        "input": "arr = [900,940,950,1100,1500,1800], dep = [910,1200,1120,1130,1900,2000]",
+        "output": "3",
+        "explanation": "At time 1100, trains [940,1200], [950,1120], and [1100,1130] occupy three platforms simultaneously"
+      },
+      {
+        "input": "arr = [900,1000], dep = [1000,1100]",
+        "output": "2",
+        "explanation": "The arrival and departure at 1000 overlap on a closed interval, requiring two platforms"
+      }
+    ],
+    "constraints": [
+      "0 ≤ arr.length == dep.length ≤ 10⁵",
+      "0 ≤ arr[i] ≤ dep[i] ≤ 2359"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[900, 940, 950, 1100, 1500, 1800], [910, 1200, 1120, 1130, 1900, 2000]], "expected": 3 },
+      { "args": [[900, 1100, 1235], [1000, 1200, 1240]], "expected": 1 },
+      { "args": [[900, 1000], [1000, 1100]], "expected": 2 },
+      { "args": [[], []], "expected": 0 },
+      { "args": [[800], [900]], "expected": 1 },
+      { "args": [[900, 900, 900], [1000, 1000, 1000]], "expected": 3 },
+      { "args": [[1200, 900, 1100, 940], [1300, 1130, 1200, 1200]], "expected": 3 },
+      { "args": [[100, 200, 200, 300], [200, 300, 400, 500]], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "You only care how many trains are present at once, not which train uses which platform. Sort `arr` and `dep` independently and sweep chronologically with two pointers, processing arrivals before departures on ties (`arr[i] <= dep[j]`).",
+      "pitfalls": [
+        "Using `arr[i] < dep[j]` instead of `arr[i] <= dep[j]` undercounts when an arrival and departure occur at the same timestamp",
+        "Assuming `arr` and `dep` are already sorted",
+        "Keeping `arr[i]` paired with `dep[i]` is unnecessary—breaking the pairing does not change the peak occupancy count"
+      ],
+      "hint_ladder": [
+        "Does the maximum number of platforms depend on matching each arrival to its specific departure, or only on the chronological order of events?",
+        "After sorting `arr` and `dep` separately, when two events share the exact same timestamp, which one should be counted first?",
+        "Use pointers `i = 0, j = 0`, `needed = 0`, `best = 0`: while `i < n`, if `arr[i] <= dep[j]` increment `needed`, `i`, and update `best`; else decrement `needed` and increment `j`."
+      ],
+      "optimal": "O(n log n) time for sorting, O(1) extra space (or O(n) if copying inputs to avoid mutation).",
+      "keyterms": ["sweep line", "two pointers", "peak overlap", "tie-breaking"]
+    }
+  },
+  {
+    "id": "job-sequencing-problem",
+    "title": "Job Sequencing Problem",
+    "section": "Greedy Algorithms",
+    "sectionOrder": 12,
+    "order": 10,
+    "difficulty": "Medium",
+    "topic": "Greedy & deadlines",
+    "subtopic": "Medium / Hard",
+    "functionName": "jobScheduling",
+    "signature": "function jobScheduling(jobs)",
+    "params": [
+      { "name": "jobs", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Each job is [id, deadline, profit] taking 1 unit slot within 1..deadline; return [count, maxProfit] maximizing total profit.",
+    "description": "You are given an array `jobs` where each entry is `[id, deadline, profit]`. Every job takes exactly `1` unit of time, only one job can run during each integer slot `1, 2, 3, ...`, and a job earns its `profit` only if it is scheduled in a slot between `1` and `deadline` inclusive.\n\nReturn `[count, maxProfit]`, the number of scheduled jobs and the maximum total profit achievable.",
+    "examples": [
+      {
+        "input": "jobs = [[1,4,20],[2,1,10],[3,1,40],[4,1,30]]",
+        "output": "[2,60]",
+        "explanation": "Schedule job 3 (profit 40) in slot 1 and job 1 (profit 20) in slot 4"
+      },
+      {
+        "input": "jobs = [[1,2,100],[2,1,19],[3,2,27],[4,1,25],[5,1,15]]",
+        "output": "[2,127]",
+        "explanation": "Schedule job 1 in slot 2 and job 3 in slot 1 for profit 127"
+      }
+    ],
+    "constraints": [
+      "0 ≤ jobs.length ≤ 10⁴",
+      "1 ≤ deadline ≤ 10⁴",
+      "1 ≤ profit ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 4, 20], [2, 1, 10], [3, 1, 40], [4, 1, 30]]], "expected": [2, 60] },
+      { "args": [[[1, 2, 100], [2, 1, 19], [3, 2, 27], [4, 1, 25], [5, 1, 15]]], "expected": [2, 127] },
+      { "args": [[]], "expected": [0, 0] },
+      { "args": [[[1, 1, 50]]], "expected": [1, 50] },
+      { "args": [[[1, 2, 100], [2, 2, 80], [3, 1, 90]]], "expected": [2, 190] },
+      { "args": [[[1, 4, 70], [2, 1, 80], [3, 1, 30], [4, 2, 40], [5, 2, 60], [6, 3, 20]]], "expected": [4, 230] },
+      { "args": [[[1, 10, 50], [2, 10, 30], [3, 1, 40]]], "expected": [3, 120] },
+      { "args": [[[1, 3, 25], [2, 3, 25], [3, 3, 25], [4, 3, 25]]], "expected": [3, 75] }
+    ],
+    "mentor": {
+      "insight": "Sort jobs by descending profit and place each job in the latest free time slot at or before `min(deadline, n)`. Delaying a high-profit job preserves earlier slots for jobs with tighter deadlines; Disjoint Set Union accelerates finding the latest free slot to near O(1) amortized.",
+      "pitfalls": [
+        "Placing a job in the earliest available slot (slot 1) can block a later high-profit job whose deadline is 1",
+        "Sorting by deadline instead of profit misses higher-value jobs",
+        "Allocating an array of size `maxDeadline` without clamping to `jobs.length` wastes memory when deadlines exceed `n`"
+      ],
+      "hint_ladder": [
+        "In what order should you consider jobs so higher-value choices always get priority?",
+        "If a job has deadline `d`, should you put it in slot `1` or slot `d` (or the nearest open slot below `d`)?",
+        "Sort by profit descending and use a DSU `parent[slot]` pointing to the latest free slot `<= slot` (capped at `jobs.length`). If `s = find(min(deadline, n)) > 0`, schedule the job and union `s` with `s - 1`."
+      ],
+      "optimal": "O(n log n) time using sorting + Disjoint Set Union with path compression, O(n) space.",
+      "keyterms": ["job sequencing", "deadlines", "latest free slot", "disjoint set union"]
+    }
+  },
+  {
+    "id": "candy",
+    "title": "Candy",
+    "section": "Greedy Algorithms",
+    "sectionOrder": 12,
+    "order": 11,
+    "difficulty": "Hard",
+    "topic": "Two-pass greedy",
+    "subtopic": "Medium / Hard",
+    "functionName": "candy",
+    "signature": "function candy(ratings)",
+    "params": [
+      { "name": "ratings", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Distribute candies to children in a line so each gets at least 1 and strictly higher-rated neighbors get strictly more; return the minimum total.",
+    "description": "There are `n` children standing in a line, each with an integer rating in `ratings`.\n\nYou must give every child at least `1` candy, and whenever a child has a strictly higher rating than an immediate left or right neighbor, that child must receive strictly more candies than that neighbor. Return the minimum total number of candies required.",
+    "examples": [
+      {
+        "input": "ratings = [1,0,2]",
+        "output": "5",
+        "explanation": "Distribute [2,1,2] candies"
+      },
+      {
+        "input": "ratings = [1,2,2]",
+        "output": "4",
+        "explanation": "Distribute [1,2,1]; the third child has the same rating as the second, so 1 candy suffices"
+      }
+    ],
+    "constraints": [
+      "1 ≤ ratings.length ≤ 2 × 10⁴",
+      "0 ≤ ratings[i] ≤ 2 × 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 0, 2]], "expected": 5 },
+      { "args": [[1, 2, 2]], "expected": 4 },
+      { "args": [[5]], "expected": 1 },
+      { "args": [[4, 4, 4, 4]], "expected": 4 },
+      { "args": [[1, 2, 3, 4, 5]], "expected": 15 },
+      { "args": [[5, 4, 3, 2, 1]], "expected": 15 },
+      { "args": [[1, 2, 87, 87, 87, 2, 1]], "expected": 13 },
+      { "args": [[1, 3, 2, 2, 1]], "expected": 7 },
+      { "args": [[1, 3, 4, 5, 2]], "expected": 11 }
+    ],
+    "mentor": {
+      "insight": "Split the bidirectional neighbor constraint into two one-sided passes: initialize every child to `1`, sweep left-to-right setting `candies[i] = candies[i - 1] + 1` whenever `ratings[i] > ratings[i - 1]`, then sweep right-to-left setting `candies[i] = max(candies[i], candies[i + 1] + 1)` whenever `ratings[i] > ratings[i + 1]`.",
+      "pitfalls": [
+        "Overwriting `candies[i] = candies[i + 1] + 1` on the second pass without `Math.max` breaks the left-neighbor constraint at peaks",
+        "Using `>=` instead of strict `>` forces equal neighbors to rise unnecessarily",
+        "Trying to fix both neighbors in a single naive pass misses descending slope lengths"
+      ],
+      "hint_ladder": [
+        "What if you only had to satisfy the left neighbor rule for each child? How would you satisfy just the right neighbor rule?",
+        "How do you combine the minimum candy count required by the left slope and the right slope at a peak?",
+        "Start `candies` filled with `1`. Left-to-right: if `ratings[i] > ratings[i - 1]`, `candies[i] = candies[i - 1] + 1`. Right-to-left: if `ratings[i] > ratings[i + 1]`, `candies[i] = Math.max(candies[i], candies[i + 1] + 1)`. Sum the array."
+      ],
+      "optimal": "O(n) time and O(n) space with two passes (or O(1) space using slope counting).",
+      "keyterms": ["two-pass greedy", "peaks and valleys", "left and right constraints", "candies"]
+    }
+  },
+  {
+    "id": "shortest-job-first-avg-wait",
+    "title": "Shortest Job First Average Wait",
+    "section": "Greedy Algorithms",
+    "sectionOrder": 12,
+    "order": 18,
+    "difficulty": "Medium",
+    "topic": "Greedy scheduling",
+    "subtopic": "Medium / Hard",
+    "functionName": "averageWaitingTime",
+    "signature": "function averageWaitingTime(durations)",
+    "params": [
+      { "name": "durations", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "All jobs arrive at time 0 with burst times in durations; schedule them with Shortest Job First and return floor(totalWait / n), or 0 if empty.",
+    "description": "You are given an array `durations` of execution times for `n` independent processes that all arrive at time `0` on a single non-preemptive CPU.\n\nEach process's waiting time is the sum of durations of all processes run before it. Under the **Shortest Job First (SJF)** policy, return the minimum possible average waiting time rounded down to an integer (`Math.floor(totalWait / n)`), or `0` if there are no processes.",
+    "examples": [
+      {
+        "input": "durations = [4,3,7,1,2]",
+        "output": "4",
+        "explanation": "Run [1,2,3,4,7] yielding waits [0,1,3,6,10]; sum is 20 and floor(20 / 5) = 4"
+      },
+      {
+        "input": "durations = [1,2,3,4]",
+        "output": "2",
+        "explanation": "Waits are [0,1,3,6]; sum is 10 and floor(10 / 4) = 2"
+      }
+    ],
+    "constraints": [
+      "0 ≤ durations.length ≤ 10⁵",
+      "0 ≤ durations[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 3, 7, 1, 2]], "expected": 4 },
+      { "args": [[1, 2, 3, 4]], "expected": 2 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[5]], "expected": 0 },
+      { "args": [[5, 5, 5, 5]], "expected": 7 },
+      { "args": [[10, 1, 1]], "expected": 1 },
+      { "args": [[0, 4, 2]], "expected": 0 },
+      { "args": [[6, 8, 7, 3]], "expected": 7 }
+    ],
+    "mentor": {
+      "insight": "A job of length `d` placed ahead of `k` later jobs adds `d` to each of their waiting times (`k * d` total). Sorting ascending minimizes the total waiting time by pairing the largest durations with the smallest remaining multipliers.",
+      "pitfalls": [
+        "Adding the job's own duration into its waiting time computes turnaround time instead of waiting time",
+        "Dividing by zero when `durations` is empty",
+        "Using `Math.round` instead of `Math.floor` or forgetting numeric sort comparator"
+      ],
+      "hint_ladder": [
+        "If two adjacent jobs have durations `a` and `b` with `a > b`, how does swapping them change the sum of waiting times?",
+        "After sorting `durations` ascending, what is the waiting time of the `i`-th job in terms of the jobs before it?",
+        "Sort ascending, maintain `elapsed = 0` and `totalWait = 0`; for each `d`, add `elapsed` to `totalWait` then add `d` to `elapsed`. Return `Math.floor(totalWait / n)`."
+      ],
+      "optimal": "O(n log n) time for sorting, O(1) extra space (if sorted in place, or O(n) to preserve input).",
+      "keyterms": ["SJF", "scheduling", "exchange argument", "prefix sum", "waiting time"]
+    }
+  },
+  {
+    "id": "lru-page-faults",
+    "title": "Page Faults in LRU",
+    "section": "Greedy Algorithms",
+    "sectionOrder": 12,
+    "order": 19,
+    "difficulty": "Medium",
+    "topic": "LRU simulation",
+    "subtopic": "Medium / Hard",
+    "functionName": "pageFaults",
+    "signature": "function pageFaults(pages, capacity)",
+    "params": [
+      { "name": "pages", "type": "int[]" },
+      { "name": "capacity", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Simulate Least Recently Used page replacement for page request sequence pages with cache size capacity and return total page faults (0 if capacity is 0 or pages is empty).",
+    "description": "Given an array of requested page numbers `pages` and a memory cache holding at most `capacity` pages simultaneously, simulate **Least Recently Used (LRU)** page replacement starting from an empty cache.\n\nEach time a requested page is not present in the cache, increment the page-fault count, load it, and if the cache was already full evict the page used least recently. On a cache hit, mark the page as most recently used. Return the total number of page faults, returning `0` if `capacity === 0` or `pages` is empty.",
+    "examples": [
+      {
+        "input": "pages = [5,0,1,3,2,4,1,0,5], capacity = 4",
+        "output": "8",
+        "explanation": "Only the second request for page 1 is a cache hit; the other 8 requests are faults"
+      },
+      {
+        "input": "pages = [1,2,1,3,2], capacity = 2",
+        "output": "4",
+        "explanation": "Accessing 1 again refreshes its recency, so 2 is evicted when 3 arrives"
+      }
+    ],
+    "constraints": [
+      "0 ≤ pages.length ≤ 10⁴",
+      "0 ≤ capacity ≤ 10⁴",
+      "0 ≤ pages[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 0, 1, 3, 2, 4, 1, 0, 5], 4], "expected": 8 },
+      { "args": [[1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5], 3], "expected": 10 },
+      { "args": [[1, 2, 3], 0], "expected": 0 },
+      { "args": [[], 3], "expected": 0 },
+      { "args": [[7, 7, 7, 7], 1], "expected": 1 },
+      { "args": [[1, 2, 1, 2, 1], 1], "expected": 5 },
+      { "args": [[1, 2, 3, 1, 4, 2], 4], "expected": 4 },
+      { "args": [[1, 2, 3, 1, 4, 2], 2], "expected": 6 },
+      { "args": [[1, 2, 1, 3, 2], 2], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "A JavaScript `Set` preserves insertion order, making LRU simulation O(1) per page: on a hit, delete and re-insert the page so it moves to the most-recent end; on a fault, if `cache.size === capacity` delete the first key (`cache.values().next().value`), then insert the new page.",
+      "pitfalls": [
+        "Forgetting to refresh a page's recency on a cache hit turns LRU into FIFO",
+        "Not guarding `capacity === 0` would try to evict `undefined` or insert into a zero-capacity cache",
+        "Using `Array.indexOf` and `splice` works for small inputs but degrades to O(n * capacity)"
+      ],
+      "hint_ladder": [
+        "How does LRU differ from FIFO when a page already in the cache is requested again?",
+        "Which built-in structure keeps keys ordered by last insertion and supports O(1) delete and insert?",
+        "Guard `if (capacity <= 0 || pages.length === 0) return 0`. Maintain a `Set` ordered oldest-to-newest: on hit delete & re-add; on miss increment `faults`, delete `cache.values().next().value` if full, and add `page`."
+      ],
+      "optimal": "O(n) time and O(capacity) space using an insertion-ordered Set (or hash map + doubly linked list).",
+      "keyterms": ["LRU", "page faults", "cache eviction", "recency order", "ordered set"]
+    }
+  }
+]

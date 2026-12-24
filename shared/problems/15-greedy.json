@@ -1,0 +1,404 @@
+[
+  {
+    "id": "maximum-subarray",
+    "title": "Maximum Subarray",
+    "section": "Greedy",
+    "sectionOrder": 15,
+    "order": 1,
+    "difficulty": "Medium",
+    "topic": "Kadane's algorithm",
+    "functionName": "maxSubArray",
+    "signature": "function maxSubArray(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the contiguous non-empty subarray of nums with the largest sum and return that sum.",
+    "description": "Given an integer array `nums`, find a contiguous non-empty subarray with the largest possible sum and return its sum.",
+    "examples": [
+      {
+        "input": "nums = [-2,1,-3,4,-1,2,1,-5,4]",
+        "output": "6",
+        "explanation": "[4,-1,2,1] sums to 6"
+      },
+      { "input": "nums = [5,4,-1,7,8]", "output": "23" }
+    ],
+    "constraints": ["1 ≤ nums.length ≤ 10⁵", "-10⁴ ≤ nums[i] ≤ 10⁴"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[-2, 1, -3, 4, -1, 2, 1, -5, 4]], "expected": 6 },
+      { "args": [[1]], "expected": 1 },
+      { "args": [[5, 4, -1, 7, 8]], "expected": 23 },
+      { "args": [[-5, -2, -9, -1]], "expected": -1 },
+      { "args": [[-2, -1]], "expected": -1 }
+    ],
+    "mentor": {
+      "insight": "Kadane's algorithm: if the running prefix sum drops below 0, carrying it forward only hurts future subarrays, so restart at the current element. Equivalently, cur = max(num, cur + num) and best = max(best, cur).",
+      "pitfalls": [
+        "Initializing best to 0 fails on all-negative arrays like [-5, -2, -9, -1]",
+        "Resetting cur to 0 before updating best on all-negative inputs",
+        "Checking every pair of endpoints in O(n squared)"
+      ],
+      "hint_ladder": [
+        "If the sum of the subarray ending just before index i is negative, would you ever want to extend it with nums[i]?",
+        "Compare starting fresh at nums[i] versus extending the previous sum.",
+        "Initialize cur = nums[0] and best = nums[0]; loop from i = 1 updating cur = max(nums[i], cur + nums[i]) and best = max(best, cur)."
+      ],
+      "optimal": "O(n) time, O(1) space with Kadane's algorithm.",
+      "keyterms": ["Kadane", "running sum", "maximum subarray", "greedy"]
+    }
+  },
+  {
+    "id": "jump-game",
+    "title": "Jump Game",
+    "section": "Greedy",
+    "sectionOrder": 15,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Greedy",
+    "functionName": "canJump",
+    "signature": "function canJump(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Each element nums[i] is the max jump length from index i; return true if you can reach the last index starting from 0.",
+    "description": "Starting at index `0` of integer array `nums`, `nums[i]` gives the maximum jump length forward from position `i`.\n\nReturn `true` if you can reach the final index, or `false` otherwise.",
+    "examples": [
+      {
+        "input": "nums = [2,3,1,1,4]",
+        "output": "true",
+        "explanation": "Jump 0 -> 1 -> 4"
+      },
+      {
+        "input": "nums = [3,2,1,0,4]",
+        "output": "false",
+        "explanation": "Every path gets stuck at index 3"
+      }
+    ],
+    "constraints": ["1 ≤ nums.length ≤ 10⁴", "0 ≤ nums[i] ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 3, 1, 1, 4]], "expected": true },
+      { "args": [[3, 2, 1, 0, 4]], "expected": false },
+      { "args": [[0]], "expected": true },
+      { "args": [[2, 0, 0]], "expected": true },
+      { "args": [[1, 0, 1, 0]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Maintain the farthest index reachable so far as you sweep left to right. If you ever stand at an index i > farthest, you are stranded and return false; otherwise update farthest = max(farthest, i + nums[i]).",
+      "pitfalls": [
+        "Returning false simply because nums contains a 0 (you might jump right over it)",
+        "Failing to handle single-element [0], which starts already at the last index",
+        "Using O(n squared) DP when a single greedy watermark suffices"
+      ],
+      "hint_ladder": [
+        "Instead of tracking every exact path, what single number summarizes all indices you can currently reach?",
+        "At index i, when do you know it is impossible to go any further?",
+        "Sweep i from 0 to n - 1: if i > farthest return false; update farthest = max(farthest, i + nums[i]) and return true if farthest >= n - 1."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["jump game", "farthest reach", "greedy", "watermark"]
+    }
+  },
+  {
+    "id": "jump-game-ii",
+    "title": "Jump Game II",
+    "section": "Greedy",
+    "sectionOrder": 15,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Greedy",
+    "functionName": "jump",
+    "signature": "function jump(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of jumps needed to reach the last index of nums (guaranteed reachable).",
+    "description": "Starting at index `0`, each entry `nums[i]` specifies the maximum distance you can jump forward from `i`.\n\nAssuming the last index is always reachable, return the minimum number of jumps required to get there.",
+    "examples": [
+      {
+        "input": "nums = [2,3,1,1,4]",
+        "output": "2",
+        "explanation": "Jump 0 -> 1 -> 4"
+      },
+      { "input": "nums = [2,3,0,1,4]", "output": "2" }
+    ],
+    "constraints": ["1 ≤ nums.length ≤ 10⁴", "0 ≤ nums[i] ≤ 1000", "Last index is always reachable"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 3, 1, 1, 4]], "expected": 2 },
+      { "args": [[2, 3, 0, 1, 4]], "expected": 2 },
+      { "args": [[0]], "expected": 0 },
+      { "args": [[1, 2, 1, 1, 1]], "expected": 3 },
+      { "args": [[7, 0, 9, 6, 9, 6, 1, 7, 9, 0, 1, 2, 9, 0, 3]], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Treat the array like BFS levels without a queue: currentEnd marks the boundary reachable with the current jump count, while farthest tracks the furthest index reachable with one more jump. Stop at n - 2; whenever i reaches currentEnd, increment jumps and set currentEnd = farthest.",
+      "pitfalls": [
+        "Looping all the way to i = n - 1 can trigger an extra unnecessary jump when currentEnd lands exactly on n - 1",
+        "Always jumping to the maximum value index instead of maximizing i + nums[i]",
+        "Forgetting that a single-element array requires 0 jumps"
+      ],
+      "hint_ladder": [
+        "Think of jump 1 as defining a whole range of indices you can land on—like one BFS layer. How do you find the boundary of jump 2?",
+        "Why should the loop stop at nums.length - 2 instead of nums.length - 1?",
+        "Track jumps = 0, currentEnd = 0, farthest = 0; for i = 0..n-2 update farthest = max(farthest, i + nums[i]), and when i === currentEnd do jumps++, currentEnd = farthest."
+      ],
+      "optimal": "O(n) time, O(1) space with greedy BFS layers.",
+      "keyterms": ["BFS layers", "currentEnd", "farthest", "minimum jumps"]
+    }
+  },
+  {
+    "id": "gas-station",
+    "title": "Gas Station",
+    "section": "Greedy",
+    "sectionOrder": 15,
+    "order": 4,
+    "difficulty": "Medium",
+    "topic": "Greedy",
+    "functionName": "canCompleteCircuit",
+    "signature": "function canCompleteCircuit(gas, cost)",
+    "params": [
+      { "name": "gas", "type": "int[]" },
+      { "name": "cost", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the unique starting station index to complete a circular route with fuel gas[i] and travel cost cost[i], or -1 if impossible.",
+    "description": "There are `n` gas stations along a circle. Station `i` provides `gas[i]` fuel and driving to station `(i + 1) % n` consumes `cost[i]`.\n\nStarting with an empty tank, return the index where you can finish a full clockwise lap, or `-1` if no lap is possible. If a solution exists, it is guaranteed unique.",
+    "examples": [
+      {
+        "input": "gas = [1,2,3,4,5], cost = [3,4,5,1,2]",
+        "output": "3",
+        "explanation": "Starting at index 3 keeps the tank non-negative all the way around"
+      },
+      { "input": "gas = [2,3,4], cost = [3,4,3]", "output": "-1" }
+    ],
+    "constraints": ["1 ≤ gas.length == cost.length ≤ 10⁵", "0 ≤ gas[i], cost[i] ≤ 10⁴"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5], [3, 4, 5, 1, 2]], "expected": 3 },
+      { "args": [[2, 3, 4], [3, 4, 3]], "expected": -1 },
+      { "args": [[5, 1, 2, 3, 4], [4, 4, 1, 5, 1]], "expected": 4 },
+      { "args": [[2], [2]], "expected": 0 },
+      { "args": [[3, 1, 1], [1, 2, 2]], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "If sum(gas) < sum(cost), no start works. Otherwise a solution is guaranteed: track a running tank; if starting from start runs dry at station i, no station in [start..i] can succeed either (they started with >= 0 surplus), so jump start to i + 1 and reset tank to 0.",
+      "pitfalls": [
+        "Simulating a full lap from every index takes O(n squared)",
+        "Resetting start to start + 1 instead of i + 1 wastes time and misses the key invariant",
+        "Forgetting to verify the global total gas >= total cost"
+      ],
+      "hint_ladder": [
+        "What simple sum condition immediately tells you whether ANY full loop is possible?",
+        "If you start at station s with 0 fuel and run negative at station i, could starting at any station between s and i survive past i?",
+        "Track totalSurplus, tank, and start = 0; at each i add gas[i] - cost[i] to both totalSurplus and tank; if tank < 0 set start = i + 1 and tank = 0. Return totalSurplus >= 0 ? start : -1."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["gas station", "net surplus", "circular route", "greedy reset"]
+    }
+  },
+  {
+    "id": "hand-of-straights",
+    "title": "Hand of Straights",
+    "section": "Greedy",
+    "sectionOrder": 15,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Greedy & frequency map",
+    "functionName": "isNStraightHand",
+    "signature": "function isNStraightHand(hand, groupSize)",
+    "params": [
+      { "name": "hand", "type": "int[]" },
+      { "name": "groupSize", "type": "int" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if hand can be rearranged into groups of groupSize consecutive integers.",
+    "description": "Given an integer array `hand` representing card values and an integer `groupSize`, return `true` if all cards can be partitioned into groups of size `groupSize`, where each group holds consecutive integers.\n\nReturn `false` otherwise.",
+    "examples": [
+      {
+        "input": "hand = [1,2,3,6,2,3,4,7,8], groupSize = 3",
+        "output": "true",
+        "explanation": "[1,2,3], [2,3,4], [6,7,8]"
+      },
+      { "input": "hand = [1,2,3,4,5], groupSize = 4", "output": "false" }
+    ],
+    "constraints": ["1 ≤ hand.length ≤ 10⁴", "0 ≤ hand[i] ≤ 10⁹", "1 ≤ groupSize ≤ hand.length"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 6, 2, 3, 4, 7, 8], 3], "expected": true },
+      { "args": [[1, 2, 3, 4, 5], 4], "expected": false },
+      { "args": [[1, 1, 2, 2, 3, 3], 3], "expected": true },
+      { "args": [[8, 10, 12], 3], "expected": false },
+      { "args": [[5, 1], 1], "expected": true }
+    ],
+    "mentor": {
+      "insight": "First check hand.length % groupSize === 0. Count frequencies, sort the distinct keys, and greedily form all count[x] straights starting at the smallest remaining card x by subtracting count[x] from x, x+1, ..., x + groupSize - 1.",
+      "pitfalls": [
+        "Using JavaScript's default lexicographical Array.sort() instead of numeric (a, b) => a - b",
+        "Not returning false early when hand.length is not divisible by groupSize",
+        "Forgetting to check if the next consecutive card has enough remaining frequency (may be less than count[x], not just 0)"
+      ],
+      "hint_ladder": [
+        "Where MUST the smallest remaining card in the entire hand sit inside its straight?",
+        "If the smallest remaining card appears k times, what must be true of the next groupSize - 1 consecutive values?",
+        "Build a frequency Map, sort unique keys ascending, and for each key with count k > 0 subtract k from key..key + groupSize - 1, returning false if any bucket goes negative."
+      ],
+      "optimal": "O(n log n) time, O(n) space sorting unique keys with batch subtraction (or O(n) using group-start tracking).",
+      "keyterms": ["frequency map", "consecutive groups", "greedy", "numeric sort"]
+    }
+  },
+  {
+    "id": "merge-triplets-to-form-target-triplet",
+    "title": "Merge Triplets to Form Target Triplet",
+    "section": "Greedy",
+    "sectionOrder": 15,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Greedy",
+    "functionName": "mergeTriplets",
+    "signature": "function mergeTriplets(triplets, target)",
+    "params": [
+      { "name": "triplets", "type": "int[][]" },
+      { "name": "target", "type": "int[]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "You may repeatedly replace any two triplets with their element-wise maximum; return true if you can form target.",
+    "description": "Given a list of 3-integer arrays `triplets` and a goal triplet `target`, you may repeatedly merge two triplets `[a1, b1, c1]` and `[a2, b2, c2]` into `[max(a1, a2), max(b1, b2), max(c1, c2)]`.\n\nReturn `true` if `target` can be produced.",
+    "examples": [
+      {
+        "input": "triplets = [[2,5,3],[1,8,4],[1,7,5]], target = [2,7,5]",
+        "output": "true",
+        "explanation": "Merge [2,5,3] and [1,7,5] to get [2,7,5]"
+      },
+      { "input": "triplets = [[3,4,5],[4,5,6]], target = [3,2,5]", "output": "false" }
+    ],
+    "constraints": ["1 ≤ triplets.length ≤ 10⁵", "1 ≤ values ≤ 1000"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[2, 5, 3], [1, 8, 4], [1, 7, 5]], [2, 7, 5]], "expected": true },
+      { "args": [[[3, 4, 5], [4, 5, 6]], [3, 2, 5]], "expected": false },
+      { "args": [[[2, 5, 3], [2, 3, 4], [1, 2, 5], [5, 2, 3]], [5, 5, 5]], "expected": true },
+      { "args": [[[1, 3, 1]], [1, 3, 1]], "expected": true },
+      { "args": [[[3, 5, 1], [10, 5, 7]], [3, 5, 7]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Because merging only takes max, any triplet with a coordinate strictly greater than target's coordinate can never be used. Among the remaining valid triplets, track whether each of the 3 target coordinates appears exactly at least once.",
+      "pitfalls": [
+        "Forgetting to discard triplets that exceed target in another coordinate (like [10, 5, 7] for target [3, 5, 7])",
+        "Over-complicating by checking pairs of triplets in O(n squared)"
+      ],
+      "hint_ladder": [
+        "If a triplet contains even one value larger than target in the same slot, can it ever participate in a merge that ends at target?",
+        "Once you ignore those forbidden triplets, what happens if you merge every remaining safe triplet together?",
+        "Keep three booleans (or a Set of matched indices 0, 1, 2); skip any triplet with a > tx || b > ty || c > tz, otherwise mark slots matching target."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["element-wise max", "filter invalid", "greedy", "triplets"]
+    }
+  },
+  {
+    "id": "partition-labels",
+    "title": "Partition Labels",
+    "section": "Greedy",
+    "sectionOrder": 15,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "Greedy",
+    "functionName": "partitionLabels",
+    "signature": "function partitionLabels(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Split s into as many contiguous parts as possible so each letter appears in at most one part; return part lengths.",
+    "description": "Given a lowercase string `s`, partition it into the maximum possible number of contiguous parts such that every distinct character shows up in only one part.\n\nReturn an array containing the lengths of those parts in order.",
+    "examples": [
+      {
+        "input": "s = \"ababcbacadefegdehijhklij\"",
+        "output": "[9,7,8]",
+        "explanation": "\"ababcbaca\", \"defegde\", \"hijhklij\""
+      },
+      { "input": "s = \"eccbbbbdec\"", "output": "[10]" }
+    ],
+    "constraints": ["1 ≤ s.length ≤ 500", "Lowercase English letters only"],
+    "compare": "exact",
+    "tests": [
+      { "args": ["ababcbacadefegdehijhklij"], "expected": [9, 7, 8] },
+      { "args": ["eccbbbbdec"], "expected": [10] },
+      { "args": ["abcdef"], "expected": [1, 1, 1, 1, 1, 1] },
+      { "args": ["a"], "expected": [1] },
+      { "args": ["abacdc"], "expected": [3, 3] }
+    ],
+    "mentor": {
+      "insight": "Record the last index where each character appears. Sweep left to right extending the current partition's end to max(end, last[s[i]]); the moment i catches up to end, every letter inside has no later occurrences, so cut and record i - start + 1.",
+      "pitfalls": [
+        "Cutting as soon as the first letter's last index is reached without extending for other letters seen inside the partition",
+        "Off-by-one when resetting start = i + 1 or computing size = i - start + 1"
+      ],
+      "hint_ladder": [
+        "If a character inside your current chunk appears again at index k, what is the earliest index where the chunk can end?",
+        "Which precomputed lookup table lets you extend that boundary in O(1) per character?",
+        "Build last[ch] in one pass; then sweep tracking start = 0 and end = 0, setting end = max(end, last[s[i]]), and pushing i - start + 1 whenever i === end."
+      ],
+      "optimal": "O(n) time, O(1) extra space (26 lowercase letters).",
+      "keyterms": ["last occurrence", "greedy partition", "merge intervals", "cut boundary"]
+    }
+  },
+  {
+    "id": "valid-parenthesis-string",
+    "title": "Valid Parenthesis String",
+    "section": "Greedy",
+    "sectionOrder": 15,
+    "order": 8,
+    "difficulty": "Medium",
+    "topic": "Greedy",
+    "functionName": "checkValidString",
+    "signature": "function checkValidString(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if s containing '(', ')', and wildcard '*' (as '(', ')', or empty) can be made into valid balanced parentheses.",
+    "description": "Given a string `s` made up of `(`, `)`, and `*`, determine whether `s` can represent a valid balanced parenthesis string.\n\nEach `*` may independently act as `(`, `)`, or an empty string.",
+    "examples": [
+      { "input": "s = \"()\"", "output": "true" },
+      { "input": "s = \"(*)\"", "output": "true" },
+      { "input": "s = \"(*))\"", "output": "true" }
+    ],
+    "constraints": ["1 ≤ s.length ≤ 100", "s[i] is '(', ')', or '*'"],
+    "compare": "exact",
+    "tests": [
+      { "args": ["()"], "expected": true },
+      { "args": ["(*)"], "expected": true },
+      { "args": ["(*))"], "expected": true },
+      { "args": ["(((*)"], "expected": false },
+      { "args": ["(((((*(()((((*((**(((()()*)()()()*((((**)())*)*)))))))(())(()))())((*()()(((()((()*(())*(()**)()(())"], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Maintain the range [low, high] of possible open-parenthesis counts after reading each character. '(' shifts both up, ')' shifts both down, and '*' lowers low by 1 and raises high by 1. If high ever falls below 0, return false; clamp low at 0 because invalid negative prefixes are discarded. At the end low must be 0.",
+      "pitfalls": [
+        "Forgetting to clamp low at 0 (turning a '*' into ')' when balance is already 0 isn't legal)",
+        "Forgetting to return false immediately when high < 0 (even if more '*' come later, like ')(' or ')*(')",
+        "Simple counters ignore ordering, failing on '*(' "
+      ],
+      "hint_ladder": [
+        "Instead of branching 3 ways at every '*', could you track the smallest and largest number of unmatched '(' possible right now?",
+        "What does it mean if the maximum possible open count drops below 0, or if the minimum drops below 0?",
+        "Maintain low = 0 and high = 0: '(' -> both +1, ')' -> both -1, '*' -> low - 1 and high + 1; if high < 0 return false; clamp low = max(low, 0); return low === 0."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["wildcard", "low high range", "greedy balance", "parentheses"]
+    }
+  }
+]

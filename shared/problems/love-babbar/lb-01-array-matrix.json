@@ -1,0 +1,647 @@
+[
+  {
+    "id": "min-and-max-of-array",
+    "title": "Minimum and Maximum of an Array",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 43,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Tournament comparison",
+    "functionName": "minAndMax",
+    "signature": "function minAndMax(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return [min, max] for a non-empty integer array; note the pairwise/tournament comparison approach that reduces comparisons to about 3n/2.",
+    "description": "Given a non-empty integer array `nums`, return a two-element array `[minVal, maxVal]` containing its smallest and largest values.\n\nAlthough a simple scan finds both in `2n - 2` comparisons, think about how pairing elements (tournament comparison) reduces the worst-case comparison count to roughly `3n / 2`.",
+    "examples": [
+      {
+        "input": "nums = [3,5,4,1,9]",
+        "output": "[1,9]"
+      },
+      {
+        "input": "nums = [22,14,8,17,35,3]",
+        "output": "[3,35]"
+      },
+      {
+        "input": "nums = [-5]",
+        "output": "[-5,-5]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 5, 4, 1, 9]], "expected": [1, 9] },
+      { "args": [[22, 14, 8, 17, 35, 3]], "expected": [3, 35] },
+      { "args": [[-5]], "expected": [-5, -5] },
+      { "args": [[7, 7, 7, 7]], "expected": [7, 7] },
+      { "args": [[10, -2]], "expected": [-2, 10] },
+      { "args": [[-100, -50, -3, -999]], "expected": [-999, -3] },
+      { "args": [[1, 2, 3, 4, 5, 6]], "expected": [1, 6] },
+      { "args": [[9, 6, 3, 0, -3]], "expected": [-3, 9] }
+    ],
+    "mentor": {
+      "insight": "Instead of comparing every element against both min and max (2 comparisons each), process elements in pairs. One comparison orders the pair into (localMin, localMax); then compare localMin only with the global min and localMax only with the global max — 3 comparisons per 2 elements, or floor(3n/2) - 2 total (the same bound achieved by divide-and-conquer tournament pairing).",
+      "pitfalls": [
+        "Initializing min and max to 0 instead of elements from nums breaks all-negative or all-positive arrays",
+        "Skipping the odd-vs-even initialization leaves the final unpaired element unchecked or reads out of bounds",
+        "Returning [max, min] instead of [min, max]"
+      ],
+      "hint_ladder": [
+        "If you look at two unseen numbers (a, b) together, can you rule out one from ever being the global max and the other from ever being the global min using just one comparison?",
+        "How should you initialize min, max, and the starting index when n is odd versus even?",
+        "If n is odd, set min = max = nums[0] and start at i = 1; if even, compare nums[0] and nums[1] to initialize min, max and start at i = 2. Step i by 2, comparing (nums[i], nums[i+1]) first, then updating min with the smaller and max with the larger."
+      ],
+      "optimal": "O(n) time with ~3n/2 comparisons (pairwise or divide-and-conquer tournament), O(1) space iteratively (O(log n) stack recursively).",
+      "keyterms": ["pairwise comparison", "tournament method", "comparison lower bound", "array scan"]
+    }
+  },
+  {
+    "id": "move-negatives-to-one-side",
+    "title": "Move All Negative Numbers to One Side",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 44,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Stable partitioning",
+    "functionName": "moveNegativesLeft",
+    "signature": "function moveNegativesLeft(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Stably partition nums so all negative numbers (< 0) come first in original order, followed by all non-negative numbers (>= 0) in original order.",
+    "description": "Given an integer array `nums`, return a new array containing all elements of `nums` rearranged **stably**:\n\n1. All strictly negative elements (`< 0`), preserving their original relative order.\n2. All non-negative elements (`≥ 0`, including `0`), preserving their original relative order.",
+    "examples": [
+      {
+        "input": "nums = [1,-1,3,2,-7,-5,11,6]",
+        "output": "[-1,-7,-5,1,3,2,11,6]"
+      },
+      {
+        "input": "nums = [0,-2,4,-1,0,3]",
+        "output": "[-2,-1,0,4,0,3]",
+        "explanation": "Zeros are non-negative and stay in the second group in original order"
+      },
+      {
+        "input": "nums = []",
+        "output": "[]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, -1, 3, 2, -7, -5, 11, 6]], "expected": [-1, -7, -5, 1, 3, 2, 11, 6] },
+      { "args": [[-5, 7, -3, -4, 9, 10, -1, 11]], "expected": [-5, -3, -4, -1, 7, 9, 10, 11] },
+      { "args": [[0, -2, 4, -1, 0, 3]], "expected": [-2, -1, 0, 4, 0, 3] },
+      { "args": [[-3, -1, -2]], "expected": [-3, -1, -2] },
+      { "args": [[4, 0, 2, 1]], "expected": [4, 0, 2, 1] },
+      { "args": [[]], "expected": [] },
+      { "args": [[-9]], "expected": [-9] },
+      { "args": [[0]], "expected": [0] },
+      { "args": [[5, -2, -2, 5, -1, 0]], "expected": [-2, -2, -1, 5, 5, 0] }
+    ],
+    "mentor": {
+      "insight": "A classic two-pointer Lomuto or Hoare partition separates negatives in O(1) space but scrambles relative order. When stability is required, collect elements < 0 and elements >= 0 into two passes or two buffers and concatenate them in O(n) time and O(n) space.",
+      "pitfalls": [
+        "Using swap-based two-pointer partitioning breaks relative order stability",
+        "Treating 0 as negative (using <= 0 instead of < 0) places zeros in the wrong group",
+        "Mutating nums with splice inside a loop turns an O(n) task into O(n²)"
+      ],
+      "hint_ladder": [
+        "Does an in-place swap between the front and back keep elements in their original relative order?",
+        "How can you place all negatives first and all non-negatives second without disturbing order inside either group?",
+        "Maintain two arrays (neg and nonNeg) or write into a single output buffer in two linear passes: first append x < 0, then append x >= 0."
+      ],
+      "optimal": "O(n) time, O(n) space for stable partitioning (O(1) extra space only if stability is waived or O(n log n) with stable in-place merge/rotation).",
+      "keyterms": ["stable partition", "two-pass buffer", "relative order", "zero boundary"]
+    }
+  },
+  {
+    "id": "count-pairs-with-given-sum",
+    "title": "Count Pairs With Given Sum",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 45,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Hash map",
+    "functionName": "countPairsWithSum",
+    "signature": "function countPairsWithSum(nums, target)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count the number of index pairs (i, j) with i < j such that nums[i] + nums[j] === target.",
+    "description": "Given an integer array `nums` and an integer `target`, return the total number of distinct index pairs `(i, j)` such that `0 ≤ i < j < nums.length` and `nums[i] + nums[j] === target`.\n\nDuplicate values at different indices form distinct pairs.",
+    "examples": [
+      {
+        "input": "nums = [1,5,7,-1], target = 6",
+        "output": "2",
+        "explanation": "Pairs are (0, 1) -> 1+5 and (2, 3) -> 7+(-1)"
+      },
+      {
+        "input": "nums = [1,1,1,1], target = 2",
+        "output": "6",
+        "explanation": "Every pair of the four 1s sums to 2: 4 × 3 / 2 = 6"
+      },
+      {
+        "input": "nums = [1,5,7,-1,5], target = 6",
+        "output": "3",
+        "explanation": "Pairs are (0, 1), (0, 4), and (2, 3)"
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i], target ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 5, 7, -1], 6], "expected": 2 },
+      { "args": [[1, 5, 7, -1, 5], 6], "expected": 3 },
+      { "args": [[1, 1, 1, 1], 2], "expected": 6 },
+      { "args": [[0, 0, 0], 0], "expected": 3 },
+      { "args": [[10, 12, 10, 15, -1, 7, 6, 5, 4, 2, 1, 1, 1], 11], "expected": 9 },
+      { "args": [[1, 2, 3], 10], "expected": 0 },
+      { "args": [[5], 10], "expected": 0 },
+      { "args": [[], 0], "expected": 0 },
+      { "args": [[-3, 3, -3, 3, 0], 0], "expected": 4 }
+    ],
+    "mentor": {
+      "insight": "Maintain a frequency map of elements seen strictly to the left of the current index j. For each nums[j], add freq.get(target - nums[j]) to the answer before incrementing freq.get(nums[j]). Every valid pair (i, j) with i < j is counted exactly once, including self-complementary values like target / 2.",
+      "pitfalls": [
+        "Inserting nums[j] into the map before looking up its complement counts (j, j) as a pair when 2 * nums[j] === target",
+        "Pre-populating the entire map and forgetting to subtract self-pairs or divide by 2",
+        "Using a Set instead of a frequency Map undercounts when duplicates appear"
+      ],
+      "hint_ladder": [
+        "As you scan to index j, how many earlier indices i < j can pair with nums[j]?",
+        "Why does checking the frequency map before inserting nums[j] prevent both self-pairing and double-counting?",
+        "Initialize count = 0 and freq = new Map(). For each x in nums, add freq.get(target - x) || 0 to count, then set freq.set(x, (freq.get(x) || 0) + 1)."
+      ],
+      "optimal": "O(n) time, O(n) space with a single-pass frequency map.",
+      "keyterms": ["frequency map", "complement lookup", "duplicate counting", "single pass"]
+    }
+  },
+  {
+    "id": "subarray-with-zero-sum",
+    "title": "Subarray With Zero Sum",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 46,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Prefix sum & hash set",
+    "functionName": "hasZeroSumSubarray",
+    "signature": "function hasZeroSumSubarray(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if nums contains any non-empty contiguous subarray whose elements sum to 0.",
+    "description": "Given an integer array `nums` (which may include positive, negative, and zero values), return `true` if there exists a **non-empty** contiguous subarray whose sum is `0`, and `false` otherwise.",
+    "examples": [
+      {
+        "input": "nums = [4,2,-3,1,6]",
+        "output": "true",
+        "explanation": "The subarray [2, -3, 1] sums to 0"
+      },
+      {
+        "input": "nums = [4,2,0,1,6]",
+        "output": "true",
+        "explanation": "The single-element subarray [0] sums to 0"
+      },
+      {
+        "input": "nums = [-3,2,3,1,6]",
+        "output": "false"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁵ ≤ nums[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 2, -3, 1, 6]], "expected": true },
+      { "args": [[4, 2, 0, 1, 6]], "expected": true },
+      { "args": [[-3, 2, 3, 1, 6]], "expected": false },
+      { "args": [[3, -1, -2, 5]], "expected": true },
+      { "args": [[0]], "expected": true },
+      { "args": [[5]], "expected": false },
+      { "args": [[1, 2, 3, -6]], "expected": true },
+      { "args": [[1, 2, 3, 4]], "expected": false },
+      { "args": [[-5, -2, -1]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "A subarray nums[l..r] sums to 0 if and only if prefix[r] === prefix[l - 1]. Seed a hash set with 0 (representing the empty prefix before index 0), maintain the running sum, and return true immediately whenever the sum is already in the set.",
+      "pitfalls": [
+        "Forgetting to seed the set with 0 (or check sum === 0) misses zero-sum subarrays starting at index 0 like [3, -1, -2, 5]",
+        "Trying to use a sliding window fails because negative numbers break monotonicity of the window sum",
+        "Adding the running sum before checking whether it was already seen always returns true"
+      ],
+      "hint_ladder": [
+        "How can you express the sum of subarray nums[l..r] using two prefix sums?",
+        "What does it mean when the same running prefix sum appears at two different positions?",
+        "Initialize seen = new Set([0]) and sum = 0. For each x in nums, sum += x; if seen.has(sum) return true; else seen.add(sum). Return false after the loop."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["prefix sum", "hash set", "repeated prefix", "zero sum"]
+    }
+  },
+  {
+    "id": "factorial-of-large-number",
+    "title": "Factorial of a Large Number",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 47,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Big-integer multiplication",
+    "functionName": "factorialDigits",
+    "signature": "function factorialDigits(n)",
+    "params": [{ "name": "n", "type": "int" }],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return the decimal digits of n! from most significant digit to least significant digit, supporting n up to 100 without floating-point overflow.",
+    "description": "Given a non-negative integer `n`, compute `n!` and return its base-10 digits in an array ordered from **most significant** to **least significant** digit.\n\nBecause `n!` exceeds 64-bit integer and IEEE-754 safe-integer limits even for `n = 21`, perform exact digit-by-digit multiplication (for `n` up to `100`, `100!` has `158` digits).",
+    "examples": [
+      {
+        "input": "n = 5",
+        "output": "[1,2,0]",
+        "explanation": "5! = 120"
+      },
+      {
+        "input": "n = 10",
+        "output": "[3,6,2,8,8,0,0]",
+        "explanation": "10! = 3628800"
+      },
+      {
+        "input": "n = 0",
+        "output": "[1]",
+        "explanation": "0! = 1"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 100"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [0], "expected": [1] },
+      { "args": [1], "expected": [1] },
+      { "args": [2], "expected": [2] },
+      { "args": [5], "expected": [1, 2, 0] },
+      { "args": [10], "expected": [3, 6, 2, 8, 8, 0, 0] },
+      { "args": [20], "expected": [2, 4, 3, 2, 9, 0, 2, 0, 0, 8, 1, 7, 6, 6, 4, 0, 0, 0, 0] },
+      { "args": [25], "expected": [1, 5, 5, 1, 1, 2, 1, 0, 0, 4, 3, 3, 3, 0, 9, 8, 5, 9, 8, 4, 0, 0, 0, 0, 0, 0] },
+      { "args": [50], "expected": [3, 0, 4, 1, 4, 0, 9, 3, 2, 0, 1, 7, 1, 3, 3, 7, 8, 0, 4, 3, 6, 1, 2, 6, 0, 8, 1, 6, 6, 0, 6, 4, 7, 6, 8, 8, 4, 4, 3, 7, 7, 6, 4, 1, 5, 6, 8, 9, 6, 0, 5, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "args": [100], "expected": [9, 3, 3, 2, 6, 2, 1, 5, 4, 4, 3, 9, 4, 4, 1, 5, 2, 6, 8, 1, 6, 9, 9, 2, 3, 8, 8, 5, 6, 2, 6, 6, 7, 0, 0, 4, 9, 0, 7, 1, 5, 9, 6, 8, 2, 6, 4, 3, 8, 1, 6, 2, 1, 4, 6, 8, 5, 9, 2, 9, 6, 3, 8, 9, 5, 2, 1, 7, 5, 9, 9, 9, 9, 3, 2, 2, 9, 9, 1, 5, 6, 0, 8, 9, 4, 1, 4, 6, 3, 9, 7, 6, 1, 5, 6, 5, 1, 8, 2, 8, 6, 2, 5, 3, 6, 9, 7, 9, 2, 0, 8, 2, 7, 2, 2, 3, 7, 5, 8, 2, 5, 1, 1, 8, 5, 2, 1, 0, 9, 1, 6, 8, 6, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }
+    ],
+    "mentor": {
+      "insight": "Store the current product digits in reverse order (least significant digit at index 0) so appending new high-order carry digits takes O(1) time. Multiply the array by each multiplier m from 2 to n, propagating carry digit by digit, then reverse the array once at the end to return MSB-first digits.",
+      "pitfalls": [
+        "Using standard JS Number multiplication overflows precision past 20! (2^53 - 1)",
+        "Propagating carry with a single if instead of a while (carry > 0) loop leaves multi-digit carries like 12 packed into one slot",
+        "Forgetting to reverse the LSB-first working array before returning"
+      ],
+      "hint_ladder": [
+        "If you store digits backwards (ones place at index 0), how easy is it to grow the number when multiplication creates extra digits?",
+        "When multiplying the stored digits by m, what happens to the leftover carry after the inner loop finishes?",
+        "Start with digits = [1]. For m = 2..n, set carry = 0, iterate i over digits computing prod = digits[i] * m + carry, digits[i] = prod % 10, carry = Math.floor(prod / 10); then while (carry > 0) push carry % 10 and divide carry by 10. Return digits.reverse()."
+      ],
+      "optimal": "O(n · d) time where d = digits(n!) = O(n log n), so O(n² log n) time and O(n log n) space.",
+      "keyterms": ["digit array", "carry propagation", "arbitrary precision", "reverse order"]
+    }
+  },
+  {
+    "id": "elements-more-than-n-by-k",
+    "title": "Elements Appearing More Than n/k Times",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 48,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Frequency counting & Boyer-Moore",
+    "functionName": "moreThanNByK",
+    "signature": "function moreThanNByK(nums, k)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return all distinct elements that appear strictly more than floor(nums.length / k) times, in any order.",
+    "description": "Given an integer array `nums` of length `n` and a positive integer `k`, return all **distinct** elements whose frequency in `nums` is **strictly greater than** `⌊n / k⌋`.\n\nThe returned array may be in any order.",
+    "examples": [
+      {
+        "input": "nums = [3,1,2,2,1,2,3,3], k = 4",
+        "output": "[2,3]",
+        "explanation": "floor(8 / 4) = 2; both 2 and 3 appear 3 > 2 times"
+      },
+      {
+        "input": "nums = [1,1,2,2,3,5,4,2,2,3,1,1,1], k = 4",
+        "output": "[1,2]",
+        "explanation": "floor(13 / 4) = 3; 1 appears 5 times and 2 appears 4 times"
+      },
+      {
+        "input": "nums = [1,2,3,4], k = 2",
+        "output": "[]",
+        "explanation": "floor(4 / 2) = 2; no element appears more than twice"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "1 ≤ k ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "sortedArray",
+    "tests": [
+      { "args": [[3, 1, 2, 2, 1, 2, 3, 3], 4], "expected": [2, 3] },
+      { "args": [[1, 1, 2, 2, 3, 5, 4, 2, 2, 3, 1, 1, 1], 4], "expected": [1, 2] },
+      { "args": [[1, 2, 3, 4], 2], "expected": [] },
+      { "args": [[9, 9, 9], 1], "expected": [] },
+      { "args": [[4, 5, 4, 6, 5, 7], 6], "expected": [4, 5] },
+      { "args": [[5], 2], "expected": [5] },
+      { "args": [[-1, -1, -1, 2, 2, 3], 3], "expected": [-1] },
+      { "args": [[2, 2, 2, 3, 3, 3, 4], 3], "expected": [2, 3] },
+      { "args": [[7, 7, 7, 7], 4], "expected": [7] }
+    ],
+    "mentor": {
+      "insight": "A hash map counts every element in O(n) time and O(n) space, emitting values with count > Math.floor(n / k). When k is small, you can optimize space to O(k) by generalizing Boyer-Moore majority voting to maintain at most k - 1 candidates (decrementing all counters whenever k distinct values collide), followed by a verification pass.",
+      "pitfalls": [
+        "Using >= Math.floor(n / k) instead of strictly > Math.floor(n / k)",
+        "Skipping the verification pass in generalized Boyer-Moore emits false candidates that merely survived cancellations",
+        "Using k instead of k - 1 candidate slots breaks the pigeonhole guarantee (at most k - 1 elements can exceed n / k)"
+      ],
+      "hint_ladder": [
+        "How many distinct elements can simultaneously appear strictly more than floor(n / k) times?",
+        "With a frequency map, what exact threshold must an element's count exceed? How does generalized Boyer-Moore reduce the space when k is much smaller than n?",
+        "Count occurrences with a Map and push every [val, count] with count > Math.floor(nums.length / k). Alternatively, maintain at most k - 1 Boyer-Moore candidates and verify their true frequencies in a second pass."
+      ],
+      "optimal": "O(n) time, O(n) space with a frequency map (or O(n) time, O(k) space with hash-backed generalized Boyer-Moore, which helps when k << n).",
+      "keyterms": ["frequency map", "Boyer-Moore majority vote", "threshold floor(n/k)", "pigeonhole principle"]
+    }
+  },
+  {
+    "id": "is-array-subset-of-another",
+    "title": "Array Subset of Another Array",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 49,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Frequency map",
+    "functionName": "isMultisetSubset",
+    "signature": "function isMultisetSubset(a, b)",
+    "params": [
+      { "name": "a", "type": "int[]" },
+      { "name": "b", "type": "int[]" }
+    ],
+    "returnType": "bool",
+    "harness": "function",
+    "statement": "Return true if array b is a multiset subset of array a (every value in b appears in a at least as many times as it appears in b).",
+    "description": "Given two integer arrays `a` and `b`, return `true` if `b` is a **multiset subset** of `a` — meaning every element of `b` appears in `a` with multiplicity at least as large as in `b`.\n\nElement order does not matter, and an empty array `b` is always a subset of any `a`.",
+    "examples": [
+      {
+        "input": "a = [11,1,13,21,3,7], b = [11,3,7,1]",
+        "output": "true"
+      },
+      {
+        "input": "a = [1,2,3,4,5,6], b = [1,1,2]",
+        "output": "false",
+        "explanation": "1 appears twice in b but only once in a"
+      },
+      {
+        "input": "a = [10,5,2,23,19], b = [19,5,3]",
+        "output": "false",
+        "explanation": "3 is absent from a"
+      }
+    ],
+    "constraints": [
+      "0 ≤ a.length, b.length ≤ 10⁵",
+      "-10⁹ ≤ a[i], b[j] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[11, 1, 13, 21, 3, 7], [11, 3, 7, 1]], "expected": true },
+      { "args": [[1, 2, 3, 4, 5, 6], [1, 1, 2]], "expected": false },
+      { "args": [[1, 1, 2, 3], [1, 1, 2]], "expected": true },
+      { "args": [[10, 5, 2, 23, 19], [19, 5, 3]], "expected": false },
+      { "args": [[1, 2, 3], []], "expected": true },
+      { "args": [[], [1]], "expected": false },
+      { "args": [[], []], "expected": true },
+      { "args": [[-5, -5, 0, 2], [-5, 0, -5]], "expected": true },
+      { "args": [[1, 2], [1, 2, 3]], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Build a frequency map of array a, then scan b decrementing each matched element's remaining count. If any element in b has count 0 or is missing, return false immediately. Using a frequency map instead of a Set enforces multiset multiplicity.",
+      "pitfalls": [
+        "Using a Set fails duplicate cases like a = [1, 2, 3], b = [1, 1]",
+        "Forgetting to decrement the count after matching an element from b",
+        "Forgetting the quick-exit optimization when b.length > a.length"
+      ],
+      "hint_ladder": [
+        "Why isn't checking membership in a Set of a enough when duplicates are allowed?",
+        "How can you track how many unused copies of each value remain in a?",
+        "If b.length > a.length return false. Count frequencies of a in a Map; for each x in b, get remaining = freq.get(x) || 0, return false if remaining === 0, else set freq.set(x, remaining - 1)."
+      ],
+      "optimal": "O(n + m) time, O(n) space (or O(n log n + m log m) time, O(1) extra space with sorting + two pointers).",
+      "keyterms": ["multiset", "frequency map", "duplicates", "subset check"]
+    }
+  },
+  {
+    "id": "min-ops-to-make-array-palindrome",
+    "title": "Minimum Operations to Make an Array Palindrome",
+    "section": "Array",
+    "sectionOrder": 1,
+    "order": 50,
+    "difficulty": "Medium",
+    "subtopic": "LB 450",
+    "topic": "Two pointers & greedy",
+    "functionName": "minPalindromeMerges",
+    "signature": "function minPalindromeMerges(nums)",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of adjacent-element merge operations (replacing two neighbors with their sum) needed to make a non-negative integer array palindromic.",
+    "description": "Given an array `nums` of **non-negative** integers, one merge operation replaces any two adjacent elements with their sum (reducing the array length by 1).\n\nReturn the minimum number of merge operations required to make `nums` a palindrome (reading the same forwards and backwards).",
+    "examples": [
+      {
+        "input": "nums = [1,4,5,1]",
+        "output": "1",
+        "explanation": "Merge 4 and 5 to obtain [1, 9, 1]"
+      },
+      {
+        "input": "nums = [11,14,15,99]",
+        "output": "3",
+        "explanation": "Three merges reduce the entire array to [139]"
+      },
+      {
+        "input": "nums = [15,4,15]",
+        "output": "0",
+        "explanation": "Already a palindrome"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "0 ≤ nums[i] ≤ 10⁶"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 4, 5, 1]], "expected": 1 },
+      { "args": [[11, 14, 15, 99]], "expected": 3 },
+      { "args": [[15, 4, 15]], "expected": 0 },
+      { "args": [[1, 4, 5, 9, 1]], "expected": 1 },
+      { "args": [[3, 2, 1, 2, 1, 2]], "expected": 1 },
+      { "args": [[7]], "expected": 0 },
+      { "args": [[2, 2]], "expected": 0 },
+      { "args": [[1, 2, 3, 2, 1]], "expected": 0 },
+      { "args": [[2, 0, 2, 1, 1]], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Maintain two pointers l and r holding the current outer values (accumulated block sums) without mutating the input. Because all numbers are non-negative, merging can only increase a side: if leftVal === rightVal move both pointers inward; if leftVal < rightVal you must merge leftVal with the next element on the left; otherwise merge rightVal with the previous element on the right.",
+      "pitfalls": [
+        "Mutating nums[l + 1] += nums[l] destroys the caller's array when two scalar accumulators leftSum/rightSum keep it immutable",
+        "Forgetting that this greedy choice relies on non-negative elements (negative values could decrease a sum on merge)",
+        "Incrementing ops when leftVal === rightVal"
+      ],
+      "hint_ladder": [
+        "When every element is non-negative and the leftmost value is strictly smaller than the rightmost value, can merging on the right ever make the two ends equal?",
+        "How can you simulate merging two adjacent outer elements without mutating the input array?",
+        "Set l = 0, r = n - 1, leftSum = nums[l], rightSum = nums[r], ops = 0. While l < r: if equal, advance l++, r-- and reset sums; if leftSum < rightSum, l++, leftSum += nums[l], ops++; else r--, rightSum += nums[r], ops++."
+      ],
+      "optimal": "O(n) time, O(1) space.",
+      "keyterms": ["two pointers", "greedy merge", "palindrome", "non-negative invariant"]
+    }
+  },
+  {
+    "id": "sort-matrix-elements",
+    "title": "Sort All Elements of a Matrix",
+    "section": "Matrix",
+    "sectionOrder": 2,
+    "order": 13,
+    "difficulty": "Easy",
+    "subtopic": "LB 450",
+    "topic": "Flattening & sorting",
+    "functionName": "sortMatrix",
+    "signature": "function sortMatrix(mat)",
+    "params": [{ "name": "mat", "type": "int[][]" }],
+    "returnType": "int[][]",
+    "harness": "function",
+    "statement": "Sort all values of an n x m integer matrix in non-decreasing order and write them back row-major into a matrix of the same n x m shape.",
+    "description": "Given an `n × m` integer matrix `mat`, return a new `n × m` matrix containing all elements of `mat` sorted in non-decreasing order and filled **row by row** (row-major order: left to right, top to bottom).",
+    "examples": [
+      {
+        "input": "mat = [[10,20,30,40],[15,25,35,45],[27,29,37,48],[32,33,39,50]]",
+        "output": "[[10,15,20,25],[27,29,30,32],[33,35,37,39],[40,45,48,50]]"
+      },
+      {
+        "input": "mat = [[5,3,1],[4,2,6]]",
+        "output": "[[1,2,3],[4,5,6]]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n, m ≤ 500",
+      "mat.length === n, mat[i].length === m",
+      "-10⁹ ≤ mat[i][j] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[10, 20, 30, 40], [15, 25, 35, 45], [27, 29, 37, 48], [32, 33, 39, 50]]],
+        "expected": [[10, 15, 20, 25], [27, 29, 30, 32], [33, 35, 37, 39], [40, 45, 48, 50]]
+      },
+      { "args": [[[5, 3, 1], [4, 2, 6]]], "expected": [[1, 2, 3], [4, 5, 6]] },
+      { "args": [[[9, -2], [3, 0], [-5, 1]]], "expected": [[-5, -2], [0, 1], [3, 9]] },
+      { "args": [[[42]]], "expected": [[42]] },
+      { "args": [[[4, 1, 3, 2]]], "expected": [[1, 2, 3, 4]] },
+      { "args": [[[3], [1], [2]]], "expected": [[1], [2], [3]] },
+      { "args": [[[2, 1], [2, 1]]], "expected": [[1, 1], [2, 2]] },
+      { "args": [[[-1, -5, -3], [0, -2, -4]]], "expected": [[-5, -4, -3], [-2, -1, 0]] }
+    ],
+    "mentor": {
+      "insight": "Flatten all n * m values into a 1D array, sort numerically in ascending order, and refill a new n x m grid row by row using an incrementing index.",
+      "pitfalls": [
+        "Calling Array.prototype.sort() without a numeric comparator (a, b) => a - b sorts values lexicographically (putting 10 before 2 and breaking negative numbers)",
+        "Assuming the matrix is always square (n === m) breaks rectangular matrices",
+        "Sorting each row independently leaves values unsorted across row boundaries"
+      ],
+      "hint_ladder": [
+        "What is the total order required for the final matrix entries?",
+        "How do you sort numbers correctly in JavaScript instead of lexicographical string order?",
+        "Flatten mat into flat, run flat.sort((a, b) => a - b), then build rows of length m by reading flat sequentially with index idx++."
+      ],
+      "optimal": "O(nm log(nm)) time, O(nm) space.",
+      "keyterms": ["flatten", "numeric comparator", "row-major order", "rectangular matrix"]
+    }
+  },
+  {
+    "id": "find-specific-pair-in-matrix",
+    "title": "Find a Specific Pair in Matrix",
+    "section": "Matrix",
+    "sectionOrder": 2,
+    "order": 14,
+    "difficulty": "Hard",
+    "subtopic": "LB 450",
+    "topic": "2D dynamic programming",
+    "functionName": "maxSpecificPair",
+    "signature": "function maxSpecificPair(mat)",
+    "params": [{ "name": "mat", "type": "int[][]" }],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the maximum value of mat[c][d] - mat[a][b] over all index pairs with c > a and d > b.",
+    "description": "Given an `m × n` integer matrix `mat` with `m ≥ 2` and `n ≥ 2`, find the maximum possible value of `mat[c][d] - mat[a][b]` across all valid pairs of cells where **both** `c > a` and `d > b` (strictly below and strictly to the right).",
+    "examples": [
+      {
+        "input": "mat = [[1,2,-1,-4,-20],[-8,-3,4,2,1],[3,8,6,1,3],[-4,-1,1,7,-6],[0,-4,10,-5,1]]",
+        "output": "18",
+        "explanation": "mat[4][2] - mat[1][0] = 10 - (-8) = 18"
+      },
+      {
+        "input": "mat = [[5,4],[3,2]]",
+        "output": "-3",
+        "explanation": "The only valid pair is mat[1][1] - mat[0][0] = 2 - 5 = -3"
+      }
+    ],
+    "constraints": [
+      "2 ≤ m, n ≤ 500",
+      "mat.length === m, mat[i].length === n",
+      "-10⁹ ≤ mat[i][j] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[[1, 2, -1, -4, -20], [-8, -3, 4, 2, 1], [3, 8, 6, 1, 3], [-4, -1, 1, 7, -6], [0, -4, 10, -5, 1]]],
+        "expected": 18
+      },
+      { "args": [[[5, 4], [3, 2]]], "expected": -3 },
+      { "args": [[[1, 2], [3, 4]]], "expected": 3 },
+      { "args": [[[-5, -2, -8], [-1, -4, -3], [-9, -6, -2]]], "expected": 3 },
+      { "args": [[[10, 8, 6], [7, 5, 3], [4, 2, 1]]], "expected": -4 },
+      { "args": [[[5, 5, 5], [5, 5, 5]]], "expected": 0 },
+      { "args": [[[3, -4, 2, 1], [1, 5, -2, 9]]], "expected": 13 },
+      { "args": [[[2, 7], [-5, 1], [4, 3], [6, 8]]], "expected": 13 }
+    ],
+    "mentor": {
+      "insight": "For any fixed top-left corner (r, c), the best partner (i, j) satisfies i >= r + 1 and j >= c + 1, so we only need the maximum value inside the bottom-right submatrix starting at (r + 1, c + 1). Precompute or roll suffixMax[r][c] bottom-right to top-left while updating best = max(best, suffixMax[r + 1][c + 1] - mat[r][c]).",
+      "pitfalls": [
+        "Initializing best to 0 instead of -Infinity fails when every valid pair difference is negative",
+        "Using >= instead of strict > (comparing suffixMax[r][c] instead of suffixMax[r + 1][c + 1]) allows pairs in the same row, column, or the same cell",
+        "Writing a brute-force quadruple loop takes O(m²n²) time instead of O(mn)"
+      ],
+      "hint_ladder": [
+        "If you fix the smaller-index cell (a, b), which single summary value over the region c > a, d > b maximizes mat[c][d] - mat[a][b]?",
+        "How can you compute the maximum of every bottom-right submatrix [r..m-1][c..n-1] in O(mn) total time?",
+        "Walk r from m - 1 down to 0 and c from n - 1 down to 0 maintaining nextRow and currRow suffix maxima. When r < m - 1 and c < n - 1, update best = max(best, nextRow[c + 1] - mat[r][c]). Then set currRow[c] = max(mat[r][c], nextRow[c], currRow[c + 1]). (An equivalent top-left prefix-min DP also works.)"
+      ],
+      "optimal": "O(mn) time, O(n) space with rolling suffix-max rows (or O(mn) space for the full table).",
+      "keyterms": ["2D dynamic programming", "suffix maximum", "prefix minimum", "strict index constraint"]
+    }
+  }
+]

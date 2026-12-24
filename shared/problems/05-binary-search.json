@@ -1,0 +1,402 @@
+[
+  {
+    "id": "binary-search",
+    "title": "Binary Search",
+    "section": "Binary Search",
+    "sectionOrder": 5,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Binary search",
+    "functionName": "search",
+    "signature": "function search(nums, target)",
+    "harness": "function",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Given a sorted array of distinct integers nums and target, return target's index or -1 in O(log n) time.",
+    "description": "Given an array of integers `nums` sorted in ascending order and an integer `target`, write a function to search for `target` in `nums`.\n\nIf `target` exists, return its index. Otherwise, return `-1`. Aim for `O(log n)` runtime complexity.",
+    "examples": [
+      {
+        "input": "nums = [-1,0,3,5,9,12], target = 9",
+        "output": "4",
+        "explanation": "9 exists at index 4"
+      },
+      { "input": "nums = [-1,0,3,5,9,12], target = 2", "output": "-1" }
+    ],
+    "constraints": ["1 ≤ nums.length ≤ 10⁴", "All integers in nums are unique and sorted"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[-1, 0, 3, 5, 9, 12], 9], "expected": 4 },
+      { "args": [[-1, 0, 3, 5, 9, 12], 2], "expected": -1 },
+      { "args": [[5], 5], "expected": 0 },
+      { "args": [[5], -5], "expected": -1 },
+      { "args": [[2, 5], 5], "expected": 1 },
+      { "args": [[2, 5], 2], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Maintain an inclusive search range [left, right]. Inspect mid; discard half the remaining array each step until left passes right.",
+      "pitfalls": [
+        "Using strict left < right misses single-element ranges like [5]",
+        "Updating left = mid or right = mid instead of mid + 1 / mid - 1 causes infinite loops",
+        "Doing a linear scan instead of halving the range"
+      ],
+      "hint_ladder": [
+        "Since the array is already sorted, if you check the middle element and it's too small, which half can you throw away?",
+        "Keep left and right boundaries for the search window and compute the midpoint inside a loop.",
+        "While left is at most right, compute mid; return if equal, else move left past mid or right before mid."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["binary search", "midpoint", "left", "right", "log n"]
+    }
+  },
+  {
+    "id": "search-a-2d-matrix",
+    "title": "Search a 2D Matrix",
+    "section": "Binary Search",
+    "sectionOrder": 5,
+    "order": 2,
+    "difficulty": "Medium",
+    "topic": "Binary search",
+    "functionName": "searchMatrix",
+    "signature": "function searchMatrix(matrix, target)",
+    "harness": "function",
+    "params": [
+      { "name": "matrix", "type": "int[][]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "bool",
+    "statement": "Search for target in an m x n matrix where each row is sorted and starts greater than the previous row's end, in O(log(m * n)) time.",
+    "description": "Given an `m × n` integer `matrix` where each row is sorted in non-decreasing order and the first value of each row is greater than the last value of the previous row, return `true` if `target` appears in `matrix` and `false` otherwise.\n\nAim for `O(log(m · n))` time complexity.",
+    "examples": [
+      {
+        "input": "matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3",
+        "output": "true"
+      },
+      {
+        "input": "matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 13",
+        "output": "false"
+      }
+    ],
+    "constraints": ["1 ≤ m, n ≤ 100", "-10⁴ ≤ matrix[i][j], target ≤ 10⁴"],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          [
+            [1, 3, 5, 7],
+            [10, 11, 16, 20],
+            [23, 30, 34, 60]
+          ],
+          3
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            [1, 3, 5, 7],
+            [10, 11, 16, 20],
+            [23, 30, 34, 60]
+          ],
+          13
+        ],
+        "expected": false
+      },
+      { "args": [[[1]], 1], "expected": true },
+      { "args": [[[1]], 0], "expected": false },
+      { "args": [[[1], [3], [5]], 5], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Because every row starts strictly larger than the previous row ends, the matrix flattened row-by-row is one sorted array of length m * n. Binary search index mid in [0, m * n - 1] and map it to row = Math.floor(mid / cols), col = mid % cols.",
+      "pitfalls": [
+        "Scanning rows linearly gives O(m + log n) instead of O(log(m * n))",
+        "Dividing/modding by rows instead of cols when converting a flat index to (r, c)",
+        "Forgetting single-row or single-column matrices"
+      ],
+      "hint_ladder": [
+        "If you read the matrix row by row into one long list, what property does that list have?",
+        "How can you convert a 1D index mid back into a (row, col) position without actually copying the matrix?",
+        "Binary search [0, rows * cols - 1] and inspect matrix[Math.floor(mid / cols)][mid % cols]."
+      ],
+      "optimal": "O(log(m * n)) time, O(1) space.",
+      "keyterms": ["2D matrix", "binary search", "index mapping", "flattened"]
+    }
+  },
+  {
+    "id": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "section": "Binary Search",
+    "sectionOrder": 5,
+    "order": 3,
+    "difficulty": "Medium",
+    "topic": "Binary search on answer",
+    "functionName": "minEatingSpeed",
+    "signature": "function minEatingSpeed(piles, h)",
+    "harness": "function",
+    "params": [
+      { "name": "piles", "type": "int[]" },
+      { "name": "h", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Find the smallest integer eating speed k (bananas per hour) so all piles can be finished within h hours.",
+    "description": "Koko has `piles` of bananas where `piles[i]` is the count in pile `i`, and `h` hours before the guards return.\n\nEach hour she picks one pile and eats up to `k` bananas from it (if the pile has fewer than `k`, she finishes it and stops for that hour). Return the minimum integer `k` that lets her finish every pile within `h` hours.",
+    "examples": [
+      { "input": "piles = [3,6,7,11], h = 8", "output": "4" },
+      { "input": "piles = [30,11,23,4,20], h = 5", "output": "30" }
+    ],
+    "constraints": ["1 ≤ piles.length ≤ 10⁴", "piles.length ≤ h ≤ 10⁹", "1 ≤ piles[i] ≤ 10⁹"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 6, 7, 11], 8], "expected": 4 },
+      { "args": [[30, 11, 23, 4, 20], 5], "expected": 30 },
+      { "args": [[30, 11, 23, 4, 20], 6], "expected": 23 },
+      { "args": [[312884470], 312884469], "expected": 2 },
+      { "args": [[1, 1, 1, 999999999], 10], "expected": 142857143 }
+    ],
+    "mentor": {
+      "insight": "Feasibility is monotonic in speed k: if speed k finishes within h hours, every faster speed also finishes. Binary search k over [1, max(piles)] to find the smallest feasible speed.",
+      "pitfalls": [
+        "Trying speeds linearly from 1 up to max(piles) times out when piles[i] reaches 10^9",
+        "Using Math.floor instead of Math.ceil for hours per pile",
+        "Starting the upper bound at sum(piles) is unnecessary; max(piles) already finishes in piles.length <= h hours"
+      ],
+      "hint_ladder": [
+        "Instead of searching the input array, what range of candidate answers k could possibly work?",
+        "If Koko can finish at speed k, can she definitely finish at speed k + 1? How does that let you discard half the speeds?",
+        "Binary search [1, max(piles)]; compute hours = sum(Math.ceil(p / mid)). If hours <= h, save mid and search left; else search right."
+      ],
+      "optimal": "O(n log M) time where M = max(piles), O(1) space.",
+      "keyterms": ["binary search on answer", "monotonic feasibility", "ceil", "eating speed"]
+    }
+  },
+  {
+    "id": "find-minimum-in-rotated-sorted-array",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "section": "Binary Search",
+    "sectionOrder": 5,
+    "order": 4,
+    "difficulty": "Medium",
+    "topic": "Binary search",
+    "functionName": "findMin",
+    "signature": "function findMin(nums)",
+    "harness": "function",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "statement": "Return the minimum element in a rotated sorted array of unique integers in O(log n) time.",
+    "description": "An array of unique integers initially sorted in ascending order has been rotated between `1` and `n` times.\n\nGiven the rotated array `nums`, return its minimum element in `O(log n)` time.",
+    "examples": [
+      { "input": "nums = [3,4,5,1,2]", "output": "1" },
+      { "input": "nums = [4,5,6,7,0,1,2]", "output": "0" }
+    ],
+    "constraints": ["1 ≤ nums.length ≤ 5000", "All elements in nums are unique"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 4, 5, 1, 2]], "expected": 1 },
+      { "args": [[4, 5, 6, 7, 0, 1, 2]], "expected": 0 },
+      { "args": [[11, 13, 15, 17]], "expected": 11 },
+      { "args": [[2, 1]], "expected": 1 },
+      { "args": [[1]], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Compare nums[mid] with nums[right]. If nums[mid] > nums[right], the pivot drop and minimum must lie strictly to the right (left = mid + 1); otherwise the right half is sorted and mid itself could be the minimum (right = mid).",
+      "pitfalls": [
+        "Setting right = mid - 1 when nums[mid] <= nums[right] can skip the minimum itself",
+        "Comparing with nums[left] instead of nums[right] requires extra handling for unrotated arrays",
+        "Using while (left <= right) with right = mid causes an infinite loop"
+      ],
+      "hint_ladder": [
+        "If you compare the middle element to the rightmost element, what does nums[mid] > nums[right] tell you?",
+        "When nums[mid] <= nums[right], could mid still be the minimum element?",
+        "Loop while left < right: if nums[mid] > nums[right] set left = mid + 1, else set right = mid; return nums[left]."
+      ],
+      "optimal": "O(log n) time, O(1) space.",
+      "keyterms": ["rotated array", "pivot", "binary search", "nums[right]"]
+    }
+  },
+  {
+    "id": "search-in-rotated-sorted-array",
+    "title": "Search in Rotated Sorted Array",
+    "section": "Binary Search",
+    "sectionOrder": 5,
+    "order": 5,
+    "difficulty": "Medium",
+    "topic": "Binary search",
+    "functionName": "search",
+    "signature": "function search(nums, target)",
+    "harness": "function",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int",
+    "statement": "Return the index of target in a rotated sorted array of distinct integers, or -1, in O(log n) time.",
+    "description": "Given a rotated ascending array `nums` of distinct integers and an integer `target`, return the index of `target` if it exists or `-1` otherwise.\n\nSolve it in `O(log n)` runtime complexity.",
+    "examples": [
+      { "input": "nums = [4,5,6,7,0,1,2], target = 0", "output": "4" },
+      { "input": "nums = [4,5,6,7,0,1,2], target = 3", "output": "-1" }
+    ],
+    "constraints": ["1 ≤ nums.length ≤ 5000", "All elements in nums are distinct"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 5, 6, 7, 0, 1, 2], 0], "expected": 4 },
+      { "args": [[4, 5, 6, 7, 0, 1, 2], 3], "expected": -1 },
+      { "args": [[1], 0], "expected": -1 },
+      { "args": [[1], 1], "expected": 0 },
+      { "args": [[5, 1, 3], 3], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "At every midpoint of a rotated sorted array, at least one half — either [left, mid] or [mid, right] — is guaranteed to be strictly sorted. Check which half is sorted, then check whether target falls inside that sorted range to decide which half to keep.",
+      "pitfalls": [
+        "Using strict < instead of <= in nums[left] <= nums[mid] breaks when left === mid (two-element window)",
+        "Forgetting inclusive bounds when testing whether target lies in the sorted half",
+        "Trying to check target against the unsorted half directly"
+      ],
+      "hint_ladder": [
+        "When you cut a rotated sorted array at mid, is it possible for both halves to be unsorted?",
+        "Once you identify the sorted half, how do you know for sure whether target belongs inside it?",
+        "If nums[left] <= nums[mid], left half is sorted: keep left if nums[left] <= target < nums[mid], else go right. Mirror for the right half."
+      ],
+      "optimal": "O(log n) time, O(1) space in a single binary search pass.",
+      "keyterms": ["rotated array", "sorted half", "binary search", "boundary"]
+    }
+  },
+  {
+    "id": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "section": "Binary Search",
+    "sectionOrder": 5,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Binary search design",
+    "functionName": "TimeMap",
+    "signature": "class TimeMap { constructor(); set(key, value, timestamp); get(key, timestamp); }",
+    "harness": "classDesign",
+    "params": [],
+    "classMethods": [
+      {
+        "name": "set",
+        "params": [
+          { "name": "key", "type": "string" },
+          { "name": "value", "type": "string" },
+          { "name": "timestamp", "type": "int" }
+        ],
+        "returnType": "void"
+      },
+      {
+        "name": "get",
+        "params": [
+          { "name": "key", "type": "string" },
+          { "name": "timestamp", "type": "int" }
+        ],
+        "returnType": "string"
+      }
+    ],
+    "statement": "Design a key-value store that supports storing timestamped values and retrieving the value with the largest timestamp <= the queried timestamp.",
+    "description": "Implement the `TimeMap` class:\n- `set(key, value, timestamp)` stores `value` for `key` at the given `timestamp`.\n- `get(key, timestamp)` returns the value stored for `key` with the largest previous timestamp less than or equal to `timestamp`, or `\"\"` if none exists.\n\nAll `set` timestamps for a given key are strictly increasing.",
+    "examples": [
+      {
+        "input": "[\"TimeMap\",\"set\",\"get\",\"get\",\"set\",\"get\",\"get\"]\n[[],[\"foo\",\"bar\",1],[\"foo\",1],[\"foo\",3],[\"foo\",\"bar2\",4],[\"foo\",4],[\"foo\",5]]",
+        "output": "[null,null,\"bar\",\"bar\",null,\"bar2\",\"bar2\"]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ key.length, value.length ≤ 100",
+      "1 ≤ timestamp ≤ 10⁷",
+      "Timestamps passed to set are strictly increasing",
+      "At most 2 × 10⁵ calls to set and get"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["TimeMap", "set", "get", "get", "set", "get", "get"],
+          [[], ["foo", "bar", 1], ["foo", 1], ["foo", 3], ["foo", "bar2", 4], ["foo", 4], ["foo", 5]]
+        ],
+        "expected": [null, null, "bar", "bar", null, "bar2", "bar2"]
+      },
+      {
+        "args": [
+          ["TimeMap", "set", "set", "get", "get", "get", "get"],
+          [[], ["love", "high", 10], ["love", "low", 20], ["love", 5], ["love", 10], ["love", 15], ["love", 25]]
+        ],
+        "expected": [null, null, null, "", "high", "high", "low"]
+      },
+      {
+        "args": [
+          ["TimeMap", "get", "set", "set", "get", "get"],
+          [[], ["missing", 5], ["a", "x", 2], ["b", "y", 3], ["a", 1], ["b", 10]]
+        ],
+        "expected": [null, "", null, null, "", "y"]
+      }
+    ],
+    "mentor": {
+      "insight": "Because timestamps arrive strictly increasing for each key, append [timestamp, value] pairs to an array per key in a Map — the array stays sorted automatically. Then get() runs a right-biased binary search for the last entry with ts <= timestamp.",
+      "pitfalls": [
+        "Scanning the key's list linearly takes O(n) per get instead of O(log n)",
+        "Sorting on every insert instead of relying on strictly increasing timestamps",
+        "Returning undefined or null instead of empty string '' when no timestamp <= target exists"
+      ],
+      "hint_ladder": [
+        "Since timestamps are inserted in strictly increasing order, is each key's history already sorted?",
+        "Given a sorted array of (timestamp, value) pairs, how can you find the rightmost entry <= target in O(log n)?",
+        "Map each key to an array of [ts, val]; in get(), binary search keeping res = entries[mid][1] whenever entries[mid][0] <= timestamp and move left = mid + 1."
+      ],
+      "optimal": "O(1) amortized set, O(log n) get, O(n) total space.",
+      "keyterms": ["TimeMap", "binary search", "upper bound", "timestamp", "Map"]
+    }
+  },
+  {
+    "id": "median-of-two-sorted-arrays",
+    "title": "Median of Two Sorted Arrays",
+    "section": "Binary Search",
+    "sectionOrder": 5,
+    "order": 7,
+    "difficulty": "Hard",
+    "topic": "Binary search",
+    "functionName": "findMedianSortedArrays",
+    "signature": "function findMedianSortedArrays(nums1, nums2)",
+    "harness": "function",
+    "params": [
+      { "name": "nums1", "type": "int[]" },
+      { "name": "nums2", "type": "int[]" }
+    ],
+    "returnType": "double",
+    "statement": "Return the median of two sorted arrays combined, aiming for O(log(min(m, n))) time.",
+    "description": "Given two sorted integer arrays `nums1` and `nums2` of sizes `m` and `n`, return the median of the combined sorted values.\n\nAim for `O(log(m + n))` runtime complexity (optimal is `O(log(min(m, n)))`).",
+    "examples": [
+      { "input": "nums1 = [1,3], nums2 = [2]", "output": "2.0" },
+      { "input": "nums1 = [1,2], nums2 = [3,4]", "output": "2.5" }
+    ],
+    "constraints": [
+      "0 ≤ nums1.length, nums2.length ≤ 1000",
+      "1 ≤ nums1.length + nums2.length ≤ 2000",
+      "-10⁶ ≤ nums1[i], nums2[i] ≤ 10⁶"
+    ],
+    "compare": "float",
+    "floatTolerance": 1e-5,
+    "tests": [
+      { "args": [[1, 3], [2]], "expected": 2 },
+      { "args": [[1, 2], [3, 4]], "expected": 2.5 },
+      { "args": [[], [1]], "expected": 1 },
+      { "args": [[0, 0], [0, 0]], "expected": 0 },
+      { "args": [[1, 3, 8, 9, 15], [7, 11, 18, 19, 21, 25]], "expected": 11 }
+    ],
+    "mentor": {
+      "insight": "Binary search the partition cut i in the smaller array so that the left half across both arrays has floor((m + n + 1) / 2) elements. A cut is valid when maxLeft1 <= minRight2 and maxLeft2 <= minRight1; use -Infinity and Infinity sentinels for empty sides.",
+      "pitfalls": [
+        "Merging both arrays gives O(m + n) instead of logarithmic time",
+        "Not swapping so nums1 is the shorter array can drive the complementary cut j negative",
+        "Forgetting -Infinity / Infinity sentinels when a partition lands at 0 or length"
+      ],
+      "hint_ladder": [
+        "A median splits the combined elements into two equal halves where everything on the left is <= everything on the right. How many elements belong in the left half?",
+        "If you pick i elements from the smaller array, does that completely determine how many elements j you must take from the larger array?",
+        "Binary search i in [0, m] with j = half - i; compare left1/right1 and left2/right2 using ±Infinity sentinels until left1 <= right2 and left2 <= right1."
+      ],
+      "optimal": "O(log(min(m, n))) time, O(1) space.",
+      "keyterms": ["median", "partition", "binary search", "sentinels", "smaller array"]
+    }
+  }
+]

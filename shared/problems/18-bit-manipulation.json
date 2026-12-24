@@ -1,0 +1,406 @@
+[
+  {
+    "id": "single-number",
+    "title": "Single Number",
+    "section": "Bit Manipulation",
+    "sectionOrder": 18,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "XOR",
+    "functionName": "singleNumber",
+    "signature": "function singleNumber(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Every element in nums appears twice except for one. Find that unique element in O(n) time and O(1) extra space.",
+    "description": "Given a non-empty integer array `nums` where every element appears exactly twice except for a single element that appears once, find and return that unique element.\n\nAim for `O(n)` runtime and `O(1)` extra space.",
+    "examples": [
+      {
+        "input": "nums = [2,2,1]",
+        "output": "1"
+      },
+      {
+        "input": "nums = [4,1,2,1,2]",
+        "output": "4"
+      },
+      {
+        "input": "nums = [1]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 3 × 10⁴",
+      "-3 × 10⁴ ≤ nums[i] ≤ 3 × 10⁴",
+      "Every element appears twice except one"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 2, 1]], "expected": 1 },
+      { "args": [[4, 1, 2, 1, 2]], "expected": 4 },
+      { "args": [[1]], "expected": 1 },
+      { "args": [[-1, -1, -5, 3, 3]], "expected": -5 },
+      { "args": [[0, 7, 0]], "expected": 7 }
+    ],
+    "mentor": {
+      "insight": "XOR cancels pairs: a ^ a = 0, a ^ 0 = a, and XOR is commutative and associative. XORing every element together leaves only the unique value.",
+      "pitfalls": [
+        "Using a hash map or Set uses O(n) extra space instead of O(1)",
+        "Sorting takes O(n log n) time",
+        "Assuming numbers are positive (XOR handles negatives and zero effortlessly)"
+      ],
+      "hint_ladder": [
+        "What bitwise operation cancels two identical numbers down to zero?",
+        "Does the order of elements matter when you combine the entire array with XOR?",
+        "Initialize acc = 0, XOR every num into acc, and return acc."
+      ],
+      "optimal": "O(n) time, O(1) space using XOR.",
+      "keyterms": ["XOR", "bit manipulation", "O(1) space", "self-inverse"]
+    }
+  },
+  {
+    "id": "number-of-1-bits",
+    "title": "Number of 1 Bits",
+    "section": "Bit Manipulation",
+    "sectionOrder": 18,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Bit counting",
+    "functionName": "hammingWeight",
+    "signature": "function hammingWeight(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the number of set bits (1s) in the binary representation of positive integer n.",
+    "description": "Given a positive integer `n`, return the count of set bits (`1`s) in its binary representation (also known as the Hamming weight).",
+    "examples": [
+      {
+        "input": "n = 11",
+        "output": "3",
+        "explanation": "11 in binary is 1011, which has three 1 bits"
+      },
+      {
+        "input": "n = 128",
+        "output": "1"
+      },
+      {
+        "input": "n = 2147483645",
+        "output": "30"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [11], "expected": 3 },
+      { "args": [128], "expected": 1 },
+      { "args": [2147483645], "expected": 30 },
+      { "args": [1], "expected": 1 },
+      { "args": [2147483647], "expected": 31 }
+    ],
+    "mentor": {
+      "insight": "Brian Kernighan's trick clears the lowest set bit with n = n & (n - 1), so the loop executes exactly once per set bit rather than once per bit width.",
+      "pitfalls": [
+        "Using signed right shift >> instead of unsigned >>> if negative 32-bit values ever appear",
+        "Using n % 2 without shifting or integer division"
+      ],
+      "hint_ladder": [
+        "You can inspect n & 1 and shift right until n is 0. Can you skip all the 0 bits instead?",
+        "What happens in binary when you compute n & (n - 1)?",
+        "While n !== 0, do n &= n - 1 and increment count."
+      ],
+      "optimal": "O(number of set bits) ≤ O(32) = O(1) time, O(1) space.",
+      "keyterms": ["Hamming weight", "Brian Kernighan", "bitmask", "n & (n - 1)"]
+    }
+  },
+  {
+    "id": "counting-bits",
+    "title": "Counting Bits",
+    "section": "Bit Manipulation",
+    "sectionOrder": 18,
+    "order": 3,
+    "difficulty": "Easy",
+    "topic": "Bit DP",
+    "functionName": "countBits",
+    "signature": "function countBits(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return an array ans of length n + 1 where ans[i] is the number of 1 bits in the binary representation of i, in O(n) time.",
+    "description": "Given a non-negative integer `n`, return an array `ans` of length `n + 1` where `ans[i]` equals the number of `1` bits in the binary representation of `i` for every `0 ≤ i ≤ n`.\n\nCan you compute it in a single `O(n)` pass without counting each number from scratch?",
+    "examples": [
+      {
+        "input": "n = 2",
+        "output": "[0,1,1]"
+      },
+      {
+        "input": "n = 5",
+        "output": "[0,1,1,2,1,2]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [2], "expected": [0, 1, 1] },
+      { "args": [5], "expected": [0, 1, 1, 2, 1, 2] },
+      { "args": [0], "expected": [0] },
+      { "args": [1], "expected": [0, 1] },
+      { "args": [10], "expected": [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2] }
+    ],
+    "mentor": {
+      "insight": "Dynamic programming over bits: shifting i right by one drops its least significant bit, so dp[i] = dp[i >> 1] + (i & 1). Equivalently, dp[i] = dp[i & (i - 1)] + 1, or offset-based dp[i] = 1 + dp[i - offset].",
+      "pitfalls": [
+        "Counting bits independently for each i gives O(n log n) instead of O(n)",
+        "Returning length n instead of n + 1 (forgetting index 0 or index n)",
+        "Operator precedence mistake in JavaScript: i & 1 + dp[i >> 1] parses + before &"
+      ],
+      "hint_ladder": [
+        "How do the bits of i relate to the bits of i divided by 2 (right-shifted by 1)?",
+        "You already computed dp[i >> 1] earlier in the loop. What single bit is missing?",
+        "Initialize dp = new Array(n + 1).fill(0) and fill dp[i] = dp[i >> 1] + (i & 1) for i = 1..n."
+      ],
+      "optimal": "O(n) time, O(n) space for the output array.",
+      "keyterms": ["dynamic programming", "bit shift", "Hamming weight", "operator precedence"]
+    }
+  },
+  {
+    "id": "reverse-bits",
+    "title": "Reverse Bits",
+    "section": "Bit Manipulation",
+    "sectionOrder": 18,
+    "order": 4,
+    "difficulty": "Easy",
+    "topic": "Bit manipulation",
+    "functionName": "reverseBits",
+    "signature": "function reverseBits(n)",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Reverse the 32 bits of the given non-negative integer n and return the resulting integer.",
+    "description": "Reverse the bits of a 32-bit unsigned integer `n` and return the resulting integer value.\n\nEach bit at position `k` (from `0` to `31`) moves to position `31 - k`.",
+    "examples": [
+      {
+        "input": "n = 43261596",
+        "output": "964176192",
+        "explanation": "00000010100101000001111010011100 reversed is 00111001011110000010100101000000"
+      },
+      {
+        "input": "n = 0",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 2³¹ - 1",
+      "n is treated as a full 32-bit binary integer"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [43261596], "expected": 964176192 },
+      { "args": [0], "expected": 0 },
+      { "args": [2], "expected": 1073741824 },
+      { "args": [10], "expected": 1342177280 },
+      { "args": [2147483644], "expected": 1073741822 }
+    ],
+    "mentor": {
+      "insight": "Run a fixed 32-iteration loop: shift the accumulator left by 1, OR in the lowest bit of n (n & 1), and shift n right by 1. Return res >>> 0 in JavaScript so the result is unsigned 32-bit even when bit 31 is set.",
+      "pitfalls": [
+        "Looping while (n > 0) stops early and skips leading zeros, failing to shift bits into the high positions",
+        "Forgetting >>> 0 in JavaScript, which turns numbers with bit 31 set into negative signed integers",
+        "Converting to a binary string without padding to 32 characters"
+      ],
+      "hint_ladder": [
+        "Why must the loop run all 32 times instead of stopping once n becomes 0?",
+        "At each step, how do you peel off the lowest bit of n and append it to the bottom of your result?",
+        "Repeat 32 times: res = (res << 1) | (n & 1); n >>>= 1. Return res >>> 0."
+      ],
+      "optimal": "O(1) time (fixed 32 iterations), O(1) space.",
+      "keyterms": ["unsigned shift", "bit reversal", "32-bit", ">>> 0"]
+    }
+  },
+  {
+    "id": "missing-number",
+    "title": "Missing Number",
+    "section": "Bit Manipulation",
+    "sectionOrder": 18,
+    "order": 5,
+    "difficulty": "Easy",
+    "topic": "XOR / Gauss sum",
+    "functionName": "missingNumber",
+    "signature": "function missingNumber(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given n distinct numbers taken from the range [0, n], return the one number missing from the array.",
+    "description": "Given an array `nums` containing `n` distinct integers drawn from the range `[0, n]`, return the single integer in `[0, n]` that is missing from `nums`.",
+    "examples": [
+      {
+        "input": "nums = [3,0,1]",
+        "output": "2"
+      },
+      {
+        "input": "nums = [0,1]",
+        "output": "2"
+      },
+      {
+        "input": "nums = [9,6,4,2,3,5,7,0,1]",
+        "output": "8"
+      }
+    ],
+    "constraints": [
+      "n == nums.length",
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ nums[i] ≤ n",
+      "All numbers in nums are unique"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 0, 1]], "expected": 2 },
+      { "args": [[0, 1]], "expected": 2 },
+      { "args": [[9, 6, 4, 2, 3, 5, 7, 0, 1]], "expected": 8 },
+      { "args": [[1]], "expected": 0 },
+      { "args": [[0]], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Two clean O(n) time, O(1) space approaches: (1) XOR all indices 0..n with all values in nums—every present value cancels its index; (2) subtract the sum of nums from the Gauss formula n * (n + 1) / 2.",
+      "pitfalls": [
+        "Forgetting to include n itself when XORing indices 0..n-1",
+        "Overflowing n * (n + 1) in fixed-width 32-bit integer languages for huge n (XOR avoids overflow completely)",
+        "Using a Set or sorting when O(1) space and O(n) time are easy"
+      ],
+      "hint_ladder": [
+        "If you put the expected range [0..n] next to the actual array nums, every number appears twice except one. What does that remind you of?",
+        "How can you find the missing value in O(1) space using either arithmetic or XOR?",
+        "Start xor = nums.length, then for each i loop xor ^= i ^ nums[i] and return xor."
+      ],
+      "optimal": "O(n) time, O(1) space with XOR (or Gauss sum).",
+      "keyterms": ["XOR", "Gauss sum", "missing number", "O(1) space"]
+    }
+  },
+  {
+    "id": "sum-of-two-integers",
+    "title": "Sum of Two Integers",
+    "section": "Bit Manipulation",
+    "sectionOrder": 18,
+    "order": 6,
+    "difficulty": "Medium",
+    "topic": "Bitwise carry",
+    "functionName": "getSum",
+    "signature": "function getSum(a, b)",
+    "params": [
+      { "name": "a", "type": "int" },
+      { "name": "b", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the sum of two integers a and b without using the + or - operators.",
+    "description": "Given two integers `a` and `b`, return their sum without using the `+` or `-` operators.",
+    "examples": [
+      {
+        "input": "a = 1, b = 2",
+        "output": "3"
+      },
+      {
+        "input": "a = 2, b = 3",
+        "output": "5"
+      }
+    ],
+    "constraints": [
+      "-1000 ≤ a, b ≤ 1000",
+      "Do not use + or -"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [1, 2], "expected": 3 },
+      { "args": [2, 3], "expected": 5 },
+      { "args": [-1, 1], "expected": 0 },
+      { "args": [-12, -8], "expected": -20 },
+      { "args": [0, 42], "expected": 42 }
+    ],
+    "mentor": {
+      "insight": "Binary addition separates into sum-without-carry (a ^ b) and carry bits ((a & b) << 1). Repeat until the carry becomes 0; two's complement handles negative integers automatically in 32-bit bitwise arithmetic.",
+      "pitfalls": [
+        "Overwriting a before computing (a & b) << 1 loses the original a needed for the carry",
+        "In Python, unbounded integers cause an infinite loop with negative numbers unless masked to 32 bits with 0xFFFFFFFF",
+        "Using + or - anywhere in the solution violates the core constraint"
+      ],
+      "hint_ladder": [
+        "When you add two single bits, which gate gives the sum bit without carry, and which gate tells you whether a carry is generated?",
+        "Where does that carry bit need to be added in the next step?",
+        "While b !== 0: carry = (a & b) << 1; a = a ^ b; b = carry. Return a."
+      ],
+      "optimal": "O(1) time (at most 32 iterations for 32-bit ints), O(1) space.",
+      "keyterms": ["XOR", "bitwise AND", "carry", "two's complement"]
+    }
+  },
+  {
+    "id": "reverse-integer",
+    "title": "Reverse Integer",
+    "section": "Bit Manipulation",
+    "sectionOrder": 18,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "Integer overflow",
+    "functionName": "reverse",
+    "signature": "function reverse(x)",
+    "params": [
+      { "name": "x", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Reverse the base-10 digits of signed 32-bit integer x. Return 0 if the reversed value falls outside [-2³¹, 2³¹ - 1].",
+    "description": "Given a signed 32-bit integer `x`, return `x` with its digits reversed.\n\nIf reversing `x` causes the result to fall outside the signed 32-bit integer range `[-2³¹, 2³¹ - 1]`, return `0`. Assume the environment cannot store 64-bit integers.",
+    "examples": [
+      {
+        "input": "x = 123",
+        "output": "321"
+      },
+      {
+        "input": "x = -123",
+        "output": "-321"
+      },
+      {
+        "input": "x = 120",
+        "output": "21"
+      }
+    ],
+    "constraints": [
+      "-2³¹ ≤ x ≤ 2³¹ - 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [123], "expected": 321 },
+      { "args": [-123], "expected": -321 },
+      { "args": [120], "expected": 21 },
+      { "args": [1534236469], "expected": 0 },
+      { "args": [-2147483648], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Pop the last digit with x % 10 and truncate x toward zero with Math.trunc(x / 10). Before pushing digit into res * 10 + digit, check against INT_MAX / 10 (with last digit > 7) and INT_MIN / 10 (with last digit < -8) so 32-bit arithmetic never overflows.",
+      "pitfalls": [
+        "Using Math.floor instead of Math.trunc on negative numbers rounds away from zero (Math.floor(-12.3) is -13)",
+        "Checking overflow after computing res * 10 + digit fails in true 32-bit environments",
+        "Negating -2147483648 overflows 32-bit signed integers",
+        "Off-by-one on the boundary digits: 7 for 2147483647 and -8 for -2147483648"
+      ],
+      "hint_ladder": [
+        "How do you peel off the rightmost digit and preserve the sign when x is negative?",
+        "How can you tell whether res * 10 + digit will overflow 32-bit bounds before actually performing the multiplication?",
+        "Loop while x !== 0: digit = x % 10; x = Math.trunc(x / 10); reject with 0 if res > 214748364 || (res === 214748364 && digit > 7) or the negative mirror (res < -214748364 || (res === -214748364 && digit < -8)); else res = res * 10 + digit."
+      ],
+      "optimal": "O(log10 |x|) ≤ O(10) = O(1) time, O(1) space.",
+      "keyterms": ["overflow check", "Math.trunc", "signed 32-bit", "INT_MAX"]
+    }
+  }
+]

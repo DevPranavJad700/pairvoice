@@ -1,0 +1,1214 @@
+[
+  {
+    "id": "most-stones-removed",
+    "title": "Most Stones Removed with Same Row or Column",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 43,
+    "difficulty": "Medium",
+    "topic": "Graph",
+    "subtopic": "MST / DSU",
+    "functionName": "removeStones",
+    "signature": "function removeStones(stones)",
+    "params": [
+      { "name": "stones", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the maximum number of stones that can be removed from a 2D integer grid when a stone may be removed only if another remaining stone shares its row or column.",
+    "description": "You are given an array `stones`, where `stones[i] = [row, col]` places a stone at distinct integer coordinates on a 2D plane.\n\nA stone may be removed if at least one other **remaining** stone lies in the same row or the same column. Return the maximum total number of stones you can remove.",
+    "examples": [
+      {
+        "input": "stones = [[0,0],[0,1],[1,0],[1,2],[2,1],[2,2]]",
+        "output": "5",
+        "explanation": "All 6 stones form one connected component via shared rows and columns, so you can remove every stone except the last one."
+      },
+      {
+        "input": "stones = [[0,0],[1,1],[2,2]]",
+        "output": "0",
+        "explanation": "No two stones share a row or column, so none can be removed."
+      }
+    ],
+    "constraints": [
+      "0 ≤ stones.length ≤ 1000",
+      "0 ≤ stones[i][0], stones[i][1] ≤ 10⁴",
+      "No two stones share the same coordinates"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 0], [0, 1], [1, 0], [1, 2], [2, 1], [2, 2]]], "expected": 5 },
+      { "args": [[[0, 0], [0, 2], [1, 1], [2, 0], [2, 2]]], "expected": 3 },
+      { "args": [[[0, 0]]], "expected": 0 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[[0, 0], [1, 1], [2, 2]]], "expected": 0 },
+      { "args": [[[0, 0], [0, 1], [0, 2], [0, 3]]], "expected": 3 },
+      { "args": [[[5, 0], [5, 2], [2, 0], [10000, 10000], [10000, 9999]]], "expected": 3 },
+      { "args": [[[0, 1], [1, 0], [1, 1], [2, 3], [3, 2], [3, 3]]], "expected": 4 },
+      { "args": [[[0, 0], [1, 0], [2, 0], [2, 1], [2, 2], [3, 2]]], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "Model each row and each column as nodes in a Disjoint Set Union (DSU) rather than connecting pairs of stones directly. Every stone [r, c] unites its row node with its column node. Inside each connected component of size k, a spanning-tree removal order removes k - 1 stones, leaving 1 stone per component, so the answer is stones.length - componentCount.",
+      "pitfalls": [
+        "Using the same numeric ID space for rows and columns merges row 2 and column 2 erroneously; encode them separately (for example r * 2 vs c * 2 + 1 or a fixed offset)",
+        "Counting unused rows or columns as connected components inflates componentCount; only count unique DSU roots touched by actual stones",
+        "Connecting every pair of stones sharing a row/column takes O(n²) edges when row-column union takes only O(n)"
+      ],
+      "hint_ladder": [
+        "If two stones belong to the same connected component (connected by shared rows or columns), how many of them can you eventually remove?",
+        "Instead of checking all pairs of stones, what graph representation puts each stone as a single edge?",
+        "Create a Map-backed DSU. For each [r, c] in stones, union row key r * 2 with column key c * 2 + 1. Collect find(r * 2) for every stone in a Set, and return stones.length - set.size."
+      ],
+      "optimal": "O(n · α(n)) time, O(n) space.",
+      "keyterms": ["disjoint set union", "connected components", "bipartite row-column graph", "spanning tree"]
+    }
+  },
+  {
+    "id": "accounts-merge",
+    "title": "Accounts Merge",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 44,
+    "difficulty": "Medium",
+    "topic": "Graph",
+    "subtopic": "MST / DSU",
+    "functionName": "accountsMerge",
+    "signature": "function accountsMerge(accounts)",
+    "params": [
+      { "name": "accounts", "type": "string[][]" }
+    ],
+    "returnType": "string[][]",
+    "harness": "function",
+    "statement": "Merge accounts that share at least one common email address, returning each merged account as [name, ...sortedUniqueEmails] in any account order.",
+    "description": "You are given a list `accounts`, where `accounts[i][0]` is a person's name and the remaining strings `accounts[i][1..]` are email addresses linked to that account.\n\nTwo accounts belong to the same person if they share at least one email address (even transitively through a chain of accounts). Accounts with the same name but no shared email chain must remain separate.\n\nReturn the merged accounts in any order. Each returned account must contain the person's name followed by all unique emails for that person sorted in **standard ASCII/lexicographical order** (`a < b ? -1 : a > b ? 1 : 0`).",
+    "examples": [
+      {
+        "input": "accounts = [[\"John\",\"johnsmith@mail.com\",\"john_newyork@mail.com\"],[\"John\",\"johnsmith@mail.com\",\"john00@mail.com\"],[\"Mary\",\"mary@mail.com\"],[\"John\",\"johnnybravo@mail.com\"]]",
+        "output": "[[\"John\",\"john00@mail.com\",\"john_newyork@mail.com\",\"johnsmith@mail.com\"],[\"Mary\",\"mary@mail.com\"],[\"John\",\"johnnybravo@mail.com\"]]",
+        "explanation": "The first two John accounts share johnsmith@mail.com and merge. The third John account shares no emails so it stays separate."
+      },
+      {
+        "input": "accounts = [[\"Alice\",\"a@x.com\",\"a@x.com\",\"b@x.com\"]]",
+        "output": "[[\"Alice\",\"a@x.com\",\"b@x.com\"]]",
+        "explanation": "Duplicate emails within the same account are deduplicated."
+      }
+    ],
+    "constraints": [
+      "0 ≤ accounts.length ≤ 1000",
+      "2 ≤ accounts[i].length ≤ 10",
+      "1 ≤ accounts[i][j].length ≤ 30",
+      "Names contain English letters; emails are lowercase ASCII strings"
+    ],
+    "compare": "sortedRows",
+    "tests": [
+      {
+        "args": [[
+          ["John", "johnsmith@mail.com", "john_newyork@mail.com"],
+          ["John", "johnsmith@mail.com", "john00@mail.com"],
+          ["Mary", "mary@mail.com"],
+          ["John", "johnnybravo@mail.com"]
+        ]],
+        "expected": [
+          ["John", "john00@mail.com", "john_newyork@mail.com", "johnsmith@mail.com"],
+          ["Mary", "mary@mail.com"],
+          ["John", "johnnybravo@mail.com"]
+        ]
+      },
+      {
+        "args": [[
+          ["Gabe", "gabe0@m.co", "gabe3@m.co", "gabe1@m.co"],
+          ["Kevin", "kevin3@m.co", "kevin5@m.co", "kevin0@m.co"],
+          ["Ethan", "ethan5@m.co", "ethan4@m.co", "ethan0@m.co"],
+          ["Hanzo", "hanzo3@m.co", "hanzo1@m.co", "hanzo0@m.co"],
+          ["Fern", "fern5@m.co", "fern1@m.co", "fern0@m.co"]
+        ]],
+        "expected": [
+          ["Ethan", "ethan0@m.co", "ethan4@m.co", "ethan5@m.co"],
+          ["Gabe", "gabe0@m.co", "gabe1@m.co", "gabe3@m.co"],
+          ["Hanzo", "hanzo0@m.co", "hanzo1@m.co", "hanzo3@m.co"],
+          ["Kevin", "kevin0@m.co", "kevin3@m.co", "kevin5@m.co"],
+          ["Fern", "fern0@m.co", "fern1@m.co", "fern5@m.co"]
+        ]
+      },
+      {
+        "args": [[]],
+        "expected": []
+      },
+      {
+        "args": [[["Alice", "a@x.com", "a@x.com", "b@x.com"]]],
+        "expected": [["Alice", "a@x.com", "b@x.com"]]
+      },
+      {
+        "args": [[
+          ["Sam", "s1@x.com", "s2@x.com"],
+          ["Sam", "s2@x.com", "s3@x.com"],
+          ["Sam", "s4@x.com", "s3@x.com"]
+        ]],
+        "expected": [["Sam", "s1@x.com", "s2@x.com", "s3@x.com", "s4@x.com"]]
+      },
+      {
+        "args": [[
+          ["Alex", "alex5@m.co", "alex4@m.co", "alex0@m.co"],
+          ["Ethan", "ethan3@m.co", "ethan3@m.co", "ethan0@m.co"],
+          ["Kevin", "kevin4@m.co", "kevin2@m.co", "kevin2@m.co"],
+          ["Gabe", "gabe0@m.co", "gabe3@m.co", "gabe2@m.co"],
+          ["Gabe", "gabe3@m.co", "gabe4@m.co", "gabe2@m.co"]
+        ]],
+        "expected": [
+          ["Alex", "alex0@m.co", "alex4@m.co", "alex5@m.co"],
+          ["Ethan", "ethan0@m.co", "ethan3@m.co"],
+          ["Kevin", "kevin2@m.co", "kevin4@m.co"],
+          ["Gabe", "gabe0@m.co", "gabe2@m.co", "gabe3@m.co", "gabe4@m.co"]
+        ]
+      },
+      {
+        "args": [[
+          ["Maya", "a_1@mail.com", "a.1@mail.com"],
+          ["Maya", "a1@mail.com", "a_1@mail.com"]
+        ]],
+        "expected": [["Maya", "a.1@mail.com", "a1@mail.com", "a_1@mail.com"]]
+      },
+      {
+        "args": [[
+          ["Leo", "l1@mail.com"],
+          ["Leo", "l2@mail.com"],
+          ["Leo", "l3@mail.com"]
+        ]],
+        "expected": [
+          ["Leo", "l1@mail.com"],
+          ["Leo", "l2@mail.com"],
+          ["Leo", "l3@mail.com"]
+        ]
+      }
+    ],
+    "mentor": {
+      "insight": "Assign each account index 0..n-1 to a Disjoint Set Union and map each unique email to the first account index that owns it. Whenever an email reappears in account i, union account i with its previous owner index. Finally, group the unique keys of emailToAccount by find(ownerIndex), sort each group in ASCII order, and prepend accounts[root][0].",
+      "pitfalls": [
+        "Grouping or keying by person name merges distinct people who happen to share the same name",
+        "Using localeCompare instead of standard ASCII code-unit comparison can misorder punctuation like '.', digits, and '_'",
+        "Iterating raw account arrays instead of the emailToAccount map keys leaves duplicate emails in the output"
+      ],
+      "hint_ladder": [
+        "Why is merging by email ownership safe while merging by account name is wrong?",
+        "If account 0 and account 2 both contain e1, and account 2 and account 5 both contain e2, what data structure connects 0, 2, and 5 automatically?",
+        "Initialize DSU(n) and Map emailToIdx. For each account i and email e, if emailToIdx has e call union(i, emailToIdx.get(e)), else store emailToIdx.set(e, i). Then bucket every [e, idx] entry by find(idx), sort each bucket with a < b ? -1 : a > b ? 1 : 0, and output [accounts[root][0], ...emails]."
+      ],
+      "optimal": "O(E log E) time dominated by sorting emails (where E is total unique emails, plus near-linear DSU operations); O(E + n) space.",
+      "keyterms": ["disjoint set union", "hash map", "transitive merge", "deduplication", "ASCII sort"]
+    }
+  },
+  {
+    "id": "number-of-islands-ii",
+    "title": "Number of Islands II",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 45,
+    "difficulty": "Hard",
+    "topic": "Graph",
+    "subtopic": "MST / DSU",
+    "functionName": "numIslands2",
+    "signature": "function numIslands2(m, n, positions)",
+    "params": [
+      { "name": "m", "type": "int" },
+      { "name": "n", "type": "int" },
+      { "name": "positions", "type": "int[][]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Maintain the count of 4-directionally connected islands in an m × n grid as water cells are turned into land one by one, handling duplicate positions.",
+    "description": "You start with an `m × n` grid filled entirely with water (`0`). Given an array `positions` where `positions[i] = [r, c]` turns cell `(r, c)` into land (`1`), return an array containing the number of islands after **each** operation.\n\nTwo land cells belong to the same island if they are adjacent horizontally or vertically (4-directional). If a position is already land, the grid and island count do not change.",
+    "examples": [
+      {
+        "input": "m = 3, n = 3, positions = [[0,0],[0,1],[1,2],[2,1]]",
+        "output": "[1,1,2,3]",
+        "explanation": "[0,0] creates island 1, [0,1] attaches to it, [1,2] adds a second island, and [2,1] adds a third."
+      },
+      {
+        "input": "m = 2, n = 2, positions = [[0,0],[1,1],[0,0],[0,1]]",
+        "output": "[1,2,2,1]",
+        "explanation": "Duplicate [0,0] keeps the count at 2; then [0,1] bridges both islands into 1."
+      }
+    ],
+    "constraints": [
+      "1 ≤ m, n ≤ 10⁴",
+      "m × n ≤ 10⁵",
+      "0 ≤ positions.length ≤ 10⁴",
+      "0 ≤ positions[i][0] < m, 0 ≤ positions[i][1] < n"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [3, 3, [[0, 0], [0, 1], [1, 2], [2, 1]]], "expected": [1, 1, 2, 3] },
+      { "args": [2, 2, [[0, 0], [1, 1], [0, 0], [0, 1]]], "expected": [1, 2, 2, 1] },
+      { "args": [1, 1, [[0, 0], [0, 0]]], "expected": [1, 1] },
+      { "args": [3, 3, []], "expected": [] },
+      { "args": [3, 3, [[0, 1], [1, 0], [1, 2], [2, 1], [1, 1]]], "expected": [1, 2, 3, 4, 1] },
+      { "args": [3, 3, [[0, 0], [1, 1], [2, 2], [0, 2], [2, 0]]], "expected": [1, 2, 3, 4, 5] },
+      { "args": [1, 5, [[0, 0], [0, 4], [0, 2], [0, 1], [0, 3], [0, 2]]], "expected": [1, 2, 3, 2, 1, 1] },
+      { "args": [4, 1, [[3, 0], [1, 0], [2, 0], [0, 0]]], "expected": [1, 2, 1, 1] },
+      { "args": [3, 3, [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2], [2, 1], [2, 0], [1, 0], [1, 1]]], "expected": [1, 1, 1, 1, 1, 1, 1, 1, 1] }
+    ],
+    "mentor": {
+      "insight": "Maintain a Disjoint Set Union over flattened cell IDs r * n + c plus a land boolean array and a live island counter. For each new land cell, skip if already land; otherwise mark it land, increment count by 1, and union it with each in-bounds land neighbor—decrementing count only when a union actually merges two distinct components.",
+      "pitfalls": [
+        "Forgetting to check if a cell is already land causes duplicate operations to increment the island count falsely",
+        "Decrementing the island count whenever a neighbor is land without verifying the neighbor belongs to a different DSU root double-merges a ring or U-shape",
+        "Treating diagonal neighbors as connected instead of only the 4 cardinal directions"
+      ],
+      "hint_ladder": [
+        "When a single water cell flips to land and touches k land neighbors, why might the island count decrease by fewer than k?",
+        "How do you flatten (r, c) in an m × n grid into a unique integer DSU index and handle repeated positions in O(1)?",
+        "Keep parent, rank, land arrays of size m * n and islands = 0. On [r, c], if land[id] push islands and continue. Else set land[id] = 1, islands++, and for each of the 4 neighbors that is in-bounds and land, if union(id, nid) succeeds (different roots), do islands--."
+      ],
+      "optimal": "O(k · α(m·n)) time for k operations (after initialization of O(m·n), or O(k · α(k)) with a Map-backed DSU for huge sparse grids); O(m·n) or O(k) space.",
+      "keyterms": ["disjoint set union", "online connectivity", "duplicate handling", "4-directional grid"]
+    }
+  },
+  {
+    "id": "making-a-large-island",
+    "title": "Making a Large Island",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 46,
+    "difficulty": "Hard",
+    "topic": "Graph",
+    "subtopic": "MST / DSU",
+    "functionName": "largestIsland",
+    "signature": "function largestIsland(grid)",
+    "params": [
+      { "name": "grid", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the maximum 4-directionally connected island area achievable in a binary grid after changing at most one 0 cell to 1.",
+    "description": "You are given an `n × n` binary matrix `grid` containing `0`s (water) and `1`s (land). You may flip **at most one** `0` to `1`.\n\nReturn the area (number of cells) of the largest 4-directionally connected island after performing at most one flip.",
+    "examples": [
+      {
+        "input": "grid = [[1,0],[0,1]]",
+        "output": "3",
+        "explanation": "Flipping either 0 connects the two size-1 islands into one island of area 3."
+      },
+      {
+        "input": "grid = [[1,1],[1,1]]",
+        "output": "4",
+        "explanation": "There are no 0s to flip, so the existing island of size 4 is the maximum."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 500",
+      "grid.length == grid[i].length == n",
+      "grid[i][j] is 0 or 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[1, 0], [0, 1]]], "expected": 3 },
+      { "args": [[[1, 1], [1, 0]]], "expected": 4 },
+      { "args": [[[1, 1], [1, 1]]], "expected": 4 },
+      { "args": [[[0, 0], [0, 0]]], "expected": 1 },
+      { "args": [[[0]]], "expected": 1 },
+      { "args": [[[1]]], "expected": 1 },
+      { "args": [[[0, 1, 0], [1, 0, 1], [0, 1, 0]]], "expected": 5 },
+      { "args": [[[1, 1, 1], [1, 0, 1], [1, 1, 1]]], "expected": 9 },
+      { "args": [[[1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0], [0, 1, 0, 1]]], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "First assign each connected island of 1s a unique integer ID (starting at 2) and record its area (using iterative DFS/BFS or DSU). Track the largest existing island so all-1 grids are handled automatically. Then inspect every 0 cell, collect the DISTINCT island IDs among its 4 neighbors, and take 1 + sum of their areas.",
+      "pitfalls": [
+        "Adding neighbor island areas without deduplicating neighbor IDs double-counts an island that wraps around the 0 cell",
+        "Initializing best to 0 and only updating on 0 cells returns 0 for an all-1s grid",
+        "Using recursive DFS on a 500 × 500 all-1s grid can overflow the call stack; prefer iterative stack/queue traversal or DSU"
+      ],
+      "hint_ladder": [
+        "How can you evaluate flipping a single 0 cell in O(1) time without re-running DFS/BFS from scratch?",
+        "Suppose a 0 cell is surrounded on all four sides by cells belonging to the exact same island. How do you avoid counting that island four times?",
+        "Pass 1: label every component of 1s with IDs 2, 3, ... storing area[id] and tracking best = max(area). Pass 2: for every 0 cell, put the IDs (>= 2) of its 4 in-bounds neighbors in a Set, sum area[id] + 1, and update best."
+      ],
+      "optimal": "O(n²) time, O(n²) space.",
+      "keyterms": ["component labeling", "disjoint set union", "distinct neighbors", "grid DFS/BFS"]
+    }
+  },
+  {
+    "id": "minimum-multiplications-to-reach-end",
+    "title": "Minimum Multiplications to Reach End",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 47,
+    "difficulty": "Medium",
+    "topic": "Graph",
+    "subtopic": "Shortest Path",
+    "functionName": "minimumMultiplications",
+    "signature": "function minimumMultiplications(arr, start, end)",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "start", "type": "int" },
+      { "name": "end", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum number of multiplications modulo 100000 using elements of arr to transform start into end, or return -1 if unreachable.",
+    "description": "You are given an array of non-negative integers `arr`, a starting integer `start`, and a target integer `end`. In one step, you may multiply the current value by any element of `arr` and take the result modulo `100000`.\n\nReturn the minimum number of steps needed to transform `start` into `end`. Return `0` if `start === end`, and `-1` if `end` cannot be reached.",
+    "examples": [
+      {
+        "input": "arr = [2,5,7], start = 3, end = 30",
+        "output": "2",
+        "explanation": "Step 1: 3 * 2 = 6. Step 2: 6 * 5 = 30."
+      },
+      {
+        "input": "arr = [3,4,65], start = 7, end = 66175",
+        "output": "4",
+        "explanation": "7 → 21 → 63 → 4095 → 266175 % 100000 = 66175."
+      }
+    ],
+    "constraints": [
+      "0 ≤ arr.length ≤ 10⁴",
+      "0 ≤ arr[i] ≤ 10⁵",
+      "0 ≤ start, end < 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 5, 7], 3, 30], "expected": 2 },
+      { "args": [[3, 4, 65], 7, 66175], "expected": 4 },
+      { "args": [[2, 5, 7], 42, 42], "expected": 0 },
+      { "args": [[], 5, 10], "expected": -1 },
+      { "args": [[], 7, 7], "expected": 0 },
+      { "args": [[2, 4], 2, 3], "expected": -1 },
+      { "args": [[100], 1000, 0], "expected": 1 },
+      { "args": [[1, 3, 5], 1, 15], "expected": 2 },
+      { "args": [[20002], 5, 20], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Treat the 100,000 residue classes 0..99999 as vertices of an unweighted directed graph where each node u has outgoing edges to (u * arr[i]) % 100000. Because every multiplication costs 1 step, plain BFS from start visits states in non-decreasing step order and stops at the first visit to end.",
+      "pitfalls": [
+        "Forgetting to check start === end before running BFS returns -1 or a positive cycle length instead of 0",
+        "Using a priority queue adds unnecessary O(log V) overhead when every transition has unit weight 1",
+        "Omitting the visited/distance check loops forever when arr contains 1 or creates modular cycles"
+      ],
+      "hint_ladder": [
+        "How many distinct values can the current number ever take after applying modulo 100000?",
+        "Since every multiplication counts as exactly 1 step, which shortest-path algorithm guarantees the fewest steps?",
+        "Return 0 if start === end. Allocate dist = Int32Array(100000).fill(-1), set dist[start] = 0, and run BFS pushing next = (cur * factor) % 100000 whenever dist[next] === -1; return dist[cur] + 1 immediately when next === end."
+      ],
+      "optimal": "O(MOD × |arr|) worst-case time where MOD = 100000; O(MOD) space.",
+      "keyterms": ["state-space BFS", "modular arithmetic", "unweighted shortest path", "distance array"]
+    }
+  },
+  {
+    "id": "number-of-ways-to-arrive-at-destination",
+    "title": "Number of Ways to Arrive at Destination",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 48,
+    "difficulty": "Medium",
+    "topic": "Graph",
+    "subtopic": "Shortest Path",
+    "functionName": "countPaths",
+    "signature": "function countPaths(n, roads)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "roads", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count the number of distinct shortest paths from intersection 0 to intersection n - 1 in an undirected positively weighted graph, modulo 10⁹ + 7.",
+    "description": "A city has `n` intersections labeled `0` through `n - 1` connected by bidirectional weighted roads `roads[i] = [u, v, time]` representing the positive travel time between `u` and `v`.\n\nReturn the number of distinct ways to travel from intersection `0` to intersection `n - 1` in the **minimum possible total time**, modulo `1000000007` (`10⁹ + 7`). If `n - 1` is unreachable, return `0`.",
+    "examples": [
+      {
+        "input": "n = 7, roads = [[0,6,7],[0,1,2],[1,2,3],[1,3,3],[6,3,3],[3,5,1],[6,5,1],[2,5,1],[0,4,5],[4,6,2]]",
+        "output": "4",
+        "explanation": "The shortest travel time from 0 to 6 is 7, achieved by 4 distinct paths: [0,6], [0,4,6], [0,1,2,5,6], and [0,1,3,5,6]."
+      },
+      {
+        "input": "n = 2, roads = [[1,0,10]]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 200",
+      "0 ≤ roads.length ≤ n × (n - 1) / 2",
+      "0 ≤ u, v < n, u ≠ v",
+      "1 ≤ time ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [7, [[0, 6, 7], [0, 1, 2], [1, 2, 3], [1, 3, 3], [6, 3, 3], [3, 5, 1], [6, 5, 1], [2, 5, 1], [0, 4, 5], [4, 6, 2]]],
+        "expected": 4
+      },
+      { "args": [2, [[1, 0, 10]]], "expected": 1 },
+      { "args": [1, []], "expected": 1 },
+      { "args": [3, [[0, 1, 5]]], "expected": 0 },
+      { "args": [4, [[0, 1, 2], [0, 2, 2], [1, 3, 3], [2, 3, 3], [0, 3, 6]]], "expected": 2 },
+      { "args": [5, [[0, 1, 1000000000], [1, 2, 1000000000], [2, 3, 1000000000], [3, 4, 1000000000], [0, 2, 2000000000], [2, 4, 2000000000]]], "expected": 4 },
+      { "args": [6, [[0, 1, 1], [0, 2, 1], [1, 3, 2], [2, 3, 2], [3, 4, 1], [3, 5, 3], [4, 5, 2]]], "expected": 4 },
+      {
+        "args": [76, [[0,1,1000000000],[1,5,1000000000],[0,2,1000000000],[2,5,1000000000],[0,3,1000000000],[3,5,1000000000],[0,4,1000000000],[4,5,1000000000],[5,6,1000000000],[6,10,1000000000],[5,7,1000000000],[7,10,1000000000],[5,8,1000000000],[8,10,1000000000],[5,9,1000000000],[9,10,1000000000],[10,11,1000000000],[11,15,1000000000],[10,12,1000000000],[12,15,1000000000],[10,13,1000000000],[13,15,1000000000],[10,14,1000000000],[14,15,1000000000],[15,16,1000000000],[16,20,1000000000],[15,17,1000000000],[17,20,1000000000],[15,18,1000000000],[18,20,1000000000],[15,19,1000000000],[19,20,1000000000],[20,21,1000000000],[21,25,1000000000],[20,22,1000000000],[22,25,1000000000],[20,23,1000000000],[23,25,1000000000],[20,24,1000000000],[24,25,1000000000],[25,26,1000000000],[26,30,1000000000],[25,27,1000000000],[27,30,1000000000],[25,28,1000000000],[28,30,1000000000],[25,29,1000000000],[29,30,1000000000],[30,31,1000000000],[31,35,1000000000],[30,32,1000000000],[32,35,1000000000],[30,33,1000000000],[33,35,1000000000],[30,34,1000000000],[34,35,1000000000],[35,36,1000000000],[36,40,1000000000],[35,37,1000000000],[37,40,1000000000],[35,38,1000000000],[38,40,1000000000],[35,39,1000000000],[39,40,1000000000],[40,41,1000000000],[41,45,1000000000],[40,42,1000000000],[42,45,1000000000],[40,43,1000000000],[43,45,1000000000],[40,44,1000000000],[44,45,1000000000],[45,46,1000000000],[46,50,1000000000],[45,47,1000000000],[47,50,1000000000],[45,48,1000000000],[48,50,1000000000],[45,49,1000000000],[49,50,1000000000],[50,51,1000000000],[51,55,1000000000],[50,52,1000000000],[52,55,1000000000],[50,53,1000000000],[53,55,1000000000],[50,54,1000000000],[54,55,1000000000],[55,56,1000000000],[56,60,1000000000],[55,57,1000000000],[57,60,1000000000],[55,58,1000000000],[58,60,1000000000],[55,59,1000000000],[59,60,1000000000],[60,61,1000000000],[61,65,1000000000],[60,62,1000000000],[62,65,1000000000],[60,63,1000000000],[63,65,1000000000],[60,64,1000000000],[64,65,1000000000],[65,66,1000000000],[66,70,1000000000],[65,67,1000000000],[67,70,1000000000],[65,68,1000000000],[68,70,1000000000],[65,69,1000000000],[69,70,1000000000],[70,71,1000000000],[71,75,1000000000],[70,72,1000000000],[72,75,1000000000],[70,73,1000000000],[73,75,1000000000],[70,74,1000000000],[74,75,1000000000]]],
+        "expected": 73741817
+      }
+    ],
+    "mentor": {
+      "insight": "Run Dijkstra's algorithm while maintaining both dist[u] (minimum time to reach u) and ways[u] (number of shortest paths to u modulo 10⁹ + 7). When relaxing edge (u, v, w): if d + w < dist[v], replace dist[v] and set ways[v] = ways[u]; if d + w === dist[v], add ways[u] to ways[v] modulo 10⁹ + 7.",
+      "pitfalls": [
+        "Using 32-bit integers (or unguarded Number sums if edge weights grow very large) overflows distances; use 64-bit integers (long long / long) or BigInt in JavaScript",
+        "Processing stale heap entries (d > dist[u]) causes duplicate additions to ways[v] on equal-distance ties",
+        "Forgetting to push onto the heap only on strict improvement (d + w < dist[v])—pushing on ties too multiplies counts erroneously"
+      ],
+      "hint_ladder": [
+        "Because all edge weights are strictly positive, in what order does Dijkstra finalize the true shortest distance to each node?",
+        "When relaxing edge (u, v, w) with popped distance d === dist[u], what are the two cases that affect ways[v]?",
+        "Initialize dist[0] = 0, ways[0] = 1, and push [0, 0] to a min-heap. Pop [d, u]; if d > dist[u] continue. For each neighbor [v, w], compute nd = d + w: if nd < dist[v], update dist[v], set ways[v] = ways[u], and push [nd, v]; else if nd === dist[v], set ways[v] = (ways[v] + ways[u]) % MOD."
+      ],
+      "optimal": "O((V + E) log V) time, O(V + E) space.",
+      "keyterms": ["Dijkstra", "min-heap", "path counting", "modulo 1e9+7", "stale entry skip"]
+    }
+  },
+  {
+    "id": "shortest-path-undirected-unit-weight",
+    "title": "Shortest Path in Undirected Graph with Unit Weights",
+    "section": "Graphs",
+    "sectionOrder": 15,
+    "order": 49,
+    "difficulty": "Medium",
+    "topic": "Graph",
+    "subtopic": "Shortest Path",
+    "functionName": "shortestPath",
+    "signature": "function shortestPath(n, edges, src)",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" },
+      { "name": "src", "type": "int" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Given an undirected unweighted graph with vertices 0..n-1 and a source vertex src, return the shortest distance from src to every vertex, using -1 for unreachable vertices.",
+    "description": "You are given `n` vertices labeled `0` to `n - 1`, an array `edges` of undirected edges `[u, v]` each having unit weight `1`, and a starting vertex `src`.\n\nReturn an integer array `dist` of length `n`, where `dist[i]` is the minimum number of edges needed to reach vertex `i` from `src`, or `-1` if vertex `i` is unreachable.",
+    "examples": [
+      {
+        "input": "n = 9, edges = [[0,1],[0,3],[3,4],[4,5],[5,6],[1,2],[2,6],[6,7],[7,8],[6,8]], src = 0",
+        "output": "[0,1,2,1,2,3,3,4,4]"
+      },
+      {
+        "input": "n = 4, edges = [[0,1],[1,2]], src = 0",
+        "output": "[0,1,2,-1]",
+        "explanation": "Vertex 3 has no path from vertex 0."
+      }
+    ],
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "0 ≤ edges.length ≤ 10⁵",
+      "0 ≤ u, v, src < n"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [9, [[0, 1], [0, 3], [3, 4], [4, 5], [5, 6], [1, 2], [2, 6], [6, 7], [7, 8], [6, 8]], 0], "expected": [0, 1, 2, 1, 2, 3, 3, 4, 4] },
+      { "args": [4, [[0, 1], [1, 2]], 0], "expected": [0, 1, 2, -1] },
+      { "args": [1, [], 0], "expected": [0] },
+      { "args": [4, [], 2], "expected": [-1, -1, 0, -1] },
+      { "args": [5, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]], 2], "expected": [2, 1, 0, 1, 2] },
+      { "args": [5, [[0, 0], [0, 1], [1, 0], [1, 2], [2, 2], [0, 2]], 0], "expected": [0, 1, 1, -1, -1] },
+      { "args": [6, [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]], 3], "expected": [1, 2, 2, 0, 2, 2] },
+      { "args": [6, [[0, 1], [1, 2], [3, 4], [4, 5]], 4], "expected": [-1, -1, -1, 1, 0, 1] }
+    ],
+    "mentor": {
+      "insight": "Because every edge has unit weight 1, standard Breadth-First Search (BFS) starting at src explores vertices layer by layer in strictly non-decreasing distance order. The first time any vertex is reached gives its exact shortest path length; vertices never reached keep their initialized value of -1.",
+      "pitfalls": [
+        "Adding edges in only one direction treats an undirected graph as directed",
+        "Using Array.prototype.shift() in JavaScript inside the BFS loop turns dequeueing into O(V) per pop; use a head pointer instead",
+        "Running Dijkstra with a heap adds an unnecessary O(log V) factor when BFS runs in optimal linear time"
+      ],
+      "hint_ladder": [
+        "When all edges have equal weight 1, why is a FIFO queue sufficient instead of a min-heap?",
+        "How should dist be initialized so unreachable vertices automatically yield the right answer?",
+        "Build an undirected adjacency list of size n. Fill dist with -1, set dist[src] = 0, and enqueue src. Pop u using a head index; for each neighbor v, if dist[v] === -1, set dist[v] = dist[u] + 1 and push v."
+      ],
+      "optimal": "O(V + E) time, O(V + E) space.",
+      "keyterms": ["BFS", "unit weight", "shortest path", "adjacency list", "FIFO queue"]
+    }
+  },
+  {
+    "id": "frog-jump-with-k-distance",
+    "title": "Frog Jump with K Distance",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 43,
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "subtopic": "1D DP",
+    "functionName": "minimizeCost",
+    "signature": "function minimizeCost(heights, k)",
+    "params": [
+      { "name": "heights", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Find the minimum total energy to jump from stone 0 to stone n - 1 when each jump moves 1 to k stones forward at cost |heights[i] - heights[j]|.",
+    "description": "A frog starts at index `0` of an array `heights`, where `heights[i]` is the height of stone `i`. From stone `j`, the frog may jump forward to any stone `j + 1, j + 2, ..., j + k` (within bounds), spending `|heights[i] - heights[j]|` energy to land on stone `i`.\n\nReturn the minimum total energy required to reach the last stone `heights.length - 1`.",
+    "examples": [
+      {
+        "input": "heights = [10,30,40,50,20], k = 3",
+        "output": "30",
+        "explanation": "Jump 0 → 1 → 4: |30 - 10| + |20 - 30| = 30."
+      },
+      {
+        "input": "heights = [10,20,10], k = 1",
+        "output": "20",
+        "explanation": "With k = 1 the frog must visit every stone: |20 - 10| + |10 - 20| = 20."
+      }
+    ],
+    "constraints": [
+      "1 ≤ heights.length ≤ 10⁴",
+      "1 ≤ k ≤ 100",
+      "1 ≤ heights[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[10, 30, 40, 50, 20], 3], "expected": 30 },
+      { "args": [[10, 20, 10], 1], "expected": 20 },
+      { "args": [[40, 10, 20, 70, 80, 10, 20, 70, 80, 60], 4], "expected": 40 },
+      { "args": [[100], 5], "expected": 0 },
+      { "args": [[10, 50, 90, 12], 10], "expected": 2 },
+      { "args": [[7, 7, 7, 7, 7], 2], "expected": 0 },
+      { "args": [[10, 25, 40, 55, 70], 2], "expected": 60 },
+      { "args": [[100, 10, 90, 20, 80, 30], 2], "expected": 70 },
+      { "args": [[10, 30, 20, 60, 15, 35], 3], "expected": 25 }
+    ],
+    "mentor": {
+      "insight": "Extend the 1-or-2 step Frog Jump recurrence to the previous k stones: dp[i] = min over j in [max(0, i - k), i - 1] of (dp[j] + |heights[i] - heights[j]|). Computing dp bottom-up from i = 1 to n - 1 avoids recursion overhead.",
+      "pitfalls": [
+        "Forgetting to clamp the lookback index to max(0, i - k) accesses negative indices and produces NaN",
+        "Omitting Math.abs on heights[i] - heights[j] treats downward jumps as negative cost",
+        "Choosing the locally cheapest immediate jump greedily misses lower-cost paths through intermediate stones"
+      ],
+      "hint_ladder": [
+        "Standing on stone i, which earlier stones could directly reach stone i in one jump?",
+        "How does the DP state dp[i] depend on those up to k predecessors?",
+        "Initialize dp[0] = 0 and dp[1..n-1] = Infinity. For each i from 1 to n - 1, loop j from Math.max(0, i - k) to i - 1 and update dp[i] = Math.min(dp[i], dp[j] + Math.abs(heights[i] - heights[j])); return dp[n - 1]."
+      ],
+      "optimal": "O(n × k) time, O(n) space (reducible to O(k) with a rolling buffer).",
+      "keyterms": ["1D DP", "bounded lookback", "state transition", "absolute cost"]
+    }
+  },
+  {
+    "id": "rod-cutting-problem",
+    "title": "Rod Cutting Problem",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 44,
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "subtopic": "Subsequences DP",
+    "functionName": "cutRod",
+    "signature": "function cutRod(price, n)",
+    "params": [
+      { "name": "price", "type": "int[]" },
+      { "name": "n", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Given prices for rod piece lengths 1..n, return the maximum total revenue obtainable by cutting a rod of length n into integer-length pieces.",
+    "description": "You are given an integer `n` and an array `price` of length `n`, where `price[i]` is the selling price of a rod segment of length `i + 1`.\n\nYou may cut a rod of length `n` into any number of integer-length pieces (including making zero cuts) and sell each piece separately. Return the maximum total revenue achievable.",
+    "examples": [
+      {
+        "input": "price = [1,5,8,9,10,17,17,20], n = 8",
+        "output": "22",
+        "explanation": "Cutting into lengths 2 and 6 yields price[1] + price[5] = 5 + 17 = 22."
+      },
+      {
+        "input": "price = [3,5,8,9,10,17,17,20], n = 8",
+        "output": "24",
+        "explanation": "Eight pieces of length 1 yield 8 × 3 = 24."
+      }
+    ],
+    "constraints": [
+      "0 ≤ n ≤ 1000",
+      "price.length == n",
+      "0 ≤ price[i] ≤ 10⁵"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 5, 8, 9, 10, 17, 17, 20], 8], "expected": 22 },
+      { "args": [[3, 5, 8, 9, 10, 17, 17, 20], 8], "expected": 24 },
+      { "args": [[], 0], "expected": 0 },
+      { "args": [[7], 1], "expected": 7 },
+      { "args": [[2, 5, 7, 30], 4], "expected": 30 },
+      { "args": [[0, 0, 5, 0, 9], 5], "expected": 9 },
+      { "args": [[1, 3, 4, 5, 7, 9, 10, 11], 8], "expected": 12 },
+      { "args": [[2, 6, 1, 10, 12], 5], "expected": 14 }
+    ],
+    "mentor": {
+      "insight": "Rod Cutting is classic unbounded knapsack: piece lengths 1..n are items with unlimited supply and capacity n. Let dp[len] be the maximum revenue for a rod of length len; then dp[len] = max over cut in [1..len] of (price[cut - 1] + dp[len - cut]).",
+      "pitfalls": [
+        "Off-by-one indexing: length cut costs price[cut - 1], not price[cut]",
+        "Greedily picking the piece length with highest price-per-unit-length fails (e.g., [1, 5, 8, 9] with n = 4 prefers 2+2=10 over 3+1=9)",
+        "Restricting each piece length to be used at most once treats the problem as 0/1 knapsack instead of unbounded knapsack"
+      ],
+      "hint_ladder": [
+        "If your first cut produces a piece of length c (1 ≤ c ≤ len), what smaller subproblem remains?",
+        "Why does this match the unbounded knapsack recurrence?",
+        "Create dp = Array(n + 1).fill(0). For len from 1 to n, loop cut from 1 to len and set dp[len] = Math.max(dp[len], price[cut - 1] + dp[len - cut]); return dp[n]."
+      ],
+      "optimal": "O(n²) time, O(n) space.",
+      "keyterms": ["unbounded knapsack", "1D DP", "optimal substructure", "rod cutting"]
+    }
+  },
+  {
+    "id": "count-partitions-with-given-difference",
+    "title": "Count Partitions with Given Difference",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 45,
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "subtopic": "Subsequences DP",
+    "functionName": "countPartitions",
+    "signature": "function countPartitions(nums, d)",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "d", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Count ways to partition all indices of a non-negative integer array into subsets S1 and S2 with sum(S1) - sum(S2) = d, modulo 10⁹ + 7.",
+    "description": "Given an array `nums` of **non-negative** integers (which may include `0`) and a non-negative integer `d`, count the number of ways to partition all indices `{0, 1, ..., n - 1}` into two disjoint subsets `S1` and `S2` (`S1 ∪ S2 = {0..n-1}`, either may be empty) such that `sum(S1) - sum(S2) === d`.\n\nReturn the count modulo `1000000007` (`10⁹ + 7`). Because subsets partition indices, each `0` may independently be placed in either `S1` or `S2`.",
+    "examples": [
+      {
+        "input": "nums = [5,2,6,4], d = 3",
+        "output": "1",
+        "explanation": "Only S1 = {6, 4} (sum 10) and S2 = {5, 2} (sum 7) achieve 10 - 7 = 3."
+      },
+      {
+        "input": "nums = [0,1], d = 1",
+        "output": "2",
+        "explanation": "The zero can go into either S1 ({0, 1} vs {}) or S2 ({1} vs {0})."
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 100",
+      "0 ≤ nums[i] ≤ 1000",
+      "0 ≤ d ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 2, 6, 4], 3], "expected": 1 },
+      { "args": [[0, 1], 1], "expected": 2 },
+      { "args": [[1, 1, 1, 1], 0], "expected": 6 },
+      { "args": [[1, 2, 3], 1], "expected": 0 },
+      { "args": [[1, 2, 3], 10], "expected": 0 },
+      { "args": [[], 0], "expected": 1 },
+      { "args": [[], 1], "expected": 0 },
+      { "args": [[0, 0, 0, 0, 0, 0, 0, 0, 1], 1], "expected": 256 },
+      { "args": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], "expected": 359738130 }
+    ],
+    "mentor": {
+      "insight": "Since sum(S1) + sum(S2) = total and sum(S1) - sum(S2) = d, adding the equations gives sum(S1) = (total + d) / 2. If total < d or (total + d) is odd, return 0. Otherwise count subsets summing to target = (total + d) / 2 using 0/1 knapsack DP—iterating s backward from target down to x so each 0 properly doubles every reachable sum count.",
+      "pitfalls": [
+        "Skipping the s >= 0 update for zeros (or stopping at s >= 1) undercounts partitions containing 0 by a factor of 2 per zero",
+        "Iterating sum forward instead of backward in a 1D DP array reuses the same element multiple times",
+        "Forgetting to reject total < d or odd (total + d) produces invalid fractional targets"
+      ],
+      "hint_ladder": [
+        "Using total = sum(S1) + sum(S2) and d = sum(S1) - sum(S2), can you express sum(S1) directly in terms of total and d?",
+        "When does no integer target exist? And what happens to the count of ways when you process an element equal to 0?",
+        "Guard if total < d or (total + d) % 2 !== 0, return 0. Set target = (total + d) / 2, dp = Array(target + 1).fill(0), dp[0] = 1. For each x in nums, loop s from target down to x updating dp[s] = (dp[s] + dp[s - x]) % 1000000007. Return dp[target]."
+      ],
+      "optimal": "O(n × target) time, O(target) space.",
+      "keyterms": ["0/1 knapsack", "subset sum count", "zero handling", "modulo 1e9+7"]
+    }
+  },
+  {
+    "id": "minimum-insertions-to-make-palindrome",
+    "title": "Minimum Insertion Steps to Make a String Palindrome",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 46,
+    "difficulty": "Hard",
+    "topic": "Dynamic Programming",
+    "subtopic": "Strings DP",
+    "functionName": "minInsertions",
+    "signature": "function minInsertions(s)",
+    "params": [
+      { "name": "s", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum number of character insertions needed at any positions in s to make it a palindrome.",
+    "description": "Given a string `s`, you may insert any character at any position any number of times.\n\nReturn the minimum number of insertions required to turn `s` into a palindrome.",
+    "examples": [
+      {
+        "input": "s = \"mbadm\"",
+        "output": "2",
+        "explanation": "One optimal result is \"mbdadbm\" or \"mdbabdm\" using 2 insertions."
+      },
+      {
+        "input": "s = \"zzazz\"",
+        "output": "0",
+        "explanation": "The string is already a palindrome."
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 500",
+      "s consists of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["mbadm"], "expected": 2 },
+      { "args": ["zzazz"], "expected": 0 },
+      { "args": ["leetcode"], "expected": 5 },
+      { "args": ["a"], "expected": 0 },
+      { "args": ["aa"], "expected": 0 },
+      { "args": ["no"], "expected": 1 },
+      { "args": ["abcdef"], "expected": 5 },
+      { "args": ["abcaa"], "expected": 2 },
+      { "args": ["racecarx"], "expected": 1 }
+    ],
+    "mentor": {
+      "insight": "Keep the Longest Palindromic Subsequence (LPS) untouched—every character outside it needs one mirrored copy inserted. Therefore minInsertions(s) = s.length - LPS(s), where LPS(s) equals the Longest Common Subsequence (LCS) of s and reverse(s).",
+      "pitfalls": [
+        "Only checking contiguous palindromic substrings instead of non-contiguous palindromic subsequences overestimates insertions",
+        "Comparing s[i] against s[j] with off-by-one boundaries when writing interval DP directly",
+        "Allocating a full n × n matrix when rolling 1D DP computes LCS(s, rev(s)) in O(n) space"
+      ],
+      "hint_ladder": [
+        "Which characters of s do NOT need to be matched with a newly inserted character?",
+        "How do you compute the length of the longest palindromic subsequence using a standard two-string DP?",
+        "Reverse s into rev, compute lcs = LCS(s, rev) using two rolling arrays of length n + 1, and return s.length - lcs."
+      ],
+      "optimal": "O(n²) time, O(n) space with rolling arrays.",
+      "keyterms": ["longest palindromic subsequence", "LCS", "strings DP", "space optimization"]
+    }
+  },
+  {
+    "id": "minimum-insertions-deletions-a-to-b",
+    "title": "Minimum Insertions and Deletions to Convert String",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 47,
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "subtopic": "Strings DP",
+    "functionName": "minOperations",
+    "signature": "function minOperations(s1, s2)",
+    "params": [
+      { "name": "s1", "type": "string" },
+      { "name": "s2", "type": "string" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the minimum total number of single-character insertions and deletions needed to transform s1 into s2.",
+    "description": "Given two strings `s1` and `s2`, you may perform two operations any number of times:\n- Delete one character from `s1`\n- Insert one character into `s1`\n\nReturn the minimum total number of operations required to convert `s1` into `s2`.",
+    "examples": [
+      {
+        "input": "s1 = \"heap\", s2 = \"pea\"",
+        "output": "3",
+        "explanation": "Keep the LCS \"ea\": delete 'h' and 'p' from \"heap\" (2 deletions), then insert 'p' at the front (1 insertion)."
+      },
+      {
+        "input": "s1 = \"abc\", s2 = \"def\"",
+        "output": "6",
+        "explanation": "Delete all 3 characters of \"abc\" and insert all 3 characters of \"def\"."
+      }
+    ],
+    "constraints": [
+      "0 ≤ s1.length, s2.length ≤ 1000",
+      "s1 and s2 consist of lowercase English letters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["heap", "pea"], "expected": 3 },
+      { "args": ["geeksforgeeks", "geeks"], "expected": 8 },
+      { "args": ["abc", "def"], "expected": 6 },
+      { "args": ["same", "same"], "expected": 0 },
+      { "args": ["", "abc"], "expected": 3 },
+      { "args": ["", ""], "expected": 0 },
+      { "args": ["abcd", "anc"], "expected": 3 },
+      { "args": ["ababa", "babab"], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Unlike Edit Distance, substitutions are not allowed—only insertions and deletions. To minimize edits, keep the Longest Common Subsequence (LCS) of s1 and s2 intact, delete the remaining s1.length - lcs characters from s1, and insert the remaining s2.length - lcs characters from s2, giving s1.length + s2.length - 2 * lcs.",
+      "pitfalls": [
+        "Applying full Levenshtein edit distance allows free-cost-1 substitutions instead of cost-2 delete+insert pairs",
+        "Returning only deletions (s1.length - lcs) or max(len1, len2) - lcs instead of summing both deletions and insertions",
+        "Forgetting to reset the rolling current row or mis-indexing prev[j - 1] in space-optimized LCS"
+      ],
+      "hint_ladder": [
+        "If substitutions are disallowed, what is the largest set of characters you can keep untouched in their original relative order?",
+        "Given the length L of the LCS between s1 and s2, how many deletions and how many insertions are required?",
+        "Compute L = LCS(s1, s2) using DP (two rolling arrays of size s2.length + 1), and return s1.length + s2.length - 2 * L."
+      ],
+      "optimal": "O(m × n) time, O(min(m, n)) space.",
+      "keyterms": ["LCS", "insertions and deletions", "strings DP", "space optimization"]
+    }
+  },
+  {
+    "id": "print-longest-increasing-subsequence",
+    "title": "Print Longest Increasing Subsequence",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 48,
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "subtopic": "LIS DP",
+    "functionName": "longestIncreasingSubsequence",
+    "signature": "function longestIncreasingSubsequence(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "harness": "function",
+    "statement": "Return any strictly increasing subsequence of maximum length from nums.",
+    "description": "Given an integer array `nums`, return **any** strictly increasing subsequence of maximum possible length.\n\nA subsequence is formed by deleting zero or more elements without changing the relative order of the remaining elements, and strictly increasing means every element is strictly greater than the previous one (`seq[i] < seq[i + 1]`). Return `[]` if `nums` is empty.",
+    "examples": [
+      {
+        "input": "nums = [10,22,9,33,21,50,41,60]",
+        "output": "[10,22,33,50,60]",
+        "explanation": "Both [10,22,33,50,60] and [10,22,33,41,60] have maximum length 5; either is accepted."
+      },
+      {
+        "input": "nums = [5,4,11,1,16,8]",
+        "output": "[5,11,16]",
+        "explanation": "Either [5,11,16] or [4,11,16] is a valid maximum-length strictly increasing subsequence."
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 2500",
+      "-10⁴ ≤ nums[i] ≤ 10⁴"
+    ],
+    "compare": "anyOf",
+    "tests": [
+      { "args": [[]], "expected": [[]] },
+      { "args": [[5]], "expected": [[5]] },
+      { "args": [[7, 7, 7]], "expected": [[7]] },
+      { "args": [[9, 6, 3, 1]], "expected": [[9], [6], [3], [1]] },
+      { "args": [[-3, -1, 0, 4, 8]], "expected": [[-3, -1, 0, 4, 8]] },
+      { "args": [[10, 22, 9, 33, 21, 50, 41, 60]], "expected": [[10, 22, 33, 50, 60], [10, 22, 33, 41, 60]] },
+      { "args": [[5, 4, 11, 1, 16, 8]], "expected": [[5, 11, 16], [4, 11, 16]] },
+      { "args": [[0, 1, 0, 3, 2, 3]], "expected": [[0, 1, 2, 3]] },
+      { "args": [[3, 10, 2, 1, 20]], "expected": [[3, 10, 20]] }
+    ],
+    "mentor": {
+      "insight": "Compute the classic LIS DP length dp[i] ending at each index i while storing a predecessor pointer prev[i] pointing to the index j < i that achieved dp[i] (or -1 if none). Track the index bestIdx with maximum dp[i], backtrack along prev pointers, and reverse to produce a valid strictly increasing subsequence.",
+      "pitfalls": [
+        "Returning the patience-sorting tails array directly fails because later smaller elements overwrite earlier values and break subsequence order",
+        "Using <= instead of < allows equal elements, violating strict increase",
+        "Forgetting to reverse the reconstructed array returns the subsequence backward"
+      ],
+      "hint_ladder": [
+        "Why does the tails array used in O(n log n) LIS length computation not always represent a valid subsequence?",
+        "What extra array lets you reconstruct the exact subsequence ending at the best index in O(n) steps?",
+        "Maintain dp[i] = 1 and prev[i] = -1. Whenever j < i, nums[j] < nums[i], and dp[j] + 1 > dp[i], update dp[i] = dp[j] + 1 and prev[i] = j. Follow prev from bestIdx until -1 and reverse the collected values."
+      ],
+      "optimal": "O(n²) time with predecessor DP (or O(n log n) with patience sorting + parent index arrays); O(n) space.",
+      "keyterms": ["LIS", "path reconstruction", "parent pointers", "strictly increasing"]
+    }
+  },
+  {
+    "id": "largest-divisible-subset-len",
+    "title": "Largest Divisible Subset (Length)",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 49,
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "subtopic": "LIS DP",
+    "functionName": "largestDivisibleSubsetLen",
+    "signature": "function largestDivisibleSubsetLen(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the size of the largest subset of distinct positive integers such that for every pair (a, b) in the subset, a % b = 0 or b % a = 0.",
+    "description": "Given an array `nums` of **distinct positive** integers, find the largest subset `S` such that every pair `(a, b)` of elements in `S` satisfies either `a % b === 0` or `b % a === 0`.\n\nReturn the **length** (number of elements) of this largest divisible subset. Return `0` if `nums` is empty.",
+    "examples": [
+      {
+        "input": "nums = [1,2,4,8]",
+        "output": "4",
+        "explanation": "Every pair in {1, 2, 4, 8} divides cleanly."
+      },
+      {
+        "input": "nums = [4,8,10,240]",
+        "output": "3",
+        "explanation": "The largest divisible subset is {4, 8, 240}."
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 1000",
+      "1 ≤ nums[i] ≤ 2 × 10⁹",
+      "All integers in nums are distinct"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[]], "expected": 0 },
+      { "args": [[7]], "expected": 1 },
+      { "args": [[1, 2, 3]], "expected": 2 },
+      { "args": [[1, 2, 4, 8]], "expected": 4 },
+      { "args": [[16, 4, 8, 1, 2, 3, 9, 27]], "expected": 5 },
+      { "args": [[2, 3, 5, 7, 11]], "expected": 1 },
+      { "args": [[4, 8, 10, 240]], "expected": 3 },
+      { "args": [[1, 7, 11, 13]], "expected": 2 },
+      { "args": [[3, 4, 16, 8, 24, 48, 96]], "expected": 5 }
+    ],
+    "mentor": {
+      "insight": "Sort nums in ascending order first. Because divisibility is transitive (if a | b and b | c then a | c), a sorted subset satisfies pairwise divisibility if and only if each element is divisible by the immediately preceding element. The problem then reduces directly to LIS where the transition condition nums[j] < nums[i] is replaced by nums[i] % nums[j] === 0.",
+      "pitfalls": [
+        "Skipping the initial sort breaks transitivity and forces you to check all pairs in a candidate subset",
+        "Checking only adjacent elements after sorting misses longer chains that skip non-divisors (e.g., [3, 4, 16, 8, 24, 48, 96])",
+        "In JavaScript, default Array.prototype.sort() sorts lexicographically instead of numerically unless passed (a, b) => a - b"
+      ],
+      "hint_ladder": [
+        "If a subset is sorted ascending and each element divides the next, what guarantees that the first element divides the last?",
+        "How does sorting turn this subset problem into a variant of Longest Increasing Subsequence?",
+        "Sort a copy of nums numerically ascending. Initialize dp = Array(n).fill(1). For i from 1 to n - 1 and j from 0 to i - 1, if sorted[i] % sorted[j] === 0, set dp[i] = Math.max(dp[i], dp[j] + 1). Return the maximum value in dp (0 if empty)."
+      ],
+      "optimal": "O(n²) time, O(n) space.",
+      "keyterms": ["LIS variant", "divisibility transitivity", "sorting", "1D DP"]
+    }
+  },
+  {
+    "id": "longest-bitonic-subsequence",
+    "title": "Longest Bitonic Subsequence",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 50,
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "subtopic": "LIS DP",
+    "functionName": "longestBitonicSequence",
+    "signature": "function longestBitonicSequence(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the length of the longest subsequence that is strictly increasing, strictly decreasing, or strictly increasing up to a peak and strictly decreasing afterward.",
+    "description": "Given an integer array `nums`, return the length of its longest **bitonic subsequence**.\n\nA subsequence is considered bitonic here if it is:\n- strictly increasing, OR\n- strictly decreasing, OR\n- strictly increasing up to some peak index `i` and strictly decreasing after it.\n\nReturn `0` if `nums` is empty.",
+    "examples": [
+      {
+        "input": "nums = [1,11,2,10,4,5,2,1]",
+        "output": "6",
+        "explanation": "One longest bitonic subsequence is [1, 2, 10, 4, 2, 1] (or [1, 2, 4, 5, 2, 1]) of length 6."
+      },
+      {
+        "input": "nums = [1,2,3,4,5]",
+        "output": "5",
+        "explanation": "A purely strictly increasing subsequence qualifies as bitonic."
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 1000",
+      "-10⁴ ≤ nums[i] ≤ 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[]], "expected": 0 },
+      { "args": [[42]], "expected": 1 },
+      { "args": [[5, 5, 5, 5]], "expected": 1 },
+      { "args": [[1, 2, 3, 4, 5]], "expected": 5 },
+      { "args": [[5, 4, 3, 2, 1]], "expected": 5 },
+      { "args": [[1, 11, 2, 10, 4, 5, 2, 1]], "expected": 6 },
+      { "args": [[1, 2, 5, 3, 2]], "expected": 5 },
+      { "args": [[-5, -1, 3, 2, -2, -4]], "expected": 6 },
+      { "args": [[1, 2, 2, 1]], "expected": 3 }
+    ],
+    "mentor": {
+      "insight": "Every bitonic subsequence has a peak index i. Compute inc[i] = length of the Longest Strictly Increasing Subsequence ending at i (left-to-right pass) and dec[i] = length of the Longest Strictly Decreasing Subsequence starting at i (right-to-left pass). The best bitonic subsequence peaking at i has length inc[i] + dec[i] - 1 (subtracting 1 so the peak element is counted once).",
+      "pitfalls": [
+        "Forgetting to subtract 1 from inc[i] + dec[i] double-counts the peak element",
+        "Filtering out indices where inc[i] === 1 or dec[i] === 1 excludes purely increasing or purely decreasing subsequences allowed by this definition",
+        "Using <= instead of < allows equal adjacent values like [1, 2, 2, 1], breaking strict monotonicity"
+      ],
+      "hint_ladder": [
+        "If index i is the peak of a bitonic subsequence, what two independent subsequences meet at i?",
+        "How do you compute the longest strictly decreasing subsequence starting at i using a single backward pass?",
+        "Build inc[i] left-to-right (nums[j] < nums[i] for j < i) and dec[i] right-to-left (nums[j] < nums[i] for j > i), both initialized to 1. Return max(inc[i] + dec[i] - 1) over all i (0 if empty)."
+      ],
+      "optimal": "O(n²) time (or O(n log n) using patience sorting for both inc and dec); O(n) space.",
+      "keyterms": ["LIS", "LDS", "bitonic subsequence", "two-pass DP", "peak index"]
+    }
+  },
+  {
+    "id": "partition-array-for-maximum-sum",
+    "title": "Partition Array for Maximum Sum",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 51,
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "subtopic": "MCM / Partition DP",
+    "functionName": "maxSumAfterPartitioning",
+    "signature": "function maxSumAfterPartitioning(arr, k)",
+    "params": [
+      { "name": "arr", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Partition arr into contiguous subarrays of length at most k, replacing each element in a subarray with that subarray's maximum, and return the maximum total sum.",
+    "description": "Given an integer array `arr` and an integer `k`, split `arr` into contiguous subarrays each of length at most `k`. After partitioning, every entry inside each subarray is replaced by the maximum value within that subarray.\n\nReturn the largest possible sum of the resulting array.",
+    "examples": [
+      {
+        "input": "arr = [1,15,7,9,2,5,10], k = 3",
+        "output": "84",
+        "explanation": "Partition into [1,15,7], [9], [2,5,10] → [15,15,15,9,10,10,10], summing to 84."
+      },
+      {
+        "input": "arr = [1,4,1,5,7,3,6,1,9,9,3], k = 4",
+        "output": "83"
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ arr.length ≤ 500",
+      "0 ≤ arr[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 15, 7, 9, 2, 5, 10], 3], "expected": 84 },
+      { "args": [[1, 4, 1, 5, 7, 3, 6, 1, 9, 9, 3], 4], "expected": 83 },
+      { "args": [[1], 1], "expected": 1 },
+      { "args": [[4, 2, 7, 1, 9], 1], "expected": 23 },
+      { "args": [[4, 2, 7, 1, 9], 5], "expected": 45 },
+      { "args": [[0, 0, 0, 0], 2], "expected": 0 },
+      { "args": [[5, 5, 5, 5, 5], 3], "expected": 25 },
+      { "args": [[10, 1, 1, 10, 1, 1], 3], "expected": 60 },
+      { "args": [[3, 1, 1, 9, 2, 8], 2], "expected": 40 }
+    ],
+    "mentor": {
+      "insight": "Let dp[i] be the maximum achievable sum for the prefix arr[0..i-1]. Consider the final partition block ending at index i - 1: its length len can be 1..min(k, i). Walking len backward lets you maintain the running block maximum in O(1), yielding dp[i] = max(dp[i - len] + maxVal * len).",
+      "pitfalls": [
+        "Scanning the subarray maximum in an inner loop adds an extra factor of k, making it O(n · k²)",
+        "Assuming every block must have length exactly k misses optimal shorter blocks like [9] in [1,15,7,9,2,5,10]",
+        "Off-by-one errors between prefix length i (dp[i]) and zero-based array index arr[i - len]"
+      ],
+      "hint_ladder": [
+        "For the prefix arr[0..i-1], how many choices exist for the length of the very last subarray?",
+        "As you extend that last subarray one element to the left, how do you update its maximum value in O(1)?",
+        "Initialize dp = Array(n + 1).fill(0). For i from 1 to n, track maxVal = 0 and loop len from 1 to Math.min(k, i): update maxVal = Math.max(maxVal, arr[i - len]) and dp[i] = Math.max(dp[i], dp[i - len] + maxVal * len). Return dp[n]."
+      ],
+      "optimal": "O(n × k) time, O(n) space.",
+      "keyterms": ["partition DP", "front partition", "running maximum", "1D DP"]
+    }
+  },
+  {
+    "id": "count-square-submatrices-with-all-ones",
+    "title": "Count Square Submatrices with All Ones",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 52,
+    "difficulty": "Medium",
+    "topic": "Dynamic Programming",
+    "subtopic": "Grid DP",
+    "functionName": "countSquares",
+    "signature": "function countSquares(matrix)",
+    "params": [
+      { "name": "matrix", "type": "int[][]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Return the total number of square submatrices in a binary matrix whose entries are all 1s.",
+    "description": "Given an `m × n` binary matrix `matrix` containing only `0`s and `1`s, return the total number of **square** submatrices (of any side length `1, 2, 3, ...`) filled completely with `1`s.",
+    "examples": [
+      {
+        "input": "matrix = [[0,1,1,1],[1,1,1,1],[0,1,1,1]]",
+        "output": "15",
+        "explanation": "There are 10 squares of side 1, 4 squares of side 2, and 1 square of side 3."
+      },
+      {
+        "input": "matrix = [[1,0,1],[1,1,0],[1,1,0]]",
+        "output": "7",
+        "explanation": "There are 6 squares of side 1 and 1 square of side 2."
+      }
+    ],
+    "constraints": [
+      "1 ≤ matrix.length, matrix[0].length ≤ 300",
+      "matrix[i][j] is 0 or 1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 1, 1, 1], [1, 1, 1, 1], [0, 1, 1, 1]]], "expected": 15 },
+      { "args": [[[1, 0, 1], [1, 1, 0], [1, 1, 0]]], "expected": 7 },
+      { "args": [[[0, 0], [0, 0]]], "expected": 0 },
+      { "args": [[[1]]], "expected": 1 },
+      { "args": [[[0]]], "expected": 0 },
+      { "args": [[[1, 1, 1, 1]]], "expected": 4 },
+      { "args": [[[1], [0], [1], [1]]], "expected": 3 },
+      { "args": [[[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]], "expected": 30 },
+      { "args": [[[1, 1, 1], [1, 0, 1], [1, 1, 1]]], "expected": 8 }
+    ],
+    "mentor": {
+      "insight": "Define dp[i][j] as the side length of the largest all-1s square whose bottom-right corner is (i, j). Remarkably, that same number equals the count of all-1s squares ending at (i, j) (one of each side length 1..dp[i][j]). When matrix[i][j] === 1 and i, j > 0, dp[i][j] = 1 + min(top, left, top-left). Sum dp[i][j] across the entire grid.",
+      "pitfalls": [
+        "Returning the maximum dp[i][j] instead of summing all dp[i][j] solves Maximal Square rather than counting all squares",
+        "Checking only top and left neighbors without top-left falsely counts squares with a 0 at the diagonal corner",
+        "Counting rectangles instead of strictly squares"
+      ],
+      "hint_ladder": [
+        "If the largest all-1s square ending at (i, j) has side length s, how many distinct all-1s squares have (i, j) as their bottom-right corner?",
+        "Which three neighboring cells restrict how large a square ending at (i, j) can grow?",
+        "For each cell (i, j) with matrix[i][j] === 1, set dp[i][j] = 1 on the top row or left column, else 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]), and add dp[i][j] to total."
+      ],
+      "optimal": "O(m × n) time, O(m × n) space (reducible to O(n) rolling row).",
+      "keyterms": ["grid DP", "bottom-right corner", "square counting", "min of three neighbors"]
+    }
+  },
+  {
+    "id": "minimum-absolute-sum-diff-partition",
+    "title": "Partition Set Into Two Subsets With Minimum Absolute Sum Difference",
+    "section": "Dynamic Programming",
+    "sectionOrder": 16,
+    "order": 53,
+    "difficulty": "Hard",
+    "topic": "Dynamic Programming",
+    "subtopic": "Subsequences DP",
+    "functionName": "minimumDifference",
+    "signature": "function minimumDifference(nums)",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returnType": "int",
+    "harness": "function",
+    "statement": "Partition all elements of a non-negative integer array into two subsets of any sizes minimizing |sum(S1) - sum(S2)|.",
+    "description": "Given an array `nums` of **non-negative** integers, partition every element into one of two disjoint subsets `S1` and `S2` (the subsets do **not** need to have equal size, and one may be empty).\n\nReturn the minimum possible value of `|sum(S1) - sum(S2)|`.",
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "0",
+        "explanation": "S1 = {1, 4} (sum 5) and S2 = {2, 3} (sum 5) give |5 - 5| = 0."
+      },
+      {
+        "input": "nums = [8,6,5]",
+        "output": "3",
+        "explanation": "S1 = {8} (sum 8) and S2 = {6, 5} (sum 11) give |8 - 11| = 3."
+      }
+    ],
+    "constraints": [
+      "0 ≤ nums.length ≤ 1000",
+      "0 ≤ nums[i] ≤ 1000",
+      "Total sum of nums ≤ 2 × 10⁴"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4]], "expected": 0 },
+      { "args": [[8, 6, 5]], "expected": 3 },
+      { "args": [[3, 2, 7]], "expected": 2 },
+      { "args": [[1, 6, 11, 5]], "expected": 1 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[7]], "expected": 7 },
+      { "args": [[0, 0, 0]], "expected": 0 },
+      { "args": [[100, 1, 2, 3]], "expected": 94 },
+      { "args": [[2, 2, 2, 2, 2]], "expected": 2 }
+    ],
+    "mentor": {
+      "insight": "Because every element is non-negative and subset sizes are unrestricted, minimizing |sum(S1) - sum(S2)| = |total - 2·s1| is equivalent to finding the largest achievable subset sum s1 ≤ floor(total / 2). Run 0/1 subset-sum reachability DP up to half = Math.floor(total / 2) and return total - 2 * bestS1.",
+      "pitfalls": [
+        "Enforcing equal subset sizes solves a different problem (with negative numbers, meet-in-the-middle) instead of unrestricted non-negative partitioning",
+        "Iterating sum s forward instead of backward in the 1D boolean DP allows using the same element more than once",
+        "Greedily assigning the largest remaining number to the smaller-sum bucket fails on instances like [8, 6, 5] or [3, 3, 2, 2, 2]"
+      ],
+      "hint_ladder": [
+        "If one subset has sum s1, what is the absolute difference |sum(S1) - sum(S2)| in terms of total and s1?",
+        "Why is it enough to test reachable subset sums only up to Math.floor(total / 2)?",
+        "Compute total and half = Math.floor(total / 2). Create boolean/byte array dp of size half + 1 with dp[0] = 1. For each x in nums, loop s from half down to x setting dp[s] = 1 if dp[s - x] === 1. Scan downward from half to find the first reachable s and return total - 2 * s."
+      ],
+      "optimal": "O(n × total) time, O(total) space.",
+      "keyterms": ["0/1 knapsack", "subset sum reachability", "partition difference", "space optimization"]
+    }
+  }
+]

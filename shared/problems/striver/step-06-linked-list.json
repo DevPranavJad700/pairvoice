@@ -1,0 +1,1064 @@
+[
+  {
+    "id": "insert-at-head-of-linked-list",
+    "title": "Insert at Head of Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Linked list",
+    "subtopic": "Single LL Basics",
+    "functionName": "insertAtHead",
+    "signature": "function insertAtHead(head, val)",
+    "harness": "listNode",
+    "params": [
+      { "name": "head", "type": "ListNode" },
+      { "name": "val", "type": "int" }
+    ],
+    "returnType": "ListNode",
+    "statement": "Insert a new node with value val at the front of a singly linked list and return the new head.",
+    "description": "Given the `head` of a singly linked list and an integer `val`, create a new node holding `val`, insert it before the current head, and return the new head.",
+    "examples": [
+      { "input": "head = [1,2,3], val = 0", "output": "[0,1,2,3]" },
+      { "input": "head = [], val = 5", "output": "[5]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁵ ≤ Node.val, val ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3], 0], "expected": [0, 1, 2, 3] },
+      { "args": [[], 5], "expected": [5] },
+      { "args": [[1], 2], "expected": [2, 1] },
+      { "args": [[2, 2], 2], "expected": [2, 2, 2] },
+      { "args": [[-3, 4], -10], "expected": [-10, -3, 4] }
+    ],
+    "mentor": {
+      "insight": "Create a new node whose next points straight to the existing head and return that new node. No traversal is needed, and the exact same code handles an empty list (head === null).",
+      "pitfalls": [
+        "Traversing to the tail when inserting at the head only needs O(1) work",
+        "Special-casing head === null unnecessarily instead of setting next: head",
+        "Returning the old head instead of the newly created node"
+      ],
+      "hint_ladder": [
+        "Which pointer on the new node needs to reference the existing list?",
+        "Does the logic change at all when head is null?",
+        "Return { val, next: head }."
+      ],
+      "optimal": "O(1) time, O(1) extra space.",
+      "keyterms": ["linked list", "insert at head", "node creation", "O(1)"]
+    }
+  },
+  {
+    "id": "insert-at-tail-of-linked-list",
+    "title": "Insert at Tail of Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Linked list",
+    "subtopic": "Single LL Basics",
+    "functionName": "insertAtTail",
+    "signature": "function insertAtTail(head, val)",
+    "harness": "listNode",
+    "params": [
+      { "name": "head", "type": "ListNode" },
+      { "name": "val", "type": "int" }
+    ],
+    "returnType": "ListNode",
+    "statement": "Append a new node with value val to the end of a singly linked list and return the head.",
+    "description": "Given the `head` of a singly linked list and an integer `val`, create a new node with value `val`, attach it after the last node, and return the head of the updated list.",
+    "examples": [
+      { "input": "head = [1,2,3], val = 4", "output": "[1,2,3,4]" },
+      { "input": "head = [], val = 5", "output": "[5]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁵ ≤ Node.val, val ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3], 4], "expected": [1, 2, 3, 4] },
+      { "args": [[], 5], "expected": [5] },
+      { "args": [[1], 2], "expected": [1, 2] },
+      { "args": [[7, 7], 7], "expected": [7, 7, 7] },
+      { "args": [[-1, 0], -5], "expected": [-1, 0, -5] }
+    ],
+    "mentor": {
+      "insight": "Handle an empty list by returning the new node directly. Otherwise walk a cursor until cur.next is null (stopping on the tail, not past it), attach cur.next = node, and return the original head.",
+      "pitfalls": [
+        "Looping while (cur) runs past the tail into null so you cannot attach the new node",
+        "Forgetting to return the new node when head is null",
+        "Returning cur (the tail) instead of head"
+      ],
+      "hint_ladder": [
+        "What should you return immediately if the list is empty?",
+        "What loop condition stops your pointer on the very last node rather than null?",
+        "Create node = { val, next: null }; if (!head) return node; advance cur while cur.next, set cur.next = node, return head."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["linked list", "insert at tail", "traversal", "null head"]
+    }
+  },
+  {
+    "id": "delete-value-from-linked-list",
+    "title": "Delete First Occurrence in Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 3,
+    "difficulty": "Easy",
+    "topic": "Linked list",
+    "subtopic": "Single LL Basics",
+    "functionName": "deleteValue",
+    "signature": "function deleteValue(head, val)",
+    "harness": "listNode",
+    "params": [
+      { "name": "head", "type": "ListNode" },
+      { "name": "val", "type": "int" }
+    ],
+    "returnType": "ListNode",
+    "statement": "Remove the first node whose value equals val from a singly linked list and return the head.",
+    "description": "Given the `head` of a singly linked list and an integer `val`, delete only the first node whose value equals `val`.\n\nIf the list is empty or `val` does not appear, return the list unchanged.",
+    "examples": [
+      { "input": "head = [1,2,3,4], val = 3", "output": "[1,2,4]" },
+      { "input": "head = [2,3,2,4], val = 2", "output": "[3,2,4]" },
+      { "input": "head = [1,2], val = 9", "output": "[1,2]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁵ ≤ Node.val, val ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4], 3], "expected": [1, 2, 4] },
+      { "args": [[1, 2, 3], 1], "expected": [2, 3] },
+      { "args": [[1, 2, 3], 3], "expected": [1, 2] },
+      { "args": [[5], 5], "expected": [] },
+      { "args": [[], 5], "expected": [] },
+      { "args": [[1, 2, 3], 9], "expected": [1, 2, 3] },
+      { "args": [[2, 3, 2, 4], 2], "expected": [3, 2, 4] }
+    ],
+    "mentor": {
+      "insight": "A dummy node placed before head lets you treat deleting the head identically to deleting any interior or tail node. Walk cur while cur.next exists; on the first match set cur.next = cur.next.next and stop immediately.",
+      "pitfalls": [
+        "Forgetting to break after deleting the first match deletes all occurrences",
+        "Dereferencing cur.next.val when head is null or when val is not found",
+        "Missing the case where the head node itself matches val"
+      ],
+      "hint_ladder": [
+        "To unlink a node in a singly linked list, which node do you need to stand on?",
+        "How can a sentinel dummy node remove the separate check for deleting head?",
+        "Set dummy = { val: 0, next: head }, cur = dummy; while (cur.next) if (cur.next.val === val) { cur.next = cur.next.next; break; } else cur = cur.next; return dummy.next."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["dummy node", "unlink", "first occurrence", "predecessor"]
+    }
+  },
+  {
+    "id": "length-of-linked-list",
+    "title": "Length of Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 4,
+    "difficulty": "Easy",
+    "topic": "Linked list",
+    "subtopic": "Single LL Basics",
+    "functionName": "getLength",
+    "signature": "function getLength(head)",
+    "harness": "listNode",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returnType": "int",
+    "statement": "Count and return the total number of nodes in a singly linked list.",
+    "description": "Given the `head` of a singly linked list, return the number of nodes in the list. An empty list has length `0`.",
+    "examples": [
+      { "input": "head = [1,2,3,4,5]", "output": "5" },
+      { "input": "head = []", "output": "0" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁵ ≤ Node.val ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5]], "expected": 5 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[42]], "expected": 1 },
+      { "args": [[0, 0]], "expected": 2 },
+      { "args": [[-1, 2, -3, 4, 5, 6, 7]], "expected": 7 }
+    ],
+    "mentor": {
+      "insight": "Walk from head until cur becomes null, incrementing a counter once per visited node. Checking while (cur) naturally returns 0 for an empty list.",
+      "pitfalls": [
+        "Looping while (cur.next) crashes on null head and undercounts non-empty lists by 1",
+        "Using recursion on very long lists adds unnecessary O(n) call stack space"
+      ],
+      "hint_ladder": [
+        "What should the counter start at, and when should traversal stop?",
+        "Does checking cur instead of cur.next handle both empty and single-node lists?",
+        "Initialize count = 0 and cur = head; while (cur) { count++; cur = cur.next; } return count."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["linked list", "traversal", "length", "node count"]
+    }
+  },
+  {
+    "id": "search-in-linked-list",
+    "title": "Search in Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 5,
+    "difficulty": "Easy",
+    "topic": "Linked list",
+    "subtopic": "Single LL Basics",
+    "functionName": "searchList",
+    "signature": "function searchList(head, val)",
+    "harness": "listNode",
+    "params": [
+      { "name": "head", "type": "ListNode" },
+      { "name": "val", "type": "int" }
+    ],
+    "returnType": "bool",
+    "statement": "Return true if a singly linked list contains a node with value val, otherwise false.",
+    "description": "Given the `head` of a singly linked list and an integer `val`, return `true` if any node in the list has value equal to `val`, and `false` otherwise.",
+    "examples": [
+      { "input": "head = [1,2,3,4], val = 3", "output": "true" },
+      { "input": "head = [1,2,3], val = 5", "output": "false" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁵ ≤ Node.val, val ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4], 3], "expected": true },
+      { "args": [[1, 2, 3], 1], "expected": true },
+      { "args": [[1, 2, 3], 3], "expected": true },
+      { "args": [[1, 2, 3], 5], "expected": false },
+      { "args": [[], 1], "expected": false },
+      { "args": [[0], 0], "expected": true },
+      { "args": [[7], 3], "expected": false }
+    ],
+    "mentor": {
+      "insight": "Unlike arrays, linked lists have no random access for binary search even if sorted. Traverse linearly from head, returning true on the first matching value and false once cur hits null.",
+      "pitfalls": [
+        "Using truthiness (if (!cur.val)) instead of strict equality fails when searching for 0",
+        "Looping while (cur.next) skips checking the tail node and crashes on an empty list"
+      ],
+      "hint_ladder": [
+        "Can you jump to the middle of a singly linked list in O(1) time?",
+        "What should happen immediately when cur.val matches val?",
+        "Walk cur = head while cur exists; return true if cur.val === val, otherwise advance cur = cur.next and return false at the end."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["linear search", "linked list", "traversal"]
+    }
+  },
+  {
+    "id": "insert-at-tail-of-dll",
+    "title": "Insert at Tail of Doubly Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 6,
+    "difficulty": "Easy",
+    "topic": "Doubly linked list",
+    "subtopic": "Doubly LL Basics",
+    "functionName": "insertAtTailDLL",
+    "signature": "function insertAtTailDLL(head, val)",
+    "harness": "dll",
+    "params": [
+      { "name": "head", "type": "DoublyListNode" },
+      { "name": "val", "type": "int" }
+    ],
+    "returnType": "DoublyListNode",
+    "statement": "Append a new node with value val to the end of a doubly linked list while keeping all prev and next links valid.",
+    "description": "Given the `head` of a doubly linked list (`{ val, prev, next }`) and an integer `val`, append a new node holding `val` at the tail and return the head.\n\nEnsure `head.prev === null` and every adjacent pair satisfies `next.prev === cur`.",
+    "examples": [
+      { "input": "head = [1,2,3], val = 4", "output": "[1,2,3,4]" },
+      { "input": "head = [], val = 9", "output": "[9]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁵ ≤ Node.val, val ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3], 4], "expected": [1, 2, 3, 4] },
+      { "args": [[], 9], "expected": [9] },
+      { "args": [[10], 20], "expected": [10, 20] },
+      { "args": [[-2, -1], 0], "expected": [-2, -1, 0] },
+      { "args": [[5, 5], 5], "expected": [5, 5, 5] }
+    ],
+    "mentor": {
+      "insight": "Create the new node with prev and next initialized to null. If the list is empty, return it directly; otherwise walk to the tail and wire both directions: cur.next = node and node.prev = cur.",
+      "pitfalls": [
+        "Forgetting to set node.prev = cur breaks backward links in a doubly linked list",
+        "Omitting prev: null on the new node when head is null",
+        "Returning cur instead of the original head"
+      ],
+      "hint_ladder": [
+        "Which two pointers must be wired between the old tail and the new node?",
+        "What must node.prev be if the list starts empty?",
+        "Create node = { val, prev: null, next: null }; if (!head) return node; walk cur to last node, set cur.next = node and node.prev = cur, return head."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["doubly linked list", "prev pointer", "insert at tail"]
+    }
+  },
+  {
+    "id": "insert-at-head-of-dll",
+    "title": "Insert at Head of Doubly Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 7,
+    "difficulty": "Easy",
+    "topic": "Doubly linked list",
+    "subtopic": "Doubly LL Basics",
+    "functionName": "insertAtHeadDLL",
+    "signature": "function insertAtHeadDLL(head, val)",
+    "harness": "dll",
+    "params": [
+      { "name": "head", "type": "DoublyListNode" },
+      { "name": "val", "type": "int" }
+    ],
+    "returnType": "DoublyListNode",
+    "statement": "Insert a new node with value val at the front of a doubly linked list while maintaining prev and next pointers.",
+    "description": "Given the `head` of a doubly linked list (`{ val, prev, next }`) and an integer `val`, insert a new node holding `val` before the current head and return the new head.\n\nEnsure the returned head has `prev === null` and the old head (if present) points back to the new head.",
+    "examples": [
+      { "input": "head = [2,3,4], val = 1", "output": "[1,2,3,4]" },
+      { "input": "head = [], val = 7", "output": "[7]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁵ ≤ Node.val, val ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 3, 4], 1], "expected": [1, 2, 3, 4] },
+      { "args": [[], 7], "expected": [7] },
+      { "args": [[10], 5], "expected": [5, 10] },
+      { "args": [[0, 1], -1], "expected": [-1, 0, 1] },
+      { "args": [[3, 3], 3], "expected": [3, 3, 3] }
+    ],
+    "mentor": {
+      "insight": "Allocate node = { val, prev: null, next: head }. If the old head exists, update head.prev = node before returning node.",
+      "pitfalls": [
+        "Forgetting head.prev = node leaves the old head's prev pointer as null",
+        "Dereferencing head.prev when head is null throws a TypeError",
+        "Forgetting prev: null on the new head node"
+      ],
+      "hint_ladder": [
+        "Once node.next points to head, which pointer on the old head is now stale?",
+        "When is it unsafe to write head.prev = node?",
+        "Create node = { val, prev: null, next: head }; if (head) head.prev = node; return node."
+      ],
+      "optimal": "O(1) time, O(1) extra space.",
+      "keyterms": ["doubly linked list", "insert at head", "prev pointer", "O(1)"]
+    }
+  },
+  {
+    "id": "delete-kth-node-from-dll",
+    "title": "Delete Kth Node from Doubly Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 8,
+    "difficulty": "Easy",
+    "topic": "Doubly linked list",
+    "subtopic": "Doubly LL Basics",
+    "functionName": "deleteKthDLL",
+    "signature": "function deleteKthDLL(head, k)",
+    "harness": "dll",
+    "params": [
+      { "name": "head", "type": "DoublyListNode" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "DoublyListNode",
+    "statement": "Delete the 1-indexed kth node from a doubly linked list and return the updated head, or leave unchanged if k is out of range.",
+    "description": "Given the `head` of a doubly linked list (`{ val, prev, next }`) and an integer `k` (1-indexed), remove the `k`th node from the list and return the updated head.\n\nIf the list is empty or `k` is out of range (`k < 1` or greater than the list length), return `head` unchanged. Preserve all `prev` and `next` invariants, including `head.prev === null`.",
+    "examples": [
+      { "input": "head = [1,2,3,4], k = 2", "output": "[1,3,4]" },
+      { "input": "head = [1,2,3], k = 1", "output": "[2,3]" },
+      { "input": "head = [1,2,3], k = 4", "output": "[1,2,3]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁴ ≤ k ≤ 10⁴", "-10⁵ ≤ Node.val ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4], 2], "expected": [1, 3, 4] },
+      { "args": [[1, 2, 3], 1], "expected": [2, 3] },
+      { "args": [[1, 2, 3], 3], "expected": [1, 2] },
+      { "args": [[9], 1], "expected": [] },
+      { "args": [[], 1], "expected": [] },
+      { "args": [[1, 2, 3], 4], "expected": [1, 2, 3] },
+      { "args": [[1, 2, 3], 0], "expected": [1, 2, 3] },
+      { "args": [[1, 2], -2], "expected": [1, 2] }
+    ],
+    "mentor": {
+      "insight": "Handle empty list and non-positive k up front. Deleting k === 1 advances head and clears the new head's prev pointer to null. Otherwise step to the kth node and bridge cur.prev and cur.next (guarding cur.next when removing the tail).",
+      "pitfalls": [
+        "Forgetting to set newHead.prev = null when deleting the first node",
+        "Accessing cur.next.prev when deleting the tail node (cur.next is null)",
+        "Not returning head unchanged when k <= 0 or k exceeds the list length"
+      ],
+      "hint_ladder": [
+        "What are the three distinct positions the kth node can occupy: head, middle, or tail?",
+        "Why is deleting a node from a doubly linked list easier once your cursor stands directly on the target node?",
+        "Guard !head || k < 1. If k === 1, return next after setting next.prev = null. Else advance k - 1 steps; if cur exists, link cur.prev.next = cur.next and if (cur.next) cur.next.prev = cur.prev."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["doubly linked list", "delete kth", "prev pointer", "boundary cases"]
+    }
+  },
+  {
+    "id": "reverse-a-doubly-linked-list",
+    "title": "Reverse a Doubly Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 9,
+    "difficulty": "Easy",
+    "topic": "Doubly linked list",
+    "subtopic": "Doubly LL Basics",
+    "functionName": "reverseDLL",
+    "signature": "function reverseDLL(head)",
+    "harness": "dll",
+    "params": [{ "name": "head", "type": "DoublyListNode" }],
+    "returnType": "DoublyListNode",
+    "statement": "Reverse a doubly linked list in-place by swapping every node's prev and next pointers and return the new head.",
+    "description": "Given the `head` of a doubly linked list (`{ val, prev, next }`), reverse the list in-place by rewiring node pointers and return the new head.\n\nEnsure `newHead.prev === null` and every adjacent pair has matching `prev` and `next` links.",
+    "examples": [
+      { "input": "head = [1,2,3,4,5]", "output": "[5,4,3,2,1]" },
+      { "input": "head = [1,2]", "output": "[2,1]" },
+      { "input": "head = []", "output": "[]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁵ ≤ Node.val ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5]], "expected": [5, 4, 3, 2, 1] },
+      { "args": [[1, 2]], "expected": [2, 1] },
+      { "args": [[7]], "expected": [7] },
+      { "args": [[]], "expected": [] },
+      { "args": [[-3, 0, 4, 4]], "expected": [4, 4, 0, -3] }
+    ],
+    "mentor": {
+      "insight": "At each node, reversing a doubly linked list simply means swapping cur.prev and cur.next. Keep track of the new head (last visited node) and advance using the newly stored cur.prev (which was the original cur.next).",
+      "pitfalls": [
+        "Advancing with cur = cur.next after swapping sends you backward instead of forward",
+        "Returning head (now the tail) or forgetting to handle empty and single-node lists",
+        "Leaving old prev pointers untouched instead of swapping both directions"
+      ],
+      "hint_ladder": [
+        "In a doubly linked list, how does every node's neighborhood look after reversal compared to before?",
+        "After swapping cur.prev and cur.next, which pointer points to the next unvisited node?",
+        "Walk cur = head; save oldPrev = cur.prev, set cur.prev = cur.next, cur.next = oldPrev; update newHead = cur; advance cur = cur.prev. Return newHead."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["doubly linked list", "reverse", "swap prev and next", "in-place"]
+    }
+  },
+  {
+    "id": "delete-all-occurrences-of-key-in-dll",
+    "title": "Delete All Occurrences of Key in DLL",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 10,
+    "difficulty": "Easy",
+    "topic": "Doubly linked list",
+    "subtopic": "Doubly LL Basics",
+    "functionName": "deleteAllOccurrencesDLL",
+    "signature": "function deleteAllOccurrencesDLL(head, key)",
+    "harness": "dll",
+    "params": [
+      { "name": "head", "type": "DoublyListNode" },
+      { "name": "key", "type": "int" }
+    ],
+    "returnType": "DoublyListNode",
+    "statement": "Remove every node whose value equals key from a doubly linked list and return the updated head.",
+    "description": "Given the `head` of a doubly linked list (`{ val, prev, next }`) and an integer `key`, delete all nodes with `node.val === key` and return the new head.\n\nKeep all remaining `prev` and `next` pointers valid, with `head.prev === null` if non-empty (or `null` if all nodes were deleted).",
+    "examples": [
+      { "input": "head = [2,2,10,8,4,2,5,2], key = 2", "output": "[10,8,4,5]" },
+      { "input": "head = [3,3,3], key = 3", "output": "[]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁵ ≤ Node.val, key ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[2, 2, 10, 8, 4, 2, 5, 2], 2], "expected": [10, 8, 4, 5] },
+      { "args": [[3, 3, 3], 3], "expected": [] },
+      { "args": [[1, 1, 2, 3, 1], 1], "expected": [2, 3] },
+      { "args": [[4, 5, 6], 9], "expected": [4, 5, 6] },
+      { "args": [[], 1], "expected": [] },
+      { "args": [[5], 5], "expected": [] },
+      { "args": [[5], 2], "expected": [5] }
+    ],
+    "mentor": {
+      "insight": "Scan once from head while always saving next = cur.next before unlinking. Whenever cur.val === key, stitch cur.prev and cur.next together, shifting head forward if cur was the head and clearing the new head's prev pointer to null.",
+      "pitfalls": [
+        "Consecutive matches at the head fail if you only check head once instead of updating head inside the loop",
+        "Forgetting to set next.prev = prev (or null when cur was head)",
+        "Reading cur.next after clearing cur's links without saving next first"
+      ],
+      "hint_ladder": [
+        "What happens when the first two or three nodes all match key?",
+        "Given any matching node cur, what neighbors must be reconnected to bypass cur?",
+        "Save next = cur.next; if cur.val === key: if (cur.prev) cur.prev.next = next; else head = next; if (next) next.prev = cur.prev; then set cur = next."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["doubly linked list", "delete all occurrences", "head update", "prev pointer"]
+    }
+  },
+  {
+    "id": "middle-of-the-linked-list",
+    "title": "Middle of the Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 11,
+    "difficulty": "Easy",
+    "topic": "Fast & slow pointers",
+    "subtopic": "Medium Single LL",
+    "functionName": "middleNode",
+    "signature": "function middleNode(head)",
+    "harness": "listNode",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returnType": "ListNode",
+    "statement": "Return the middle node of a singly linked list; if the length is even, return the second middle node.",
+    "description": "Given the `head` of a singly linked list, return the middle node.\n\nIf the list has an even number of nodes, return the second of the two middle nodes.",
+    "examples": [
+      { "input": "head = [1,2,3,4,5]", "output": "[3,4,5]" },
+      { "input": "head = [1,2,3,4,5,6]", "output": "[4,5,6]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 100", "1 ≤ Node.val ≤ 100"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5]], "expected": [3, 4, 5] },
+      { "args": [[1, 2, 3, 4, 5, 6]], "expected": [4, 5, 6] },
+      { "args": [[1]], "expected": [1] },
+      { "args": [[1, 2]], "expected": [2] },
+      { "args": [[10, 20, 30]], "expected": [20, 30] },
+      { "args": [[]], "expected": [] }
+    ],
+    "mentor": {
+      "insight": "Move slow by 1 step and fast by 2 steps while fast && fast.next. When fast reaches the end, slow has traveled half the distance and lands directly on the middle (the second middle for even lengths).",
+      "pitfalls": [
+        "Starting fast = head.next returns the FIRST middle on even lengths instead of the second",
+        "Checking only while (fast.next) crashes when fast becomes null on even lengths",
+        "Counting length in two passes works, though slow/fast finishes in one pass"
+      ],
+      "hint_ladder": [
+        "If one runner moves twice as fast as another from the same start, where is the slower runner when the faster one finishes?",
+        "Test your starting positions on [1,2]: which node should slow stop on?",
+        "Start slow = head, fast = head; while (fast && fast.next) { slow = slow.next; fast = fast.next.next; } return slow."
+      ],
+      "optimal": "O(n) time, O(1) extra space in a single pass.",
+      "keyterms": ["slow and fast pointers", "tortoise and hare", "middle node"]
+    }
+  },
+  {
+    "id": "linked-list-cycle-ii",
+    "title": "Linked List Cycle II",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 13,
+    "difficulty": "Medium",
+    "topic": "Fast & slow pointers",
+    "subtopic": "Medium Single LL",
+    "functionName": "detectCycle",
+    "signature": "function detectCycle(head)",
+    "harness": "listCycle",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returnType": "int",
+    "statement": "Find where a cycle begins in a singly linked list and return that node's value, or -1 if no cycle exists.",
+    "description": "Given the `head` of a singly linked list, determine whether a cycle exists.\n\nIf there is a cycle, return the `val` of the node where the cycle begins; otherwise return `-1`. Aim for `O(1)` extra space. (Test inputs use unique node values.)",
+    "examples": [
+      {
+        "input": "head = [3,2,0,-4], pos = 1",
+        "output": "2",
+        "explanation": "Tail connects back to node with value 2 at index 1."
+      },
+      { "input": "head = [1], pos = -1", "output": "-1" }
+    ],
+    "constraints": [
+      "0 ≤ nodes ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵",
+      "Unique node values in tests; cycle entry val ≠ -1"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 2, 0, -4], 1], "expected": 2 },
+      { "args": [[1, 2], 0], "expected": 1 },
+      { "args": [[1], -1], "expected": -1 },
+      { "args": [[], -1], "expected": -1 },
+      { "args": [[1, 2, 3, 4, 5], 4], "expected": 5 },
+      { "args": [[10, 20, 30, 40], -1], "expected": -1 },
+      { "args": [[7], 0], "expected": 7 }
+    ],
+    "mentor": {
+      "insight": "Use Floyd's two-phase algorithm. First meet slow (1 step) and fast (2 steps) inside the cycle. Then reset one pointer to head and move both 1 step at a time: mathematically, the distance from head to entry equals the remaining distance around the cycle from the meeting point.",
+      "pitfalls": [
+        "Returning the meeting node's value instead of running phase 2 to locate the entry node",
+        "Checking fast.next without checking fast first causes null dereference",
+        "Using a Set solves it in O(n) space rather than the optimal O(1) space"
+      ],
+      "hint_ladder": [
+        "Once slow and fast meet inside the cycle, does that meeting point have to be the cycle entrance?",
+        "Let L be the distance from head to entry, and d the offset inside a cycle of length C. Since fast moves 2x, 2(L+d) = L+d+kC, so L = kC - d. What does that mean if one pointer resets to head?",
+        "After slow === fast in phase 1, set entry = head; advance entry and slow 1 step at a time until entry === slow, then return entry.val. Return -1 if fast exits."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["Floyd", "cycle entry", "two phases", "slow and fast pointers"]
+    }
+  },
+  {
+    "id": "length-of-loop-in-linked-list",
+    "title": "Length of Loop in Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 15,
+    "difficulty": "Medium",
+    "topic": "Fast & slow pointers",
+    "subtopic": "Medium Single LL",
+    "functionName": "lengthOfLoop",
+    "signature": "function lengthOfLoop(head)",
+    "harness": "listCycle",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returnType": "int",
+    "statement": "Return the number of nodes forming the cycle in a singly linked list, or 0 if no cycle exists.",
+    "description": "Given the `head` of a singly linked list, compute the length of its cycle (the number of distinct nodes in the loop).\n\nReturn `0` if the list has no cycle. Aim for `O(1)` extra space.",
+    "examples": [
+      {
+        "input": "head = [3,2,0,-4], pos = 1",
+        "output": "3",
+        "explanation": "Cycle contains nodes 2 → 0 → -4 → 2."
+      },
+      { "input": "head = [1], pos = -1", "output": "0" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁵ ≤ Node.val ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 2, 0, -4], 1], "expected": 3 },
+      { "args": [[1, 2], 0], "expected": 2 },
+      { "args": [[1], 0], "expected": 1 },
+      { "args": [[1], -1], "expected": 0 },
+      { "args": [[], -1], "expected": 0 },
+      { "args": [[1, 2, 3, 4, 5, 6], 3], "expected": 3 },
+      { "args": [[5, 4, 3, 2, 1], -1], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Detect a meeting point inside the cycle with Floyd's slow/fast pointers. Once slow === fast, keep one pointer anchored and walk the other around the loop counting steps until it returns to the anchor.",
+      "pitfalls": [
+        "Starting the loop counter at 0 and stopping before counting the anchor node (off-by-one)",
+        "Forgetting to handle single-node self-loops (length 1)",
+        "Not returning 0 when fast reaches null"
+      ],
+      "hint_ladder": [
+        "Once you have a node known to lie inside the cycle, how can you measure the cycle without knowing where it starts?",
+        "If cur starts at slow.next with count = 1, when should the counting loop stop?",
+        "Run Floyd's detection; on meeting, set count = 1, cur = slow.next; while (cur !== slow) { count++; cur = cur.next; } return count. Otherwise return 0."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["cycle length", "Floyd", "slow and fast pointers"]
+    }
+  },
+  {
+    "id": "palindrome-linked-list",
+    "title": "Palindrome Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 16,
+    "difficulty": "Easy",
+    "topic": "Fast & slow pointers",
+    "subtopic": "Medium Single LL",
+    "functionName": "isPalindrome",
+    "signature": "function isPalindrome(head)",
+    "harness": "listNode",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returnType": "bool",
+    "statement": "Determine whether a singly linked list reads the same forward and backward, ideally in O(1) extra space.",
+    "description": "Given the `head` of a singly linked list, return `true` if the sequence of node values is a palindrome, and `false` otherwise.\n\nAim for `O(n)` time and `O(1)` extra space.",
+    "examples": [
+      { "input": "head = [1,2,2,1]", "output": "true" },
+      { "input": "head = [1,2]", "output": "false" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁵", "0 ≤ Node.val ≤ 9"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 2, 1]], "expected": true },
+      { "args": [[1, 2, 3, 2, 1]], "expected": true },
+      { "args": [[1, 2]], "expected": false },
+      { "args": [[1]], "expected": true },
+      { "args": [[]], "expected": true },
+      { "args": [[1, 2, 3, 4, 2, 1]], "expected": false },
+      { "args": [[5, 5]], "expected": true }
+    ],
+    "mentor": {
+      "insight": "Find the middle using slow/fast pointers, reverse the second half in place, and compare the first half and reversed second half node by node. Restore the second half afterward if you want the input list left intact.",
+      "pitfalls": [
+        "Copying values into an array uses O(n) space — ask for the O(1) space approach",
+        "Comparing while the first half still exists longer than the reversed half causes null dereference on odd lengths",
+        "Mutating the list permanently without reversing the second half back (good follow-up mention)"
+      ],
+      "hint_ladder": [
+        "You can't walk backward in a singly linked list — which half could you temporarily reverse?",
+        "How do slow/fast pointers let you compare both halves cleanly on both odd and even lengths?",
+        "Find slow at middle (while fast && fast.next), reverse starting at slow, then loop while (right) comparing left.val === right.val."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["palindrome", "reverse second half", "slow and fast pointers"]
+    }
+  },
+  {
+    "id": "odd-even-linked-list",
+    "title": "Odd Even Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 17,
+    "difficulty": "Medium",
+    "topic": "Linked list",
+    "subtopic": "Medium Single LL",
+    "functionName": "oddEvenList",
+    "signature": "function oddEvenList(head)",
+    "harness": "listNode",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returnType": "ListNode",
+    "statement": "Reorder a singly linked list so all nodes at odd 1-based positions come before all nodes at even positions, preserving relative order.",
+    "description": "Given the `head` of a singly linked list, group all nodes at odd indices (1st, 3rd, 5th, …) followed by all nodes at even indices (2nd, 4th, 6th, …), preserving relative order within each group.\n\nDo it in-place with `O(1)` extra space and `O(n)` time.",
+    "examples": [
+      { "input": "head = [1,2,3,4,5]", "output": "[1,3,5,2,4]" },
+      { "input": "head = [2,1,3,5,6,4,7]", "output": "[2,3,6,7,1,5,4]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁶ ≤ Node.val ≤ 10⁶"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5]], "expected": [1, 3, 5, 2, 4] },
+      { "args": [[2, 1, 3, 5, 6, 4, 7]], "expected": [2, 3, 6, 7, 1, 5, 4] },
+      { "args": [[]], "expected": [] },
+      { "args": [[1]], "expected": [1] },
+      { "args": [[1, 2]], "expected": [1, 2] },
+      { "args": [[1, 2, 3, 4]], "expected": [1, 3, 2, 4] }
+    ],
+    "mentor": {
+      "insight": "Maintain two tails: odd (starting at head) and even (starting at head.next), plus save evenHead = head.next. Repeatedly hop odd.next = even.next, odd = odd.next, even.next = odd.next, even = even.next, then attach odd.next = evenHead.",
+      "pitfalls": [
+        "Grouping by odd/even NODE VALUES instead of odd/even POSITIONS",
+        "Losing the start of the even chain by not saving evenHead before advancing even",
+        "Looping without guarding while (even && even.next) causes null dereference"
+      ],
+      "hint_ladder": [
+        "Remember the prompt groups by node POSITION, not node value.",
+        "If you maintain separate odd and even chains simultaneously, what pointer must you save before moving even?",
+        "Save evenHead = head.next; while (even && even.next) stitch odd.next = even.next, advance odd, stitch even.next = odd.next, advance even; finally set odd.next = evenHead."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["odd even", "two chains", "evenHead", "in-place"]
+    }
+  },
+  {
+    "id": "delete-the-middle-node-of-a-linked-list",
+    "title": "Delete the Middle Node of a Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 18,
+    "difficulty": "Medium",
+    "topic": "Fast & slow pointers",
+    "subtopic": "Medium Single LL",
+    "functionName": "deleteMiddle",
+    "signature": "function deleteMiddle(head)",
+    "harness": "listNode",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returnType": "ListNode",
+    "statement": "Delete the node at 0-based index floor(n / 2) in a singly linked list and return the head.",
+    "description": "Given the `head` of a singly linked list of length `n`, delete the middle node at 0-based index `⌊n / 2⌋` and return the head of the modified list.\n\nIf the list is empty or has only one node, return `null`.",
+    "examples": [
+      { "input": "head = [1,3,4,7,1,2,6]", "output": "[1,3,4,1,2,6]" },
+      { "input": "head = [1,2,3,4]", "output": "[1,2,4]" },
+      { "input": "head = [2,1]", "output": "[2]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁵", "1 ≤ Node.val ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 3, 4, 7, 1, 2, 6]], "expected": [1, 3, 4, 1, 2, 6] },
+      { "args": [[1, 2, 3, 4]], "expected": [1, 2, 4] },
+      { "args": [[2, 1]], "expected": [2] },
+      { "args": [[1]], "expected": [] },
+      { "args": [[]], "expected": [] },
+      { "args": [[10, 20, 30]], "expected": [10, 30] }
+    ],
+    "mentor": {
+      "insight": "To unlink the middle node in one pass, slow must stop ONE node before the middle. Give fast a two-step head start (fast = head.next.next) after guarding lists with 0 or 1 nodes; when fast finishes, slow.next is the middle node.",
+      "pitfalls": [
+        "Forgetting to return null for a single-node list (whose middle is index 0)",
+        "Stopping slow on the middle node instead of its predecessor leaves no way to unlink it",
+        "Off-by-one error on 2-node lists [2, 1] (must delete index 1, leaving [2])"
+      ],
+      "hint_ladder": [
+        "To remove a node from a singly linked list, where must your slow pointer stop?",
+        "How far ahead should fast start so slow ends up one step before floor(n / 2)?",
+        "If (!head || !head.next) return null; set slow = head, fast = head.next.next; while (fast && fast.next) advance slow by 1, fast by 2; set slow.next = slow.next.next and return head."
+      ],
+      "optimal": "O(n) time, O(1) extra space in a single pass.",
+      "keyterms": ["delete middle", "slow and fast pointers", "predecessor"]
+    }
+  },
+  {
+    "id": "sort-linked-list",
+    "title": "Sort List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 20,
+    "difficulty": "Medium",
+    "topic": "Merge sort",
+    "subtopic": "Medium Single LL",
+    "functionName": "sortList",
+    "signature": "function sortList(head)",
+    "harness": "listNode",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returnType": "ListNode",
+    "statement": "Sort a singly linked list in ascending order in O(n log n) time.",
+    "description": "Given the `head` of a singly linked list, sort its nodes in ascending order and return the sorted head.\n\nAim for `O(n log n)` time complexity.",
+    "examples": [
+      { "input": "head = [4,2,1,3]", "output": "[1,2,3,4]" },
+      { "input": "head = [-1,5,3,4,0]", "output": "[-1,0,3,4,5]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 5 × 10⁴", "-10⁵ ≤ Node.val ≤ 10⁵"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 2, 1, 3]], "expected": [1, 2, 3, 4] },
+      { "args": [[-1, 5, 3, 4, 0]], "expected": [-1, 0, 3, 4, 5] },
+      { "args": [[]], "expected": [] },
+      { "args": [[7]], "expected": [7] },
+      { "args": [[2, 1]], "expected": [1, 2] },
+      { "args": [[3, 3, 1, 2, 1, 0]], "expected": [0, 1, 1, 2, 3, 3] }
+    ],
+    "mentor": {
+      "insight": "Merge sort is ideal for linked lists because splitting uses slow/fast pointers and merging two sorted lists requires zero extra array allocation. Start fast = head.next so a 2-node list splits into two 1-node halves instead of recursing forever.",
+      "pitfalls": [
+        "Starting fast = head causes a 2-node list to split as [2, 0] and infinitely recurse",
+        "Forgetting slow.next = null leaves the left half attached to the right half",
+        "Copying nodes into an array uses O(n) extra data space rather than merging nodes directly"
+      ],
+      "hint_ladder": [
+        "Which O(n log n) sorting algorithm needs no random access and merges naturally with pointers?",
+        "Why must slow stop at the FIRST middle when splitting a 2-node list?",
+        "Base case: !head || !head.next. Find mid with slow = head, fast = head.next; cut right = mid.next, mid.next = null; recursively sort both halves and merge with a dummy head."
+      ],
+      "optimal": "O(n log n) time; O(log n) recursion stack top-down (or O(1) space bottom-up).",
+      "keyterms": ["merge sort", "linked list", "split at middle", "divide and conquer"]
+    }
+  },
+  {
+    "id": "sort-linked-list-of-0s-1s-2s",
+    "title": "Sort a Linked List of 0s, 1s, and 2s",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 21,
+    "difficulty": "Medium",
+    "topic": "Linked list",
+    "subtopic": "Medium Single LL",
+    "functionName": "sortZeroOneTwo",
+    "signature": "function sortZeroOneTwo(head)",
+    "harness": "listNode",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returnType": "ListNode",
+    "statement": "Sort a singly linked list containing only values 0, 1, and 2 in a single pass by rearranging links.",
+    "description": "Given the `head` of a singly linked list where every node's value is `0`, `1`, or `2`, sort the list in non-decreasing order by rewiring node links in `O(n)` time and `O(1)` extra space.",
+    "examples": [
+      { "input": "head = [1,2,2,1,2,0,2,2]", "output": "[0,1,1,2,2,2,2,2]" },
+      { "input": "head = [2,2,0,1]", "output": "[0,1,2,2]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "Node.val ∈ {0, 1, 2}"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 2, 1, 2, 0, 2, 2]], "expected": [0, 1, 1, 2, 2, 2, 2, 2] },
+      { "args": [[2, 2, 0, 1]], "expected": [0, 1, 2, 2] },
+      { "args": [[2, 0, 2, 0]], "expected": [0, 0, 2, 2] },
+      { "args": [[1, 1, 1]], "expected": [1, 1, 1] },
+      { "args": [[2, 1, 0]], "expected": [0, 1, 2] },
+      { "args": [[0]], "expected": [0] },
+      { "args": [[]], "expected": [] }
+    ],
+    "mentor": {
+      "insight": "Create three dummy sentinel heads — zeroD, oneD, twoD — and splice each node onto its matching tail in one traversal. Stitch zeroTail -> oneD.next (or twoD.next if no 1s exist), oneTail -> twoD.next, and terminate twoTail.next = null.",
+      "pitfalls": [
+        "Forgetting twoTail.next = null can leave a stale link creating a cycle",
+        "Linking zeroTail.next = oneD.next blindly skips all 2s when the list contains no 1s",
+        "Overwriting node values instead of relinking (prefer relinking when asked in interviews)"
+      ],
+      "hint_ladder": [
+        "How can you partition the list into three buckets in one pass without allocating new data nodes?",
+        "What must zeroTail.next point to if there are no nodes with value 1?",
+        "Append nodes to zeroTail, oneTail, twoTail; set zeroTail.next = oneD.next || twoD.next, oneTail.next = twoD.next, twoTail.next = null; return zeroD.next."
+      ],
+      "optimal": "O(n) single pass, O(1) extra space.",
+      "keyterms": ["three-way partition", "dummy heads", "relink", "Dutch national flag"]
+    }
+  },
+  {
+    "id": "add-one-to-linked-list-number",
+    "title": "Add 1 to a Number Represented by Linked List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 22,
+    "difficulty": "Medium",
+    "topic": "Linked list",
+    "subtopic": "Medium Single LL",
+    "functionName": "addOne",
+    "signature": "function addOne(head)",
+    "harness": "listNode",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returnType": "ListNode",
+    "statement": "Add 1 to a non-negative integer represented most-significant-digit first as a singly linked list.",
+    "description": "A non-negative integer is stored in a singly linked list with its most significant digit at `head` (e.g., `1 → 9 → 9` represents `199`).\n\nAdd `1` to the number and return the head of the resulting linked list. Avoid converting the list to a built-in integer type.",
+    "examples": [
+      { "input": "head = [1,9,9]", "output": "[2,0,0]" },
+      { "input": "head = [9,9,9]", "output": "[1,0,0,0]" },
+      { "input": "head = [1,2,3]", "output": "[1,2,4]" }
+    ],
+    "constraints": ["1 ≤ nodes ≤ 1000", "0 ≤ Node.val ≤ 9", "No leading zeros except [0]"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 9, 9]], "expected": [2, 0, 0] },
+      { "args": [[9, 9, 9]], "expected": [1, 0, 0, 0] },
+      { "args": [[1, 2, 3]], "expected": [1, 2, 4] },
+      { "args": [[0]], "expected": [1] },
+      { "args": [[9]], "expected": [1, 0] },
+      { "args": [[4, 5, 9]], "expected": [4, 6, 0] }
+    ],
+    "mentor": {
+      "insight": "Because carries propagate from the least significant digit (the tail), reverse the list first, propagate carry = 1 forward (appending a new 1 node if carry remains after the tail), and reverse back. That stays O(n) time and O(1) extra space without recursion stack overhead.",
+      "pitfalls": [
+        "Converting to a JS number overflows past 15-16 digits",
+        "Dropping the final carry on all-9 inputs like [9,9,9] -> [1,0,0,0]",
+        "Forgetting to reverse the list back after adding 1"
+      ],
+      "hint_ladder": [
+        "Addition carry starts at the ones place — how can you visit the tail first without extra memory?",
+        "After reversing and adding carry = 1, what happens if carry is still 1 after the last node?",
+        "Reverse head, walk cur with carry = 1 updating cur.val = sum % 10 and carry = sum >= 10 ? 1 : 0; if carry remains append { val: 1, next: null }; reverse again and return."
+      ],
+      "optimal": "O(n) time, O(1) extra space iteratively (or O(n) stack recursively).",
+      "keyterms": ["carry propagation", "reverse linked list", "MSB first"]
+    }
+  },
+  {
+    "id": "find-pairs-with-given-sum-in-dll",
+    "title": "Find Pairs with Given Sum in Sorted DLL",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 26,
+    "difficulty": "Easy",
+    "topic": "Two pointers",
+    "subtopic": "Medium DLL",
+    "functionName": "findPairsWithGivenSum",
+    "signature": "function findPairsWithGivenSum(head, target)",
+    "harness": "dll",
+    "params": [
+      { "name": "head", "type": "DoublyListNode" },
+      { "name": "target", "type": "int" }
+    ],
+    "returnType": "int[][]",
+    "statement": "Find all distinct pairs of nodes in a strictly sorted doubly linked list whose values sum to target.",
+    "description": "Given the `head` of a strictly ascending doubly linked list (`{ val, prev, next }`) with distinct node values and an integer `target`, return all pairs `[a, b]` (`a < b`) whose values sum to `target`.\n\nReturn an empty array if no such pairs exist.",
+    "examples": [
+      { "input": "head = [1,2,4,5,6,8,9], target = 7", "output": "[[1,6],[2,5]]" },
+      { "input": "head = [1,2,3,4], target = 10", "output": "[]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁵ ≤ Node.val, target ≤ 10⁵", "Values are strictly ascending"],
+    "compare": "sortedRows",
+    "tests": [
+      { "args": [[1, 2, 4, 5, 6, 8, 9], 7], "expected": [[1, 6], [2, 5]] },
+      { "args": [[1, 5, 6], 6], "expected": [[1, 5]] },
+      { "args": [[1, 2, 3, 4], 10], "expected": [] },
+      { "args": [[5], 10], "expected": [] },
+      { "args": [[], 5], "expected": [] },
+      { "args": [[-4, -2, 1, 3, 5, 7], 3], "expected": [[-4, 7], [-2, 5]] }
+    ],
+    "mentor": {
+      "insight": "A doubly linked list lets a right pointer walk backward via prev, turning this into classic sorted two-sum with two pointers. Find tail once, then converge left (via next) and right (via prev) while left.val < right.val.",
+      "pitfalls": [
+        "Using while (left !== right) without left.val < right.val lets pointers cross on even lengths and emit duplicates",
+        "Using a hash set uses O(n) extra space when sorted DLL enables O(1) space",
+        "Forgetting to advance both pointers when a matching pair is found"
+      ],
+      "hint_ladder": [
+        "What extra pointer does a doubly linked list give you that a singly linked list lacks?",
+        "How do you know when two converging pointers have met or crossed without tracking indices?",
+        "Walk right to the tail; while (left && right && left.val < right.val), compare sum = left.val + right.val to target, push and step both on match, else step left forward or right backward."
+      ],
+      "optimal": "O(n) time, O(1) extra space (excluding output).",
+      "keyterms": ["doubly linked list", "two pointers", "sorted two sum", "prev pointer"]
+    }
+  },
+  {
+    "id": "remove-duplicates-from-sorted-dll",
+    "title": "Remove Duplicates from Sorted DLL",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 27,
+    "difficulty": "Easy",
+    "topic": "Doubly linked list",
+    "subtopic": "Medium DLL",
+    "functionName": "removeDuplicatesDLL",
+    "signature": "function removeDuplicatesDLL(head)",
+    "harness": "dll",
+    "params": [{ "name": "head", "type": "DoublyListNode" }],
+    "returnType": "DoublyListNode",
+    "statement": "Remove duplicate values from a sorted doubly linked list so each unique value remains once, keeping all prev and next links valid.",
+    "description": "Given the `head` of a non-decreasing doubly linked list (`{ val, prev, next }`), remove duplicate nodes in-place so every distinct value appears exactly once.\n\nReturn the head with `head.prev === null` and all remaining `prev`/`next` pointers intact.",
+    "examples": [
+      { "input": "head = [1,1,1,2,3,4]", "output": "[1,2,3,4]" },
+      { "input": "head = [5,5,5,5]", "output": "[5]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 10⁴", "-10⁵ ≤ Node.val ≤ 10⁵", "List is sorted non-decreasing"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 1, 1, 2, 3, 4]], "expected": [1, 2, 3, 4] },
+      { "args": [[1, 1, 2, 2, 3, 3]], "expected": [1, 2, 3] },
+      { "args": [[5, 5, 5, 5]], "expected": [5] },
+      { "args": [[1, 2, 3]], "expected": [1, 2, 3] },
+      { "args": [[9]], "expected": [9] },
+      { "args": [[]], "expected": [] },
+      { "args": [[-2, -2, -1, 0, 0, 0, 4, 4]], "expected": [-2, -1, 0, 4] }
+    ],
+    "mentor": {
+      "insight": "Because the list is sorted, duplicates are always adjacent. For each distinct node cur, skip a run pointer across all following nodes with the same value, then connect cur.next = nextUnique and (if nextUnique exists) nextUnique.prev = cur.",
+      "pitfalls": [
+        "Forgetting to update nextUnique.prev = cur leaves a broken backward link",
+        "Using if instead of while when skipping duplicates leaves 3+ consecutive duplicates partially behind",
+        "Dereferencing nextUnique.prev when the duplicate run reaches the tail"
+      ],
+      "hint_ladder": [
+        "Where do duplicate values always appear in a sorted list?",
+        "After skipping all copies of cur.val, which two pointers must you rewire?",
+        "Walk cur from head; set next = cur.next, advance next while (next && next.val === cur.val), link cur.next = next and if (next) next.prev = cur, then cur = next."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["doubly linked list", "deduplicate", "sorted list", "prev pointer"]
+    }
+  },
+  {
+    "id": "rotate-linked-list",
+    "title": "Rotate List",
+    "section": "Linked List",
+    "sectionOrder": 6,
+    "order": 28,
+    "difficulty": "Medium",
+    "topic": "Linked list",
+    "subtopic": "Hard LL",
+    "functionName": "rotateRight",
+    "signature": "function rotateRight(head, k)",
+    "harness": "listNode",
+    "params": [
+      { "name": "head", "type": "ListNode" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "ListNode",
+    "statement": "Rotate a singly linked list to the right by k places and return the new head.",
+    "description": "Given the `head` of a singly linked list and a non-negative integer `k`, rotate the list to the right by `k` places and return the updated head.",
+    "examples": [
+      { "input": "head = [1,2,3,4,5], k = 2", "output": "[4,5,1,2,3]" },
+      { "input": "head = [0,1,2], k = 4", "output": "[2,0,1]" }
+    ],
+    "constraints": ["0 ≤ nodes ≤ 500", "-100 ≤ Node.val ≤ 100", "0 ≤ k ≤ 2 × 10⁹"],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3, 4, 5], 2], "expected": [4, 5, 1, 2, 3] },
+      { "args": [[0, 1, 2], 4], "expected": [2, 0, 1] },
+      { "args": [[1, 2, 3], 3], "expected": [1, 2, 3] },
+      { "args": [[1, 2, 3], 0], "expected": [1, 2, 3] },
+      { "args": [[], 3], "expected": [] },
+      { "args": [[9], 5], "expected": [9] },
+      { "args": [[1, 2], 1], "expected": [2, 1] }
+    ],
+    "mentor": {
+      "insight": "Measure the list length len while walking to the tail, reduce k = k % len, and short-circuit if k === 0. Temporarily close tail.next = head into a ring, step len - k nodes from tail to find newTail, read newHead = newTail.next, and break newTail.next = null.",
+      "pitfalls": [
+        "Rotating one step at a time times out when k is up to 2 × 10⁹",
+        "Forgetting to take k % len (or modulo-by-zero on an empty list)",
+        "Stepping k nodes instead of len - k nodes rotates LEFT instead of RIGHT"
+      ],
+      "hint_ladder": [
+        "If k exceeds the list length n, how many net rotations actually change the list?",
+        "If you temporarily connect tail.next to head, which node becomes the new tail after rotating right by k?",
+        "Handle !head || !head.next || k === 0. Find len and tail; k %= len; if (!k) return head. Link tail.next = head, move cur = tail by len - k steps, save newHead = cur.next, set cur.next = null, return newHead."
+      ],
+      "optimal": "O(n) time, O(1) extra space.",
+      "keyterms": ["rotate list", "modulo", "circular link", "new tail"]
+    }
+  }
+]

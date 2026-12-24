@@ -1,0 +1,1349 @@
+[
+  {
+    "id": "implement-stack-using-array",
+    "title": "Implement Stack Using Array",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 1,
+    "difficulty": "Easy",
+    "topic": "Stack",
+    "subtopic": "Basics",
+    "functionName": "ArrayStack",
+    "signature": "class ArrayStack { constructor(); push(x); pop(); top(); isEmpty(); }",
+    "harness": "classDesign",
+    "params": [],
+    "classMethods": [
+      { "name": "push", "params": [{ "name": "x", "type": "int" }], "returnType": "void" },
+      { "name": "pop", "params": [], "returnType": "int" },
+      { "name": "top", "params": [], "returnType": "int" },
+      { "name": "isEmpty", "params": [], "returnType": "bool" }
+    ],
+    "statement": "Implement a LIFO stack backed by an array with push, pop, top, and isEmpty operations; return -1 when popping or peeking an empty stack.",
+    "description": "Implement the `ArrayStack` class using an array as the underlying storage:\n- `push(x)` places integer `x` onto the top of the stack.\n- `pop()` removes and returns the top element, or `-1` if the stack is empty.\n- `top()` returns the top element without removing it, or `-1` if the stack is empty.\n- `isEmpty()` returns `true` when the stack holds no elements, otherwise `false`.\n\nEach operation should run in `O(1)` amortized time.",
+    "examples": [
+      {
+        "input": "[\"ArrayStack\",\"push\",\"push\",\"top\",\"pop\",\"isEmpty\",\"pop\",\"isEmpty\"]\n[[],[5],[10],[],[],[],[],[]]",
+        "output": "[null,null,null,10,10,false,5,true]"
+      },
+      {
+        "input": "[\"ArrayStack\",\"isEmpty\",\"top\",\"pop\"]\n[[],[],[],[]]",
+        "output": "[null,true,-1,-1]"
+      }
+    ],
+    "constraints": [
+      "-10⁹ ≤ x ≤ 10⁹",
+      "At most 10⁴ calls across all operations"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["ArrayStack", "push", "push", "top", "pop", "isEmpty", "pop", "isEmpty"],
+          [[], [5], [10], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, 10, 10, false, 5, true]
+      },
+      {
+        "args": [
+          ["ArrayStack", "isEmpty", "top", "pop", "isEmpty"],
+          [[], [], [], [], []]
+        ],
+        "expected": [null, true, -1, -1, true]
+      },
+      {
+        "args": [
+          ["ArrayStack", "push", "pop", "pop", "top", "push", "push", "top", "pop", "pop", "isEmpty"],
+          [[], [0], [], [], [], [-3], [-3], [], [], [], []]
+        ],
+        "expected": [null, null, 0, -1, -1, null, null, -3, -3, -3, true]
+      },
+      {
+        "args": [
+          ["ArrayStack", "push", "push", "pop", "push", "top", "pop", "pop", "pop"],
+          [[], [1], [2], [], [3], [], [], [], []]
+        ],
+        "expected": [null, null, null, 2, null, 3, 3, 1, -1]
+      },
+      {
+        "args": [
+          ["ArrayStack", "push", "top", "isEmpty", "push", "push", "pop", "top", "pop", "pop", "top"],
+          [[], [42], [], [], [7], [9], [], [], [], [], []]
+        ],
+        "expected": [null, null, 42, false, null, null, 9, 7, 7, 42, -1]
+      }
+    ],
+    "mentor": {
+      "insight": "Maintain an array and a top index (initialized to -1). Pushing increments top and writes data[top]; popping reads data[top] and decrements top. Always check top < 0 before reading so empty calls cleanly return -1.",
+      "pitfalls": [
+        "Forgetting to return -1 on pop() or top() when the stack is empty (returning undefined instead)",
+        "Using shift/unshift at index 0, which turns push/pop into O(n) instead of O(1)",
+        "Decrementing top inside top() or failing to decrement inside pop()"
+      ],
+      "hint_ladder": [
+        "Which end of an array gives O(1) push and pop without shifting other elements?",
+        "What should topIdx start at so that incrementing it before the first push lands at index 0?",
+        "Keep data = [] and topIdx = -1; push writes data[++topIdx] = x, pop checks topIdx < 0 then returns data[topIdx--], top returns data[topIdx], and isEmpty checks topIdx === -1."
+      ],
+      "optimal": "O(1) time per operation, O(n) space.",
+      "keyterms": ["stack", "array", "LIFO", "top pointer", "O(1)"]
+    }
+  },
+  {
+    "id": "implement-queue-using-array",
+    "title": "Implement Queue Using Array",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 2,
+    "difficulty": "Easy",
+    "topic": "Queue",
+    "subtopic": "Basics",
+    "functionName": "ArrayQueue",
+    "signature": "class ArrayQueue { constructor(); push(x); pop(); peek(); isEmpty(); }",
+    "harness": "classDesign",
+    "params": [],
+    "classMethods": [
+      { "name": "push", "params": [{ "name": "x", "type": "int" }], "returnType": "void" },
+      { "name": "pop", "params": [], "returnType": "int" },
+      { "name": "peek", "params": [], "returnType": "int" },
+      { "name": "isEmpty", "params": [], "returnType": "bool" }
+    ],
+    "statement": "Implement a FIFO queue backed by an array with push, pop, peek, and isEmpty operations; return -1 when popping or peeking an empty queue.",
+    "description": "Implement the `ArrayQueue` class using an array as the underlying storage:\n- `push(x)` appends integer `x` to the back of the queue.\n- `pop()` removes and returns the front element, or `-1` if the queue is empty.\n- `peek()` returns the front element without removing it, or `-1` if the queue is empty.\n- `isEmpty()` returns `true` when the queue holds no elements, otherwise `false`.\n\nEach operation should run in `O(1)` amortized time (avoid `Array.shift()`).",
+    "examples": [
+      {
+        "input": "[\"ArrayQueue\",\"push\",\"push\",\"peek\",\"pop\",\"isEmpty\",\"pop\",\"isEmpty\"]\n[[],[1],[2],[],[],[],[],[]]",
+        "output": "[null,null,null,1,1,false,2,true]"
+      },
+      {
+        "input": "[\"ArrayQueue\",\"isEmpty\",\"peek\",\"pop\"]\n[[],[],[],[]]",
+        "output": "[null,true,-1,-1]"
+      }
+    ],
+    "constraints": [
+      "-10⁹ ≤ x ≤ 10⁹",
+      "At most 10⁴ calls across all operations"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["ArrayQueue", "push", "push", "peek", "pop", "isEmpty", "pop", "isEmpty"],
+          [[], [1], [2], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, 1, 1, false, 2, true]
+      },
+      {
+        "args": [
+          ["ArrayQueue", "isEmpty", "peek", "pop", "isEmpty"],
+          [[], [], [], [], []]
+        ],
+        "expected": [null, true, -1, -1, true]
+      },
+      {
+        "args": [
+          ["ArrayQueue", "push", "pop", "pop", "push", "push", "peek", "pop", "push", "pop", "pop", "isEmpty"],
+          [[], [0], [], [], [-5], [8], [], [], [12], [], [], []]
+        ],
+        "expected": [null, null, 0, -1, null, null, -5, -5, null, 8, 12, true]
+      },
+      {
+        "args": [
+          ["ArrayQueue", "push", "push", "push", "pop", "peek", "pop", "pop", "pop"],
+          [[], [10], [20], [30], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, 10, 20, 20, 30, -1]
+      },
+      {
+        "args": [
+          ["ArrayQueue", "push", "push", "pop", "push", "peek", "isEmpty", "pop", "pop", "peek"],
+          [[], [7], [7], [], [9], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, 7, null, 7, false, 7, 9, -1]
+      }
+    ],
+    "mentor": {
+      "insight": "Avoid O(n) array shifting by tracking a front pointer alongside the backing array. Append at the back, read and advance front on pop, and reset both array and front to empty when the last element is removed so unused slots do not pile up.",
+      "pitfalls": [
+        "Calling Array.prototype.shift(), which makes pop() O(n)",
+        "Forgetting to check emptiness before popping, returning undefined instead of -1",
+        "Never resetting the backing buffer or head pointer, leaking memory across long push/pop cycles"
+      ],
+      "hint_ladder": [
+        "If you never want to shift elements on pop(), what extra integer tells you where the front of the queue currently sits?",
+        "When does the queue become empty in terms of head and data.length?",
+        "Keep data = [] and head = 0; push appends to data, pop reads data[head++], resets data = [] and head = 0 when head === data.length (or head >= data.length / 2 compaction), and returns -1 when empty."
+      ],
+      "optimal": "O(1) amortized time per operation, O(n) space.",
+      "keyterms": ["queue", "array", "FIFO", "front pointer", "amortized O(1)"]
+    }
+  },
+  {
+    "id": "implement-stack-using-queues",
+    "title": "Implement Stack Using Queues",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 3,
+    "difficulty": "Easy",
+    "topic": "Stack design",
+    "subtopic": "Basics",
+    "functionName": "MyStack",
+    "signature": "class MyStack { constructor(); push(x); pop(); top(); empty(); }",
+    "harness": "classDesign",
+    "params": [],
+    "classMethods": [
+      { "name": "push", "params": [{ "name": "x", "type": "int" }], "returnType": "void" },
+      { "name": "pop", "params": [], "returnType": "int" },
+      { "name": "top", "params": [], "returnType": "int" },
+      { "name": "empty", "params": [], "returnType": "bool" }
+    ],
+    "statement": "Design a LIFO stack using only FIFO queue operations: push to back, pop from front, peek front, size, and empty.",
+    "description": "Implement the `MyStack` class using only standard queue operations (`enqueue` to back, `dequeue` from front, `peek` front, `size`, and `isEmpty`):\n- `push(x)` pushes element `x` onto the top of the stack.\n- `pop()` removes and returns the top element.\n- `top()` returns the top element without removing it.\n- `empty()` returns `true` if the stack is empty, otherwise `false`.\n\nAll calls to `pop` and `top` are guaranteed to execute on a non-empty stack.",
+    "examples": [
+      {
+        "input": "[\"MyStack\",\"push\",\"push\",\"top\",\"pop\",\"empty\"]\n[[],[1],[2],[],[],[]]",
+        "output": "[null,null,null,2,2,false]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ x ≤ 9 (tests also cover 0 and negative values)",
+      "At most 100 calls across all operations",
+      "pop and top are only called on non-empty stacks"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["MyStack", "push", "push", "top", "pop", "empty"],
+          [[], [1], [2], [], [], []]
+        ],
+        "expected": [null, null, null, 2, 2, false]
+      },
+      {
+        "args": [
+          ["MyStack", "empty", "push", "pop", "empty"],
+          [[], [], [7], [], []]
+        ],
+        "expected": [null, true, null, 7, true]
+      },
+      {
+        "args": [
+          ["MyStack", "push", "push", "push", "pop", "push", "top", "pop", "pop", "pop", "empty"],
+          [[], [1], [2], [3], [], [4], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, 3, null, 4, 4, 2, 1, true]
+      },
+      {
+        "args": [
+          ["MyStack", "push", "top", "push", "top", "pop", "top", "pop", "empty"],
+          [[], [0], [], [-5], [], [], [], [], []]
+        ],
+        "expected": [null, null, 0, null, -5, -5, 0, 0, true]
+      },
+      {
+        "args": [
+          ["MyStack", "push", "push", "pop", "empty", "pop", "empty", "push", "top"],
+          [[], [9], [9], [], [], [], [], [3], []]
+        ],
+        "expected": [null, null, null, 9, false, 9, true, null, 3]
+      }
+    ],
+    "mentor": {
+      "insight": "Use a single queue and rotate it on push: enqueue the new value, then dequeue and re-enqueue all previous elements behind it. That keeps the newest element at the front so pop(), top(), and empty() are all O(1).",
+      "pitfalls": [
+        "Using stack operations directly instead of restricting yourself to FIFO queue operations",
+        "Rotating size times instead of size - 1 times, which puts the new element right back at the tail",
+        "Updating top() carelessly without checking whether elements were just popped"
+      ],
+      "hint_ladder": [
+        "A queue only lets you remove from the front. How can you make the most recently pushed item sit at the front?",
+        "If you push x onto a queue that already had k items, how many items must be cycled from front to back?",
+        "Keep one queue q; on push(x), capture k = q.length, enqueue x, then loop k times dequeuing from front and re-enqueueing at back. Now pop/top read the front."
+      ],
+      "optimal": "O(n) push, O(1) pop/top/empty, O(n) space.",
+      "keyterms": ["stack using queue", "single queue rotation", "LIFO", "FIFO"]
+    }
+  },
+  {
+    "id": "implement-queue-using-stacks",
+    "title": "Implement Queue Using Stacks",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 4,
+    "difficulty": "Easy",
+    "topic": "Queue design",
+    "subtopic": "Basics",
+    "functionName": "MyQueue",
+    "signature": "class MyQueue { constructor(); push(x); pop(); peek(); empty(); }",
+    "harness": "classDesign",
+    "params": [],
+    "classMethods": [
+      { "name": "push", "params": [{ "name": "x", "type": "int" }], "returnType": "void" },
+      { "name": "pop", "params": [], "returnType": "int" },
+      { "name": "peek", "params": [], "returnType": "int" },
+      { "name": "empty", "params": [], "returnType": "bool" }
+    ],
+    "statement": "Design a FIFO queue using only two LIFO stacks with amortized O(1) operations.",
+    "description": "Implement the `MyQueue` class using only standard stack operations (`push` to top, `pop` from top, `peek` top, `size`, and `isEmpty`):\n- `push(x)` adds element `x` to the back of the queue.\n- `pop()` removes and returns the front element.\n- `peek()` returns the front element without removing it.\n- `empty()` returns `true` if the queue is empty, otherwise `false`.\n\nCalls to `pop` and `peek` are guaranteed to run on a non-empty queue.",
+    "examples": [
+      {
+        "input": "[\"MyQueue\",\"push\",\"push\",\"peek\",\"pop\",\"empty\"]\n[[],[1],[2],[],[],[]]",
+        "output": "[null,null,null,1,1,false]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ x ≤ 9 (tests also cover 0 and negative values)",
+      "At most 100 calls across all operations",
+      "pop and peek are only called on non-empty queues"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["MyQueue", "push", "push", "peek", "pop", "empty"],
+          [[], [1], [2], [], [], []]
+        ],
+        "expected": [null, null, null, 1, 1, false]
+      },
+      {
+        "args": [
+          ["MyQueue", "empty", "push", "pop", "empty"],
+          [[], [], [4], [], []]
+        ],
+        "expected": [null, true, null, 4, true]
+      },
+      {
+        "args": [
+          ["MyQueue", "push", "push", "pop", "push", "push", "peek", "pop", "pop", "pop", "empty"],
+          [[], [1], [2], [], [3], [4], [], [], [], [], []]
+        ],
+        "expected": [null, null, null, 1, null, null, 2, 2, 3, 4, true]
+      },
+      {
+        "args": [
+          ["MyQueue", "push", "push", "push", "peek", "pop", "push", "pop", "pop", "pop", "empty"],
+          [[], [0], [-2], [5], [], [], [8], [], [], [], []]
+        ],
+        "expected": [null, null, null, null, 0, 0, null, -2, 5, 8, true]
+      },
+      {
+        "args": [
+          ["MyQueue", "push", "pop", "push", "push", "peek", "empty", "pop", "pop", "empty"],
+          [[], [9], [], [6], [6], [], [], [], [], []]
+        ],
+        "expected": [null, null, 9, null, null, 6, false, 6, 6, true]
+      }
+    ],
+    "mentor": {
+      "insight": "Maintain an inbox stack for pushes and an outbox stack for pops/peeks. Only pour inbox into outbox when outbox is empty: reversing once flips LIFO order into FIFO, and every element moves between stacks at most once for amortized O(1) cost.",
+      "pitfalls": [
+        "Pouring inbox into outbox when outbox is non-empty, which scrambles FIFO order",
+        "Pouring back into inbox after every pop, degrading operations to O(n)",
+        "Checking only one stack inside empty() instead of both inbox and outbox"
+      ],
+      "hint_ladder": [
+        "Reversing a stack once puts its oldest item on top. How can you keep doing that without paying O(n) on every pop?",
+        "When is it safe to transfer elements from the input stack into the output stack?",
+        "Push to `inStack`. In peek()/pop(), if `outStack` is empty, pop everything from `inStack` and push onto `outStack`. Then peek/pop `outStack`; empty() checks both stacks are empty."
+      ],
+      "optimal": "Amortized O(1) time per operation, O(n) space.",
+      "keyterms": ["queue using stacks", "two stacks", "amortized O(1)", "lazy transfer"]
+    }
+  },
+  {
+    "id": "infix-to-postfix",
+    "title": "Infix to Postfix Conversion",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 7,
+    "difficulty": "Medium",
+    "topic": "Stack",
+    "subtopic": "Expressions",
+    "functionName": "infixToPostfix",
+    "signature": "function infixToPostfix(s)",
+    "harness": "function",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "string",
+    "statement": "Convert a parenthesized infix expression with single-character alphanumeric operands and +, -, *, /, ^ (right-associative) to postfix notation.",
+    "description": "Given a valid infix expression string `s` with no spaces, convert it into its equivalent postfix (Reverse Polish) string.\n\nOperands are single alphanumeric characters (`a-z`, `A-Z`, `0-9`). Supported operators and precedence from highest to lowest are:\n1. `^` (right-associative)\n2. `*`, `/` (left-associative)\n3. `+`, `-` (left-associative)\n\nParentheses `(` and `)` override normal precedence.",
+    "examples": [
+      {
+        "input": "s = \"a+b*(c^d-e)^(f+g*h)-i\"",
+        "output": "\"abcd^e-fgh*+^*+i-\""
+      },
+      {
+        "input": "s = \"(a+b)*(c-d)\"",
+        "output": "\"ab+cd-*\""
+      },
+      {
+        "input": "s = \"a^b^c\"",
+        "output": "\"abc^^\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 10⁵",
+      "s is a valid infix expression with no whitespace",
+      "Operands are single alphanumeric characters"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["a+b*(c^d-e)^(f+g*h)-i"], "expected": "abcd^e-fgh*+^*+i-" },
+      { "args": ["(a+b)*(c-d)"], "expected": "ab+cd-*" },
+      { "args": ["a^b^c"], "expected": "abc^^" },
+      { "args": ["a+b-c"], "expected": "ab+c-" },
+      { "args": ["a*(b+c)/d"], "expected": "abc+*d/" },
+      { "args": ["((x))"], "expected": "x" },
+      { "args": ["a"], "expected": "a" }
+    ],
+    "mentor": {
+      "insight": "Use the shunting-yard stack rule: emit operands directly, push '(', pop until '(' on ')', and for an operator pop higher-precedence operators (or equal precedence when left-associative) before pushing the current operator. Flush remaining operators at the end.",
+      "pitfalls": [
+        "Popping equal-precedence '^' treats exponentiation as left-associative (producing ab^c^ instead of abc^^)",
+        "Forgetting to discard the matching '(' after popping on ')'",
+        "Forgetting to drain the operator stack after the input loop finishes"
+      ],
+      "hint_ladder": [
+        "Do operands ever change their relative left-to-right order between infix and postfix?",
+        "When a new operator arrives, which operators waiting on the stack should be emitted first? Does '^' behave differently on a tie?",
+        "For operator ch, pop while stack is non-empty, top !== '(', and (prec(top) > prec(ch) || (prec(top) === prec(ch) && ch !== '^')); then push ch."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["shunting yard", "infix", "postfix", "precedence", "right-associative"]
+    }
+  },
+  {
+    "id": "prefix-to-infix",
+    "title": "Prefix to Infix Conversion",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 8,
+    "difficulty": "Medium",
+    "topic": "Stack",
+    "subtopic": "Expressions",
+    "functionName": "prefixToInfix",
+    "signature": "function prefixToInfix(s)",
+    "harness": "function",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "string",
+    "statement": "Convert a prefix expression to a fully parenthesized infix expression where every operator application is wrapped in parentheses.",
+    "description": "Given a valid prefix (Polish) expression string `s` consisting of single-character alphanumeric operands and binary operators `+`, `-`, `*`, `/`, `^`, convert it to an infix expression.\n\nWrap every operator application in parentheses, e.g. `((a-b)*(c+d))`. Single-operand expressions need no parentheses.",
+    "examples": [
+      {
+        "input": "s = \"*-a/bc-/akl\"",
+        "output": "\"((a-(b/c))*((a/k)-l))\""
+      },
+      {
+        "input": "s = \"*+ab-cd\"",
+        "output": "\"((a+b)*(c-d))\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 10⁴",
+      "s is a valid prefix expression with single-char alphanumeric operands",
+      "Operators are limited to +, -, *, /, ^"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["*-a/bc-/akl"], "expected": "((a-(b/c))*((a/k)-l))" },
+      { "args": ["*+ab-cd"], "expected": "((a+b)*(c-d))" },
+      { "args": ["+a*bc"], "expected": "(a+(b*c))" },
+      { "args": ["^a^bc"], "expected": "(a^(b^c))" },
+      { "args": ["a"], "expected": "a" },
+      { "args": ["-+ab-cd"], "expected": "((a+b)-(c-d))" }
+    ],
+    "mentor": {
+      "insight": "Scan the prefix string from right to left so operands are pushed before their operator arrives. When hitting an operator, the first popped string is the left operand and the second popped string is the right operand; push '(' + left + op + right + ')'.",
+      "pitfalls": [
+        "Scanning left to right, where operators appear before their operands",
+        "Swapping left and right operands (unlike postfix-to-infix, prefix right-to-left pops left first)",
+        "Omitting parentheses around subexpressions, losing operator precedence"
+      ],
+      "hint_ladder": [
+        "In prefix notation, where do an operator's two operands sit relative to the operator?",
+        "If you iterate from the end of the string to the start, which operand gets popped first: left or right?",
+        "Loop i from s.length - 1 down to 0: push operands; on an operator, pop op1 then op2 and push `(${op1}${ch}${op2})`. Return stack[0]."
+      ],
+      "optimal": "O(n) stack steps (output string assembly can take O(n²) total characters in worst case), O(n) stack entries.",
+      "keyterms": ["prefix", "infix", "right-to-left scan", "stack", "parenthesization"]
+    }
+  },
+  {
+    "id": "postfix-to-infix",
+    "title": "Postfix to Infix Conversion",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 9,
+    "difficulty": "Medium",
+    "topic": "Stack",
+    "subtopic": "Expressions",
+    "functionName": "postfixToInfix",
+    "signature": "function postfixToInfix(s)",
+    "harness": "function",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "string",
+    "statement": "Convert a postfix expression to a fully parenthesized infix expression where every operator application is wrapped in parentheses.",
+    "description": "Given a valid postfix (Reverse Polish) expression string `s` with single-character alphanumeric operands and binary operators `+`, `-`, `*`, `/`, `^`, convert it to an infix expression.\n\nWrap every operator application in parentheses, e.g. `((a+b)*(c-d))`. Single-operand expressions need no parentheses.",
+    "examples": [
+      {
+        "input": "s = \"ab+cd-*\"",
+        "output": "\"((a+b)*(c-d))\""
+      },
+      {
+        "input": "s = \"abc^^\"",
+        "output": "\"(a^(b^c))\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 10⁴",
+      "s is a valid postfix expression with single-char alphanumeric operands",
+      "Operators are limited to +, -, *, /, ^"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["ab+cd-*"], "expected": "((a+b)*(c-d))" },
+      { "args": ["abc^^"], "expected": "(a^(b^c))" },
+      { "args": ["abc/-ak/l-*"], "expected": "((a-(b/c))*((a/k)-l))" },
+      { "args": ["ab-c+"], "expected": "((a-b)+c)" },
+      { "args": ["a"], "expected": "a" },
+      { "args": ["ab*c+"], "expected": "((a*b)+c)" }
+    ],
+    "mentor": {
+      "insight": "Scan postfix left to right. Push operands onto a string stack; on each operator, pop the right operand first and the left operand second, then push '(' + left + op + right + ')'.",
+      "pitfalls": [
+        "Reversing pop order so 'ab-' turns into '(b-a)' instead of '(a-b)'",
+        "Omitting parentheses around operator applications, breaking precedence",
+        "Forgetting single-character expressions like 'a' should return 'a' without parentheses"
+      ],
+      "hint_ladder": [
+        "In 'ab-', which character is the left operand and which is popped first from a stack?",
+        "How do you preserve precedence regardless of the operator type when recombining two subexpressions?",
+        "Scan left to right: push operands; on an operator, pop right then left and push `(${left}${ch}${right})`. Return stack[0]."
+      ],
+      "optimal": "O(n) stack steps (output string construction can reach O(n²) characters in worst case), O(n) stack entries.",
+      "keyterms": ["postfix", "infix", "left-to-right scan", "operand order", "stack"]
+    }
+  },
+  {
+    "id": "postfix-to-prefix",
+    "title": "Postfix to Prefix Conversion",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 11,
+    "difficulty": "Medium",
+    "topic": "Stack",
+    "subtopic": "Expressions",
+    "functionName": "postfixToPrefix",
+    "signature": "function postfixToPrefix(s)",
+    "harness": "function",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "string",
+    "statement": "Convert a postfix expression with single-character alphanumeric operands into its equivalent prefix expression.",
+    "description": "Given a valid postfix (Reverse Polish) expression string `s` using single-character alphanumeric operands and binary operators `+`, `-`, `*`, `/`, `^`, convert it directly into prefix (Polish) notation.\n\nNo parentheses are used in the output.",
+    "examples": [
+      {
+        "input": "s = \"ab+cd-*\"",
+        "output": "\"*+ab-cd\""
+      },
+      {
+        "input": "s = \"abc/-ak/l-*\"",
+        "output": "\"*-a/bc-/akl\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 10⁴",
+      "s is a valid postfix expression with single-char alphanumeric operands",
+      "Operators are limited to +, -, *, /, ^"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["ab+cd-*"], "expected": "*+ab-cd" },
+      { "args": ["abc/-ak/l-*"], "expected": "*-a/bc-/akl" },
+      { "args": ["abc^^"], "expected": "^a^bc" },
+      { "args": ["ab-c+"], "expected": "+-abc" },
+      { "args": ["a"], "expected": "a" },
+      { "args": ["abc*+"], "expected": "+a*bc" }
+    ],
+    "mentor": {
+      "insight": "Scan postfix left to right using a stack of prefix subexpressions. On an operator, pop right then left, and push op + left + right directly—no intermediate infix conversion or parentheses needed.",
+      "pitfalls": [
+        "Putting right before left after the operator (producing '*-ba' instead of '*-ab')",
+        "Accidentally keeping parentheses in the prefix output",
+        "Trying to convert postfix -> infix -> postfix-like rules when a single direct stack pass works cleanly"
+      ],
+      "hint_ladder": [
+        "For any single binary expression 'ab+', what is its prefix form?",
+        "When reading 'ab+cd-*' left to right, which two strings are on top of the stack when '*' arrives?",
+        "Scan left to right: push operands; on operator ch, pop right then left and push ch + left + right. Return stack[0]."
+      ],
+      "optimal": "O(n) stack steps (output string assembly can take O(n²) characters in worst case), O(n) stack entries.",
+      "keyterms": ["postfix", "prefix", "direct conversion", "stack", "operand order"]
+    }
+  },
+  {
+    "id": "prefix-to-postfix",
+    "title": "Prefix to Postfix Conversion",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 12,
+    "difficulty": "Medium",
+    "topic": "Stack",
+    "subtopic": "Expressions",
+    "functionName": "prefixToPostfix",
+    "signature": "function prefixToPostfix(s)",
+    "harness": "function",
+    "params": [{ "name": "s", "type": "string" }],
+    "returnType": "string",
+    "statement": "Convert a prefix expression with single-character alphanumeric operands into its equivalent postfix expression.",
+    "description": "Given a valid prefix (Polish) expression string `s` using single-character alphanumeric operands and binary operators `+`, `-`, `*`, `/`, `^`, convert it directly into postfix (Reverse Polish) notation.\n\nNo parentheses are used in the output.",
+    "examples": [
+      {
+        "input": "s = \"*-a/bc-/akl\"",
+        "output": "\"abc/-ak/l-*\""
+      },
+      {
+        "input": "s = \"*+ab-cd\"",
+        "output": "\"ab+cd-*\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ s.length ≤ 10⁴",
+      "s is a valid prefix expression with single-char alphanumeric operands",
+      "Operators are limited to +, -, *, /, ^"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["*-a/bc-/akl"], "expected": "abc/-ak/l-*" },
+      { "args": ["*+ab-cd"], "expected": "ab+cd-*" },
+      { "args": ["^a^bc"], "expected": "abc^^" },
+      { "args": ["+-abc"], "expected": "ab-c+" },
+      { "args": ["a"], "expected": "a" },
+      { "args": ["+a*bc"], "expected": "abc*+" }
+    ],
+    "mentor": {
+      "insight": "Scan prefix from right to left and maintain a stack of postfix subexpressions. On an operator, the first pop is the left operand and the second pop is the right operand; push left + right + op.",
+      "pitfalls": [
+        "Scanning left to right instead of right to left",
+        "Swapping left and right when building the postfix string (getting 'ba-' instead of 'ab-')",
+        "Forgetting that non-commutative operators like '-', '/', and '^' break if operand order flips"
+      ],
+      "hint_ladder": [
+        "In prefix form '+ab', if you read right to left, which operand enters the stack first?",
+        "Since the stack reverses order, which operand sits on top when '+' is reached?",
+        "Loop i from s.length - 1 down to 0: push operands; on operator ch, pop left then right and push left + right + ch. Return stack[0]."
+      ],
+      "optimal": "O(n) stack steps (output string assembly can take O(n²) characters in worst case), O(n) stack entries.",
+      "keyterms": ["prefix", "postfix", "right-to-left scan", "stack", "operand order"]
+    }
+  },
+  {
+    "id": "next-greater-element-i",
+    "title": "Next Greater Element I",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 13,
+    "difficulty": "Easy",
+    "topic": "Monotonic stack",
+    "subtopic": "Monotonic Stack",
+    "functionName": "nextGreaterElement",
+    "signature": "function nextGreaterElement(nums1, nums2)",
+    "harness": "function",
+    "params": [
+      { "name": "nums1", "type": "int[]" },
+      { "name": "nums2", "type": "int[]" }
+    ],
+    "returnType": "int[]",
+    "statement": "For each value in subset nums1, return the first strictly greater value to its right in nums2, or -1 if none exists.",
+    "description": "You are given two arrays of distinct integers `nums1` and `nums2`, where every element of `nums1` also appears in `nums2`.\n\nFor each `x` in `nums1`, find `x` in `nums2` and determine the first element strictly to its right that is greater than `x`. If no such element exists, record `-1`. Return the resulting array matching the order of `nums1`.",
+    "examples": [
+      {
+        "input": "nums1 = [4,1,2], nums2 = [1,3,4,2]",
+        "output": "[-1,3,-1]"
+      },
+      {
+        "input": "nums1 = [2,4], nums2 = [1,2,3,4]",
+        "output": "[3,-1]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums1.length ≤ nums2.length ≤ 1000",
+      "0 ≤ nums1[i], nums2[i] ≤ 10⁴",
+      "All values within nums1 and within nums2 are unique"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 1, 2], [1, 3, 4, 2]], "expected": [-1, 3, -1] },
+      { "args": [[2, 4], [1, 2, 3, 4]], "expected": [3, -1] },
+      { "args": [[5], [5]], "expected": [-1] },
+      { "args": [[3, 2, 1], [3, 2, 1]], "expected": [-1, -1, -1] },
+      { "args": [[1, 3, 5, 2, 4], [6, 5, 4, 3, 2, 1, 7]], "expected": [7, 7, 7, 7, 7] }
+    ],
+    "mentor": {
+      "insight": "Precompute the next greater element for every value in nums2 in one pass using a monotonically decreasing stack and a hash map (since values are unique). Then answer each query in nums1 with an O(1) map lookup.",
+      "pitfalls": [
+        "Scanning nums2 from scratch for every item in nums1 gives O(n * m)",
+        "Forgetting to default missing keys (elements still left on the stack) to -1",
+        "Returning the index instead of the actual next greater value"
+      ],
+      "hint_ladder": [
+        "Can you find the next greater element for all elements of nums2 in a single pass before looking at nums1?",
+        "What data structure maps each unique value in nums2 to its resolved next greater value?",
+        "Sweep nums2 with a decreasing stack: while x > stack.top, pop v and set nextMap.set(v, x); push x. Then map nums1 via nextMap.get(v) ?? -1."
+      ],
+      "optimal": "O(nums1.length + nums2.length) time, O(nums2.length) space.",
+      "keyterms": ["monotonic stack", "hash map", "next greater element", "preprocessing"]
+    }
+  },
+  {
+    "id": "next-greater-element-ii",
+    "title": "Next Greater Element II",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 14,
+    "difficulty": "Medium",
+    "topic": "Monotonic stack",
+    "subtopic": "Monotonic Stack",
+    "functionName": "nextGreaterElements",
+    "signature": "function nextGreaterElements(nums)",
+    "harness": "function",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "statement": "Given a circular integer array, return the next strictly greater element for every index, wrapping around to the start, or -1 if none exists.",
+    "description": "Given a circular integer array `nums` (the element after the last wraps around to the first), return an array `result` where `result[i]` is the first element strictly greater than `nums[i]` when moving forward circularly.\n\nIf no strictly greater element exists anywhere in the array, set `result[i]` to `-1`.",
+    "examples": [
+      {
+        "input": "nums = [1,2,1]",
+        "output": "[2,-1,2]"
+      },
+      {
+        "input": "nums = [1,2,3,4,3]",
+        "output": "[2,3,4,-1,4]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁴",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 1]], "expected": [2, -1, 2] },
+      { "args": [[1, 2, 3, 4, 3]], "expected": [2, 3, 4, -1, 4] },
+      { "args": [[5, 5, 5]], "expected": [-1, -1, -1] },
+      { "args": [[9]], "expected": [-1] },
+      { "args": [[5, 4, 3, 2, 1]], "expected": [-1, 5, 5, 5, 5] },
+      { "args": [[-3, -1, -2, -1]], "expected": [-1, -1, -1, -1] },
+      { "args": [[3, 8, 4, 1, 2]], "expected": [8, -1, 8, 2, 3] }
+    ],
+    "mentor": {
+      "insight": "Simulate traversing the array twice by looping i from 0 to 2n - 1 and reading nums[i % n]. Maintain a decreasing stack of indices from the first pass only (push only when i < n) so wrapped elements resolve earlier indices cleanly without duplicates.",
+      "pitfalls": [
+        "Storing values instead of indices breaks when the array contains duplicates",
+        "Using >= instead of > treats equal elements as strictly greater",
+        "Forgetting to avoid pushing indices during the second pass (i >= n)"
+      ],
+      "hint_ladder": [
+        "How can you avoid physically concatenating nums with itself while still letting elements wrap around?",
+        "Why must the monotonic stack store indices rather than values here?",
+        "Pre-fill ans with -1; loop i = 0..2n-1, cur = nums[i % n]; pop indices whose value < cur and set ans[idx] = cur; if i < n push i."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["circular array", "monotonic stack", "modulo indexing", "duplicates"]
+    }
+  },
+  {
+    "id": "next-smaller-element",
+    "title": "Nearest Smaller Element",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 16,
+    "difficulty": "Easy",
+    "topic": "Monotonic stack",
+    "subtopic": "Monotonic Stack",
+    "functionName": "nearestSmallerLeft",
+    "signature": "function nearestSmallerLeft(nums)",
+    "harness": "function",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int[]",
+    "statement": "For each element in nums, return the closest strictly smaller element to its left, or -1 if none exists.",
+    "description": "Given an integer array `nums`, return an array `result` where `result[i]` is the nearest element to the left of index `i` (`j < i`) that is strictly smaller than `nums[i]`.\n\nIf no strictly smaller element exists to the left of `i`, set `result[i]` to `-1`.",
+    "examples": [
+      {
+        "input": "nums = [4,5,2,10,8]",
+        "output": "[-1,4,-1,2,2]"
+      },
+      {
+        "input": "nums = [3,2,1]",
+        "output": "[-1,-1,-1]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[4, 5, 2, 10, 8]], "expected": [-1, 4, -1, 2, 2] },
+      { "args": [[3, 2, 1]], "expected": [-1, -1, -1] },
+      { "args": [[1, 2, 3, 4]], "expected": [-1, 1, 2, 3] },
+      { "args": [[4, 4, 4]], "expected": [-1, -1, -1] },
+      { "args": [[3, 2, 2, 5, 1]], "expected": [-1, -1, -1, 2, -1] },
+      { "args": [[-2, 0, -5, -1]], "expected": [-1, -2, -1, -5] },
+      { "args": [[7]], "expected": [-1] }
+    ],
+    "mentor": {
+      "insight": "Maintain a strictly increasing stack of candidate values seen so far to the left. Before answering index i, pop every value >= nums[i]—none of them can ever be the nearest smaller element for i or any future index, because nums[i] is closer and smaller (or equal).",
+      "pitfalls": [
+        "Popping only strictly greater (>) instead of >= incorrectly treats an equal left neighbor as smaller",
+        "Checking nearest smaller to the right instead of to the left",
+        "Scanning backward for each index, which degrades to O(n²)"
+      ],
+      "hint_ladder": [
+        "If an earlier element is >= nums[i], can any index to the right of i ever prefer that earlier element over nums[i]?",
+        "What ordering should the stack maintain so its top is always the nearest strictly smaller value?",
+        "Loop x of nums: while stack non-empty and stack.top >= x, pop; push (stack.length ? stack.top : -1) to answer; push x onto stack."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["monotonic increasing stack", "nearest smaller left", "strict inequality"]
+    }
+  },
+  {
+    "id": "sum-of-subarray-minimums",
+    "title": "Sum of Subarray Minimums",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 18,
+    "difficulty": "Medium",
+    "topic": "Monotonic stack",
+    "subtopic": "Monotonic Stack",
+    "functionName": "sumSubarrayMins",
+    "signature": "function sumSubarrayMins(arr)",
+    "harness": "function",
+    "params": [{ "name": "arr", "type": "int[]" }],
+    "returnType": "int",
+    "statement": "Return the sum of the minimum value of every contiguous subarray of arr, modulo 10⁹ + 7.",
+    "description": "Given an integer array `arr`, compute the sum of `min(subarray)` over all contiguous subarrays of `arr`.\n\nSince the answer can be large, return it modulo `10⁹ + 7` (`1000000007`).",
+    "examples": [
+      {
+        "input": "arr = [3,1,2,4]",
+        "output": "17",
+        "explanation": "Subarray minimums sum to 3+1+1+1+1+1+1+2+2+4 = 17."
+      },
+      {
+        "input": "arr = [11,81,94,43,3]",
+        "output": "444"
+      }
+    ],
+    "constraints": [
+      "1 ≤ arr.length ≤ 3 × 10⁴",
+      "1 ≤ arr[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[3, 1, 2, 4]], "expected": 17 },
+      { "args": [[11, 81, 94, 43, 3]], "expected": 444 },
+      { "args": [[2, 2, 2]], "expected": 12 },
+      { "args": [[1, 2, 3, 2, 1]], "expected": 22 },
+      { "args": [[5]], "expected": 5 },
+      { "args": [[4, 2, 2, 3, 2]], "expected": 33 },
+      { "args": [[500000004, 500000004]], "expected": 500000005 }
+    ],
+    "mentor": {
+      "insight": "Count how many subarrays have arr[i] as their minimum: left[i] * right[i], where left[i] is the distance to the previous strictly smaller element and right[i] is the distance to the next smaller-or-equal element. Asymmetric tie-breaking (< on one side, <= on the other) counts each duplicate-minimum subarray exactly once.",
+      "pitfalls": [
+        "Using strict < (or non-strict <=) on both sides double-counts or skips subarrays with tied minimums",
+        "Forgetting to take modulo 10⁹ + 7 during accumulation (or overflowing 32-bit ints in typed languages)",
+        "Enumerating all O(n²) subarrays instead of computing per-element contributions in O(n)"
+      ],
+      "hint_ladder": [
+        "Instead of summing over every subarray, ask how many subarrays choose element i as their minimum.",
+        "If two identical elements both equal the minimum of a subarray, how do you assign ownership to only one of them?",
+        "Compute left[i] with a monotonic stack popping while arr[top] >= arr[i] (previous strictly less), and right[i] popping while arr[top] > arr[i] (next less or equal). Sum (((arr[i] % MOD) * left[i] % MOD) * right[i]) % MOD."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["contribution technique", "monotonic stack", "duplicate tie-breaking", "modulo"]
+    }
+  },
+  {
+    "id": "asteroid-collision",
+    "title": "Asteroid Collision",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 19,
+    "difficulty": "Medium",
+    "topic": "Stack",
+    "subtopic": "Monotonic Stack",
+    "functionName": "asteroidCollision",
+    "signature": "function asteroidCollision(asteroids)",
+    "harness": "function",
+    "params": [{ "name": "asteroids", "type": "int[]" }],
+    "returnType": "int[]",
+    "statement": "Simulate asteroids moving right (+) and left (-) at equal speed, where smaller asteroids explode on impact and equal ones both vanish.",
+    "description": "Given a non-zero integer array `asteroids` representing asteroids arranged in a row, the absolute value is the asteroid's size and the sign is its direction (positive moves right, negative moves left). All move at the same speed.\n\nWhen two asteroids meet, the smaller explodes; if they have equal size, both explode. Asteroids moving in the same direction or away from each other never collide. Return the surviving asteroids in order.",
+    "examples": [
+      {
+        "input": "asteroids = [5,10,-5]",
+        "output": "[5,10]"
+      },
+      {
+        "input": "asteroids = [8,-8]",
+        "output": "[]"
+      },
+      {
+        "input": "asteroids = [10,2,-5]",
+        "output": "[10]"
+      }
+    ],
+    "constraints": [
+      "2 ≤ asteroids.length ≤ 10⁴",
+      "-1000 ≤ asteroids[i] ≤ 1000",
+      "asteroids[i] ≠ 0"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[5, 10, -5]], "expected": [5, 10] },
+      { "args": [[8, -8]], "expected": [] },
+      { "args": [[10, 2, -5]], "expected": [10] },
+      { "args": [[-2, -1, 1, 2]], "expected": [-2, -1, 1, 2] },
+      { "args": [[1, 2, 3, -10]], "expected": [-10] },
+      { "args": [[1, -1, -2, -2]], "expected": [-2, -2] },
+      { "args": [[5, 3, -3, -5]], "expected": [] }
+    ],
+    "mentor": {
+      "insight": "A collision only happens when the stack top moves right (> 0) and the incoming asteroid moves left (< 0). Keep popping smaller right-movers in a while loop until the incoming left-mover explodes, mutually annihilates, or finds nothing left moving right.",
+      "pitfalls": [
+        "Colliding [-2, 1]—a left-mover followed by a right-mover move apart and never meet",
+        "Using an if instead of a while loop, failing to resolve chain collisions like [1, 2, 3, -10]",
+        "Still pushing the incoming asteroid after it lost or tied a collision"
+      ],
+      "hint_ladder": [
+        "Given the order of signs (top of stack, incoming), which exact combination ever causes a collision?",
+        "After a big negative asteroid destroys the top positive asteroid, what might it hit next?",
+        "Track alive = true; while alive && incoming < 0 && stack.top > 0: compare stack.top vs -incoming, pop if <=, and set alive = false if >=. Push incoming only if alive."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["asteroid collision", "stack", "simulation", "chain reaction"]
+    }
+  },
+  {
+    "id": "sum-of-subarray-ranges",
+    "title": "Sum of Subarray Ranges",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 20,
+    "difficulty": "Medium",
+    "topic": "Monotonic stack",
+    "subtopic": "Monotonic Stack",
+    "functionName": "subArrayRanges",
+    "signature": "function subArrayRanges(nums)",
+    "harness": "function",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returnType": "int",
+    "statement": "Return the sum of (max - min) across all contiguous subarrays of nums.",
+    "description": "Given an integer array `nums`, the range of a contiguous subarray is `max(subarray) - min(subarray)`.\n\nReturn the sum of the ranges of all contiguous subarrays of `nums`.",
+    "examples": [
+      {
+        "input": "nums = [1,2,3]",
+        "output": "4",
+        "explanation": "Subarray ranges: [1]=0, [2]=0, [3]=0, [1,2]=1, [2,3]=1, [1,2,3]=2."
+      },
+      {
+        "input": "nums = [4,-2,-3,4,1]",
+        "output": "59"
+      }
+    ],
+    "constraints": [
+      "1 ≤ nums.length ≤ 1000",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[1, 2, 3]], "expected": 4 },
+      { "args": [[1, 3, 3]], "expected": 4 },
+      { "args": [[4, -2, -3, 4, 1]], "expected": 59 },
+      { "args": [[5]], "expected": 0 },
+      { "args": [[7, 7, 7, 7]], "expected": 0 },
+      { "args": [[-5, -1, -3, -2]], "expected": 17 },
+      { "args": [[1000000000, -1000000000]], "expected": 2000000000 }
+    ],
+    "mentor": {
+      "insight": "By linearity of summation, Σ(max - min) equals Σ(max) - Σ(min). Reuse the exact monotonic stack contribution formula twice—once to sum subarray maximums and once to sum subarray minimums—with asymmetric tie-breaking for duplicates.",
+      "pitfalls": [
+        "Using symmetric strict/non-strict comparisons double-counts or skips duplicate elements",
+        "Forgetting that negative elements are allowed (do not clamp values to 0)",
+        "Stopping at the O(n²) double-loop solution when O(n) monotonic stacks solve it cleanly"
+      ],
+      "hint_ladder": [
+        "Can you split sum(max - min) into two completely independent sums?",
+        "How do you compute the total contribution of every element as a subarray minimum (and symmetrically as a subarray maximum)?",
+        "Write a helper sumContributions(isMax) using monotonic stacks with >= on one side and > on the other (flipped for max), then return sumMax - sumMin."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["subarray ranges", "monotonic stack", "contribution technique", "tie-breaking"]
+    }
+  },
+  {
+    "id": "remove-k-digits",
+    "title": "Remove K Digits",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 21,
+    "difficulty": "Medium",
+    "topic": "Monotonic stack",
+    "subtopic": "Monotonic Stack",
+    "functionName": "removeKdigits",
+    "signature": "function removeKdigits(num, k)",
+    "harness": "function",
+    "params": [
+      { "name": "num", "type": "string" },
+      { "name": "k", "type": "int" }
+    ],
+    "returnType": "string",
+    "statement": "Remove k digits from numeric string num so the remaining integer is as small as possible, with no leading zeros.",
+    "description": "Given a non-negative integer represented as a string `num` and an integer `k`, remove exactly `k` digits so the resulting integer is minimized.\n\nStrip any leading zeros from the answer. If all digits are removed or the value is zero, return `\"0\"`.",
+    "examples": [
+      {
+        "input": "num = \"1432219\", k = 3",
+        "output": "\"1219\""
+      },
+      {
+        "input": "num = \"10200\", k = 1",
+        "output": "\"200\""
+      },
+      {
+        "input": "num = \"10\", k = 2",
+        "output": "\"0\""
+      }
+    ],
+    "constraints": [
+      "1 ≤ k ≤ num.length ≤ 10⁵ (tests also include k = 0)",
+      "num consists only of digits and has no leading zeros (except \"0\" itself)"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": ["1432219", 3], "expected": "1219" },
+      { "args": ["10200", 1], "expected": "200" },
+      { "args": ["10", 2], "expected": "0" },
+      { "args": ["12345", 2], "expected": "123" },
+      { "args": ["1000", 1], "expected": "0" },
+      { "args": ["10", 0], "expected": "10" },
+      { "args": ["112", 1], "expected": "11" },
+      { "args": ["987654", 3], "expected": "654" }
+    ],
+    "mentor": {
+      "insight": "A smaller digit earlier always beats a larger digit later. Greedily keep a monotonically non-decreasing stack of digits: whenever the current digit is strictly smaller than the stack top and k > 0, pop the top and decrement k. Afterward, drop any leftover k digits from the end and strip leading zeros.",
+      "pitfalls": [
+        "Forgetting to remove remaining k digits from the right when num is already sorted (like '12345', k = 2)",
+        "Using >= instead of > unnecessarily wastes removals on equal digits",
+        "Returning '' or '000' instead of '0' after stripping leading zeros"
+      ],
+      "hint_ladder": [
+        "If two adjacent digits are out of order (prev > curr), which one should you remove to minimize the number?",
+        "What if the loop finishes and you still have removals left (k > 0)?",
+        "Build a stack popping while k > 0 && stack.top > d; after the loop pop remaining k from the stack; trim leading '0's and return '0' if empty."
+      ],
+      "optimal": "O(n) time, O(n) space.",
+      "keyterms": ["greedy", "monotonic stack", "leading zeros", "remove k digits"]
+    }
+  },
+  {
+    "id": "maximal-rectangle",
+    "title": "Maximal Rectangle",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 23,
+    "difficulty": "Hard",
+    "topic": "Monotonic stack",
+    "subtopic": "Monotonic Stack",
+    "functionName": "maximalRectangle",
+    "signature": "function maximalRectangle(matrix)",
+    "harness": "function",
+    "params": [{ "name": "matrix", "type": "char[][]" }],
+    "returnType": "int",
+    "statement": "Return the area of the largest axis-aligned rectangle containing only '1's in a binary character matrix.",
+    "description": "Given an `m × n` binary matrix filled with `'0'` and `'1'` characters, find the largest rectangle containing only `'1'`s and return its area.",
+    "examples": [
+      {
+        "input": "matrix = [[\"1\",\"0\",\"1\",\"0\",\"0\"],[\"1\",\"0\",\"1\",\"1\",\"1\"],[\"1\",\"1\",\"1\",\"1\",\"1\"],[\"1\",\"0\",\"0\",\"1\",\"0\"]]",
+        "output": "6"
+      },
+      {
+        "input": "matrix = [[\"0\"]]",
+        "output": "0"
+      }
+    ],
+    "constraints": [
+      "1 ≤ matrix.length, matrix[0].length ≤ 200",
+      "matrix[r][c] is either '0' or '1'"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [[
+          ["1", "0", "1", "0", "0"],
+          ["1", "0", "1", "1", "1"],
+          ["1", "1", "1", "1", "1"],
+          ["1", "0", "0", "1", "0"]
+        ]],
+        "expected": 6
+      },
+      { "args": [[["0"]]], "expected": 0 },
+      { "args": [[["1"]]], "expected": 1 },
+      { "args": [[["1", "1", "0", "1", "1", "1"]]], "expected": 3 },
+      { "args": [[["1"], ["1"], ["0"], ["1"]]], "expected": 2 },
+      {
+        "args": [[
+          ["0", "1", "1", "0"],
+          ["1", "1", "1", "1"],
+          ["1", "1", "1", "0"],
+          ["0", "1", "1", "1"]
+        ]],
+        "expected": 8
+      }
+    ],
+    "mentor": {
+      "insight": "Treat each row as the base of a histogram: heights[c] counts consecutive '1's ending at the current row (resetting to 0 on '0'). Run the O(n) Largest Rectangle in Histogram monotonic stack on each row and track the global maximum area.",
+      "pitfalls": [
+        "Comparing matrix[r][c] against number 1 instead of string '1'",
+        "Forgetting to reset heights[c] to 0 when hitting '0' (rectangles must be solid)",
+        "Forgetting the trailing sentinel height 0 to flush remaining bars in the histogram stack"
+      ],
+      "hint_ladder": [
+        "If you fix the bottom row of a candidate rectangle, what 1D array summarizes how high each column can extend upward?",
+        "Which classic stack problem computes the maximum rectangle inside that 1D height array in O(n)?",
+        "Maintain heights = Array(cols).fill(0). For each row, update heights[c] = row[c] === '1' ? heights[c] + 1 : 0 and take the max of largestRectangleArea(heights)."
+      ],
+      "optimal": "O(rows × cols) time, O(cols) space.",
+      "keyterms": ["maximal rectangle", "histogram", "monotonic stack", "row compression"]
+    }
+  },
+  {
+    "id": "online-stock-span",
+    "title": "Online Stock Span",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 25,
+    "difficulty": "Medium",
+    "topic": "Monotonic stack",
+    "subtopic": "Implementation",
+    "functionName": "StockSpanner",
+    "signature": "class StockSpanner { constructor(); next(price); }",
+    "harness": "classDesign",
+    "params": [],
+    "classMethods": [
+      { "name": "next", "params": [{ "name": "price", "type": "int" }], "returnType": "int" }
+    ],
+    "statement": "Design a stream processor whose next(price) returns the count of consecutive recent days (including today) with price ≤ today's price.",
+    "description": "Implement the `StockSpanner` class that processes daily stock prices one at a time:\n- `next(price)` returns the span of today's price: the maximum number of consecutive days ending on today (inclusive) for which the stock price was less than or equal to `price`.",
+    "examples": [
+      {
+        "input": "[\"StockSpanner\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"]\n[[],[100],[80],[60],[70],[60],[75],[85]]",
+        "output": "[null,1,1,1,2,1,4,6]"
+      }
+    ],
+    "constraints": [
+      "1 ≤ price ≤ 10⁵",
+      "At most 10⁴ calls to next"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["StockSpanner", "next", "next", "next", "next", "next", "next", "next"],
+          [[], [100], [80], [60], [70], [60], [75], [85]]
+        ],
+        "expected": [null, 1, 1, 1, 2, 1, 4, 6]
+      },
+      {
+        "args": [
+          ["StockSpanner", "next", "next", "next", "next"],
+          [[], [10], [20], [30], [40]]
+        ],
+        "expected": [null, 1, 2, 3, 4]
+      },
+      {
+        "args": [
+          ["StockSpanner", "next", "next", "next", "next"],
+          [[], [40], [30], [20], [10]]
+        ],
+        "expected": [null, 1, 1, 1, 1]
+      },
+      {
+        "args": [
+          ["StockSpanner", "next", "next", "next", "next", "next"],
+          [[], [50], [50], [50], [20], [50]]
+        ],
+        "expected": [null, 1, 2, 3, 1, 5]
+      },
+      {
+        "args": [
+          ["StockSpanner", "next", "next", "next", "next", "next"],
+          [[], [31], [41], [48], [59], [79]]
+        ],
+        "expected": [null, 1, 2, 3, 4, 5]
+      }
+    ],
+    "mentor": {
+      "insight": "Keep a monotonically decreasing stack of [price, span] pairs. When a new price arrives, pop all pairs with price <= today and accumulate their spans into today's span—each entry is pushed and popped at most once, giving amortized O(1) time per call.",
+      "pitfalls": [
+        "Using strict < instead of <= misses consecutive days with the same price",
+        "Walking backward through a full price history gives O(n) per call (O(n²) total)",
+        "Dropping the popped elements' spans instead of adding them into the new span"
+      ],
+      "hint_ladder": [
+        "If today's price beats yesterday's price, do you need to revisit the days that yesterday already beat?",
+        "What pair of values should each stack entry store so popped entries transfer their history in O(1)?",
+        "Start span = 1; while stack non-empty and stack.top[0] <= price, span += stack.pop()[1]; push [price, span] and return span."
+      ],
+      "optimal": "Amortized O(1) time per next(), O(n) space.",
+      "keyterms": ["stock span", "monotonic stack", "streaming", "amortized O(1)"]
+    }
+  },
+  {
+    "id": "the-celebrity-problem",
+    "title": "The Celebrity Problem",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 26,
+    "difficulty": "Medium",
+    "topic": "Stack",
+    "subtopic": "Implementation",
+    "functionName": "findCelebrity",
+    "signature": "function findCelebrity(mat)",
+    "harness": "function",
+    "params": [{ "name": "mat", "type": "int[][]" }],
+    "returnType": "int",
+    "statement": "Given an n × n knows-matrix, find the index of the person who knows no one else and is known by everyone else, or return -1.",
+    "description": "You are given an `n × n` binary matrix `mat` representing `n` people labeled `0` to `n - 1`, where `mat[a][b] === 1` means person `a` knows person `b`. Diagonal entries `mat[i][i]` are ignored.\n\nA celebrity is someone who:\n1. Knows no other person (`mat[c][i] === 0` for all `i ≠ c`).\n2. Is known by every other person (`mat[i][c] === 1` for all `i ≠ c`).\n\nReturn the celebrity's index, or `-1` if no celebrity exists. (For `n = 1`, person `0` vacuously satisfies both conditions and returns `0`.)",
+    "examples": [
+      {
+        "input": "mat = [[0,1,0],[0,0,0],[0,1,0]]",
+        "output": "1"
+      },
+      {
+        "input": "mat = [[0,1],[1,0]]",
+        "output": "-1"
+      }
+    ],
+    "constraints": [
+      "1 ≤ mat.length = mat[i].length ≤ 1000",
+      "mat[i][j] ∈ {0, 1}",
+      "Diagonal values mat[i][i] are ignored"
+    ],
+    "compare": "exact",
+    "tests": [
+      { "args": [[[0, 1, 0], [0, 0, 0], [0, 1, 0]]], "expected": 1 },
+      { "args": [[[0, 1], [1, 0]]], "expected": -1 },
+      { "args": [[[1, 0, 0], [1, 1, 0], [1, 0, 1]]], "expected": 0 },
+      { "args": [[[0, 0, 1], [0, 0, 1], [0, 0, 0]]], "expected": 2 },
+      { "args": [[[0, 1, 0], [0, 0, 1], [0, 1, 0]]], "expected": -1 },
+      { "args": [[[0, 1, 0], [0, 0, 0], [0, 0, 0]]], "expected": -1 },
+      { "args": [[[0]]], "expected": 0 }
+    ],
+    "mentor": {
+      "insight": "Comparing any pair (a, b) eliminates one person immediately: if a knows b then a cannot be the celebrity; otherwise b cannot be the celebrity. After n - 1 eliminations (with two pointers or a stack), only one candidate remains—verify them across row and column while ignoring the diagonal.",
+      "pitfalls": [
+        "Skipping the verification pass—elimination guarantees only that if a celebrity exists it is the survivor, not that the survivor actually is one",
+        "Failing on mat[c][c] === 1 when forgetting to skip i === c during verification",
+        "Checking all pairs in O(n²) instead of eliminating to one candidate in O(n)"
+      ],
+      "hint_ladder": [
+        "When you check mat[a][b], why is it impossible for BOTH a and b to stay valid celebrity candidates?",
+        "After narrowing down to a single survivor, what checks prove they really are a celebrity?",
+        "Use two pointers top = 0, down = n - 1: if mat[top][down] === 1 do top++, else down--. Then verify for every i ≠ cand that mat[cand][i] === 0 and mat[i][cand] === 1."
+      ],
+      "optimal": "O(n) time, O(1) space with two pointers (or O(n) with a stack).",
+      "keyterms": ["celebrity problem", "elimination", "two pointers", "verification pass"]
+    }
+  },
+  {
+    "id": "lfu-cache",
+    "title": "LFU Cache",
+    "section": "Stack & Queues",
+    "sectionOrder": 9,
+    "order": 28,
+    "difficulty": "Hard",
+    "topic": "Hash map & doubly linked list",
+    "subtopic": "Implementation",
+    "functionName": "LFUCache",
+    "signature": "class LFUCache { constructor(capacity); get(key); put(key, value); }",
+    "harness": "classDesign",
+    "params": [{ "name": "capacity", "type": "int" }],
+    "classMethods": [
+      { "name": "get", "params": [{ "name": "key", "type": "int" }], "returnType": "int" },
+      { "name": "put", "params": [{ "name": "key", "type": "int" }, { "name": "value", "type": "int" }], "returnType": "void" }
+    ],
+    "statement": "Design a Least Frequently Used cache with O(1) get and put, breaking frequency ties by evicting the least recently used key.",
+    "description": "Implement the `LFUCache` class with non-negative integer `capacity`:\n- `get(key)` returns the key's value if present (incrementing its use count and updating recency), otherwise `-1`.\n- `put(key, value)` inserts or updates `key`. If updating an existing key, increment its use count and update recency without evicting. If inserting into a full cache, evict the least frequently used key (breaking ties by least recently used). If `capacity === 0`, `put` does nothing and `get` always returns `-1`.\n\nBoth operations should run in `O(1)` average time.",
+    "examples": [
+      {
+        "input": "[\"LFUCache\",\"put\",\"put\",\"get\",\"put\",\"get\",\"get\",\"put\",\"get\",\"get\",\"get\"]\n[[2],[1,1],[2,2],[1],[3,3],[2],[3],[4,4],[1],[3],[4]]",
+        "output": "[null,null,null,1,null,-1,3,null,-1,3,4]"
+      }
+    ],
+    "constraints": [
+      "0 ≤ capacity ≤ 10⁴",
+      "0 ≤ key ≤ 10⁵",
+      "0 ≤ value ≤ 10⁹",
+      "At most 2 × 10⁵ calls to get and put"
+    ],
+    "compare": "exact",
+    "tests": [
+      {
+        "args": [
+          ["LFUCache", "put", "put", "get", "put", "get", "get", "put", "get", "get", "get"],
+          [[2], [1, 1], [2, 2], [1], [3, 3], [2], [3], [4, 4], [1], [3], [4]]
+        ],
+        "expected": [null, null, null, 1, null, -1, 3, null, -1, 3, 4]
+      },
+      {
+        "args": [
+          ["LFUCache", "put", "get", "put", "get"],
+          [[0], [1, 1], [1], [2, 2], [2]]
+        ],
+        "expected": [null, null, -1, null, -1]
+      },
+      {
+        "args": [
+          ["LFUCache", "put", "get", "put", "put", "get", "get"],
+          [[1], [1, 10], [1], [1, 20], [2, 30], [1], [2]]
+        ],
+        "expected": [null, null, 10, null, null, -1, 30]
+      },
+      {
+        "args": [
+          ["LFUCache", "put", "put", "put", "put", "get", "get", "get", "get"],
+          [[2], [2, 1], [1, 1], [2, 3], [4, 1], [1], [2], [4], [2]]
+        ],
+        "expected": [null, null, null, null, null, -1, 3, 1, 3]
+      },
+      {
+        "args": [
+          ["LFUCache", "put", "put", "get", "get", "put", "get", "put", "get", "get", "get"],
+          [[2], [1, 0], [2, 0], [1], [2], [3, 5], [1], [4, 6], [2], [3], [4]]
+        ],
+        "expected": [null, null, null, 0, 0, null, -1, null, 0, -1, 6]
+      },
+      {
+        "args": [
+          ["LFUCache", "put", "put", "get", "put", "put", "get", "get", "get"],
+          [[3], [1, 1], [2, 2], [1], [3, 3], [4, 4], [2], [3], [4]]
+        ],
+        "expected": [null, null, null, 1, null, null, -1, 3, 4]
+      }
+    ],
+    "mentor": {
+      "insight": "Maintain two hash maps plus a minFreq integer: keyToNode maps each key to its node (key, val, freq), and freqToList maps each frequency count to a doubly linked list ordered from LRU to MRU. Promoting a key unlinks it from its old bucket, bumps minFreq if that bucket was minFreq and is now empty, and appends it to freq + 1.",
+      "pitfalls": [
+        "Crashing or inserting when capacity === 0 instead of returning immediately",
+        "Forgetting to increment minFreq when the last node leaves the minFreq bucket during promotion",
+        "Forgetting to reset minFreq = 1 on inserting a brand-new key",
+        "Treating put() on an existing key like an insertion (evicting instead of promoting)"
+      ],
+      "hint_ladder": [
+        "How do you support O(1) lookup by key, O(1) lookup of the smallest frequency, AND O(1) LRU eviction inside that frequency?",
+        "When you move a node from frequency f to f + 1, when does minFreq need to change?",
+        "Keep keyMap (key -> node), freqMap (freq -> DLL with sentinels), and minFreq. On touch(node), move to freq + 1 and bump minFreq if old list became empty and freq === minFreq. On new insert, evict freqMap[minFreq].head.next if full, insert at freq 1, set minFreq = 1."
+      ],
+      "optimal": "O(1) time for get and put, O(capacity) space.",
+      "keyterms": ["LFU cache", "doubly linked list", "frequency buckets", "minFreq", "LRU tie-break"]
+    }
+  }
+]
