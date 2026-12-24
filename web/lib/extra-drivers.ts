@@ -131,7 +131,10 @@ function cIntLit(v: unknown): string {
 
 function cVal(t: string, v: unknown): string {
   if (t === 'int') return cIntLit(v);
-  if (t === 'long') return `${Math.trunc(Number(v))}LL`;
+  if (t === 'long') {
+    const n = Math.trunc(Number(v));
+    return n <= -9223372036854775808 ? '(-9223372036854775807LL - 1)' : `${n}LL`;
+  }
   if (t === 'double') {
     const n = Number(v);
     return Number.isInteger(n) ? `${n}.0` : `${n}`;
@@ -336,6 +339,41 @@ function javaVal(t: string, v: unknown): string {
   return 'null';
 }
 
+function javaType(t: string): string {
+  switch (t) {
+    case 'int':
+      return 'int';
+    case 'long':
+      return 'long';
+    case 'double':
+      return 'double';
+    case 'bool':
+      return 'boolean';
+    case 'string':
+      return 'String';
+    case 'char':
+      return 'char';
+    case 'int[]':
+      return 'int[]';
+    case 'bool[]':
+      return 'boolean[]';
+    case 'double[]':
+      return 'double[]';
+    case 'string[]':
+      return 'String[]';
+    case 'char[]':
+      return 'char[]';
+    case 'int[][]':
+      return 'int[][]';
+    case 'char[][]':
+      return 'char[][]';
+    case 'string[][]':
+      return 'String[][]';
+    default:
+      return 'Object';
+  }
+}
+
 export function buildJavaDriver(
   problem: ExtraDriverProblem,
   userCode: string,
@@ -351,7 +389,7 @@ export function buildJavaDriver(
     const argNames: string[] = [];
     params.forEach((p, j) => {
       argNames.push(`a${j}`);
-      decls.push(`        var a${j} = ${javaVal(p.type, t.args[j])};`);
+      decls.push(`        ${javaType(p.type)} a${j} = ${javaVal(p.type, t.args[j])};`);
     });
     const expr =
       harness === 'roundTrip'

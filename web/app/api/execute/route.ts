@@ -362,9 +362,12 @@ export async function POST(req: Request) {
   }
 
   const executorUrl = (process.env.EXECUTOR_URL ?? '').trim().replace(/\/+$/, '');
-  const provider = (process.env.EXECUTOR_PROVIDER ?? (executorUrl ? 'piston' : ''))
-    .trim()
-    .toLowerCase();
+  const inferredProvider = executorUrl
+    ? executorUrl.toLowerCase().includes('judge0')
+      ? 'judge0'
+      : 'piston'
+    : '';
+  const provider = (process.env.EXECUTOR_PROVIDER?.trim() || inferredProvider).toLowerCase();
   const wantsLocal =
     provider === 'local' || process.env.ALLOW_LOCAL_EXECUTION?.trim().toLowerCase() === 'true';
 
@@ -497,7 +500,12 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           language: lang.pistonLanguage,
           version: '*',
-          files: [{ name: lang.fileName, content: sourceToRun }],
+          files: [
+            {
+              name: usingDriver && lang.id === 'java' ? 'Main.java' : lang.fileName,
+              content: sourceToRun,
+            },
+          ],
           stdin,
           run_timeout: 5000,
           compile_timeout: 10000,

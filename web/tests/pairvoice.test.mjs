@@ -1324,6 +1324,8 @@ describe('Phase 3 features: spaced repetition, streaks/heatmap & extra drivers',
 
     const javaSrc = buildExtraDriver('java', twoSum, twoSum.starterCodes.java, twoSum.tests);
     assert.match(javaSrc, /public class Main/);
+    assert.match(javaSrc, /int\[\] a0 = new int\[\]/);
+    assert.doesNotMatch(javaSrc, /\bvar a0 =/);
     assert.match(javaSrc, /sol\.twoSum\(/);
     assert.match(javaSrc, /__PV_RESULT__0:/);
 
